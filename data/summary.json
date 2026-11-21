@@ -3,12 +3,12 @@
   "review_needed": 14,
   "expired": 18,
   "total": 47,
-  "last_updated": "2026-11-21T07:18:04.713533+00:00",
-  "last_successful_run": "2026-11-21T07:20:20.613757+00:00",
+  "last_updated": "2026-11-21T19:24:12.797359+00:00",
+  "last_successful_run": "2026-11-21T19:26:26.892334+00:00",
   "signals_breakdown": {
     "dom_inspected": 34,
     "oracle_corroborated": 47,
-    "authentic_vendors": 47,
+    "authentic_vendors": 46,
     "zero_dollar_confirmed": 8,
     "screenshots_captured": 34,
     "historical_archives": 13

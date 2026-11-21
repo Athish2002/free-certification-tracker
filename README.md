@@ -28,7 +28,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-11-21 07:18 UTC` (12:48 IST • 02:18 EST • 08:18 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-11-21 19:24 UTC` (00:54 IST • 14:24 EST • 20:24 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -103,7 +103,7 @@
 | :--- | :--- | :---: | :---: | :--- |
 | **ISC2** | Certified in Cybersecurity (CC) | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/isc2-one-million-cc.png) | Closure Invariant: Campaign concluded or registrations closed ('has concluded') |
 | **Oracle Cloud** | OCI Foundations & Associate Certifications | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/oracle-oci-free-cert.png) | Policy note: The tracked Oracle MyLearn learning path (AI Foundations Associate 2023) redirected to the MyLearn home page on 2026-11-16. No page stating that an exam attempt is free was found. |
-| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-rev-up-recert.png) | DOM Catalog Check: No active free voucher or waiver signal found in rendered DOM |
+| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-rev-up-recert.png) | Policy note: The tracked link is a community forum. Posts dated November 2026 announce Rev Up to Recert campaigns with Continuing Education credits, but the forum is not a terms page and no campaign end date was read. Check the current campaign page on the Cisco Learning Network before relying on it. |
 | **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Policy note: The Microsoft Applied Skills overview page loaded on 2026-11-16 but does not state a cost. Not confirmed as free from that page. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | VLM Semantic Gate: Truth Policy: Promotion concluded or annual cycle closed (annual_window_closed). |
 | **MongoDB** | MongoDB Associate Developer / DBA | ⚠️ Broken Link | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | Policy note: The tracked page https://learn.mongodb.com/pages/certification redirected to a 'page not found' page on 2026-11-16. The student voucher claim could not be checked. |
@@ -114,7 +114,7 @@
 | **Amazon Web Services** | AWS Educate Graduate & Practitioner Badges | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | Quoted Source Gone: the sentence recorded as evidence was not found on https://aws.amazon.com/education/awseducate/ in 2 consecutive checks. Not shown as Active until the vendor page is read again. |
 | **Red Hat** | Red Hat Enterprise Linux & OpenShift Technical Accreditations | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/redhat-skills-assessment-rhel.png) | Marketing Funnel Invariant: Page is a corporate marketing/sales lead portal ('contact sales') without actionable course enrollment or exam scheduling CTAs |
 | **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
-| **GitLab** | GitLab Certified Associate | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/gitlab-certified-associate.png) | Policy note: The GitLab University certifications page says each exam has free self-paced learning content. It does not state the price of the certification exams, so 'free certification' is not confirmed. |
+| **GitLab** | GitLab Certified Associate | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/gitlab-certified-associate.png) | Marketing funnel detected: found 1 sales-pitch/lead triggers (talk to sales) without actionable course CTAs. |
 | **Splunk** | Splunk Core Observability & Defense Fundamentals | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/splunk-certified-defense-analyst.png) | Policy note: The Splunk Lantern home page loaded on 2026-11-16 and does not mention a free accreditation, badge or the Defense Analyst credential. |
 | **IBM** | IBM Enterprise Cybersecurity Practitioner | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/ibm-skillsbuild-cybersecurity.png) | Policy note: The cybersecurity link redirected to the general IBM SkillsBuild learning catalog, whose title describes the courses as free. The specific 'Enterprise Cybersecurity Practitioner' credential named here was not found on the page. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
@@ -448,14 +448,14 @@
 | **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | no change seen yet | 2026-11-21 |
 | **Juniper / HPE Networking** | [Open Learning voucher page](https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=11478) | no change seen yet | 2026-11-21 |
 | **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | no change seen yet | 2026-11-21 |
-| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | 2026-11-18 | 2026-11-21 |
+| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | 2026-11-21 | 2026-11-21 |
 | **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | no change seen yet | 2026-11-21 |
 | **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | no change seen yet | 2026-11-21 |
 | **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | no change seen yet | 2026-11-21 |
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | no change seen yet | 2026-11-21 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | no change seen yet | 2026-11-21 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | no change seen yet | 2026-11-21 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | 2026-11-20 | 2026-11-21 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | 2026-11-21 | 2026-11-21 |
 
 ---
 
@@ -535,4 +535,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-11-21 07:18 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-11-21 19:24 UTC`.*
