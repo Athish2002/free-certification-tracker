@@ -17,6 +17,7 @@ Capabilities:
    Falls back to standard HTTP multi-layer verification if browser automation is restricted or in offline environments.
 """
 
+import io
 import logging
 import re
 from datetime import UTC, datetime
@@ -24,16 +25,388 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from src.accessibility_scanner import scan_accessibility_elements
-from src.audit_ledger import record_audit_entry
-from src.authenticity import audit_offer_authenticity
-from src.cart_emulator import assert_cart_balance
-from src.vlm_engine import evaluate_vlm_semantic_gate
+from src.authenticity import audit_offer_authenticity, check_domain_authenticity
+from src.constants import MIN_READABLE_CHARS
+from src.evidence_check import SHADOW_DOM_TEXT_JS, normalize_text
 
 logger = logging.getLogger("certpulse.dom_inspector")
 
 SCREENSHOT_MAX_AGE_DAYS = 7
 _CAPTURE_DATE_KEY = "captured_on"
+_CAPTURE_URL_KEY = "captured_url"
+
+COOKIE_DISMISS_JS = """() => {
+    const selectors = [
+        '#onetrust-reject-all-handler',
+        '#onetrust-accept-btn-handler',
+        '#onetrust-close-btn-container button',
+        '#CybotCookiebotDialogBodyButtonDecline',
+        '.osano-cm-denyAll',
+        '.truste_overlay .close',
+        'button[id*="reject" i]',
+        'button[id*="decline" i]',
+        'button[id*="accept" i]',
+        '[role="dialog"] button[aria-label*="close" i]',
+        '[aria-modal="true"] button[aria-label*="close" i]',
+        'button[aria-label="Close" i][class*="cookie" i]',
+        'button[aria-label="Dismiss" i]',
+        'button.modal-close',
+        '[data-dismiss="modal"]'
+    ];
+    const exactTexts = new Set([
+        'reject all', 'reject', 'decline', 'no thanks', 'no, thanks',
+        'dismiss', 'okay', 'got it', 'accept all', 'close'
+    ]);
+    let clicked = 0;
+
+    function isVisible(el) {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (!style || style.display === 'none' || style.visibility === 'hidden') return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+    }
+
+    function scanRoot(root) {
+        if (!root || !root.querySelectorAll) return;
+        for (const sel of selectors) {
+            try {
+                for (const el of root.querySelectorAll(sel)) {
+                    if (el.tagName === 'A' && el.getAttribute('href') && !el.getAttribute('href').startsWith('#')) continue;
+                    if (isVisible(el)) {
+                        el.click();
+                        clicked += 1;
+                    }
+                }
+            } catch (e) {}
+        }
+        try {
+            for (const btn of root.querySelectorAll('button, [role="button"]')) {
+                if (!isVisible(btn)) continue;
+                const txt = (btn.innerText || btn.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+                if (exactTexts.has(txt)) {
+                    const inDialog = !!btn.closest('[role="dialog"], [aria-modal="true"], [id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [class*="modal" i], [class*="banner" i], [id*="onetrust" i]');
+                    if (inDialog) {
+                        btn.click();
+                        clicked += 1;
+                    }
+                }
+            }
+        } catch (e) {}
+        try {
+            for (const node of root.querySelectorAll('*')) {
+                if (node.shadowRoot) scanRoot(node.shadowRoot);
+            }
+        } catch (e) {}
+    }
+    scanRoot(document);
+    return clicked;
+}"""
+
+HYDRATION_STATUS_JS = """(expectedQuote) => {
+    const root = document.body || document.documentElement;
+    const base = root ? (root.innerText || '') : '';
+    const extra = [];
+    let spinnerVisible = false;
+
+    function isVisible(el) {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (!style || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+    }
+
+    function walk(node) {
+        if (!node || !node.querySelectorAll) return;
+        for (const el of node.querySelectorAll('*')) {
+            if (el.shadowRoot) {
+                const t = (el.shadowRoot.innerText || el.shadowRoot.textContent || '').trim();
+                if (t) extra.push(t);
+                walk(el.shadowRoot);
+            }
+            if (!spinnerVisible && (
+                el.matches('[role="progressbar"], [aria-busy="true"], .spinner, .loading-spinner, .mat-mdc-progress-spinner, .loader')
+            )) {
+                if (isVisible(el)) spinnerVisible = true;
+            }
+        }
+    }
+    walk(document);
+    const fullText = extra.length ? base + '\\n' + extra.join('\\n') : base;
+    const norm = (s) => (s || '').normalize('NFKC').replace(/[\\u2018\\u2019]/g, "'").replace(/[\\u201C\\u201D]/g, '"').replace(/[\\u2013\\u2014\\u2212]/g, '-').replace(/\\u00A0/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
+    const nText = norm(fullText);
+    const nQuote = norm(expectedQuote || '');
+    return {
+        textLen: fullText.trim().length,
+        spinnerVisible,
+        quoteFound: nQuote ? nText.includes(nQuote) : false,
+    };
+}"""
+
+OVERLAY_SUPPRESS_FOR_SCREENSHOT_JS = """() => {
+    const target = document.querySelector('[data-certpulse-anchor="true"]');
+    const targetRect = target ? target.getBoundingClientRect() : null;
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+
+    for (const el of document.querySelectorAll('*')) {
+        if (target && (el === target || el.contains(target))) continue;
+        const tag = (el.tagName || '').toLowerCase();
+        if (['html', 'body', 'main', 'app-root'].includes(tag) || el.getAttribute('role') === 'main') continue;
+        if (el.querySelector && (el.querySelector('[data-certpulse-anchor="true"]') || el.querySelector('main, [role="main"]'))) continue;
+
+        let style;
+        try {
+            style = window.getComputedStyle(el);
+        } catch (e) {
+            continue;
+        }
+        if (!style || style.display === 'none' || style.visibility === 'hidden') continue;
+        const pos = style.position;
+        if (pos !== 'fixed' && pos !== 'sticky') continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+
+        if (pos === 'sticky' && rect.top <= 120 && rect.height <= 180) {
+            el.style.setProperty('position', 'static', 'important');
+            continue;
+        }
+
+        const hint = ((el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('role') || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
+        const isConsentOrWidget = /onetrust|cookie|consent|privacy|gdpr|trustarc|osano|cybot|newsletter|intercom|drift|ask-ai|chat-widget|feedback/.test(hint);
+        const isModalPopup = (el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true') && rect.height <= vh * 0.85;
+        const isCornerFloat = pos === 'fixed' && rect.width <= 340 && rect.height <= 180 && (rect.bottom >= vh - 40 || rect.right >= vw - 40);
+        const isFullScreenShell = rect.width >= vw * 0.8 && rect.height >= vh * 0.7;
+
+        if (isFullScreenShell && !isConsentOrWidget) continue;
+
+        if (isConsentOrWidget || isModalPopup || isCornerFloat) {
+            el.style.setProperty('display', 'none', 'important');
+            continue;
+        }
+
+        if (targetRect && rect.height <= vh * 0.4 && !(rect.right < targetRect.left || rect.left > targetRect.right || rect.bottom < targetRect.top || rect.top > targetRect.bottom)) {
+            el.style.setProperty('display', 'none', 'important');
+        }
+    }
+
+    if (target) {
+        const updated = target.getBoundingClientRect();
+        if (updated.top < 20) {
+            window.scrollBy(0, updated.top - 32);
+        } else if (updated.bottom > vh - 20) {
+            window.scrollBy(0, updated.bottom - vh + 32);
+        }
+    }
+}"""
+
+SCROLL_TO_EVIDENCE_JS = """(payload) => {
+    const quote = (payload && payload.quote) || '';
+    const terms = (payload && payload.terms) || [];
+
+    const norm = (s) => (s || '')
+        .normalize('NFKC')
+        .replace(/[\\u2018\\u2019]/g, "'")
+        .replace(/[\\u201C\\u201D]/g, '"')
+        .replace(/[\\u2013\\u2014\\u2212]/g, '-')
+        .replace(/\\u00A0/g, ' ')
+        .replace(/\\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
+    const normQuote = norm(quote);
+
+    function walkNodes(root, out) {
+        if (!root || !root.querySelectorAll) return;
+        for (const el of root.querySelectorAll('*')) {
+            out.push(el);
+            if (el.shadowRoot) {
+                walkNodes(el.shadowRoot, out);
+            }
+        }
+    }
+
+    function isVisibleBox(el) {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (!style || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+        const rect = el.getBoundingClientRect();
+        return rect.height >= 16 && rect.width >= 40;
+    }
+
+    function getAllText() {
+        const all = [];
+        walkNodes(document, all);
+        const chunks = [];
+        const bodyText = document.body ? (document.body.innerText || '') : '';
+        chunks.push(bodyText);
+        for (const el of all) {
+            if (el.shadowRoot) {
+                chunks.push(el.shadowRoot.innerText || el.shadowRoot.textContent || '');
+            }
+        }
+        return norm(chunks.join('\\n'));
+    }
+
+    function findQuoteMatch() {
+        if (!normQuote) return null;
+        const all = [];
+        walkNodes(document, all);
+        let best = null;
+        let bestLen = Infinity;
+
+        for (const el of all) {
+            const tag = (el.tagName || '').toLowerCase();
+            if (['html', 'body', 'head', 'script', 'style', 'noscript', 'svg'].includes(tag)) continue;
+            if (!isVisibleBox(el)) continue;
+            const raw = (el.innerText || el.textContent || '').trim();
+            if (raw.length < normQuote.length || raw.length > 2200) continue;
+            const n = norm(raw);
+            if (!n.includes(normQuote)) continue;
+
+            // Prefer compact card/paragraph containers (60..700 chars) so context stays visible without grabbing the whole page.
+            const effectiveScore = raw.length >= 60 && raw.length <= 750 ? raw.length : raw.length + 800;
+            if (effectiveScore < bestLen) {
+                bestLen = effectiveScore;
+                best = el;
+            }
+        }
+
+        // If the matched element is just a tiny inline span/p, step up once to its compact card/section wrapper if still <= 900 chars.
+        if (best && best.parentElement) {
+            const parent = best.parentElement;
+            const pText = (parent.innerText || parent.textContent || '').trim();
+            if (pText.length >= 80 && pText.length <= 900 && isVisibleBox(parent)) {
+                const pTag = (parent.tagName || '').toLowerCase();
+                if (['section', 'article', 'div', 'li', 'blockquote', 'td'].includes(pTag)) {
+                    best = parent;
+                }
+            }
+        }
+        return best;
+    }
+
+    // 1. If quote is supplied and not yet visible, expand only relevant collapsed tabs/accordions until quote appears.
+    if (normQuote && !getAllText().includes(normQuote)) {
+        try {
+            const all = [];
+            walkNodes(document, all);
+            const tabPriority = ['accreditation', 'voucher', 'benefit', 'free', 'student', 'pricing', 'faq', 'certification', 'exam'];
+            for (const el of all) {
+                if (!el.matches || !el.matches('button, [role="tab"], summary, .tab, .nav-link')) continue;
+                const isCollapsed = el.getAttribute('aria-selected') === 'false' || el.getAttribute('aria-expanded') === 'false' || (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open);
+                if (!isCollapsed || !isVisibleBox(el)) continue;
+                const txt = norm(el.innerText || el.textContent || '');
+                if (!tabPriority.some((kw) => txt.includes(kw))) continue;
+                el.click();
+                if (getAllText().includes(normQuote)) break;
+            }
+        } catch (e) {}
+    }
+
+    const quoteMatch = findQuoteMatch();
+    if (quoteMatch) {
+        quoteMatch.setAttribute('data-certpulse-anchor', 'true');
+        quoteMatch.scrollIntoView({ behavior: 'instant', block: 'center' });
+        quoteMatch.style.outline = '3px solid #10b981';
+        quoteMatch.style.outlineOffset = '4px';
+        quoteMatch.style.borderRadius = '8px';
+        quoteMatch.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.35)';
+        return {
+            scrolled: true,
+            exactQuote: true,
+            score: 1000,
+            textSnippet: (quoteMatch.innerText || quoteMatch.textContent || '').slice(0, 120)
+        };
+    }
+
+    // 2. Fallback heuristic scoring for unquoted leads (no misleading highlight ring; exclude footers/nav/sales).
+    const all = [];
+    walkNodes(document, all);
+    const candidateSelector = 'section, article, div[class*="card"], div[class*="tier"], div[class*="offer"], div[class*="cert"], div[class*="benefit"], div[class*="item"], div[class*="content"], tr, li, p, h1, h2, h3, h4';
+    const negativeSignals = ['contact us', 'cookie', 'privacy policy', 'terms of use', 'talk to sales', 'contact sales', 'magic quadrant', 'all rights reserved'];
+
+    let bestEl = null;
+    let bestScore = 0;
+
+    for (const el of all) {
+        if (!el.matches || !el.matches(candidateSelector)) continue;
+        if (!isVisibleBox(el)) continue;
+        if (el.closest && el.closest('footer, nav, header')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.height < 20 || rect.width < 50) continue;
+
+        const text = (el.innerText || el.textContent || '').trim();
+        if (text.length < 20 || text.length > 2000) continue;
+        const lower = norm(text);
+        if (negativeSignals.some((neg) => lower.includes(neg)) && text.length < 300) continue;
+
+        let score = 0;
+        for (const term of terms) {
+            if (term.length >= 3 && lower.includes(term)) {
+                if (term.includes('1z0') || term.includes('az-') || term.includes('ai-') || term.includes('voucher') || term.includes('waiver')) {
+                    score += 30;
+                } else if (term.includes('free exam') || term.includes('100%') || term.includes('$0') || term.includes('discount')) {
+                    score += 25;
+                } else if (term === 'free') {
+                    score += 12;
+                } else {
+                    score += 10;
+                }
+            }
+        }
+
+        if (text.length >= 60 && text.length <= 750) {
+            score += 15;
+        }
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestEl = el;
+        }
+    }
+
+    if (bestEl && bestScore >= 35) {
+        bestEl.setAttribute('data-certpulse-anchor', 'true');
+        bestEl.scrollIntoView({ behavior: 'instant', block: 'center' });
+        return {
+            scrolled: true,
+            exactQuote: false,
+            score: bestScore,
+            textSnippet: (bestEl.innerText || bestEl.textContent || '').slice(0, 120)
+        };
+    }
+    return { scrolled: false, exactQuote: false, score: bestScore };
+}"""
+
+
+def is_blank_or_invalid_png(path_or_bytes: Path | bytes) -> bool:
+    """Returns True if PNG is missing, < 4KB, corrupt, undersized, or visually uniform (blank)."""
+    try:
+        if isinstance(path_or_bytes, Path):
+            if not path_or_bytes.exists() or path_or_bytes.stat().st_size < 4096:
+                return True
+            raw = path_or_bytes.read_bytes()
+        else:
+            raw = path_or_bytes
+            if not raw or len(raw) < 4096:
+                return True
+        if raw[:8] != b"\x89PNG\r\n\x1a\n":
+            return True
+        from PIL import Image, ImageStat
+
+        with Image.open(io.BytesIO(raw)) as img:
+            w, h = img.size
+            if w < 320 or h < 200:
+                return True
+            stat = ImageStat.Stat(img.convert("RGB"))
+            if max(stat.stddev) < 3.0:
+                return True
+        return False
+    except Exception:
+        return True
 
 
 def _capture_age_days(path: Path) -> float:
@@ -51,14 +424,27 @@ def _capture_age_days(path: Path) -> float:
     return (datetime.now(UTC) - captured).total_seconds() / 86400
 
 
-def _store_with_capture_date(temp_path: Path, target_path: Path) -> None:
-    """Moves a new capture into place, recording the capture time inside the PNG."""
+def _read_capture_url(path: Path) -> str:
+    """Reads the recorded capture URL stored inside a PNG's text metadata, or empty string."""
+    try:
+        from PIL import Image
+
+        with Image.open(path) as img:
+            return str(img.info.get(_CAPTURE_URL_KEY) or "").strip().rstrip("/")
+    except Exception:
+        return ""
+
+
+def _store_with_capture_date(temp_path: Path, target_path: Path, source_url: str | None = None) -> None:
+    """Moves a new capture into place, recording capture timestamp and URL inside the PNG."""
     try:
         from PIL import Image
         from PIL.PngImagePlugin import PngInfo
 
         info = PngInfo()
         info.add_text(_CAPTURE_DATE_KEY, datetime.now(UTC).isoformat())
+        if source_url:
+            info.add_text(_CAPTURE_URL_KEY, source_url.strip().rstrip("/"))
         with Image.open(temp_path) as img:
             img.save(target_path, format="PNG", pnginfo=info)
         temp_path.unlink(missing_ok=True)
@@ -66,6 +452,86 @@ def _store_with_capture_date(temp_path: Path, target_path: Path) -> None:
         # Without the date the capture is still valid; it will just be retaken next run.
         logger.debug("Could not record capture date for %s: %s", target_path, err)
         temp_path.replace(target_path)
+
+
+def extract_playwright_redirect_chain(response: Any, initial_url: str, final_url: str = "") -> list[str]:
+    """Builds the ordered HTTP + final navigation redirect chain from a Playwright response."""
+    hops: list[str] = []
+    try:
+        req = getattr(response, "request", None) if response is not None else None
+        seen_ids: set[int] = set()
+        raw_hops: list[str] = []
+        for _ in range(15):
+            if req is None or id(req) in seen_ids:
+                break
+            seen_ids.add(id(req))
+            req_url = getattr(req, "url", None)
+            if isinstance(req_url, str) and req_url.startswith(("http://", "https://")):
+                raw_hops.append(req_url)
+            req = getattr(req, "redirected_from", None)
+        hops = list(reversed(raw_hops))
+    except Exception:
+        hops = []
+
+    if initial_url and (not hops or hops[0] != initial_url):
+        hops.insert(0, initial_url)
+    if final_url and (not hops or hops[-1] != final_url):
+        hops.append(final_url)
+    return hops
+
+
+def get_evidence_target(offer: dict[str, Any] | None) -> tuple[str, str]:
+    """Returns (evidence_url, evidence_quote) from offer policy_note or curated_policies.json."""
+    if not isinstance(offer, dict):
+        return "", ""
+    pn = offer.get("policy_note") if isinstance(offer.get("policy_note"), dict) else {}
+    ev_url = str(pn.get("evidence_url") or "").strip()
+    ev_quote = str(pn.get("evidence_quote") or "").strip()
+    oid = str(offer.get("id") or "").strip()
+    if oid and (not ev_url or not ev_quote):
+        try:
+            from src.policy_engine import CURATED_POLICY_OVERRIDES
+
+            pol = CURATED_POLICY_OVERRIDES.get(oid, {})
+            if isinstance(pol, dict):
+                ev_url = ev_url or str(pol.get("evidence_url") or "").strip()
+                ev_quote = ev_quote or str(pol.get("evidence_quote") or "").strip()
+        except Exception:
+            pass
+    return ev_url, ev_quote
+
+
+def build_evidence_scroll_payload(offer_id: str, offer: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Builds `{quote, terms}` payload for `SCROLL_TO_EVIDENCE_JS`."""
+    _, ev_quote = get_evidence_target(offer)
+    target_terms = [
+        "free certification",
+        "free exam",
+        "exam voucher",
+        "fee waiver",
+        "$0.00",
+        "100% discount",
+        "100% off",
+        "zero cost",
+        "scholarship",
+        "voucher",
+        "waiver",
+        "discount",
+    ]
+    if offer:
+        exam_code = offer.get("exam_code") or ""
+        if exam_code:
+            target_terms.insert(0, str(exam_code).lower())
+        title = offer.get("title") or offer.get("certification_name") or ""
+        for word in re.findall(r"[A-Za-z0-9\-]{3,}", str(title)):
+            if word.lower() not in {"the", "and", "for", "with", "free", "all", "via", "exam"}:
+                target_terms.append(word.lower())
+        provider = offer.get("provider") or offer.get("platform") or ""
+        if provider:
+            target_terms.append(str(provider).lower())
+
+    deduped_terms = list(dict.fromkeys(target_terms))
+    return {"quote": normalize_text(ev_quote), "terms": deduped_terms}
 
 
 # Specific heuristic phrases indicating capacity limits or full cohorts
@@ -227,18 +693,48 @@ MAINTENANCE_PATTERNS = [
 
 # Patterns detecting standard commercial checkout catalogs and exam fees lacking zero-dollar waivers
 PAID_CATALOG_PATTERNS = [
-    r"\$245(?:\.00)?\b",  # Oracle standard exam fee
-    r"\$165(?:\.00)?\b",  # Microsoft standard associate fee
+    r"\$70(?:\.50)?\b",  # HashiCorp standard exam fee
+    r"\$99(?:\.00)?\b",  # Fundamental cert standard price
+    r"\$100(?:\.00)?\b",  # AWS Foundational / Cloud Practitioner fee
+    r"\$110(?:\.00)?\b",  # Entry security cert standard fee
+    r"\$125(?:\.00)?\b",  # GCP Associate fee
+    r"\$130(?:\.00)?\b",  # Splunk Core fee
     r"\$150(?:\.00)?\b",  # AWS Associate exam fee
+    r"\$165(?:\.00)?\b",  # Microsoft standard associate fee
+    r"\$175(?:\.00)?\b",  # Palo Alto exam fee
+    r"\$200(?:\.00)?\b",  # Databricks / Juniper Associate fee
+    r"\$245(?:\.00)?\b",  # Oracle standard exam fee
     r"\$300(?:\.00)?\b",  # AWS Professional / Cisco fee
     r"\$375(?:\.00)?\b",  # CKA / LFCS exam fee
     r"\$395(?:\.00)?\b",  # Linux Foundation standard catalog fee
-    r"\$99(?:\.00)?\b",  # Fundamental cert standard price
+    r"\$400(?:\.00)?\b",  # Red Hat EX200 fee
     r"\badd to cart\b",
+    r"\bproceed to checkout\b",
     r"\bbuy exam\b",
     r"\bpurchase exam\b",
     r"\benter credit card to purchase\b",
+    r"\bregistration fee\s*:\s*\$",
+    r"\bexam fee\s*:\s*\$",
 ]
+
+# Explicit proctored exam waiver/discount signals (excludes generic "free training" or "free account")
+PROCTORED_EXAM_OFFER_PATTERNS = [
+    re.compile(r"\bfree\s+(?:\w+\s+){0,2}(?:exam|exams|retake)\b", re.IGNORECASE),
+    re.compile(r"\bexam\s+voucher\b", re.IGNORECASE),
+    re.compile(r"\b100%\s*(?:off|discount|waiver)\b", re.IGNORECASE),
+    re.compile(r"\b(?:exam\s+)?fee\s+waiv(?:ed|er)\b", re.IGNORECASE),
+    re.compile(r"\bwaiver\s+code\b", re.IGNORECASE),
+    re.compile(r"\bsponsored\s+seat\b", re.IGNORECASE),
+    re.compile(r"\bscholarship\b", re.IGNORECASE),
+    re.compile(r"\bvoucher\s+assessment\b", re.IGNORECASE),
+    re.compile(r"\$0\.00\b", re.IGNORECASE),
+    re.compile(r"\b0\.00\s*usd\b", re.IGNORECASE),
+    re.compile(r"\b\d{1,2}%\s*(?:off|discount)\b[^.\n]{0,40}\b(?:exam|voucher|certification)\b", re.IGNORECASE),
+    re.compile(r"\b(?:exam|voucher|certification)\b[^.\n]{0,40}\b\d{1,2}%\s*(?:off|discount)\b", re.IGNORECASE),
+]
+
+_PARTIAL_DISCOUNT_RE = re.compile(r"\b([1-9]\d?)\s*%\s*(?:off|discount)\b", re.IGNORECASE)
+_GENERIC_HUB_SLUGS = {"home", "login", "signin", "search", "catalog", "learning-catalog"}
 
 # Signals affirmatively proving a zero-dollar waiver or 100% discount
 ZERO_DOLLAR_SIGNALS = [
@@ -350,12 +846,39 @@ BLOCKED_URL_REGEX = re.compile(
 )
 
 
+def is_silent_reroute(original_url: str, final_url: str) -> bool:
+    """Detects silent bounces from a specific promo/exam URL to a generic root or catalog hub."""
+    if not original_url or not final_url:
+        return False
+    orig_parsed = urlparse(original_url)
+    final_parsed = urlparse(final_url)
+    orig_parts = [p for p in orig_parsed.path.split("/") if p]
+    final_parts = [p for p in final_parsed.path.split("/") if p]
+
+    if (
+        len(orig_parts) >= 2
+        and len(final_parts) <= 1
+        and any(kw in original_url.lower() for kw in ["promo", "challenge", "voucher", "free", "lift"])
+    ):
+        return True
+
+    if len(orig_parts) >= 3 and len(final_parts) < len(orig_parts):
+        final_tail = final_parts[-1].lower() if final_parts else ""
+        orig_tail = orig_parts[-1].lower()
+        if (len(final_parts) <= 1 or final_tail in _GENERIC_HUB_SLUGS) and orig_tail != final_tail:
+            return True
+
+    return False
+
+
 def inspect_rendered_dom(
     rendered_text: str,
     rendered_title: str = "",
     final_url: str = "",
     original_url: str = "",
     interactive_elements: list[str] | None = None,
+    credential_tier: str | None = None,
+    policy_type: str | None = None,
 ) -> dict[str, Any]:
     """
     Analyzes dynamically rendered DOM text, page title, and URL navigation
@@ -383,6 +906,7 @@ def inspect_rendered_dom(
         "maintenance_detected": False,
         "is_paid_catalog": False,
         "paid_catalog_detected": False,
+        "partial_discount_detected": False,
         "zero_dollar_confirmed": True,
         "matched_phrase": None,
         "category": "active",
@@ -459,28 +983,19 @@ def inspect_rendered_dom(
             return result
 
     # 5. Silent Reroute Detection in SPA Client Routing
-    if original_url and final_url:
-        orig_parsed = urlparse(original_url)
-        final_parsed = urlparse(final_url)
-        orig_parts = [p for p in orig_parsed.path.split("/") if p]
-        final_parts = [p for p in final_parsed.path.split("/") if p]
-        if (
-            len(orig_parts) >= 2
-            and len(final_parts) <= 1
-            and any(kw in original_url.lower() for kw in ["promo", "challenge", "voucher", "free", "lift"])
-        ):
-            result["status"] = "Registrations Closed"
-            result["reason"] = f"Silent Reroute: Navigated from deep promo to root ({final_url})"
-            result["zero_dollar_confirmed"] = False
-            result["matched_phrase"] = "silent_reroute_to_root"
-            result["category"] = "silent_reroute"
-            return result
+    if is_silent_reroute(original_url, final_url):
+        result["status"] = "Registrations Closed"
+        result["reason"] = f"Silent Reroute: Navigated from deep promo to root ({final_url})"
+        result["zero_dollar_confirmed"] = False
+        result["matched_phrase"] = "silent_reroute_to_root"
+        result["category"] = "silent_reroute"
+        return result
 
     # 5b. Marketing Funnel & Sales Lead Trap Invariant
     has_marketing_lead = any(pat in combined_content for pat in MARKETING_LEAD_PATTERNS)
     if has_marketing_lead:
         has_actionable = any(sig in combined_content for sig in ACTIONABLE_FULFILLMENT_SIGNALS)
-        if interactive_elements:
+        if isinstance(interactive_elements, list):
             has_actionable = has_actionable or any(
                 any(sig in el for sig in ACTIONABLE_FULFILLMENT_SIGNALS) for el in interactive_elements
             )
@@ -498,12 +1013,38 @@ def inspect_rendered_dom(
             return result
 
     # 5c. Paid Catalog & Standard Fee Barrier Invariant (Evaluated before generic affirmative signals)
+    has_signals = any(sig in combined_content for sig in AFFIRMATIVE_OFFER_SIGNALS)
+    has_exam_waiver = any(pat.search(combined_content) for pat in PROCTORED_EXAM_OFFER_PATTERNS)
     has_paid_terms = any(re.search(pat, combined_content) for pat in PAID_CATALOG_PATTERNS)
+    if not has_paid_terms and has_signals:
+        has_paid_terms = bool(
+            re.search(r"\b(?:exam|registration|certification|retake)\s+(?:fee|cost|price)\b[^.\n]{0,35}\$\s*\d+", combined_content)
+        )
     has_confirmed_zero = any(sig in combined_content for sig in CONFIRMED_ZERO_DOLLAR_CART)
-    if has_paid_terms and not has_confirmed_zero:
+    has_checkout_action = bool(
+        re.search(r"\b(?:add to cart|proceed to checkout|buy exam|purchase exam|enter credit card to purchase)\b", combined_content)
+    )
+    has_free_badge_copy = bool(
+        re.search(
+            r"\b(?:badges?\s+(?:are|is)\s+free|free\s+(?:on-demand\s+|self-paced\s+)?training|free\s+courses?|no-cost\s+subscription|completely\s+for\s+free|free\s+skills?\s+assessment)\b",
+            combined_content,
+        )
+    )
+    is_badge_with_contrast_faq = (
+        (credential_tier == "skill_badge_lab" or policy_type == "free_unproctored_badge")
+        and has_free_badge_copy
+        and not has_checkout_action
+    )
+    if has_paid_terms and not has_confirmed_zero and not (has_exam_waiver and "100%" in combined_content) and not is_badge_with_contrast_faq:
+        if policy_type == "partial_discount_copay" and has_exam_waiver:
+            result["partial_discount_detected"] = True
+            result["zero_dollar_confirmed"] = False
+            result["category"] = "partial_discount_copay"
+            result["reason"] = "Documented partial discount offer with candidate co-pay"
+            return result
         result["status"] = "Review Needed"
         result["reason"] = (
-            "Catalog Pricing Invariant: Detected standard paid catalog / cart pricing ($245/checkout) without affirmative zero-dollar waiver terms"
+            "Catalog Pricing Invariant: Detected standard paid catalog / exam fee pricing without affirmative zero-dollar waiver terms"
         )
         result["is_paid_catalog"] = True
         result["paid_catalog_detected"] = True
@@ -511,13 +1052,49 @@ def inspect_rendered_dom(
         result["category"] = "paid_catalog"
         return result
 
-    # 6. Check for affirmative signals in rendered text
-    has_signals = any(sig in combined_content for sig in AFFIRMATIVE_OFFER_SIGNALS)
+    # 5d. Partial discount check (< 100% off / copay without full free waiver)
+    partial_match = _PARTIAL_DISCOUNT_RE.search(combined_content)
+    has_copay_word = bool(re.search(r"\bco-?pay\b|\bhalf\s+(?:off|price)\b|\bmaking\s+it\s+just\s+\$\s*\d+", combined_content))
+    if (partial_match or has_copay_word) and not has_confirmed_zero and "100%" not in combined_content and "free exam" not in combined_content:
+        result["partial_discount_detected"] = True
+        result["zero_dollar_confirmed"] = False
+        if policy_type == "partial_discount_copay":
+            result["category"] = "partial_discount_copay"
+            result["reason"] = "Documented partial discount offer with candidate co-pay"
+            return result
+        if credential_tier == "proctored_exam":
+            result["status"] = "Review Needed"
+            result["reason"] = "Partial Discount Invariant: Partial exam discount detected (not $0.00 free); requires policy review"
+            result["category"] = "partial_discount"
+            return result
+
+    # 6. Title-only affirmative signal on unreadable body shell (e.g. NetAcad header+spinner with "Free" in <title>)
+    clean_body = clean_text.strip()
+    if has_signals and len(clean_body) < MIN_READABLE_CHARS and not any(sig in clean_body for sig in AFFIRMATIVE_OFFER_SIGNALS):
+        result["status"] = "Review Needed"
+        result["reason"] = (
+            f"DOM Render Invariant: Rendered DOM unreadable (< {MIN_READABLE_CHARS} visible chars; spinner or unhydrated shell)"
+        )
+        result["zero_dollar_confirmed"] = False
+        result["category"] = "unreadable_dom"
+        return result
+
+    # 6a. Check for affirmative signals in rendered text
     if not has_signals:
         result["status"] = "Review Needed"
         result["reason"] = "DOM Catalog Check: No active free voucher or waiver signal found in rendered DOM"
         result["zero_dollar_confirmed"] = False
         result["category"] = "no_offer_signal"
+        return result
+
+    # 6b. For proctored_exam offers, generic "free training/course" without exam-level waiver/discount is not Active $0
+    if credential_tier == "proctored_exam" and not has_exam_waiver:
+        result["status"] = "Review Needed"
+        result["reason"] = (
+            "Training / Course Gate: Free training or badge signals found without proctored exam voucher, discount, or fee waiver"
+        )
+        result["zero_dollar_confirmed"] = False
+        result["category"] = "training_only_no_exam_waiver"
         return result
 
     result["zero_dollar_confirmed"] = True
@@ -530,13 +1107,10 @@ def evaluate_dual_gate(
     screenshot_valid: bool,
     auth_score: int = 95,
     http_status: int = 200,
-    vlm_verdict: Any | None = None,
 ) -> tuple[str, str]:
     """
-    Evaluates the dual visual ground-truth gate:
-    An offer is Active iff G_DOM (affirmative zero-dollar terms, no maintenance, no paid catalog)
-    AND G_Visual (screenshot exists and valid >= 4KB PNG) AND AuthScore >= 80
-    AND VLM Semantic Gate (registration open, zero-dollar waiver, no copay, visual confidence >= 0.60).
+    Evaluates the page check gate:
+    DOM check passed + affirmative terms + valid screenshot (>= 4KB non-blank PNG) + auth score >= 80.
     """
     if dom_status != "Active":
         return dom_status, "DOM failed affirmative check"
@@ -549,35 +1123,6 @@ def evaluate_dual_gate(
             "Review Needed",
             "Visual Proof Gate Invariant: DOM confirmed offer, but visual screenshot proof is missing or invalid",
         )
-
-    if vlm_verdict is not None:
-        if isinstance(vlm_verdict, dict):
-            reg_status = vlm_verdict.get("registration_status", "open")
-            req_copay = vlm_verdict.get("requires_payment_or_copay", False)
-            copay_usd = vlm_verdict.get("copay_amount_usd", 0.0)
-            has_waiver = vlm_verdict.get("has_zero_dollar_waiver", True)
-            conf = vlm_verdict.get("visual_confidence_score", 1.0)
-            evidence = vlm_verdict.get("primary_evidence", "")
-        else:
-            reg_status = getattr(vlm_verdict, "registration_status", "open")
-            req_copay = getattr(vlm_verdict, "requires_payment_or_copay", False)
-            copay_usd = getattr(vlm_verdict, "copay_amount_usd", 0.0)
-            has_waiver = getattr(vlm_verdict, "has_zero_dollar_waiver", True)
-            conf = getattr(vlm_verdict, "visual_confidence_score", 1.0)
-            evidence = getattr(vlm_verdict, "primary_evidence", "") or ""
-
-        if reg_status in ["closed", "cohort_full", "waitlist"]:
-            return (
-                "Registrations Closed",
-                f"VLM Semantic Gate: {evidence or 'Registration concluded, cohort full, or waitlist active'}",
-            )
-        if req_copay:
-            copay_msg = f" (${copay_usd:.2f} USD)" if copay_usd > 0.0 else ""
-            return "Review Needed", f"VLM Semantic Gate: Copay or fee required{copay_msg}"
-        if not has_waiver:
-            return "Review Needed", f"VLM Semantic Gate: {evidence or 'No affirmative zero-dollar waiver'}"
-        if conf < 0.60:
-            return "Review Needed", f"VLM Semantic Gate: Low visual confidence ({conf:.2f} < 0.60)"
 
     return (
         "Active",
@@ -640,6 +1185,29 @@ class HeadlessDOMInspector:
     def is_available(self) -> bool:
         return self._browser is not None
 
+    def wait_for_hydration(self, page: Any, expected_quote: str = "", max_polls: int = 10, step_ms: int = 400) -> None:
+        """Waits for Light + Shadow DOM text hydration and visible loading spinners to settle."""
+        if not page or not hasattr(page, "evaluate"):
+            return
+        for _ in range(max_polls):
+            try:
+                status = page.evaluate(HYDRATION_STATUS_JS, expected_quote)
+            except Exception:
+                break
+            if not isinstance(status, dict):
+                break
+            text_len = int(status.get("textLen") or 0)
+            spinner = bool(status.get("spinnerVisible"))
+            quote_found = bool(status.get("quoteFound"))
+            if expected_quote and quote_found and not spinner:
+                break
+            if not expected_quote and text_len >= 250 and not spinner:
+                break
+            try:
+                page.wait_for_timeout(step_ms)
+            except Exception:
+                break
+
     def scroll_to_evidence(
         self,
         page: Any,
@@ -647,124 +1215,23 @@ class HeadlessDOMInspector:
         offer: dict[str, Any] | None = None,
     ) -> bool:
         """
-        Locates the primary verification evidence element in the DOM and scrolls it
-        into the center of the viewport before capturing screenshot proof.
-        Highlights the target element with a subtle emerald verification ring so the
-        proof clearly demonstrates the exact certification, waiver terms, and exam code.
+        Locates the exact quoted vendor sentence (or best matching offer terms block)
+        in Light or Shadow DOM and centers it in the viewport prior to screenshot capture.
         """
         if not page or not hasattr(page, "evaluate"):
             return False
 
         try:
-            target_terms = [
-                "free certification",
-                "free exam",
-                "voucher",
-                "waiver",
-                "$0",
-                "100% discount",
-                "100% off",
-                "zero cost",
-                "exam voucher",
-                "promotional code",
-                "claim",
-                "schedule exam",
-                "take exam",
-                "get certified",
-                "scholarship",
-                "datacamp",
-                "student developer pack",
-            ]
-            if offer:
-                title = offer.get("title") or offer.get("certification_name") or ""
-                for word in re.findall(r"[A-Za-z0-9\-]{3,}", title):
-                    if word.lower() not in {"the", "and", "for", "with", "free", "all", "via", "exam"}:
-                        target_terms.append(word.lower())
-                exam_code = offer.get("exam_code") or ""
-                if exam_code:
-                    target_terms.insert(0, exam_code.lower())
-                provider = offer.get("provider") or offer.get("platform") or ""
-                if provider:
-                    target_terms.append(provider.lower())
-
-            # De-duplicate preserving order
-            target_terms = list(dict.fromkeys(target_terms))
-
-            js_code = """(terms) => {
-                // 1. Expand potential hidden benefit / certification tabs
-                try {
-                    const tabs = Array.from(document.querySelectorAll('button, [role="tab"], a, summary, .tab, .nav-link'));
-                    for (const tab of tabs) {
-                        const txt = (tab.innerText || tab.textContent || '').trim().toLowerCase();
-                        if (txt.includes('certification') || txt.includes('voucher') || txt.includes('benefit') || txt.includes('exam')) {
-                            if (tab.getAttribute('aria-selected') === 'false' || tab.getAttribute('aria-expanded') === 'false') {
-                                tab.click();
-                            }
-                        }
-                    }
-                } catch (e) {}
-
-                // 2. Score candidate DOM containers
-                const candidateNodes = Array.from(document.querySelectorAll(
-                    'section, article, div[class*="card"], div[class*="tier"], div[class*="offer"], div[class*="cert"], div[class*="benefit"], div[class*="item"], div[class*="content"], tr, li, p, h1, h2, h3, h4'
-                ));
-
-                let bestEl = null;
-                let bestScore = 0;
-
-                for (const el of candidateNodes) {
-                    if (!el.offsetParent && el.offsetWidth === 0 && el.offsetHeight === 0) continue;
-                    const rect = el.getBoundingClientRect();
-                    if (rect.height < 20 || rect.width < 50) continue;
-
-                    const text = (el.innerText || el.textContent || '').trim();
-                    if (text.length < 15 || text.length > 2500) continue;
-                    const lower = text.toLowerCase();
-
-                    let score = 0;
-                    for (const term of terms) {
-                        if (term.length >= 3 && lower.includes(term)) {
-                            if (term.includes('1z0') || term.includes('az-') || term.includes('ai-') || term.includes('voucher')) {
-                                score += 30;
-                            } else if (term.includes('free') || term.includes('waiver') || term.includes('$0') || term.includes('100%')) {
-                                score += 25;
-                            } else {
-                                score += 10;
-                            }
-                        }
-                    }
-
-                    // Favour well-sized card blocks
-                    if (text.length >= 50 && text.length <= 800) {
-                        score += 15;
-                    }
-
-                    if (score > bestScore) {
-                        bestScore = score;
-                        bestEl = el;
-                    }
-                }
-
-                if (bestEl && bestScore >= 20) {
-                    bestEl.scrollIntoView({ behavior: 'instant', block: 'center' });
-                    // Highlight the target terms element
-                    bestEl.style.outline = '3px solid #10b981';
-                    bestEl.style.outlineOffset = '4px';
-                    bestEl.style.borderRadius = '8px';
-                    bestEl.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.4)';
-                    return { scrolled: true, score: bestScore, textSnippet: bestEl.innerText.slice(0, 120) };
-                }
-                return { scrolled: false, score: bestScore };
-            }"""
-
-            res = page.evaluate(js_code, target_terms)
-            if res and res.get("scrolled"):
+            payload = build_evidence_scroll_payload(offer_id, offer=offer)
+            res = page.evaluate(SCROLL_TO_EVIDENCE_JS, payload)
+            if isinstance(res, dict) and res.get("scrolled"):
                 try:
-                    page.wait_for_timeout(250)
+                    page.wait_for_timeout(200)
                 except Exception:
                     pass
                 logger.info(
-                    f"Anchored viewport to evidence for {offer_id} (score {res.get('score')}): {res.get('textSnippet')!r}"
+                    f"Anchored viewport to evidence for {offer_id} "
+                    f"(exact={res.get('exactQuote')}, score={res.get('score')}): {res.get('textSnippet')!r}"
                 )
                 return True
         except Exception as e:
@@ -781,10 +1248,9 @@ class HeadlessDOMInspector:
         **kwargs: Any,
     ) -> tuple[bool, str]:
         """
-        Captures 1280x800 hero viewport screenshot into docs/screenshots/<offer_id>.png.
-        Performs perceptual hash delta-skipping (< 5% delta and status unchanged) to avoid
-        redundant disk writes.
-        Asserts PNG magic bytes and minimum file size >= 4096 bytes.
+        Captures 1280x800 viewport screenshot into docs/screenshots/<offer_id>.png.
+        Reuses recent captures (< 7d) only when status and source URL match; otherwise refreshes.
+        Asserts PNG magic bytes, minimum file size >= 4096 bytes, and non-blank content.
         """
         if not offer_id:
             return False, ""
@@ -793,27 +1259,29 @@ class HeadlessDOMInspector:
         target_path = screenshots_dir / f"{offer_id}.png"
         rel_path = f"docs/screenshots/{offer_id}.png"
 
-        # Keep a recent capture instead of taking a new one. Vendor pages change slightly on every
-        # load (banners, cookie notices), so image comparison alone rewrote most PNGs on every run and
-        # each copy stayed in git history. A screenshot only shows that the page loaded, so one a week
-        # is enough; a status change still forces a new capture.
-        if old_status == new_status and _capture_age_days(target_path) < SCREENSHOT_MAX_AGE_DAYS:
+        current_page_url = str(kwargs.get("source_url") or getattr(page, "url", "") or "").strip().rstrip("/")
+        recorded_url = _read_capture_url(target_path) if target_path.exists() else ""
+        url_matches = bool(recorded_url and (not current_page_url or recorded_url == current_page_url))
+
+        if (
+            old_status == new_status
+            and url_matches
+            and _capture_age_days(target_path) < SCREENSHOT_MAX_AGE_DAYS
+            and not is_blank_or_invalid_png(target_path)
+        ):
             return True, rel_path
 
         temp_path = target_path.with_suffix(".tmp.png")
         try:
-            # Check for SPA hydration: wait for content rendering if body text is sparse
-            try:
-                text_len = len(page.evaluate("() => document.body ? document.body.innerText.trim() : ''"))
-                if text_len < 100:
-                    page.wait_for_timeout(2000)
-            except Exception as wait_err:
-                logger.debug("Text length wait timeout notice: %s", wait_err)
+            _, ev_quote = get_evidence_target(offer or kwargs.get("offer"))
+            self.wait_for_hydration(page, expected_quote=ev_quote)
 
             # Anti-404 / error-page protection: never capture a 404 or access denied page
             try:
                 page_title = page.title() or ""
                 body_sample = page.evaluate("() => document.body ? document.body.innerText.slice(0, 500) : ''")
+                if not isinstance(body_sample, str):
+                    body_sample = ""
                 if (
                     "404" in page_title
                     or "page not found" in page_title.lower()
@@ -822,74 +1290,55 @@ class HeadlessDOMInspector:
                     or "page could not be found" in body_sample.lower()
                 ):
                     logger.warning(f"Aborting screenshot for {offer_id}: page is a 404 or error page ('{page_title}')")
-                    if target_path.exists():
+                    if target_path.exists() and not is_blank_or_invalid_png(target_path):
                         return True, rel_path
                     return False, ""
             except Exception as err_check:
                 logger.debug("Error page detection notice: %s", err_check)
 
-            # Anchor viewport to actual certification & waiver terms before capture
+            try:
+                page.evaluate(COOKIE_DISMISS_JS)
+                page.wait_for_timeout(150)
+            except Exception:
+                pass
+
+            # Anchor viewport to quoted vendor terms (or best offer block) before capture
             try:
                 self.scroll_to_evidence(page, offer_id, offer=offer or kwargs.get("offer"))
             except Exception as scroll_err:
                 logger.debug("Evidence scroll notice for %s: %s", offer_id, scroll_err)
 
+            # Hide fixed banners/popups and unstick top headers right before capture
+            try:
+                page.evaluate(OVERLAY_SUPPRESS_FOR_SCREENSHOT_JS)
+                page.wait_for_timeout(150)
+            except Exception:
+                pass
+
             screenshot_bytes = page.screenshot(path=str(temp_path), full_page=False)
             if (not screenshot_bytes or not isinstance(screenshot_bytes, bytes)) and temp_path.exists():
                 screenshot_bytes = temp_path.read_bytes()
 
-            if temp_path.exists() and temp_path.stat().st_size >= 4096:
-                header = temp_path.read_bytes()[:8]
-                if header == b"\x89PNG\r\n\x1a\n":
-                    new_size = temp_path.stat().st_size
-                    from src.visual_hasher import is_blank_or_invalid_screenshot, should_skip_screenshot_write
-
-                    # Anti-blank & anti-spinner protection: never overwrite an existing rich screenshot
-                    # with a blank, unhydrated, or tiny loading spinner capture
-                    if (
-                        target_path.exists()
-                        and not is_blank_or_invalid_screenshot(target_path)
-                        and (
-                            is_blank_or_invalid_screenshot(temp_path)
-                            or (target_path.stat().st_size >= 30000 and new_size < 18000)
-                        )
-                    ):
-                        logger.info(
-                            f"Preserving existing substantive screenshot for {offer_id} ({target_path.stat().st_size} bytes vs {new_size} bytes / blank={is_blank_or_invalid_screenshot(temp_path)})"
-                        )
-                        try:
-                            temp_path.unlink()
-                        except OSError as unlink_err:
-                            logger.debug("Temp path unlink notice: %s", unlink_err)
-                        return True, rel_path
-
-                    # Check perceptual hash delta skipping
-                    should_skip, delta, dist = should_skip_screenshot_write(
-                        screenshot_bytes or temp_path, target_path, old_status, new_status
+            if temp_path.exists() and not is_blank_or_invalid_png(temp_path):
+                new_size = temp_path.stat().st_size
+                if (
+                    target_path.exists()
+                    and not is_blank_or_invalid_png(target_path)
+                    and target_path.stat().st_size >= 30000
+                    and new_size < 18000
+                ):
+                    logger.info(
+                        f"Preserving existing substantive screenshot for {offer_id} ({target_path.stat().st_size} bytes vs {new_size} bytes)"
                     )
-                    if should_skip:
-                        logger.info(
-                            f"[SKIP] Visual diff < 5% (delta={delta:.4f}, hamming={dist}) and status unchanged. "
-                            f"Skipped write for {target_path}."
-                        )
-                        try:
-                            temp_path.unlink()
-                        except OSError as unlink_err:
-                            logger.debug("Temp path unlink notice: %s", unlink_err)
-                        return True, rel_path
+                    temp_path.unlink(missing_ok=True)
+                    return True, rel_path
 
-                    _store_with_capture_date(temp_path, target_path)
-                    return True, rel_path
+                _store_with_capture_date(temp_path, target_path, source_url=current_page_url)
+                return True, rel_path
             if temp_path.exists():
-                try:
-                    temp_path.unlink()
-                except OSError as unlink_err:
-                    logger.debug("Temp path unlink notice: %s", unlink_err)
-            # If target already exists and is valid, preserve it
-            if target_path.exists() and target_path.stat().st_size >= 4096:
-                header = target_path.read_bytes()[:8]
-                if header == b"\x89PNG\r\n\x1a\n":
-                    return True, rel_path
+                temp_path.unlink(missing_ok=True)
+            if target_path.exists() and not is_blank_or_invalid_png(target_path):
+                return True, rel_path
             return False, rel_path
         except Exception as e:
             if temp_path.exists():
@@ -898,15 +1347,15 @@ class HeadlessDOMInspector:
                 except OSError as unlink_err:
                     logger.debug("Temp path unlink notice: %s", unlink_err)
             logger.warning(f"Failed to capture screenshot for {offer_id}: {e}")
-            if target_path.exists() and target_path.stat().st_size >= 4096:
+            if target_path.exists() and not is_blank_or_invalid_png(target_path):
                 return True, rel_path
             return False, rel_path
 
     def inspect_url(self, url: str, offer: dict[str, Any] | None = None) -> tuple[str, str, str, dict[str, Any]]:
         """
         Navigates to URL in an isolated context, awaits DOM hydration,
-        captures visual screenshot proof, analyzes rendered DOM invariants,
-        and enforces the dual visual ground-truth gate.
+        analyzes rendered DOM invariants and full redirect chain,
+        and captures visual screenshot proof anchored to quoted evidence.
         Returns: (status, reason, final_canonical_url, auth_result)
         """
         # Enforce strict HTTPS URL requirement for all browser navigation (VULN-02 Defense)
@@ -947,6 +1396,9 @@ class HeadlessDOMInspector:
         screenshots_dir.mkdir(parents=True, exist_ok=True)
         screenshot_ok = False
         screenshot_path = f"docs/screenshots/{offer_id}.png" if offer_id else ""
+        ev_url, ev_quote = get_evidence_target(offer)
+        policy_note = offer.get("policy_note") if isinstance(offer.get("policy_note"), dict) else {}
+        policy_type = policy_note.get("policy_type")
 
         try:
             context = self._browser.new_context(
@@ -972,31 +1424,10 @@ class HeadlessDOMInspector:
             for pattern, handler in self._routes.items():
                 page.route(pattern, handler)
 
-            # Adaptive Verification: Resolve dual-phase targets (prioritizing deep claim URL for syllabus proof)
-            from src.adaptive_verifier import (
-                audit_redirect_degradation,
-                calculate_proof_quality_score,
-                classify_platform_cluster,
-                get_pre_navigation_storage,
-                resolve_dual_phase_targets,
-            )
-
-            dual_targets = resolve_dual_phase_targets(offer)
-            cluster_prof = classify_platform_cluster(offer.get("platform", ""), url)
-            nav_target = dual_targets.primary_nav_target
+            nav_target = url
+            if offer:
+                nav_target = offer.get("direct_verified_url") or offer.get("verified_vendor_url") or url
             redirect_chain = [nav_target]
-
-            # Pre-inject cookie consent storage tokens to bypass OneTrust / TrustArc / Cookiebot in < 50ms
-            storage_preset = get_pre_navigation_storage(nav_target)
-            if storage_preset.get("local_storage"):
-                try:
-                    storage_items = [
-                        f"window.localStorage.setItem({k!r}, {v!r});"
-                        for k, v in storage_preset["local_storage"].items()
-                    ]
-                    page.add_init_script("\n".join(storage_items))
-                except Exception as init_err:
-                    logger.debug("Init script injection notice: %s", init_err)
             rendered_title = ""
             rendered_text = ""
             final_url = nav_target
@@ -1005,21 +1436,23 @@ class HeadlessDOMInspector:
             try:
                 response = page.goto(nav_target, wait_until="domcontentloaded", timeout=self.timeout_ms)
                 http_status = response.status if response else 200
-                final_url = page.url
-                if final_url != url:
-                    redirect_chain.append(final_url)
-
-                # Audit redirect degradation to catch silent 302 bounces to generic homepages
-                is_degraded, deg_reason, url_score = audit_redirect_degradation(nav_target, final_url)
-                if is_degraded:
-                    logger.warning(f"Redirect degradation detected for {offer_id}: {deg_reason}")
+                final_url = page.url or nav_target
+                redirect_chain = extract_playwright_redirect_chain(response, nav_target, final_url)
 
                 try:
-                    page.wait_for_load_state(cluster_prof.wait_condition, timeout=2500)
+                    page.wait_for_load_state("networkidle", timeout=2500)
                 except Exception as load_err:
-                    logger.debug("Cluster wait condition notice: %s", load_err)
+                    logger.debug("Load state wait notice: %s", load_err)
+                self.wait_for_hydration(page, expected_quote=ev_quote if ev_url.rstrip("/") == final_url.rstrip("/") else "")
+                try:
+                    page.evaluate(COOKIE_DISMISS_JS)
+                    page.wait_for_timeout(150)
+                except Exception:
+                    pass
                 rendered_title = page.title() or ""
-                rendered_text = page.evaluate("() => document.body ? document.body.innerText : ''")
+                rendered_text = page.evaluate(SHADOW_DOM_TEXT_JS) or ""
+                if not isinstance(rendered_text, str):
+                    rendered_text = ""
             except Exception as nav_err:
                 logger.info(f"Playwright direct navigation failed for {url} ({nav_err}). Attempting HTTPX fallback...")
                 import httpx
@@ -1031,15 +1464,14 @@ class HeadlessDOMInspector:
                         resp = client.get(url)
                         http_status = resp.status_code
                         final_url = str(resp.url)
-                        if final_url != url:
-                            redirect_chain.append(final_url)
+                        redirect_chain = [str(r.url) for r in resp.history] + [final_url]
                         page.set_content(resp.text, wait_until="domcontentloaded")
                         try:
                             page.wait_for_load_state("networkidle", timeout=1500)
                         except Exception as idle_err:
                             logger.debug("Network idle wait notice: %s", idle_err)
                         rendered_title = page.title() or ""
-                        rendered_text = page.evaluate("() => document.body ? document.body.innerText : ''")
+                        rendered_text = page.evaluate(SHADOW_DOM_TEXT_JS) or ""
                 except Exception as fb_err:
                     logger.warning(f"Both direct navigation and HTTPX fallback failed for {url}: {fb_err}")
                     rendered_title = ""
@@ -1047,20 +1479,10 @@ class HeadlessDOMInspector:
                     final_url = url
                     http_status = 500
 
-            # Capture visual screenshot proof
-            if offer_id:
-                old_st = offer.get("status", "Active") if offer else "Active"
-                try:
-                    screenshot_ok, screenshot_path = self.capture_screenshot(
-                        page, offer_id, old_status=old_st, new_status=old_st, offer=offer
-                    )
-                except TypeError:
-                    screenshot_ok, screenshot_path = self.capture_screenshot(page, offer_id)
-
-            # Extract interactive elements for semantic CTA inspection
+            # Extract interactive elements BEFORE any screenshot DOM styling
             interactive_ctas = []
             try:
-                interactive_ctas = page.evaluate("""() => {
+                raw_ctas = page.evaluate("""() => {
                     const ctas = [];
                     document.querySelectorAll('button, a, [role="button"], input[type="submit"]').forEach(el => {
                         const txt = (el.innerText || el.textContent || el.value || '').trim().toLowerCase();
@@ -1068,16 +1490,10 @@ class HeadlessDOMInspector:
                     });
                     return ctas;
                 }""")
+                if isinstance(raw_ctas, list):
+                    interactive_ctas = raw_ctas
             except Exception:
                 interactive_ctas = []
-
-            # Run Semantic Accessibility Scanner
-            actionability_report = scan_accessibility_elements(
-                interactive_elements=interactive_ctas, page_text=rendered_text, page_title=rendered_title
-            )
-
-            # Run Synthetic Cart Balance Assertion
-            cart_verdict = assert_cart_balance(offer)
 
             # Analyze rendered DOM
             dom_eval = inspect_rendered_dom(
@@ -1086,33 +1502,12 @@ class HeadlessDOMInspector:
                 final_url=final_url,
                 original_url=url,
                 interactive_elements=interactive_ctas,
-            )
-
-            # Read screenshot bytes for VLM analysis
-            screenshot_bytes = None
-            if screenshot_ok and screenshot_path:
-                target_file = screenshots_dir / f"{offer_id}.png"
-                if target_file.exists():
-                    try:
-                        screenshot_bytes = target_file.read_bytes()
-                    except Exception:
-                        screenshot_bytes = None
-
-            # Execute Tier 3 Multimodal VLM Semantic Gate
-            vlm_verdict = evaluate_vlm_semantic_gate(
-                offer_id=offer_id,
-                url=final_url or url,
-                dom_text=rendered_text,
-                dom_title=rendered_title,
-                screenshot_path=screenshot_path if screenshot_ok else None,
-                screenshot_bytes=screenshot_bytes,
-                platform=offer.get("platform", "") if offer else "",
-                offer_data=offer,
+                credential_tier=offer.get("credential_tier"),
+                policy_type=policy_type,
             )
 
             # Authenticity verification on rendered DOM
             auth_result = audit_offer_authenticity(offer=offer, body_text=rendered_text, redirect_chain=redirect_chain)
-
             auth_score = auth_result.get("authenticity_score", 90)
 
             # Check HTTP status codes
@@ -1126,7 +1521,6 @@ class HeadlessDOMInspector:
                 status = "Review Needed"
                 reason = f"Rate Limit Invariant: HTTP {http_status} Too Many Requests / Bot Protection"
             elif http_status in [401, 403]:
-                # 401/403 restricted gateway: never blind active!
                 if dom_eval["status"] != "Active":
                     status = dom_eval["status"]
                     reason = dom_eval["reason"]
@@ -1137,74 +1531,74 @@ class HeadlessDOMInspector:
                 status = dom_eval["status"]
                 reason = dom_eval["reason"]
 
-            # Dual Visual Ground-Truth Gate:
-            # An offer is Active iff G_DOM (affirmative $0 terms, no maintenance, no paid catalog)
-            # AND G_Visual (screenshot exists and valid >= 4KB PNG) AND AuthScore >= 80
-            # AND VLM Semantic Gate (registration open, zero dollar waiver, no copay, confidence >= 0.60).
             maintenance_detected = dom_eval.get("maintenance_detected", False)
             paid_catalog_detected = dom_eval.get("paid_catalog_detected", False)
             zero_dollar_confirmed = dom_eval.get("zero_dollar_confirmed", True)
+            old_st = offer.get("status", "Active") if offer else "Active"
 
-            # Actionability & Cart Balance Invariant Gates
-            if status == "Active" and actionability_report.verdict == "MARKETING_LEAD_FUNNEL":
-                status = "Review Needed"
-                reason = actionability_report.reason
-                zero_dollar_confirmed = False
-
-            if status == "Active" and cart_verdict.is_copay_required and cart_verdict.copay_amount_usd > 0.0:
-                status = "Review Needed"
-                reason = (
-                    f"Cart Assertion: Copay Required (${cart_verdict.copay_amount_usd:.2f}) - {cart_verdict.reason}"
-                )
-                paid_catalog_detected = True
-                zero_dollar_confirmed = False
+            # Capture visual screenshot proof AFTER evaluating DOM status
+            capture_url = final_url
+            if offer_id and status not in ("Broken Link", "Server Error"):
+                target_capture_page = page
+                ev_page = None
+                try:
+                    if (
+                        ev_url
+                        and ev_url.startswith("https://")
+                        and ev_url.rstrip("/") != final_url.rstrip("/")
+                        and check_domain_authenticity(ev_url, offer.get("platform", ""))[0]
+                    ):
+                        ev_page = context.new_page()
+                        ev_resp = ev_page.goto(ev_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
+                        if not ev_resp or ev_resp.status < 400:
+                            try:
+                                ev_page.wait_for_load_state("networkidle", timeout=2500)
+                            except Exception:
+                                pass
+                            self.wait_for_hydration(ev_page, expected_quote=ev_quote)
+                            target_capture_page = ev_page
+                            capture_url = ev_page.url or ev_url
+                    screenshot_ok, screenshot_path = self.capture_screenshot(
+                        target_capture_page,
+                        offer_id,
+                        old_status=old_st,
+                        new_status=status,
+                        offer=offer,
+                        source_url=capture_url,
+                    )
+                except Exception as sc_err:
+                    logger.debug("Screenshot capture notice for %s: %s", offer_id, sc_err)
+                finally:
+                    if ev_page is not None:
+                        try:
+                            ev_page.close()
+                        except Exception:
+                            pass
 
             if status == "Active":
                 if not auth_result.get("is_authentic_vendor", True) or auth_score < 80:
                     status = "Review Needed"
                     reason = f"Authenticity Check Failed: {auth_result.get('summary', 'Score below threshold')}"
-                elif not zero_dollar_confirmed or maintenance_detected or paid_catalog_detected:
+                elif (
+                    (not zero_dollar_confirmed and policy_type != "partial_discount_copay")
+                    or maintenance_detected
+                    or paid_catalog_detected
+                ):
                     status = "Review Needed"
                     reason = dom_eval.get("reason", "DOM failed zero-dollar confirmation")
-                elif not screenshot_ok:
+                elif offer_id and not screenshot_ok:
                     status = "Review Needed"
                     reason = "Visual Proof Gate Invariant: DOM confirmed offer, but visual screenshot proof is missing or invalid"
-                elif vlm_verdict.registration_status in ["closed", "cohort_full"]:
-                    status = "Registrations Closed"
-                    reason = f"VLM Semantic Gate: {vlm_verdict.primary_evidence}"
-                    zero_dollar_confirmed = False
-                elif vlm_verdict.requires_payment_or_copay and vlm_verdict.copay_amount_usd > 0.0:
-                    status = "Review Needed"
-                    reason = f"VLM Semantic Gate: Copay required (${vlm_verdict.copay_amount_usd:.2f} USD)"
-                    paid_catalog_detected = True
-                    zero_dollar_confirmed = False
-                elif not vlm_verdict.has_zero_dollar_waiver:
-                    status = "Review Needed"
-                    reason = f"VLM Semantic Gate: {vlm_verdict.primary_evidence}"
-                    zero_dollar_confirmed = False
-                elif vlm_verdict.visual_confidence_score < 0.60:
-                    status = "Review Needed"
-                    reason = (
-                        f"VLM Semantic Gate: Low visual confidence ({vlm_verdict.visual_confidence_score:.2f} < 0.60)"
-                    )
                 else:
                     reason = f"Page check passed: HTTP {http_status}, no closure notice found, screenshot captured"
 
-            # Enforce ground-truth invariant: non-active offers never confirm zero-dollar terms
-            if status != "Active":
+            if status != "Active" or policy_type == "partial_discount_copay":
                 zero_dollar_confirmed = False
-
-            # If status transitioned away from initial status, refresh screenshot write
-            if offer_id and status != old_st:
-                try:
-                    self.capture_screenshot(page, offer_id, old_status=old_st, new_status=status, offer=offer)
-                except Exception as sc_err:
-                    logger.debug("Screenshot capture notice: %s", sc_err)
 
             # Populate visual_proof metadata on offer
             if offer is not None:
                 target_file = screenshots_dir / f"{offer_id}.png" if offer_id else None
-                has_valid_capture = bool(target_file and target_file.exists() and target_file.stat().st_size >= 4096)
+                has_valid_capture = bool(target_file and not is_blank_or_invalid_png(target_file))
                 if status in ["Broken Link", "Server Error"]:
                     proof_status = "failed"
                 elif has_valid_capture:
@@ -1212,49 +1606,19 @@ class HeadlessDOMInspector:
                 else:
                     proof_status = "missing"
 
-                pqs_res = calculate_proof_quality_score(
-                    url_score=url_score if "url_score" in locals() else 100.0,
-                    dom_score=100.0 if status == "Active" else 50.0,
-                    visual_score=100.0 if screenshot_ok else 50.0,
-                    corroboration_score=100.0 if auth_result.get("corroboration_passed") else 50.0,
-                )
-                offer["adaptive_verification"] = {
-                    "cluster": cluster_prof.code if "cluster_prof" in locals() else "ENTERPRISE_LMS",
-                    "pqs_score": pqs_res.score,
-                    "pqs_tier": pqs_res.tier,
-                    "dual_phase_divergence": dual_targets.is_divergent if "dual_targets" in locals() else False,
-                }
-
+                stored_path = screenshot_path if proof_status == "verified" else None
                 offer["visual_proof"] = {
-                    "screenshot_path": screenshot_path,
-                    "screenshot_url": screenshot_path,
+                    "screenshot_path": stored_path,
+                    "screenshot_url": stored_path,
+                    "captured_url": (_read_capture_url(target_file) if has_valid_capture else None) or capture_url,
                     "captured_at": datetime.now(UTC).isoformat(),
                     "status": proof_status,
                     "zero_dollar_confirmed": zero_dollar_confirmed,
                     "maintenance_detected": maintenance_detected,
                     "paid_catalog_detected": paid_catalog_detected,
-                    "vlm_verdict": vlm_verdict.model_dump() if vlm_verdict else None,
-                    "visual_confidence_score": vlm_verdict.visual_confidence_score if vlm_verdict else None,
-                    "badge_phash_matched": vlm_verdict.badge_phash_matched if vlm_verdict else False,
-                    "ocr_text_snippet": vlm_verdict.ocr_text_snippet if vlm_verdict else None,
                 }
                 if offer_id:
-                    offer["screenshot_path"] = screenshot_path
-
-            # Record Cryptographic Audit Receipt
-            if offer_id:
-                try:
-                    record_audit_entry(
-                        offer_id=offer_id,
-                        url=final_url,
-                        dom_text=rendered_text,
-                        screenshot_path=screenshot_path if screenshot_ok else None,
-                        status=status,
-                        actionability_verdict=actionability_report.verdict,
-                        cart_balance_verified=cart_verdict.cart_balance_str,
-                    )
-                except Exception as audit_err:
-                    logger.debug(f"Audit log recording error for {offer_id}: {audit_err}")
+                    offer["screenshot_path"] = stored_path
 
             return status, reason, final_url, auth_result
 

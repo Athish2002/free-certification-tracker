@@ -48,7 +48,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest pytest-xdist pytest-asyncio
-          python -m playwright install --with-deps chromium || true
+          python -m playwright install --with-deps chromium
 
       - name: Validate JSON Schema Compliance
         run: |
@@ -104,11 +104,33 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest pytest-xdist pytest-asyncio
-          python -m playwright install --with-deps chromium || true
+          python -m playwright install --with-deps chromium
 
       - name: Run CertPulse Pipeline
         run: |
           python -m src.main
+          pytest tests/test_invariants.py -q
+
+      - name: Publish Run Telemetry Summary
+        if: always()
+        run: |
+          python -c "
+          import json, os
+          from pathlib import Path
+          lines = ['### CertPulse Run Summary']
+          if Path('data/summary.json').exists():
+              s = json.loads(Path('data/summary.json').read_text(encoding='utf-8'))
+              lines.append(f\"- Active: **{s.get('active')}** | Review Needed: **{s.get('review_needed')}** | Expired: **{s.get('expired')}** | Total: **{s.get('total')}**\")
+          if Path('data/run_telemetry.json').exists():
+              t = json.loads(Path('data/run_telemetry.json').read_text(encoding='utf-8'))
+              lines.append(f\"- Quote Checks: `{t.get('quote_checks')}` | Watchlist Changes: **{t.get('watchlist_changes')}**\")
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary_path:
+              with open(summary_path, 'a', encoding='utf-8') as f:
+                  f.write('\n'.join(lines) + '\n')
+          else:
+              print('\n'.join(lines))
+          "
 
       - name: Run End-to-End Invariant Verification
         run: |
@@ -116,14 +138,14 @@ jobs:
 
       - name: Sync remote with rebase before commit
         run: |
-          git pull --rebase --autostash origin main || true
+          git pull --rebase --autostash origin main
 
       - name: Commit and Push Changes If Updated
         id: auto-commit
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore(data): auto-update courses, vouchers, and news feed [skip ci]"
-          file_pattern: "README.md data/*.json data/*.jsonl docs/index.html docs/*.md docs/screenshots/*.png"
+          file_pattern: "README.md data/*.json docs/index.html docs/*.md docs/screenshots/*.png"
           commit_user_name: "CertPulse Bot"
           commit_user_email: "actions@github.com"
           commit_author: "CertPulse Bot <actions@github.com>"

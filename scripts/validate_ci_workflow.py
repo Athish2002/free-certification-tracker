@@ -56,7 +56,9 @@ def validate_workflow(workflow_yaml: dict[str, Any]) -> None:
     assert "schedule" in on_trigger, "Schedule trigger missing"
     schedules = on_trigger["schedule"]
     crons = [s.get("cron") for s in schedules if isinstance(s, dict)]
-    assert any(c in crons for c in ["0 0,12 * * *", "0 */4 * * *"]), f"Expected cron schedule not found in {crons}"
+    assert any(c in crons for c in ["17 0,12 * * *", "0 0,12 * * *", "0 */4 * * *"]), (
+        f"Expected cron schedule not found in {crons}"
+    )
     assert "workflow_dispatch" in on_trigger, "workflow_dispatch trigger missing"
 
     # Least privilege permissions: root has contents: read (or write),
@@ -144,8 +146,9 @@ def validate_workflow(workflow_yaml: dict[str, Any]) -> None:
     commit_steps = [s for s in up_steps if "stefanzweifel/git-auto-commit-action" in s.get("uses", "")]
     assert commit_steps, "git-auto-commit-action step missing"
     pattern = commit_steps[0].get("with", {}).get("file_pattern", "")
-    for rp in ["README.md", "data/*.json", "data/*.jsonl", "docs/index.html", "docs/*.md", "docs/screenshots/*.png"]:
+    for rp in ["README.md", "data/*.json", "docs/index.html", "docs/*.md", "docs/screenshots/*.png"]:
         assert rp in pattern, f"Required pattern '{rp}' missing from file_pattern: '{pattern}'"
+    assert "data/*.jsonl" not in pattern, "Obsolete append-only data/*.jsonl pattern must be removed"
 
     # 4. Deploy-Pages Job
     d_needs = deploy_job.get("needs")

@@ -1,18 +1,18 @@
 """
-Builders package for CertPulse.
-Deconstructs monolithic builder into focused modules:
-- theme_engine: 10 developer palettes and Zero-FOIT styling
-- client_bundle: Client-side JavaScript controllers and multi-view engines
-- readme_builder: Markdown documentation and 4-timezone table formatting
+Builders package for CertPulse:
+- theme_engine: GitHub Dark/Light design tokens and Zero-FOIT styling
+- client_bundle: Self-contained dashboard JS controller loader
+- readme_builder: Markdown documentation and timezone formatting
+- html_builder: Jinja2 static dashboard template renderer
 
 summary.json signal meanings (kept deliberately literal):
 - dom_inspected: offers whose inspection_method names the headless-browser check
-- oracle_corroborated: offers that carry a truth_verification block (a hand-maintained policy note was attached)
+- policy_notes_attached: offers with a policy note from data/curated_policies.json
 - authentic_vendors: offers whose URL passed the vendor-domain allow-list
 - zero_dollar_confirmed: Active offers where the page check set the flag and recorded a date
   (a keyword check on the page, not a purchase)
 - screenshots_captured: offers with a real screenshot file on disk
-- html_builder: Semantic HTML5 canvas and responsive view shell
+- historical_archives: past campaigns stored for reference
 """
 
 import hashlib
@@ -181,10 +181,9 @@ def build_all(
         if "dom" in str(o.get("inspection_method", "")).lower()
         or "playwright" in str(o.get("inspection_method", "")).lower()
     )
-    oracle_count = sum(1 for o in offers_list if o.get("truth_verification"))
+    policy_count = sum(1 for o in offers_list if o.get("policy_note") or o.get("truth_verification"))
     authentic_count = sum(1 for o in offers_list if o.get("is_authentic_vendor"))
     # Count only Active offers where an inspection actually set the flag and recorded a date.
-    # (Previously any offer with a cart_balance_verified string was counted, i.e. all of them.)
     page_checked_count = sum(
         1
         for o in offers_list
@@ -204,7 +203,7 @@ def build_all(
         "last_successful_run": now_iso,
         "signals_breakdown": {
             "dom_inspected": dom_count,
-            "oracle_corroborated": oracle_count,
+            "policy_notes_attached": policy_count,
             "authentic_vendors": authentic_count,
             "zero_dollar_confirmed": page_checked_count,
             "screenshots_captured": screenshot_count,

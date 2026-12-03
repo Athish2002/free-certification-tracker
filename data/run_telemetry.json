@@ -1,0 +1,18 @@
+{
+  "run_at_utc": "2026-11-27T17:06:21.288139+00:00",
+  "offers_total": 47,
+  "status_counts": {
+    "Registrations Closed": 3,
+    "Review Needed": 15,
+    "Expired": 21,
+    "Active": 8
+  },
+  "quote_checks": {
+    "found": 22,
+    "not_found": 1,
+    "unreadable": 2
+  },
+  "watchlist_changes": 0,
+  "skip_inspection": false,
+  "skip_leads": true
+}

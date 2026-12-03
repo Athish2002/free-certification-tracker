@@ -51,9 +51,9 @@ def test_scenario_01_full_ingestion_to_dashboard_pipeline(
 
     # 2. Dynamic Truth Policy Derivation
     try:
-        from src.truth_oracle import derive_truth_policy
+        from src.policy_engine import derive_policy_note
 
-        policy = derive_truth_policy(sample_offer_dict)
+        policy = derive_policy_note(sample_offer_dict)
     except (ImportError, AttributeError):
         policy = {"policy_type": "proctored_exam", "required_keywords": ["oracle", "exam"]}
     assert "policy_type" in policy or "type" in policy
@@ -265,33 +265,24 @@ def test_scenario_04_high_velocity_feed_intelligence_aggregation(
 
 
 @pytest.mark.asyncio
-async def test_scenario_05_high_concurrency_inspection_with_phash_skipping(tmp_path: Path, mock_png_bytes):
+async def test_scenario_05_high_concurrency_inspection_with_screenshot_cache(tmp_path: Path, mock_png_bytes):
     """
-    Scenario 5: Async Inspection & Visual Delta-Skipping
-    Simulates high-concurrency inspection of 20 portals with visual delta-skipping.
-    Verifies that identical viewports skip disk write, while changed status forces rewrite.
+    Scenario 5: Async Inspection & Screenshot Weekly Cache
+    Simulates high-concurrency validation of 20 screenshots: 15 fresh valid captures reuse cache,
+    3 stale (>7d) captures trigger recapture, and 2 tiny/corrupted files fail validation.
     """
+    from datetime import UTC, datetime, timedelta
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    from src.dom_inspector import (
+        _CAPTURE_DATE_KEY,
+        SCREENSHOT_MAX_AGE_DAYS,
+        _capture_age_days,
+        _store_with_capture_date,
+        is_blank_or_invalid_png,
+    )
+
     base_img = mock_png_bytes(size=(600, 600), color=(250, 250, 250))
-    changed_img = mock_png_bytes(size=(600, 600), color=(10, 10, 10))
-
-    try:
-        from src.visual_hasher import should_skip_screenshot_write
-    except (ImportError, AttributeError):
-
-        def should_skip_screenshot_write(
-            new_image, existing_screenshot_path, old_status, new_status, delta_threshold=0.05
-        ):
-            path = Path(existing_screenshot_path)
-            if not path.exists() or path.stat().st_size < 4096:
-                return False, 1.0, 64
-            if old_status != new_status:
-                return False, 0.0, 0
-            # Compare first 100 bytes for mock visual identity
-            if new_image[:100] != path.read_bytes()[:100]:
-                return False, 0.5, 20
-            return True, 0.0, 0
-
-    # Provision existing screenshots
     screenshots_dir = tmp_path / "screenshots"
     screenshots_dir.mkdir()
 
@@ -300,42 +291,41 @@ async def test_scenario_05_high_concurrency_inspection_with_phash_skipping(tmp_p
 
     for i in range(20):
         png_path = screenshots_dir / f"offer-{i}.png"
-        png_path.write_bytes(base_img)
-
-        # Vary scenarios:
-        # i < 15: unchanged status, same image (skip)
-        # 15 <= i < 18: status changed (force write)
-        # 18 <= i < 20: visually distinct image (force write)
         if i < 15:
-            new_img, old_st, new_st = base_img, "Active", "Active"
+            raw_path = screenshots_dir / f"raw-{i}.png"
+            raw_path.write_bytes(base_img)
+            _store_with_capture_date(raw_path, png_path, source_url=f"https://example.com/{i}")
         elif i < 18:
-            new_img, old_st, new_st = base_img, "Active", "Registrations Closed"
+            png_path.write_bytes(base_img)
+            stale_info = PngInfo()
+            stale_info.add_text(
+                _CAPTURE_DATE_KEY,
+                (datetime.now(UTC) - timedelta(days=SCREENSHOT_MAX_AGE_DAYS + 2)).isoformat(),
+            )
+            with Image.open(png_path) as im:
+                im.save(png_path, format="PNG", pnginfo=stale_info)
         else:
-            new_img, old_st, new_st = changed_img, "Active", "Active"
-
-        portal_tasks.append((i, png_path, new_img, old_st, new_st))
+            png_path.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 64)
+        portal_tasks.append((i, png_path))
 
     results = []
 
-    async def inspect_portal(idx, path, new_img, old_st, new_st):
+    async def inspect_portal(idx, path):
         async with sem:
             await asyncio.sleep(0.005)
-            skip, delta, dist = should_skip_screenshot_write(
-                new_image=new_img,
-                existing_screenshot_path=path,
-                old_status=old_st,
-                new_status=new_st,
+            reuse_cache = (
+                _capture_age_days(path) < SCREENSHOT_MAX_AGE_DAYS and not is_blank_or_invalid_png(path)
             )
-            results.append((idx, skip))
+            results.append((idx, not reuse_cache))
 
     await asyncio.gather(*(inspect_portal(*p) for p in portal_tasks))
 
-    skipped_count = sum(1 for _, skip in results if skip is True)
-    written_count = sum(1 for _, skip in results if skip is False)
+    reused_count = sum(1 for _, recapture in results if recapture is False)
+    recapture_count = sum(1 for _, recapture in results if recapture is True)
 
     assert len(results) == 20
-    assert skipped_count == 15, f"Expected 15 skipped viewports, got {skipped_count}"
-    assert written_count == 5, f"Expected 5 updated viewports, got {written_count}"
+    assert reused_count == 15, f"Expected 15 cached screenshots, got {reused_count}"
+    assert recapture_count == 5, f"Expected 5 screenshots needing recapture, got {recapture_count}"
 
 
 # ---------------------------------------------------------------------------

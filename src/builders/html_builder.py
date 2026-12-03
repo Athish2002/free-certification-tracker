@@ -1,42 +1,44 @@
 """
-HTML dashboard builder for CertPulse web application.
-Assembles the responsive single-page web dashboard with Bento grid, multi-view renderers,
-accessible proof modal lightbox, and integrated theme engine.
+CertPulse HTML Dashboard Builder (Jinja2 + Self-Contained Static Assets).
+Generates docs/index.html directly from src/builders/templates/index.html.j2 without external CSS CDNs.
 """
 
-import html as html_lib
+from __future__ import annotations
+
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
-from src.builders.client_bundle import generate_client_bundle
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
 from src.builders.readme_builder import (
-    STATUS_BADGES,
+    classify_offer_tier as _classify,
     copay_terms,
     format_4_timezones,
     has_real_proof,
-    load_news,
 )
-from src.builders.theme_engine import (
-    DEFAULT_THEME,
-    generate_css_variables,
-    generate_zero_foit_script,
-)
+
+_TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+_STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+
+def is_active_offer(o: dict[str, Any]) -> bool:
+    """Returns True if an offer is strictly marked Active."""
+    return str(o.get("status", "")).strip().lower() == "active"
 
 
 def classify_offer_tier(o: dict[str, Any]) -> str:
-    """Single classification shared with the README so both outputs put an offer in the same list."""
-    from src.builders.readme_builder import classify_offer_tier as _classify
-
+    """Thin wrapper mapping offer metadata to dashboard tier: 'wave', 'discount', or 'badge'."""
     tier = _classify(o)
-    # Proctored offers that are neither a discount nor tagged as a wave belong with the exam offers.
     if tier == "badge" and o.get("credential_tier") in ("proctored_exam", "primary"):
         return "wave"
     return tier
 
 
 def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
-    """Prunes heavy internal backend diagnostics to optimize inlined client bundle payload while preserving all UI fields."""
+    """Prunes internal backend diagnostics while keeping all fields rendered in the UI."""
     keys = (
         "id",
         "title",
@@ -45,6 +47,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "certification_name",
         "credential_tier",
         "difficulty_tier",
+        "eligibility",
         "url",
         "verified_vendor_url",
         "direct_verified_url",
@@ -60,7 +63,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "authenticity_score",
         "screenshot_path",
         "visual_proof",
-        "truth_verification",
+        "policy_note",
         "inspection_notes",
         "evidence_check",
         "verification_date",
@@ -68,11 +71,12 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "is_historical_archive",
     )
     m = {k: o[k] for k in keys if k in o and o[k] is not None}
+    if "policy_note" not in m and o.get("truth_verification") is not None:
+        m["policy_note"] = o["truth_verification"]
     if "visual_proof" in m and isinstance(m["visual_proof"], dict):
-        vp_keys = ("screenshot_path", "status", "captured_at", "zero_dollar_confirmed")
+        vp_keys = ("screenshot_path", "status", "captured_at", "captured_url", "zero_dollar_confirmed")
         m["visual_proof"] = {k: m["visual_proof"][k] for k in vp_keys if k in m["visual_proof"]}
     m["category_tier"] = classify_offer_tier(o)
-    # Only offers with a real captured screenshot get a screenshot button in the UI.
     m["has_proof"] = has_real_proof(o)
     copay = copay_terms(o)
     if copay:
@@ -81,29 +85,37 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
 
 
 def minify_news_for_client(n: dict[str, Any]) -> dict[str, Any]:
-    """Prunes non-display news fields to optimize inlined client bundle payload."""
-    keys = ("id", "title", "url", "published_date", "category", "company", "source_domain", "summary")
+    """Prunes non-display news fields to optimize inlined client payload."""
+    keys = ("id", "title", "url", "published_date", "category", "company", "source", "source_domain", "summary")
     return {k: n[k] for k in keys if k in n and n[k] is not None}
 
 
 def escape_js_attr(val: Any) -> str:
-    """Escapes string for safe embedding inside single-quoted JavaScript literal in HTML attribute."""
+    """Escapes string for safe embedding inside single-quoted JS string literal in HTML attributes."""
     s = str(val or "")
     return s.replace("\\", "\\\\").replace("'", "\\'").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def _closed_offer_screenshot_button(o: dict[str, Any]) -> str:
-    """Screenshot button for a triage row, or a plain 'No screenshot' label when no real image exists."""
-    if not has_real_proof(o):
-        return '<span class="text-xs" style="color: var(--fg-subtle);">No screenshot</span>'
-    oid = escape_js_attr(o.get("id", ""))
-    return (
-        f'<button type="button" data-proof-id="{oid}" onclick="openProofModal(\'{oid}\')" '
-        'class="px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer inline-flex items-center gap-1 '
-        'hover:opacity-80 transition active:scale-[0.96] relative z-10 select-none" '
-        'style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);" '
-        'title="View page screenshot"><span class="pointer-events-none">📸 Screenshot</span></button>'
-    )
+def generate_timezone_data(sync_iso: str | None = None) -> dict[str, str]:
+    """Produces formatted timestamps (UTC and IST) from the inspection timestamp."""
+    if not sync_iso:
+        return {"utc": "Not yet run", "ist": "Awaiting first scheduled check"}
+    try:
+        dt = datetime.fromisoformat(sync_iso.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+    except Exception:
+        tz_fb = format_4_timezones(sync_iso)
+        return {"utc": tz_fb.get("utc", str(sync_iso)), "ist": tz_fb.get("ist", "")}
+    return {
+        "utc": dt.astimezone(UTC).strftime("%b %d, %Y %H:%M UTC"),
+        "ist": dt.astimezone(ZoneInfo("Asia/Kolkata")).strftime("%b %d, %Y %H:%M IST"),
+    }
+
+
+def _safe_json_for_script(obj: Any) -> str:
+    """Serializes JSON with HTML-safe unicode escapes so no inline tag or script breakout is possible."""
+    return json.dumps(obj, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
 def generate_web_dashboard(
@@ -115,852 +127,61 @@ def generate_web_dashboard(
     last_sync_iso: str | None = None,
     **kwargs: Any,
 ) -> str:
-    """
-    Generates a high-craft, single-page web dashboard:
-    - Default theme: Catppuccin Latte with 10 iconic developer color palettes.
-    - Bespoke CertPulse squircle logo + vector pulse emblem.
-    - Official vector SVG logos for all 22+ enterprise platforms.
-    - Interactive check/claimed goal counters with localStorage persistence.
-    - Automated inspection check counters (Live vs Checked).
-    - Multi-view presentation (Grid, Table, Timeline, Matrix, Redemption).
-    - Strict credential separation: primary written proctored exams on top, secondary unproctored badges in collapsible accordion.
-    - Accessible Proof Modal Dialog with focus trapping and keyboard navigation.
-    """
+    """Renders docs/index.html using Jinja2 and self-contained CSS/JS assets."""
+    del kwargs
     if data is None and offers is not None:
-        data = offers
-    elif data is None and "offers" in kwargs:
-        data = kwargs["offers"]
-    elif data is None:
-        data = []
-
+        data = {"offers": offers}
     if news_data is None and news is not None:
-        news_data = news
-    elif news_data is None and "news" in kwargs:
-        news_data = kwargs["news"]
-    elif news_data is None:
-        news_data = load_news()
+        news_data = {"news": news}
 
-    if last_sync is None and last_sync_iso is not None:
-        last_sync = last_sync_iso
-    elif last_sync is None and "last_sync_iso" in kwargs:
-        last_sync = kwargs["last_sync_iso"]
+    offers_list = data if isinstance(data, list) else (data.get("offers", []) if isinstance(data, dict) else [])
+    news_items = news_data if isinstance(news_data, list) else (news_data.get("news", []) if isinstance(news_data, dict) else [])
 
-    offers: list[dict[str, Any]] = (
-        data if isinstance(data, list) else (data.get("offers", []) if isinstance(data, dict) else [])
-    )
-    news_items: list[dict[str, Any]] = (
-        news_data if isinstance(news_data, list) else (news_data.get("news", []) if isinstance(news_data, dict) else [])
-    )
-
-    active_offers = [o for o in offers if o.get("status") == "Active"]
-    closed_offers = [o for o in offers if o.get("status") != "Active" and not o.get("is_historical_archive")]
-    historical_offers = [o for o in offers if o.get("is_historical_archive")]
-
-    proctored_offers = [o for o in offers if o.get("credential_tier") in ("proctored_exam", "primary")]
-    badge_offers = [o for o in offers if o.get("credential_tier") in ("skill_badge_lab", "secondary")]
-    active_proctored = [o for o in proctored_offers if o.get("status") == "Active"]
-    active_badges = [o for o in badge_offers if o.get("status") == "Active"]
-    active_waves = [o for o in active_offers if classify_offer_tier(o) == "wave"]
-    active_discounts = [o for o in active_offers if classify_offer_tier(o) == "discount"]
-    total_waves = [o for o in offers if classify_offer_tier(o) == "wave"]
-    total_discounts = [o for o in offers if classify_offer_tier(o) == "discount"]
-    total_badges = [o for o in offers if classify_offer_tier(o) == "badge"]
-
-    review_offers = [o for o in offers if o.get("status") == "Review Needed"]
-    verified_proofs_count = sum(1 for o in offers if has_real_proof(o))
-    last_sync_raw = (
+    resolved_sync = (
         last_sync
-        or (data.get("last_sync") if isinstance(data, dict) else None)
-        or (data.get("last_truth_corroborated") if isinstance(data, dict) else None)
+        or last_sync_iso
         or (data.get("last_inspected") if isinstance(data, dict) else None)
+        or (data.get("last_sync") if isinstance(data, dict) else None)
         or (data.get("last_updated") if isinstance(data, dict) else None)
     )
 
-    last_sync_dt = None
-    if last_sync_raw:
-        try:
-            last_sync_dt = datetime.fromisoformat(str(last_sync_raw).replace("Z", "+00:00"))
-        except Exception:
-            last_sync_dt = None
-    tz_info = format_4_timezones(last_sync_dt)
-    last_updated = tz_info["utc"]
-    last_sync_iso_js = last_sync_dt.isoformat() if last_sync_dt else datetime.now(UTC).isoformat()
-    last_updated_date = last_sync_dt.strftime("%Y-%m-%d") if last_sync_dt else datetime.now(UTC).strftime("%Y-%m-%d")
-
-    # Safe minified JSON encoding preventing script breakout / XSS injections (ADR-02 Payload Optimization)
-    minified_offers = [minify_offer_for_client(o) for o in offers]
+    minified_offers = [minify_offer_for_client(o) for o in offers_list]
     minified_news = [minify_news_for_client(n) for n in news_items]
-    offers_json_str = json.dumps(minified_offers, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e")
-    news_json_str = json.dumps(minified_news, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e")
 
-    cloud_count = sum(1 for o in offers if "Cloud" in (o.get("category") or "") or "Cloud" in (o.get("platform") or ""))
-    sec_count = sum(1 for o in offers if "Security" in (o.get("category") or ""))
-    devops_count = sum(1 for o in offers if "DevOps" in (o.get("category") or ""))
-    ai_count = sum(1 for o in offers if "AI" in (o.get("category") or "") or "Data" in (o.get("category") or ""))
-    net_count = sum(1 for o in offers if "Networking" in (o.get("category") or ""))
+    active_offers = [o for o in minified_offers if is_active_offer(o)]
+    active_count = len(active_offers)
+    triage_count = sum(1 for o in minified_offers if not is_active_offer(o) and not o.get("is_historical_archive"))
+    proof_count = sum(1 for o in minified_offers if o.get("has_proof"))
 
-    zero_foit_script = generate_zero_foit_script()
-    css_variables = generate_css_variables()
-    client_script_bundle = generate_client_bundle(offers_json_str, news_json_str, last_sync_iso_js)
+    wave_count = sum(1 for o in active_offers if o["category_tier"] == "wave")
+    discount_count = sum(1 for o in active_offers if o["category_tier"] == "discount")
+    badge_count = sum(1 for o in active_offers if o["category_tier"] == "badge")
 
-    closed_offers_markup = "".join(
-        [
-            f"""<div class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="background-color: var(--canvas-inset);">
-        <div>
-            <span class="font-bold" style="color: var(--fg-default);">{html_lib.escape(str(o.get("platform") or ""))}</span> — <span style="color: var(--fg-muted);">{html_lib.escape(str(o.get("certification_name") or o.get("title") or ""))}</span>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded text-xs font-bold" style="background-color: var(--attention-subtle); color: var(--attention-fg);">{html_lib.escape(str(STATUS_BADGES.get(o.get("status")) or o.get("status") or "Under Review"))}</span>
-            <span class="text-xs" style="color: var(--fg-subtle);">{html_lib.escape(str(o.get("inspection_notes", "Under continuous review")))}</span>
-            {_closed_offer_screenshot_button(o)}
-        </div>
-    </div>"""
-            for o in closed_offers
-        ]
+    news_categories = sorted({str(n.get("category")) for n in minified_news if n.get("category")})
+    tz_info = generate_timezone_data(resolved_sync)
+
+    css_content = (_STATIC_DIR / "styles.css").read_text(encoding="utf-8")
+    js_content = (_STATIC_DIR / "app.js").read_text(encoding="utf-8")
+
+    env = Environment(
+        loader=FileSystemLoader(str(_TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
     )
-
-    return f"""<!DOCTYPE html>
-<html lang="en" data-theme="{DEFAULT_THEME}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0d1117" id="themeColorMeta">
-    <meta name="last-modified" content="{last_sync_iso_js}">
-    <title>CertPulse | Free Certification Tracker & Tech Radar (Updated {last_updated_date})</title>
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    {zero_foit_script}
-    <style>
-{css_variables}
-    </style>
-</head>
-<body class="min-h-[100dvh] flex flex-col antialiased selection:bg-blue-500/20 relative">
-    <div id="cyber-cursor-dot" class="cyber-cursor-dot pointer-events-none fixed z-[9999]"></div><div id="cyber-cursor-ring" class="cyber-cursor-ring pointer-events-none fixed z-[9998]"></div>
-
-    <!-- Ambient Running Background Canvas (Quantum Constellation, Hex Stream, Cyber Grid) -->
-    <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70"></canvas>
-
-    <!-- Top Navigation Bar with Bespoke CertPulse Emblem -->
-    <header class="border-b sticky top-0 z-40 backdrop-blur-md" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 relative z-10">
-            
-            <!-- Left: Bespoke CertPulse Logo Emblem & Brand -->
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer" onclick="scrollToTop()">
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md relative overflow-hidden" 
-                     style="background: linear-gradient(135deg, var(--accent-fg) 0%, #04a5e5 100%);">
-                    <!-- Bespoke CertPulse Vector Emblem: Telemetry Pulse Wave + Verification Star -->
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        <circle cx="19" cy="6" r="2.5" fill="#34d399" stroke="#ffffff" stroke-width="1.5"/>
-                    </svg>
-                </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold min-w-0">
-                    <h1 class="font-extrabold tracking-tight text-sm sm:text-base whitespace-nowrap" style="color: var(--fg-default);">CertPulse</h1>
-                    <span class="hidden xl:inline" style="color: var(--fg-muted);">/</span>
-                    <a href="https://github.com/Athish2002/free-certification-tracker" target="_blank" class="hidden xl:inline hover:underline truncate max-w-[180px]" style="color: var(--fg-muted);">
-                        free-certification-tracker
-                    </a>
-                </div>
-
-                <!-- Pulse Suite Switcher -->
-                <nav class="hidden lg:inline-flex items-center rounded-full p-0.5 text-xs font-semibold ml-1.5 border" style="background-color: var(--canvas-inset); border-color: var(--border-default);" aria-label="Pulse Suite Navigation">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full shadow-2xs font-bold text-xs" style="background-color: var(--accent-fg); color: #ffffff;">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                        Certifications
-                    </span>
-                    <a href="https://athish2002.github.io/free-course-tracker/" target="_blank" rel="noopener noreferrer" 
-                       class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full transition text-xs" style="color: var(--fg-muted);" title="Switch to CoursePulse: Free University Syllabi">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-                        Courses
-                    </a>
-                </nav>
-            </div>
-
-            <!-- Right: Controls, FX Switcher, Master UTC Telemetry, Single Theme Toggle & Repo CTA -->
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 relative">
-                
-                <!-- Ambient Background FX Selector Pill -->
-                <div class="hidden xl:flex items-center rounded-lg border p-0.5 text-xs font-mono" style="background-color: var(--canvas-inset); border-color: var(--border-default);">
-                    <button onclick="setBackgroundFXMode('constellation')" class="fx-pill px-2 py-1 rounded font-bold text-xs transition active:scale-[0.96]" style="background-color: var(--accent-subtle); color: var(--accent-fg);" title="Quantum Constellation Mesh">Nodes</button>
-                    <button onclick="setBackgroundFXMode('hex-stream')" class="fx-pill px-2 py-1 rounded text-xs transition active:scale-[0.96]" style="color: var(--fg-muted);" title="Cryptographic Hex Stream">Hex</button>
-                    <button onclick="setBackgroundFXMode('cyber-grid')" class="fx-pill px-2 py-1 rounded text-xs transition active:scale-[0.96]" style="color: var(--fg-muted);" title="Retro Perspective Grid">Grid</button>
-                    <button onclick="setBackgroundFXMode('off')" class="fx-pill px-2 py-1 rounded text-xs transition active:scale-[0.96]" style="color: var(--fg-muted);" title="Disable Ambient Background">Off</button>
-                </div>
-
-                <!-- Web Audio Haptics Synthesizer Toggle -->
-                <button onclick="toggleAudioHaptics()" id="audioHapticsBtn" title="Toggle Procedural Audio Haptics" class="hidden sm:flex h-9 px-2.5 rounded-xl border text-xs font-mono items-center gap-1.5 transition active:scale-[0.96] shadow-xs cursor-pointer select-none" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);">
-                    <div id="audio-equalizer" class="flex items-end gap-0.5 h-3.5 w-3 opacity-30">
-                        <span class="w-0.5 bg-emerald-400 rounded-full eq-bar-1" style="height: 6px;"></span>
-                        <span class="w-0.5 bg-emerald-400 rounded-full eq-bar-2" style="height: 12px;"></span>
-                        <span class="w-0.5 bg-emerald-400 rounded-full eq-bar-3" style="height: 8px;"></span>
-                    </div>
-                    <span id="audio-status" class="font-bold text-zinc-500">OFF</span>
-                </button>
-
-                <!-- Synchronized Master UTC Telemetry Pill with Dynamic Local Offset -->
-                <div id="navTimezonePill" class="hidden md:flex items-center gap-2 text-xs font-mono font-semibold px-3 py-1.5 rounded-xl border shadow-xs" style="background-color: var(--canvas-inset); border-color: var(--border-default); color: var(--fg-muted);" title="Synchronized Master UTC Telemetry with Dynamic Local Offset">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--success-fg);"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--success-fg);"></span>
-                    </span>
-                    <span id="navUtcClock" class="tabular-nums font-bold" style="color: var(--fg-default);">{tz_info["utc"]}</span>
-                    <span id="navLocalOffset" class="text-xs font-medium opacity-80 tabular-nums" style="color: var(--fg-subtle);">• Local</span>
-                    <span id="navTimezoneText" class="sr-only">Last Synced: {tz_info["ticker"]}</span>
-                </div>
-
-                <!-- Dark / Light Single Theme Toggle Button (Obsidian Cyan Dark / Primer Light) -->
-                <button onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark / Light Mode (T)" aria-label="Toggle Dark / Light Mode" class="h-10 w-10 sm:h-9 sm:w-auto sm:px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.96] shadow-xs cursor-pointer select-none" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);">
-                    <span id="themeIconSun" class="hidden flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-amber-400" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.061Zm9.193 9.193a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm13 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.343 13.657a.75.75 0 0 1 0-1.06l1.06-1.061a.75.75 0 1 1 1.061 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0Zm9.193-9.193a.75.75 0 0 1 0-1.06l1.061-1.061a.75.75 0 0 1 1.06 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0Z"></path></svg>
-                        <span class="hidden sm:inline">Light</span>
-                    </span>
-                    <span id="themeIconMoon" class="hidden flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-sky-400" viewBox="0 0 16 16" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg>
-                        <span class="hidden sm:inline">Dark</span>
-                    </span>
-                </button>
-
-                <!-- Tracked Goals CTA -->
-                <button onclick="filterCategory('Tracked')" id="trackedGoalsBtn" title="View Tracked Study Goals" aria-label="View Tracked Goals" class="h-10 sm:h-9 px-2.5 sm:px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.96] shadow-xs cursor-pointer select-none" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);">
-                    <span>⭐</span>
-                    <span class="hidden sm:inline">Goals</span>
-                    <span id="trackedGoalsCountBadge" class="hidden px-1.5 py-0.2 rounded-full text-xs font-bold tabular-nums" style="background-color: var(--accent-subtle); color: var(--accent-fg);">0</span>
-                </button>
-
-                <!-- GitHub Repo Star CTA -->
-                <a href="https://github.com/Athish2002/free-certification-tracker" target="_blank" aria-label="Star CertPulse on GitHub" class="h-10 w-10 sm:h-9 sm:w-auto sm:px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98] shadow-xs cursor-pointer" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);">
-                    <svg height="14" viewBox="0 0 16 16" width="14" fill="currentColor">
-                        <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.751.751 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
-                    </svg>
-                    <span class="hidden sm:inline">Star</span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- SubNav Tabs: Active Vouchers vs Industry Tech Radar vs Where Offers Are Applied -->
-    <nav class="border-b relative z-10" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between">
-            <div class="flex items-center gap-1 sm:gap-2 -mb-px overflow-x-auto touch-scroll scrollbar-none w-full sm:w-auto" id="mainTabNav">
-                <button id="tabBtnVouchers" onclick="switchMainTab('vouchers')" class="flex items-center gap-2 py-3 px-3 sm:px-4 border-b-2 font-semibold text-xs sm:text-sm transition flex-shrink-0 active:scale-[0.98] min-h-[44px]" style="border-color: var(--accent-fg); color: var(--fg-default);">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="flex-shrink-0">
-                        <path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h11A1.5 1.5 0 0 1 15 3.5v2a1.5 1.5 0 0 1-1.5 1.5.5.5 0 0 0 0 1 1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5v-2a1.5 1.5 0 0 1 1.5-1.5.5.5 0 0 0 0-1A1.5 1.5 0 0 1 1 5.5v-2Zm1.5-.5a.5.5 0 0 0-.5.5v2a2.5 2.5 0 0 0 1.5 2.298v.404A2.5 2.5 0 0 0 2 10.5v2a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-2a2.5 2.5 0 0 0-1.5-2.298v-.404A2.5 2.5 0 0 0 14 5.5v-2a.5.5 0 0 0-.5-.5h-11Z"></path>
-                    </svg>
-                    <span>Certification Offers</span>
-                    <span id="tabBadgeVouchers" class="text-xs px-2 py-0.5 rounded-full font-bold tabular-nums border" style="background-color: var(--accent-subtle); color: var(--accent-fg); border-color: var(--accent-fg);">{len(offers)}</span>
-                </button>
-                <button id="tabBtnNews" onclick="switchMainTab('news')" class="flex items-center gap-2 py-3 px-3 sm:px-4 border-b-2 font-medium text-xs sm:text-sm transition flex-shrink-0 active:scale-[0.98] min-h-[44px]" style="border-color: transparent; color: var(--fg-muted);">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="flex-shrink-0">
-                        <path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v10.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25ZM3 3h10a.75.75 0 0 1 0 1.5H3A.75.75 0 0 1 3 3Zm0 3.5h10a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5ZM3 10h6a.75.75 0 0 1 0 1.5H3A.75.75 0 0 1 3 10Z"></path>
-                    </svg>
-                    <span>Industry Tech Radar</span>
-                    <span id="tabBadgeNews" class="text-xs px-2 py-0.5 rounded-full font-medium tabular-nums border" style="background-color: var(--canvas-inset); color: var(--fg-muted); border-color: var(--border-default);">{len(news_items)}</span>
-                </button>
-                <button id="tabBtnRedemption" onclick="switchMainTab('redemption')" class="flex items-center gap-2 py-3 px-3 sm:px-4 border-b-2 font-medium text-xs sm:text-sm transition flex-shrink-0 active:scale-[0.98] min-h-[44px]" style="border-color: transparent; color: var(--fg-muted);">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="flex-shrink-0">
-                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1H2Zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7Zm-9 3a1 1 0 0 1 1-1h4a1 1 0 0 1 0 2H7a1 1 0 0 1-1-1Z"></path>
-                    </svg>
-                    <span>Where Offers Are Applied</span>
-                    <span id="tabBadgeRedemption" class="text-xs px-2 py-0.5 rounded-full font-medium tabular-nums border" style="background-color: var(--canvas-inset); color: var(--fg-muted); border-color: var(--border-default);">{len(active_offers)}</span>
-                </button>
-            </div>
-            
-            <div class="hidden 2xl:flex items-center gap-2 text-xs" style="color: var(--fg-subtle);">
-                <span class="text-xs font-medium">Hotkeys:</span>
-                <kbd class="px-1.5 py-0.5 rounded border text-xs font-mono" style="background-color: var(--canvas-default); border-color: var(--border-default);">V</kbd>
-                <span>Views</span>
-                <kbd class="px-1.5 py-0.5 rounded border text-xs font-mono" style="background-color: var(--canvas-default); border-color: var(--border-default);">1</kbd>
-                <span>Offers</span>
-                <kbd class="px-1.5 py-0.5 rounded border text-xs font-mono" style="background-color: var(--canvas-default); border-color: var(--border-default);">2</kbd>
-                <span>Radar</span>
-                <kbd class="px-1.5 py-0.5 rounded border text-xs font-mono" style="background-color: var(--canvas-default); border-color: var(--border-default);">3</kbd>
-                <span>Redemption</span>
-                <kbd class="px-1.5 py-0.5 rounded border text-xs font-mono" style="background-color: var(--canvas-default); border-color: var(--border-default);">T</kbd>
-                <span>Theme</span>
-            </div>
-        </div>
-    </nav>
-
-
-    <!-- Main Single Page Container -->
-    <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 w-full min-w-0 relative z-10">
-        
-        <!-- SECTION 1: CERTIFICATION VOUCHERS -->
-        <div id="vouchersSection">
-            <!-- Hero Bento Grid with Automated Inspection & Goal Check Counters -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-4">
-                <!-- Bento 1: Screenshots Captured (hidden on phones) -->
-                <div class="p-4 sm:p-5 rounded-2xl border primer-card neo-shadow hidden sm:flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Screenshots</span>
-                    </div>
-                    <div class="mt-3">
-                        <div class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--fg-default);">
-                            {verified_proofs_count}/{len(offers)} <span class="text-xs font-normal" style="color: var(--fg-muted);">captured</span>
-                        </div>
-                        <p class="text-xs mt-1 text-pretty" style="color: var(--fg-muted);">Offers with a real screenshot of the vendor page. A screenshot shows the page loaded; it is not proof of the terms.</p>
-                    </div>
-                </div>
-
-                <!-- Bento 2: Active Opportunities & Automated Check Status -->
-                <div class="p-4 sm:p-5 rounded-2xl border primer-card neo-shadow flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Active Offers</span>
-                        <span class="text-xs font-bold px-1.5 py-0.5 rounded tabular-nums" style="background-color: var(--success-subtle); color: var(--success-fg);">{len(active_offers)} ACTIVE &bull; {len(offers)} TRACKED</span>
-                    </div>
-                    <div class="mt-3">
-                        <div class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--fg-default);">
-                            {len(active_offers)} <span class="text-xs font-normal" style="color: var(--fg-muted);">Offers</span>
-                        </div>
-                        <p class="text-xs mt-1 text-pretty" style="color: var(--fg-muted);">{len(active_waves)} time-limited &bull; {len(active_discounts)} discounted &bull; {len(active_badges)} courses and badges</p>
-                    </div>
-                </div>
-
-                <!-- Bento 3: What is checked -->
-                <div class="p-4 sm:p-5 rounded-2xl border primer-card neo-shadow flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">What Is Checked</span>
-                        <span class="text-xs font-bold px-1.5 py-0.5 rounded tabular-nums" style="background-color: var(--attention-subtle); color: var(--attention-fg);">{len(review_offers)} NEED REVIEW</span>
-                    </div>
-                    <div class="mt-3">
-                        <div class="text-base sm:text-lg font-extrabold tracking-tight" style="color: var(--fg-default);">
-                            Official vendor links
-                        </div>
-                        <p class="text-xs mt-1 text-pretty" style="color: var(--fg-muted);">Links are on official vendor domains and are checked twice a day for reachability and closure notices. Policy notes are maintained by hand; prices are not confirmed by purchase.</p>
-                    </div>
-                </div>
-
-                <!-- Bento 4: 4-Timezone Global Telemetry & Cadence -->
-                <div class="p-4 sm:p-5 rounded-2xl border primer-card neo-shadow flex flex-col justify-between" id="heroCadenceCard">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Last link check</span>
-                        <span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded" style="background-color: var(--accent-subtle); color: var(--accent-fg);">Scheduled run</span>
-                    </div>
-                    <div class="mt-3">
-                        <div class="text-xs sm:text-sm font-extrabold tracking-tight tabular-nums font-mono" style="color: var(--fg-default);">
-                            <span id="heroCadenceUtc">{tz_info["utc_short"]}</span> &bull; <span id="heroCadenceIst" style="color: var(--accent-fg);">{tz_info["ist"]}</span>
-                        </div>
-                        <div class="text-xs font-mono mt-1 tabular-nums" style="color: var(--fg-muted);">
-                            <span id="heroCadenceEt">{tz_info["et"]}</span> &bull; <span id="heroCadenceCet">{tz_info["cet"]}</span>
-                        </div>
-                        <p class="text-xs mt-1 text-pretty" style="color: var(--fg-muted);">Time of the last automated link check (UTC, IST, ET, CET)</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Prominent Command-Bar Search Experience -->
-            <div class="mb-4">
-                <div class="relative w-full rounded-xl border shadow-xs transition-all duration-200 focus-within:ring-2 focus-within:ring-blue-500/30 focus-within:border-blue-500" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none" style="color: var(--fg-muted);">
-                        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
-                            <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"></path>
-                        </svg>
-                    </div>
-                    <input type="text" id="searchInput" placeholder="Search {len(active_offers)} active certifications ({len(active_proctored)} proctored, {len(active_badges)} skill badges) by vendor, exam, tier... (⌘K)" 
-                           class="w-full pl-10 pr-12 sm:pr-28 py-3 sm:py-3.5 text-base sm:text-sm rounded-xl focus:outline-none transition font-medium"
-                           style="background-color: transparent; color: var(--fg-default);">
-                    <div class="absolute inset-y-0 right-0 pr-2.5 sm:pr-3 flex items-center gap-1.5 sm:gap-2">
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden min-w-[36px] min-h-[36px] w-9 h-9 sm:w-8 sm:h-8 rounded-lg text-sm sm:text-xs hover:opacity-80 font-bold flex items-center justify-center active:scale-[0.98] transition cursor-pointer" style="background-color: var(--canvas-inset); color: var(--fg-muted); border: 1px solid var(--border-default);" title="Clear search" aria-label="Clear search">
-                            ✕
-                        </button>
-                        <span id="searchMatchesBadge" class="hidden sm:inline-flex text-xs font-medium px-2 py-0.5 rounded border tabular-nums" style="background-color: var(--accent-subtle); border-color: var(--accent-fg); color: var(--accent-fg);"></span>
-                        <kbd class="hidden md:inline-flex items-center text-xs font-mono px-2 py-0.5 rounded border pointer-events-none" style="background-color: var(--canvas-inset); border-color: var(--border-default); color: var(--fg-muted);" title="Press ⌘K or / to search">⌘K</kbd>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Credential Tier Filter Pills -->
-            <div class="flex items-center gap-1.5 p-1 rounded-xl border mb-3 overflow-x-auto touch-scroll scrollbar-none" id="tierFilterPills" style="background-color: var(--canvas-inset); border-color: var(--border-default);">
-                <button onclick="filterTier('all')" id="tierPillAll" class="tier-pill min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--accent-emphasis); color: #ffffff;" data-tier="all">
-                    <span>All Credentials</span>
-                    <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-bold bg-white/20">{len(offers)}</span>
-                </button>
-                <button onclick="filterTier('wave')" id="tierPillWave" class="tier-pill min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-tier="wave">
-                    <span>🌊 Time-limited exams</span>
-                    <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{len(total_waves)}</span>
-                </button>
-                <button onclick="filterTier('discount')" id="tierPillDiscount" class="tier-pill min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-tier="discount">
-                    <span>🏷️ Discounts</span>
-                    <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{len(total_discounts)}</span>
-                </button>
-                <button onclick="filterTier('skill_badge_lab')" id="tierPillBadges" class="tier-pill min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-tier="skill_badge_lab">
-                    <span>🎓 Courses &amp; badges</span>
-                    <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{len(total_badges)}</span>
-                </button>
-            </div>
-
-            <!-- Unified Category Filters & Multi-View Controls Toolbar -->
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 mb-4 p-2 sm:p-2.5 rounded-xl border shadow-xs" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                <!-- Category Filter Pills -->
-                <div class="flex gap-1.5 overflow-x-auto touch-scroll scrollbar-none pb-1.5 lg:pb-0 px-0.5" id="filterPills">
-                    <button onclick="filterCategory('All')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--accent-emphasis); color: #ffffff;" data-cat="All">
-                        <span>All</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-bold bg-white/20">{len(offers)}</span>
-                    </button>
-                    <button onclick="filterCategory('Cloud')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Cloud">
-                        <span>Cloud</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{cloud_count}</span>
-                    </button>
-                    <button onclick="filterCategory('Security')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Security">
-                        <span>Security</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{sec_count}</span>
-                    </button>
-                    <button onclick="filterCategory('DevOps')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="DevOps">
-                        <span>DevOps</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{devops_count}</span>
-                    </button>
-                    <button onclick="filterCategory('AI & Data')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="AI & Data">
-                        <span>AI & Data</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{ai_count}</span>
-                    </button>
-                    <button onclick="filterCategory('Networking')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Networking">
-                        <span>Networking</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{net_count}</span>
-                    </button>
-                    <button onclick="filterCategory('History')" class="cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--accent-fg);" data-cat="History">
-                        <span>📜 History</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium" style="background-color: var(--canvas-inset);">{len(historical_offers)}</span>
-                    </button>
-                </div>
-
-                <!-- Controls (Sort, Status, Layout Switcher, Export) -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <div class="grid grid-cols-2 sm:flex items-center gap-2">
-                        <select id="sortSelect" onchange="renderCards()" class="w-full sm:w-auto min-h-[40px] text-xs py-2 px-2.5 rounded-lg border font-medium focus:outline-none" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                            <option value="name-asc">Provider (A to Z)</option>
-                        </select>
-                        <select id="statusFilter" onchange="onStatusFilterChange()" class="w-full sm:w-auto min-h-[40px] text-xs py-2 px-2.5 rounded-lg border font-medium focus:outline-none" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                            <option value="active" selected>Active ({len(active_offers)})</option>
-                            <option value="all">All Records ({len(offers)})</option>
-                            <option value="history">Past History ({len(historical_offers)})</option>
-                            <option value="closed">Concluded ({len(closed_offers)})</option>
-                        </select>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-start gap-2">
-                        <!-- Multi-View Layout Switcher (Grid, Table, Timeline, Matrix) -->
-                        <div class="flex items-center rounded-lg border p-0.5 flex-1 sm:flex-initial justify-center" id="layoutControlGroup" style="background-color: var(--canvas-inset); border-color: var(--border-default);">
-                            <button id="viewBtnGrid" onclick="setLayoutView('grid')" title="Bento Grid View (Press V to cycle)" class="flex-1 sm:flex-initial min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer" style="background-color: var(--btn-default-bg); color: var(--fg-default);">
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3Zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3Zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3Zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3Z"></path></svg>
-                                <span>Grid</span>
-                            </button>
-                            <button id="viewBtnList" onclick="setLayoutView('list')" title="Catalog Table View (Press V to cycle)" class="flex-1 sm:flex-initial min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer" style="color: var(--fg-muted);">
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3.75C2 3.336 2.336 3 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4.25c0-.414.336-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm0 4.25c0-.414.336-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z"></path></svg>
-                                <span>Table</span>
-                            </button>
-                            <button id="viewBtnTimeline" onclick="setLayoutView('timeline')" title="Recurrence Timeline (Press V to cycle)" class="flex-1 sm:flex-initial min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer" style="color: var(--fg-muted);">
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm7.25-3.25v3.69l2.28 2.28a.75.75 0 1 1-1.06 1.06l-2.5-2.5a.75.75 0 0 1-.22-.53V4.75a.75.75 0 0 1 1.5 0Z"></path></svg>
-                                <span>Timeline</span>
-                            </button>
-                            <button id="viewBtnMatrix" onclick="setLayoutView('matrix')" title="Domain & Skill Matrix View (Press V to cycle)" class="flex-1 sm:flex-initial min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition active:scale-[0.98] cursor-pointer" style="color: var(--fg-muted);">
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 1h13A1.5 1.5 0 0 1 16 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-11A1.5 1.5 0 0 1 1.5 1Zm0 1.5a.5.5 0 0 0-.5.5v3h4.5V2.5H1.5Zm5.5 0v3h4.5V2.5H7Zm5.5 0v3H15V3a.5.5 0 0 0-.5-.5h-2Zm2 4.5h-3.5v3.5H15V7Zm-4.5 3.5V7H7v3.5h4.5ZM5.5 7H1v3.5h4.5V7Zm0 4.5H1v1.5a.5.5 0 0 0 .5.5H5.5v-2Zm1.5 2h4.5v-2H7v2Zm5.5 0h1.5a.5.5 0 0 0 .5-.5v-1.5h-2v2Z"></path></svg>
-                                <span>Matrix</span>
-                            </button>
-                        </div>
-                        <button onclick="exportFilteredJson()" class="min-h-[40px] h-10 px-3 rounded-lg border hover:opacity-80 active:scale-[0.98] transition flex items-center justify-center gap-1.5 text-xs font-semibold flex-shrink-0 cursor-pointer" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);" title="Export Filtered JSON">
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14H2.75Z"></path><path d="M7.25 1.75v7.69L4.97 7.16a.75.75 0 0 0-1.06 1.06l3.5 3.5a.75.75 0 0 0 1.06 0l3.5-3.5a.75.75 0 1 0-1.06-1.06L8.75 9.44V1.75a.75.75 0 0 0-1.5 0Z"></path></svg>
-                            <span>JSON</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Result Status Bar -->
-            <div class="flex flex-col xs:flex-row items-start xs:items-center justify-between text-xs mb-4 px-1 gap-1" style="color: var(--fg-muted);">
-                <div id="resultsCount">Showing {len(active_offers)} of {len(offers)} offers</div>
-                <div>Audited: <span class="tabular-nums font-medium">{last_updated}</span></div>
-            </div>
-
-            <!-- View Container 1: Bento Cards Grid -->
-            <div id="cardsViewContainer">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="offersGrid"></div>
-            </div>
-
-            <!-- View Container 2: Executive Catalog Table -->
-            <div id="listViewContainer" class="hidden">
-                <div class="rounded-xl border overflow-hidden shadow-xs" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                    <div class="hidden sm:grid grid-cols-12 gap-3 px-4 py-3 border-b text-xs font-semibold uppercase tracking-wider" style="background-color: var(--canvas-inset); border-color: var(--border-default); color: var(--fg-muted);">
-                        <div class="col-span-3">Provider</div>
-                        <div class="col-span-5">Certification & Program</div>
-                        <div class="col-span-1 text-center">Value</div>
-                        <div class="col-span-3 text-right">Verification & Actions</div>
-                    </div>
-                    <div id="offersTableBody" class="divide-y" style="border-color: var(--border-muted);"></div>
-                </div>
-            </div>
-
-            <!-- View Container 3: Recurrence & Expiry Timeline Roadmap -->
-            <div id="timelineViewContainer" class="hidden">
-                <div id="offersTimeline" class="space-y-6"></div>
-            </div>
-
-            <!-- View Container 4: Domain & Skill Matrix -->
-            <div id="matrixViewContainer" class="hidden">
-                <div id="offersMatrix" class="space-y-6"></div>
-            </div>
-
-            <!-- Collapsible Triage Section on Same Page -->
-            <div class="mt-8 pt-6 border-t" style="border-color: var(--border-default);">
-                <details class="group rounded-xl border p-4 transition-all" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                    <summary class="flex items-center justify-between font-semibold text-xs sm:text-sm cursor-pointer select-none">
-                        <div class="flex items-center gap-2">
-                            <span class="text-amber-500">🟡</span>
-                            <span>Under Review / Yet to Confirm (Triage Pool — {len(closed_offers)} Tracked)</span>
-                        </div>
-                        <span class="text-xs transition-transform group-open:rotate-180" style="color: var(--fg-muted);">▼</span>
-                    </summary>
-                    <p class="text-xs mt-3 leading-relaxed" style="color: var(--fg-muted);">
-                        Offers that are closed, expired, or could not be confirmed: the inspector found a closure notice or an inconclusive page, or the hand-maintained policy note is past its review date. Re-checked twice a day.
-                    </p>
-                    <div class="mt-4 divide-y border rounded-lg overflow-hidden text-xs" style="border-color: var(--border-default);">
-                        {closed_offers_markup}
-                    </div>
-                </details>
-            </div>
-        </div>
-
-        <!-- SECTION 2: INDUSTRY TECH RADAR & ENGINEERING FEED -->
-        <div id="newsSection" class="hidden">
-            <!-- News Hero Bento Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 mb-5 sm:mb-8">
-                <!-- Anchor Bento: Verified Dispatches -->
-                <div class="lg:col-span-6 p-4 sm:p-6 rounded-2xl border primer-card relative overflow-hidden flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--success-fg);"></span>
-                            <span class="text-xs font-semibold" style="color: var(--fg-muted);">Vendor News Feed</span>
-                        </div>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--success-subtle); color: var(--success-fg); border: 1px solid var(--success-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums" style="color: var(--success-fg);">
-                            {len(news_items)} Items <span class="text-xs sm:text-base font-normal font-sans" style="color: var(--fg-muted);">from vendor feeds</span>
-                        </div>
-                        <p class="text-xs sm:text-sm mt-1.5 sm:mt-2 leading-relaxed text-pretty max-w-[65ch]" style="color: var(--fg-muted);">
-                            Posts pulled automatically from official vendor engineering blogs and feeds. Summaries come from the feeds and are not reviewed by a person.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- News Bento 2: Enterprise Scope -->
-                <div class="lg:col-span-3 p-4 sm:p-6 rounded-2xl border primer-card flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold" style="color: var(--fg-muted);">Ecosystem Scope</span>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--accent-subtle); color: var(--accent-fg); border: 1px solid var(--accent-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75ZM0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v8.5A1.75 1.75 0 0 1 14.25 12H9.06l.72 2.25H11.5a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1 0-1.5h1.72l.72-2.25H1.75A1.75 1.75 0 0 1 0 10.25V1.75Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--fg-default);">
-                            Sources <span class="text-xs sm:text-sm font-normal font-sans" style="color: var(--fg-muted);">Vendor feeds</span>
-                        </div>
-                        <p class="text-xs mt-1.5 sm:mt-2 leading-relaxed text-pretty" style="color: var(--fg-muted);">
-                            AWS, Azure, Google Cloud, Oracle Cloud, Cisco, GitHub, CNCF, Databricks, Snowflake.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- News Bento 3: Anti-Clickbait Guardian -->
-                <div class="lg:col-span-3 p-4 sm:p-6 rounded-2xl border primer-card flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold" style="color: var(--fg-muted);">Source Filter</span>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--attention-subtle); color: var(--attention-fg); border: 1px solid var(--attention-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M7.462.166a.75.75 0 0 1 .538 0l6.25 2.5a.75.75 0 0 1 .478.704c0 4.195-2.067 8.046-5.83 10.428a.75.75 0 0 1-.806 0C4.317 11.416 2.25 7.565 2.25 3.37a.75.75 0 0 1 .478-.704l6.25-2.5Zm.538 1.558L2.75 3.82c.117 3.518 1.83 6.758 4.996 8.847 3.165-2.089 4.88-5.329 4.996-8.847L8 1.724Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--attention-fg);">
-                            Allow-list <span class="text-xs sm:text-sm font-normal font-sans" style="color: var(--fg-muted);">by domain</span>
-                        </div>
-                        <p class="text-xs mt-1.5 sm:mt-2 leading-relaxed text-pretty" style="color: var(--fg-muted);">
-                            Only items from an allow-list of vendor domains are kept. The filter is by domain and keyword, not by editorial review.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- News Command-Bar Search -->
-            <div class="mb-4">
-                <div class="relative w-full rounded-xl border shadow-xs transition-all duration-200 focus-within:ring-2 focus-within:ring-blue-500/30 focus-within:border-blue-500" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none" style="color: var(--fg-muted);">
-                        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"></path></svg>
-                    </div>
-                    <input type="text" id="newsSearchInput" placeholder="Filter radar by keyword, company, topic, or domain..." 
-                           class="w-full pl-10 pr-12 sm:pr-28 py-3 sm:py-3.5 text-base sm:text-sm rounded-xl focus:outline-none transition font-medium"
-                           style="background-color: transparent; color: var(--fg-default);">
-                    <div class="absolute inset-y-0 right-0 pr-2.5 sm:pr-3 flex items-center gap-1.5 sm:gap-2">
-                        <button id="clearNewsSearchBtn" onclick="clearNewsSearch()" class="hidden min-w-[36px] min-h-[36px] w-9 h-9 sm:w-8 sm:h-8 rounded-lg text-sm sm:text-xs hover:opacity-80 font-bold flex items-center justify-center active:scale-[0.98] transition cursor-pointer" style="background-color: var(--canvas-inset); color: var(--fg-muted); border: 1px solid var(--border-default);" title="Clear search">
-                            ✕
-                        </button>
-                        <span id="newsSearchMatchesBadge" class="hidden sm:inline-flex text-xs font-medium px-2 py-0.5 rounded border tabular-nums" style="background-color: var(--accent-subtle); border-color: var(--accent-fg); color: var(--accent-fg);"></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- News Filter Toolbar -->
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3 mb-4 p-2 sm:p-2.5 rounded-xl border shadow-xs" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                <div class="flex gap-1.5 overflow-x-auto touch-scroll scrollbar-none pb-1.5 lg:pb-0 px-0.5" id="newsCategoryPills">
-                    <button onclick="filterNewsCategory('All')" class="news-cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--accent-emphasis); color: #ffffff;" data-cat="All">
-                        <span>All Topics</span>
-                        <span class="text-xs px-1.5 py-0.5 rounded-full tabular-nums font-medium bg-white/20">{len(news_items)}</span>
-                    </button>
-                    <button onclick="filterNewsCategory('Infrastructure & Silicon')" class="news-cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Infrastructure & Silicon">
-                        <span>Silicon & Hardware</span>
-                    </button>
-                    <button onclick="filterNewsCategory('Research & AI')" class="news-cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Research & AI">
-                        <span>Research & AI</span>
-                    </button>
-                    <button onclick="filterNewsCategory('Tech Development')" class="news-cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Tech Development">
-                        <span>Tech & Tooling</span>
-                    </button>
-                    <button onclick="filterNewsCategory('Enterprise & Financials')" class="news-cat-pill min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition hover:opacity-80 active:scale-[0.98] flex items-center gap-1.5 flex-shrink-0 cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-muted);" data-cat="Enterprise & Financials">
-                        <span>Financials & Cloud</span>
-                    </button>
-                </div>
-
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <div class="grid grid-cols-2 sm:flex items-center gap-2">
-                        <select id="newsCompanySelect" onchange="renderNews()" class="w-full sm:w-auto min-h-[40px] text-xs py-2 px-2.5 rounded-lg border font-medium focus:outline-none" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                            <option value="All">All Companies</option>
-                            <option value="Amazon Web Services">AWS</option>
-                            <option value="Microsoft Azure">Microsoft Azure</option>
-                            <option value="Google Cloud">Google Cloud</option>
-                            <option value="Oracle Cloud">Oracle Cloud</option>
-                            <option value="GitHub">GitHub</option>
-                            <option value="Cisco">Cisco</option>
-                            <option value="Databricks">Databricks</option>
-                            <option value="Snowflake">Snowflake</option>
-                            <option value="Linux Foundation / CNCF">Linux / CNCF</option>
-                        </select>
-                        <select id="newsSortSelect" onchange="renderNews()" class="w-full sm:w-auto min-h-[40px] text-xs py-2 px-2.5 rounded-lg border font-medium focus:outline-none" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                            <option value="date-desc">Newest First</option>
-                            <option value="date-asc">Oldest First</option>
-                            <option value="company-asc">Company (A to Z)</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- News Results Status Bar -->
-            <div class="flex flex-col xs:flex-row items-start xs:items-center justify-between text-xs mb-4 px-1 gap-1" style="color: var(--fg-muted);">
-                <div id="newsResultsCount">Showing {len(news_items)} of {len(news_items)} news items</div>
-                <div>Source filter: <span class="font-medium text-xs">vendor domain allow-list</span></div>
-            </div>
-
-            <!-- News Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4" id="newsGrid"></div>
-        </div>
-
-        <!-- SECTION 3: WHERE OFFERS ARE APPLIED (ZERO-DOLLAR REDEMPTION GUIDE) -->
-        <div id="redemptionSection" class="hidden">
-            <!-- Redemption Hero Bento Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 mb-5 sm:mb-8">
-                <!-- Anchor Bento: Zero-Dollar Checkout Protocol -->
-                <div class="lg:col-span-6 p-4 sm:p-6 rounded-2xl border primer-card relative overflow-hidden flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--success-fg);"></span>
-                            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Redemption Guide</span>
-                        </div>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--success-subtle); color: var(--success-fg); border: 1px solid var(--success-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums" style="color: var(--success-fg);">
-                            Where to redeem <span class="text-xs sm:text-base font-normal font-sans" style="color: var(--fg-muted);">and what to expect to pay</span>
-                        </div>
-                        <p class="text-xs sm:text-sm mt-1.5 sm:mt-2 leading-relaxed text-pretty max-w-[65ch]" style="color: var(--fg-muted);">
-                            Hand-written guidance on where each offer is redeemed. CertPulse does not hold or publish voucher codes, and no test purchase is made: check the total at the vendor checkout before you confirm.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Bento 2: Delivery Portals -->
-                <div class="lg:col-span-3 p-4 sm:p-6 rounded-2xl border primer-card flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Redemption Portals</span>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--accent-subtle); color: var(--accent-fg); border: 1px solid var(--accent-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M11 2.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0V3.56l-3.22 3.22a.75.75 0 1 1-1.06-1.06L11.44 2.5H11.75a.75.75 0 0 1-.75-.75Z"></path><path d="M2 3.75C2 2.784 2.784 2 3.75 2h4.5a.75.75 0 0 1 0 1.5h-4.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-4.5a.75.75 0 0 1 1.5 0v4.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--fg-default);">
-                            Portals <span class="text-xs sm:text-sm font-normal font-sans" style="color: var(--fg-muted);">referenced</span>
-                        </div>
-                        <p class="text-xs mt-1.5 sm:mt-2 leading-relaxed text-pretty" style="color: var(--fg-muted);">
-                            Pearson VUE, Oracle MyLearn, Webassessor, Linux Foundation, Databricks Academy, Postman Academy.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Bento 3: Anti-Trap Guarantee -->
-                <div class="lg:col-span-3 p-4 sm:p-6 rounded-2xl border primer-card flex flex-col justify-between">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--fg-muted);">Before You Pay</span>
-                        <span class="p-1.5 sm:p-2 rounded-lg flex-shrink-0" style="background-color: var(--attention-subtle); color: var(--attention-fg); border: 1px solid var(--attention-fg);">
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M7.462.166a.75.75 0 0 1 .538 0l6.25 2.5a.75.75 0 0 1 .478.704c0 4.195-2.067 8.046-5.83 10.428a.75.75 0 0 1-.806 0C4.317 11.416 2.25 7.565 2.25 3.37a.75.75 0 0 1 .478-.704l6.25-2.5Zm.538 1.558L2.75 3.82c.117 3.518 1.83 6.758 4.996 8.847 3.165-2.089 4.88-5.329 4.996-8.847L8 1.724Z"></path></svg>
-                        </span>
-                    </div>
-                    <div class="mt-3 sm:mt-4">
-                        <div class="text-xl sm:text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--fg-default);">
-                            Check the total <span class="text-xs sm:text-sm font-normal font-sans" style="color: var(--fg-muted);">at checkout</span>
-                        </div>
-                        <p class="text-xs mt-1.5 sm:mt-2 leading-relaxed text-pretty" style="color: var(--fg-muted);">
-                            A free offer should show a zero total before you confirm. If the vendor checkout asks for payment, the offer may have changed or may not apply to you.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Redemption Search & Filter Controls -->
-            <div class="p-3.5 sm:p-4 rounded-xl border mb-5 sm:mb-6" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-                    <div class="relative flex-1">
-                        <input type="text" id="redemptionSearchInput" placeholder="Search by provider, certification, checkout portal..." 
-                               oninput="renderRedemption()"
-                               class="w-full text-xs sm:text-sm px-3.5 py-2 pl-9 rounded-lg border outline-none transition" 
-                               style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                        <svg class="w-4 h-4 absolute left-3 top-2.5 pointer-events-none" style="color: var(--fg-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <select id="redemptionFlowFilter" onchange="renderRedemption()" class="text-xs sm:text-sm px-3 py-2 rounded-lg border outline-none font-medium cursor-pointer" style="background-color: var(--canvas-default); border-color: var(--border-default); color: var(--fg-default);">
-                            <option value="all">All Application Flows</option>
-                            <option value="Checkout Promo Code">Checkout Promo Code</option>
-                            <option value="Automated Account Link Waiver">Automated Account Link Waiver</option>
-                            <option value="Direct Assessment Launch">Direct Assessment Launch</option>
-                            <option value="Scholarship Award Token">Scholarship Award Token</option>
-                            <option value="Continuing Education Claim">Continuing Education Claim</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Redemption Results Status Bar -->
-            <div class="flex flex-col xs:flex-row items-start xs:items-center justify-between text-xs mb-4 px-1 gap-1" style="color: var(--fg-muted);">
-                <div id="redemptionResultsCount">Showing {len(active_offers)} of {len(active_offers)} redemption guides</div>
-                <div>Expected costs are hand-written; <span class="font-medium text-xs">no test purchase is made</span></div>
-            </div>
-
-            <!-- Redemption Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4" id="redemptionGrid"></div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t py-6 sm:py-8 mt-10 sm:mt-12 text-center text-xs" style="background-color: var(--canvas-subtle); border-color: var(--border-default); color: var(--fg-muted); padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 1.25rem));">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-            <div class="text-balance">CertPulse — Free Certification Tracker. Links are checked automatically; policy notes are maintained by hand. Confirm terms on the vendor page.</div>
-            <div class="flex items-center gap-4 flex-wrap justify-center">
-                <a href="https://github.com/Athish2002/free-certification-tracker" target="_blank" class="hover:underline py-1" style="color: var(--accent-fg);">GitHub Repo</a>
-                <a href="https://github.com/Athish2002/free-certification-tracker/issues/new/choose" target="_blank" class="hover:underline py-1" style="color: var(--accent-fg);">Submit Voucher</a>
-                <a href="https://github.com/Athish2002/free-certification-tracker/actions" target="_blank" class="hover:underline py-1" style="color: var(--fg-muted);">CI Workflows</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Screenshot Proof Lightbox Modal -->
-    <div id="proofModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md transition-all duration-200" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle" onclick="handleProofModalBackdrop(event)">
-        <div id="proofModalContent" class="relative w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden" style="background-color: var(--canvas-default); border-color: var(--border-default);" onclick="event.stopPropagation()">
-            <!-- Modal Header -->
-            <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b flex items-center justify-between gap-3 flex-shrink-0" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2 mb-1 flex-wrap">
-                        <span id="proofModalPlatform" class="font-bold text-xs" style="color: var(--fg-default);"></span>
-                        <span id="proofModalTier" class="px-2 py-0.5 rounded text-xs font-bold border"></span>
-                        <span id="proofModalTierBadge" class="hidden"></span>
-                        <span id="proofModalBadge" class="px-2 py-0.5 rounded text-xs font-bold"></span>
-                    </div>
-                    <h3 id="proofModalTitle" class="font-bold text-sm sm:text-base leading-snug tracking-tight truncate text-balance" style="color: var(--fg-default);"></h3>
-                    <div id="proofModalDate" class="text-xs mt-0.5 tabular-nums" style="color: var(--fg-muted);"></div>
-                </div>
-                <button onclick="closeProofModal()" id="closeProofModalBtn" aria-label="Close modal" class="min-w-[36px] min-h-[36px] w-9 h-9 rounded-lg text-sm font-bold flex items-center justify-center border hover:opacity-80 active:scale-[0.96] transition cursor-pointer flex-shrink-0" style="background-color: var(--canvas-inset); border-color: var(--border-default); color: var(--fg-muted);">
-                    ✕
-                </button>
-            </div>
-
-            <!-- Dynamic Status & Quarantine Alert Banner -->
-            <div id="proofModalAlert" class="hidden px-4 sm:px-6 py-2.5 text-xs border-b flex items-start gap-2"></div>
-
-            <!-- Modal Body (Hero Screenshot with Anchor Badge and Full-Res link) -->
-            <div class="relative flex-1 overflow-auto bg-black/5 dark:bg-black/40 p-2 sm:p-4 flex flex-col items-center justify-center min-h-[220px]">
-                <div class="absolute top-4 left-4 z-10 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium shadow-md bg-black/75 text-emerald-400 backdrop-blur-md border border-emerald-500/30 select-none">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>DOM Viewport: Anchored to Exam Terms</span>
-                </div>
-                <a id="proofModalFullResLink" href="#" target="_blank" rel="noopener" class="absolute top-4 right-4 z-10 px-2.5 py-1 rounded-md text-xs font-medium shadow-md bg-black/75 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition cursor-pointer select-none" title="Open high-resolution uncompressed screenshot in new tab">
-                    <span>🔍 Full-Res ↗</span>
-                </a>
-                <img id="proofModalImage" src="" alt="Screenshot of the vendor page as loaded by the inspector" class="max-w-full max-h-[55dvh] sm:max-h-[60dvh] object-contain rounded-lg border shadow-sm transition-opacity" style="border-color: var(--border-default);">
-                <div id="proofImageFallback" class="hidden text-xs text-center p-8" style="color: var(--fg-muted);">
-                    <svg class="w-8 h-8 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span>Screenshot could not be loaded. Expected at <code class="font-mono" id="proofFallbackPath"></code></span>
-                </div>
-            </div>
-
-            <!-- Truth Oracle Online Corroboration Card -->
-            <div id="proofModalTruthCard" class="px-4 sm:px-6 py-2.5 border-t text-xs flex flex-col gap-2" style="background-color: var(--canvas-default); border-color: var(--border-default);">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5 font-bold">
-                        <span>🛡️ Online Truth Corroboration:</span>
-                        <span id="proofModalPolicyType" class="px-1.5 py-0.5 rounded text-xs font-mono border"></span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-muted">Primary Policy:</span>
-                        <a id="proofModalTruthSource" href="#" target="_blank" rel="noopener" class="font-semibold underline hover:opacity-80 transition inline-flex items-center gap-1" style="color: var(--accent-fg);">
-                            <span id="proofModalTruthSourceName">Vendor Policy</span>
-                            <span>↗</span>
-                        </a>
-                    </div>
-                </div>
-                <p id="proofModalTruthNotes" class="text-xs leading-relaxed text-pretty" style="color: var(--fg-muted);"></p>
-                <div id="proofModalEligibilityRow" class="text-xs flex items-start gap-1 pt-1 border-t" style="border-color: var(--border-muted);">
-                    <span class="font-semibold flex-shrink-0" style="color: var(--fg-default);">Candidate Eligibility:</span>
-                    <span id="proofModalEligibility" class="leading-relaxed text-pretty" style="color: var(--fg-muted);"></span>
-                </div>
-            </div>
-
-            <!-- Modal Telemetry Strip & Action Footer -->
-            <div class="px-4 sm:px-6 py-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs flex-shrink-0" style="background-color: var(--canvas-subtle); border-color: var(--border-default);">
-                <div class="space-y-1 min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="font-semibold" style="color: var(--fg-default);">Capture Date:</span>
-                        <span id="proofModalCapturedAt" class="font-mono tabular-nums" style="color: var(--fg-muted);"></span>
-                        <span class="text-xs px-1.5 py-0.5 rounded font-medium border" style="background-color: var(--canvas-inset); border-color: var(--border-default); color: var(--fg-muted);">Headless Playwright</span>
-                    </div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="font-semibold" style="color: var(--fg-default);">Expected cost (not test-purchased):</span>
-                        <span id="proofModalTerms" class="truncate" style="color: var(--fg-muted);"></span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <button onclick="closeProofModal()" class="px-3 py-1.5 rounded-lg border font-semibold transition active:scale-[0.98] cursor-pointer" style="background-color: var(--btn-default-bg); border-color: var(--border-default); color: var(--fg-default);">
-                        Close
-                    </button>
-                    <a id="proofModalPortalLink" href="#" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg text-white font-semibold transition active:scale-[0.98] inline-flex items-center gap-1.5 cursor-pointer shadow-xs" style="background-color: var(--btn-primary-bg);">
-                        <span>Open vendor page</span>
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.75.75a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V4.56L8.53 10.03a.75.75 0 0 1-1.06-1.06l5.47-5.47H11.25a.75.75 0 0 1-.75-.75Z"></path></svg>
-                    </a>
-                    <a id="proofModalDirectLink" href="#" target="_blank" rel="noopener" class="hidden"></a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification for Micro-Interactions -->
-    <div id="toastNotification" class="fixed bottom-4 sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none p-3.5 rounded-xl border shadow-xl flex items-center justify-between sm:justify-start gap-2.5 text-xs font-semibold max-w-sm sm:max-w-none ml-auto" style="background-color: var(--canvas-subtle); border-color: var(--border-default); color: var(--fg-default); margin-bottom: env(safe-area-inset-bottom, 0px);">
-        <div class="flex items-center gap-2 min-w-0">
-            <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
-            </svg>
-            <span id="toastMessage" class="truncate">Action completed</span>
-        </div>
-    </div>
-
-    <!-- Application Script -->
-    <script>
-{client_script_bundle}
-    </script>
-</body>
-</html>"""
+    template = env.get_template("index.html.j2")
+    return template.render(
+        css_content=css_content,
+        js_content=js_content,
+        offers_json=_safe_json_for_script(minified_offers),
+        news_json=_safe_json_for_script(minified_news),
+        active_count=active_count,
+        total_count=len(minified_offers),
+        triage_count=triage_count,
+        proof_count=proof_count,
+        wave_count=wave_count,
+        discount_count=discount_count,
+        badge_count=badge_count,
+        news_count=len(minified_news),
+        news_categories=news_categories,
+        last_checked_utc=tz_info["utc"],
+        last_checked_ist=tz_info["ist"],
+    )

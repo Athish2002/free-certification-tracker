@@ -232,50 +232,46 @@ def test_readme_and_json_mathematical_sync(loaded_data, readme_text):
 
 
 def test_readme_news_radar_sync(loaded_news, readme_text):
-    """Asserts that the intelligence radar table in README.md accurately reflects all news items."""
+    """Asserts that README.md renders the top 10 vendor engineering dispatches and total metric accurately."""
     news_items = loaded_news.get("news", [])
     assert "## 📰 Vendor Engineering News" in readme_text, "Missing news heading in README"
     assert f"| **News Items** | **{len(news_items)}** |" in readme_text
-    # The collector reads vendor blogs/feeds only; it does not ingest SEC filings.
     assert "SEC financial filings" not in readme_text
     assert "SEC revenue filings" not in readme_text
 
-    for item in news_items:
-        assert item["title"] in readme_text, f"News title '{item['title']}' not rendered in README table"
-        assert item["url"] in readme_text, f"News URL '{item['url']}' not linked in README table"
+    for item in news_items[:10]:
+        assert item["title"] in readme_text, f"Top news title '{item['title']}' not rendered in README table"
+        assert item["url"] in readme_text, f"Top news URL '{item['url']}' not linked in README table"
 
 
 def test_web_dashboard_payload_sync(loaded_data, loaded_news, html_text):
-    """
-    Asserts that the static web dashboard contains the full, valid JSON payloads
-    for both offersData and newsData.
-    """
+    """Asserts that the static web dashboard embeds complete JSON datasets and accurate active counts."""
     offers = loaded_data.get("offers", [])
     news = loaded_news.get("news", [])
 
-    # 1. Offers JSON payload sync
-    match_offers = re.search(r"const offersData = (\[.*?\]);", html_text, flags=re.DOTALL)
-    assert match_offers is not None, "Embedded offersData script variable not found in docs/index.html"
+    match_offers = re.search(
+        r'<script id="certpulse-data" type="application/json">(.*?)</script>', html_text, flags=re.DOTALL
+    )
+    assert match_offers is not None, "Embedded certpulse-data script tag not found in docs/index.html"
     embedded_offers = json.loads(match_offers.group(1))
     assert len(embedded_offers) == len(offers), (
-        f"Dashboard offersData count ({len(embedded_offers)}) != JSON offers count ({len(offers)})"
+        f"Dashboard offers count ({len(embedded_offers)}) != JSON offers count ({len(offers)})"
     )
 
-    # 2. News JSON payload sync
-    match_news = re.search(r"const newsData = (\[.*?\]);", html_text, flags=re.DOTALL)
-    assert match_news is not None, "Embedded newsData script variable not found in docs/index.html"
+    match_news = re.search(
+        r'<script id="certpulse-news-data" type="application/json">(.*?)</script>', html_text, flags=re.DOTALL
+    )
+    assert match_news is not None, "Embedded certpulse-news-data script tag not found in docs/index.html"
     embedded_news = json.loads(match_news.group(1))
     assert len(embedded_news) == len(news), (
-        f"Dashboard newsData count ({len(embedded_news)}) != JSON news count ({len(news)})"
+        f"Dashboard news count ({len(embedded_news)}) != JSON news count ({len(news)})"
     )
 
-    # 3. Dynamic check counters in dashboard
     active_count = len([o for o in offers if o.get("status") == "Active"])
-    assert f"{active_count} ACTIVE &bull; {len(offers)} TRACKED" in html_text, (
-        f"Bento 2 counter ({active_count} ACTIVE • {len(offers)} TRACKED) missing in dashboard"
+    assert re.search(rf'Active Offers</div>\s*<div class="stat-value[^"]*">{active_count}</div>', html_text), (
+        f"Stat tile Active Offers count ({active_count}) missing in dashboard"
     )
 
-    # 4. Every embedded offer says whether a real screenshot exists; none carries a voucher code
     for eo in embedded_offers:
         assert isinstance(eo.get("has_proof"), bool), f"Embedded offer {eo.get('id')} missing has_proof flag"
         assert "voucher_code" not in eo, f"Embedded offer {eo.get('id')} must not carry a voucher_code"
@@ -297,12 +293,10 @@ def test_mobile_ux_invariants(html_text):
     assert "viewport-fit=cover" in html_text, "Missing viewport-fit=cover in docs/index.html"
     assert 'name="theme-color"' in html_text, "Missing theme-color meta tag in docs/index.html"
     assert "safe-area-inset-bottom" in html_text, "Missing safe-area-inset-bottom handling in docs/index.html"
-    assert "touch-scroll" in html_text, "Missing touch-scroll CSS class in docs/index.html"
-    assert "16px !important" in html_text, "Missing 16px mobile input rule to prevent iOS Safari auto-zoom"
-    assert "min-h-[44px]" in html_text, "Missing min-h-[44px] for SubNav touch targets in docs/index.html"
-    assert "min-h-[40px]" in html_text, "Missing min-h-[40px] for interactive buttons and pills in docs/index.html"
-    assert "onStatusFilterChange" in html_text, "Missing onStatusFilterChange function for filter synchronization"
-    assert "offersData.find" in html_text, "copySteps should lookup offer in offersData by ID to avoid escaping bugs"
+    assert "-webkit-overflow-scrolling: touch" in html_text, "Missing touch scrolling rule in docs/index.html"
+    assert "font-size: 16px;" in html_text, "Missing 16px mobile input rule to prevent iOS Safari auto-zoom"
+    assert "min-height: 40px;" in html_text, "Missing 40px touch target rule in docs/index.html"
+    assert "offersData.find" in html_text, "Modal and actions should lookup offer in offersData by ID"
 
 
 # --- 4. Multi-Layer Authenticity & Anti-Scam Security Invariants ---
@@ -537,18 +531,13 @@ def test_educational_institution_authenticity_invariant():
 
 
 def test_readme_and_dashboard_authenticity_sync(loaded_data, readme_text, html_text):
-    """
-    Asserts that the README and Web Dashboard state plainly what is checked,
-    and do not carry the overclaiming labels that were removed.
-    """
-    # What is actually done is stated
+    """Asserts that README and dashboard state plainly what is checked and omit overclaims."""
     assert "| **Link Domains** | **Official vendor domains** |" in readme_text
     assert "| **Policy Notes** | **Maintained by hand** |" in readme_text
     assert "What Is and Is Not Checked" in readme_text
-    assert "checked twice a day for reachability and closure notices" in html_text
-    assert "Policy notes are maintained by hand" in html_text
+    assert "checked twice a day for reachability and closure notices" in html_text.lower()
+    assert "policy notes are maintained by hand" in html_text.lower()
 
-    # Overclaims are gone from both outputs
     banned = [
         "100%25%20Verified%20Vendor",
         "100% Primary Vendor Verified",
@@ -568,33 +557,21 @@ def test_readme_and_dashboard_authenticity_sync(loaded_data, readme_text, html_t
         assert phrase not in readme_text, f"Removed claim still in README.md: {phrase!r}"
         assert phrase not in html_text, f"Removed claim still in docs/index.html: {phrase!r}"
 
-    # The dashboard no longer shows a simulated latency/ping readout
     for fake in ("manualPingOracle", "live-latency", "jitterLatency", "Oracle Network Ping"):
         assert fake not in html_text, f"Simulated telemetry still in docs/index.html: {fake!r}"
 
 
 def test_multiview_dashboard_invariants(html_text):
-    """
-    Asserts that all 4 view modes are implemented in docs/index.html:
-    1. Bento Cards Grid (grid)
-    2. Executive Catalog Table (list)
-    3. Recurrence & Expiry Timeline Roadmap (timeline)
-    4. Domain & Skill Matrix (matrix)
-    """
-    # 1. Switcher buttons
-    for btn_id in ["viewBtnGrid", "viewBtnList", "viewBtnTimeline", "viewBtnMatrix"]:
+    """Asserts that Cards and Table views exist without Timeline/Matrix UI bloat."""
+    for btn_id in ["viewBtnGrid", "viewBtnList"]:
         assert f'id="{btn_id}"' in html_text, f"Missing view switcher button: {btn_id}"
 
-    # 2. View containers
-    for container_id in ["cardsViewContainer", "listViewContainer", "timelineViewContainer", "matrixViewContainer"]:
+    for container_id in ["offersGrid", "offersTableContainer"]:
         assert f'id="{container_id}"' in html_text, f"Missing view container: {container_id}"
 
-    # 3. View switching function supports all 4 modes
-    assert "setLayoutView(view" in html_text
-    assert "'grid', 'list', 'timeline', 'matrix'" in html_text
-
-    # 4. Keyboard shortcuts
-    assert "views.indexOf(currentLayout)" in html_text, "Missing cycling logic for V key"
+    assert 'id="viewBtnTimeline"' not in html_text
+    assert 'id="viewBtnMatrix"' not in html_text
+    assert "window.setViewMode" in html_text
 
 
 def test_expanded_vendor_authenticity_coverage(loaded_data):
@@ -648,46 +625,35 @@ def test_difficulty_tier_and_timeline_metadata(loaded_data):
 
 
 def test_html_javascript_syntax_validity(html_text):
-    """
-    Asserts that the JavaScript embedded in docs/index.html is 100% syntactically valid
-    and passes Node.js syntax verification with exit code 0.
-    """
+    """Asserts that every executable inline <script> block in docs/index.html passes Node.js syntax check."""
     import subprocess
     import tempfile
 
-    assert "<script>" in html_text and "</script>" in html_text, "Missing script tag in index.html"
-    script_content = html_text.split("<script>")[1].split("</script>")[0]
+    scripts = re.findall(r"<script>(.*?)</script>", html_text, flags=re.DOTALL)
+    assert len(scripts) >= 2, "Expected zero-FOIT and app.js <script> blocks in docs/index.html"
 
-    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
-        tmp.write(script_content)
-        tmp_path = Path(tmp.name)
+    for idx, script_content in enumerate(scripts):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
+            tmp.write(script_content)
+            tmp_path = Path(tmp.name)
 
-    try:
-        proc = subprocess.run(["node", "--check", str(tmp_path)], capture_output=True, text=True)
-        assert proc.returncode == 0, f"JavaScript syntax error in docs/index.html:\n{proc.stderr}"
-    finally:
-        if tmp_path.exists():
-            tmp_path.unlink()
+        try:
+            proc = subprocess.run(["node", "--check", str(tmp_path)], capture_output=True, text=True)
+            assert proc.returncode == 0, f"JavaScript syntax error in script block #{idx}:\n{proc.stderr}"
+        finally:
+            if tmp_path.exists():
+                tmp_path.unlink()
 
 
 def test_domain_matrix_technical_domains(html_text):
-    """
-    Asserts that all 5 required technical domains (Cloud, Security, AI/Data, DevOps, Networking)
-    are configured and rendered in the Domain & Skill Matrix.
-    """
-    for dom_id in ["cloud", "security", "ai_data", "devops", "networking"]:
-        assert f"id: '{dom_id}'" in html_text, f"Missing domain configuration for: {dom_id}"
+    """Asserts that all 5 domain filter pills (Cloud, Security, AI & Data, DevOps, Networking) exist."""
+    for label in ["Cloud", "Security", "AI &amp; Data", "DevOps", "Networking"]:
+        assert f">{label}</button>" in html_text, f"Missing domain filter pill for: {label}"
 
 
 @pytest.mark.browser
 def test_interactive_browser_view_switching():
-    """
-    Executes headless Chromium browser test via Playwright to verify:
-    1. Zero console errors or uncaught page exceptions.
-    2. Dynamic DOM rendering across Bento Grid, Table, Timeline, and Matrix.
-    3. Keyboard listeners ('v', '1', '2', 't').
-    4. URL query parameter synchronization and deep-linking (?view=timeline, ?view=matrix).
-    """
+    """Verifies Cards/Table view switching, keyboard shortcuts, theme toggle, and URL query deep-links."""
     _offers = json.loads((Path(__file__).resolve().parent.parent / "data" / "offers.json").read_text(encoding="utf-8"))
     if not any(o.get("status") == "Active" for o in _offers.get("offers", [])):
         pytest.skip("data/offers.json has no Active offers; no cards are rendered to switch between")
@@ -704,69 +670,47 @@ def test_interactive_browser_view_switching():
         page_errors = []
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-        # 1. Initial Load in Bento Grid
         page.goto(file_url)
-        page.wait_for_selector("#offersGrid")
-        assert page.locator("#offersGrid .primer-card").count() > 0, "No voucher cards rendered in Bento Grid"
+        page.wait_for_selector("#offersGrid .primer-card")
+        assert page.locator("#offersGrid .primer-card").count() > 0, "No voucher cards rendered in Grid"
 
-        # 2. Switch to Table
+        # Switch to Table via button
         page.click("#viewBtnList")
-        assert page.locator("#offersTableBody > div").count() > 0, "No rows rendered in Table view"
+        assert page.locator("#offersTableBody .table-row").count() > 0, "No rows rendered in Table view"
 
-        # 3. Switch to Timeline
-        page.click("#viewBtnTimeline")
-        assert page.locator("#offersTimeline .primer-card").count() > 0, "No cards rendered in Timeline view"
-
-        # 4. Switch to Matrix
-        page.click("#viewBtnMatrix")
-        assert page.locator("#offersMatrix .primer-card").count() > 0, "No cards rendered in Matrix view"
-
-        # 5. Keyboard shortcut V (cycle from matrix -> grid)
+        # Keyboard shortcut V cycles Table -> Grid
         page.keyboard.press("v")
-        assert page.is_visible("#cardsViewContainer"), "Keyboard 'v' failed to switch back to Grid"
+        assert page.is_visible("#offersGrid"), "Keyboard 'v' failed to switch back to Grid"
 
-        # 6. Keyboard shortcut 2 (jump to News Radar)
+        # Keyboard shortcuts 2 -> 3 -> 1
         page.keyboard.press("2")
         assert page.is_visible("#newsSection"), "Keyboard '2' failed to switch to News tab"
-
-        # 7. Keyboard shortcut 1 (jump to Vouchers)
-        page.keyboard.press("1")
-        assert page.is_visible("#vouchersSection"), "Keyboard '1' failed to switch to Vouchers tab"
-
-        # 8. Keyboard shortcut 3 (jump to Where Offers Are Applied / Redemption Guide)
         page.keyboard.press("3")
         assert page.is_visible("#redemptionSection"), "Keyboard '3' failed to switch to Redemption tab"
-        assert page.locator("#redemptionGrid .primer-card").count() > 0, "No cards rendered in Redemption view"
-
-        # 9. Keyboard shortcut 1 (jump to Vouchers)
+        assert page.locator("#redemptionStepsGrid .panel-card").count() > 0, "No cards in Redemption view"
         page.keyboard.press("1")
         assert page.is_visible("#vouchersSection"), "Keyboard '1' failed to switch back to Vouchers tab"
 
-        # 10. Keyboard shortcut T (theme toggle)
+        # Keyboard shortcut T (theme toggle)
         theme_init = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
         page.keyboard.press("t")
         theme_toggled = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
         assert theme_init != theme_toggled, f"Theme did not toggle: {theme_init} -> {theme_toggled}"
 
-        # 11. Direct Deep-Linking URL query parameter (?view=matrix)
-        page.goto(f"{file_url}?view=matrix")
-        assert page.is_visible("#matrixViewContainer"), "Deep-link ?view=matrix did not activate Matrix view"
+        # Direct Deep-Linking URL query parameters
+        page.goto(f"{file_url}?view=list")
+        assert page.is_visible("#offersTableContainer"), "Deep-link ?view=list did not activate Table view"
 
-        # 12. Direct Deep-Linking URL query parameter (?view=timeline)
-        page.goto(f"{file_url}?view=timeline")
-        assert page.is_visible("#timelineViewContainer"), "Deep-link ?view=timeline did not activate Timeline view"
-
-        # 13. Direct Deep-Linking URL query parameter (?tab=redemption)
         page.goto(f"{file_url}?tab=redemption")
         assert page.is_visible("#redemptionSection"), "Deep-link ?tab=redemption did not activate Redemption tab"
-        assert page.locator("#redemptionGrid .primer-card").count() > 0, "No cards rendered in ?tab=redemption view"
+        assert page.locator("#redemptionStepsGrid .panel-card").count() > 0, "No cards in ?tab=redemption view"
 
         browser.close()
 
         assert len(page_errors) == 0, f"Encountered browser page errors: {page_errors}"
 
 
-# --- 5. Where Offers Are Applied & Zero-Dollar Checkout Invariants ---
+# --- 5. Where & How Vouchers Are Applied (Checkout Guide) Invariants ---
 
 
 def test_redemption_guide_schema_invariants(loaded_data):
@@ -810,7 +754,8 @@ def test_redemption_guide_schema_invariants(loaded_data):
         # The expected-cost string must either state a zero balance or disclose a co-pay,
         # and a partial-discount offer must never be described as $0.00.
         cbv = o["cart_balance_verified"]
-        is_partial = (o.get("truth_verification") or {}).get("policy_type") == "partial_discount_copay"
+        pol = o.get("policy_note") or o.get("truth_verification") or {}
+        is_partial = pol.get("policy_type") == "partial_discount_copay"
         if is_partial:
             assert "co-pay" in cbv.lower(), f"Partial-discount offer {oid} must disclose its co-pay: {cbv}"
             assert "$0.00" not in cbv, f"Partial-discount offer {oid} must not be described as $0.00: {cbv}"
@@ -855,7 +800,7 @@ def test_redemption_guide_schema_invariants(loaded_data):
 def test_readme_and_dashboard_redemption_sync(loaded_data, readme_text, html_text):
     """
     Asserts that README.md and docs/index.html are synchronized with the
-    Where Offers Are Applied checkout reference, and that neither publishes voucher codes
+    Where & How Vouchers Are Applied (Checkout Guide) checkout reference, and that neither publishes voucher codes
     or claims a verified cart balance.
     """
     active_offers = [o for o in loaded_data.get("offers", []) if o.get("status") == "Active"]
@@ -884,14 +829,14 @@ def test_readme_and_dashboard_redemption_sync(loaded_data, readme_text, html_tex
     # 2. Web Dashboard interactive redemption elements
     assert 'id="tabBtnRedemption"' in html_text, "Missing tabBtnRedemption in docs/index.html"
     assert 'id="redemptionSection"' in html_text, "Missing redemptionSection in docs/index.html"
-    assert 'id="redemptionGrid"' in html_text, "Missing redemptionGrid container in docs/index.html"
-    assert "renderRedemption" in html_text, "Missing renderRedemption function in docs/index.html"
+    assert 'id="redemptionStepsGrid"' in html_text, "Missing redemptionStepsGrid container in docs/index.html"
+    assert "renderRedemptionMatrix" in html_text, "Missing renderRedemptionMatrix function in docs/index.html"
     assert "openRedemptionFor" in html_text, "Missing openRedemptionFor function in docs/index.html"
     assert "copyVoucherToken" not in html_text, "Voucher-token copy button must be gone from docs/index.html"
     assert "Voucher Token" not in html_text, "Voucher Token callout must be gone from docs/index.html"
     assert "Cart Balance: $0.00" not in html_text, "Hard-coded 'Cart Balance: $0.00' must be gone"
-    assert "Expected cost:" in html_text, "Missing 'Expected cost' label in docs/index.html"
-    assert "<span>3</span>" in html_text or ">3<" in html_text, "Missing Hotkey 3 hint in docs/index.html"
+    assert "Expected checkout balance:" in html_text, "Missing 'Expected checkout balance:' label in docs/index.html"
+    assert 'e.key === "3"' in html_text, "Missing Hotkey 3 handler in docs/index.html"
 
 
 # --- 6. Headless Playwright DOM Inspection & Invariant Logic ---
@@ -1026,11 +971,9 @@ def test_playwright_headless_dom_rendering_on_local_fixture(tmp_path):
 
 
 def test_dashboard_redemption_and_keyboard_invariants(html_text):
-    """Asserts that the web dashboard implements the redemption search and multi-tab keyboard shortcuts."""
-    assert "redemptionSearchInput" in html_text, "Missing redemptionSearchInput in docs/index.html"
-    assert "currentMainTab === 'redemption'" in html_text, (
-        "Missing contextual tab check for redemption search in docs/index.html"
-    )
+    """Asserts that the web dashboard implements the redemption guide tab and keyboard shortcuts."""
+    assert 'id="redemptionSection"' in html_text, "Missing redemptionSection in docs/index.html"
+    assert 'window.switchTab("redemption")' in html_text, "Missing redemption keyboard shortcut in docs/index.html"
 
 
 def test_inspector_run_inspection_loop_coverage(tmp_path, monkeypatch):
@@ -1278,7 +1221,8 @@ def test_tier1_zero_dollar_verification_invariants(loaded_data):
         cart_bal = o.get("cart_balance_verified", "")
         # A partial discount is listed as Active but is not free: it must state what the candidate
         # pays instead of claiming $0.00.
-        if (o.get("truth_verification") or {}).get("policy_type") == "partial_discount_copay":
+        pol = o.get("policy_note") or o.get("truth_verification") or {}
+        if pol.get("policy_type") == "partial_discount_copay":
             assert "$0.00" not in cart_bal, f"Partial discount {oid} must not claim $0.00: '{cart_bal}'"
             assert re.search(r"\$\d", cart_bal), f"Partial discount {oid} must state the amount payable: '{cart_bal}'"
             continue
@@ -1805,109 +1749,44 @@ def test_marketing_lead_funnel_rejection():
     assert active_res["zero_dollar_confirmed"] is True
 
 
-def test_semantic_accessibility_scanner_invariants():
-    """
-    Asserts that scan_accessibility_elements correctly discriminates between
-    actionable fulfillment portals and corporate marketing sales funnels.
-    """
-    from src.accessibility_scanner import scan_accessibility_elements
-
-    # Case 1: Corporate sales lead trap
-    fluff_elements = ["Speak to an AI expert", "Download whitepaper", "See latest LLMs"]
-    fluff_report = scan_accessibility_elements(
-        interactive_elements=fluff_elements,
-        page_text="IDC MarketScape leader in agentic AI. Connect with sales.",
-        page_title="Generative AI Capabilities",
-    )
-    assert fluff_report.verdict == "MARKETING_LEAD_FUNNEL"
-    assert fluff_report.is_actionable is False
-    assert fluff_report.marketing_fluff_score > fluff_report.fulfillment_score
-
-    # Case 2: Authentic course/exam portal
-    actionable_elements = ["Enroll in Path", "Schedule Free Exam", "Start Learning"]
-    actionable_report = scan_accessibility_elements(
-        interactive_elements=actionable_elements,
-        page_text="Oracle Cloud Infrastructure 2026 Generative AI Professional (1Z0-1127). 100% waiver applied.",
-        page_title="Oracle MyLearn - OCI Generative AI Professional",
-    )
-    assert actionable_report.verdict == "ACTIONABLE_FULFILLMENT_PORTAL"
-    assert actionable_report.is_actionable is True
-    assert actionable_report.fulfillment_score >= 60
+def test_purged_theatrical_modules_absent():
+    """Asserts that deleted theatrical/pseudo-verification modules remain absent from src/."""
+    removed_modules = [
+        "accessibility_scanner.py",
+        "audit_ledger.py",
+        "cart_emulator.py",
+        "network.py",
+        "temporal_analyzer.py",
+        "adaptive_verifier.py",
+        "truth_oracle.py",
+        "visual_hasher.py",
+        "vlm.py",
+    ]
+    src_dir = ROOT / "src"
+    for mod in removed_modules:
+        assert not (src_dir / mod).exists(), f"Purged theatrical module reappeared: src/{mod}"
 
 
-def test_synthetic_cart_balance_assertion_invariants():
-    """
-    Asserts that assert_cart_balance mathematically proves $0.00 cart totals
-    and flags required copays (e.g. Juniper Pearson VUE $50 fee).
-    """
-    from src.cart_emulator import assert_cart_balance
+def test_active_offers_have_unexpired_quoted_policy_evidence(loaded_data):
+    """Every Active offer in data/offers.json must match an Active, unexpired curated policy with quoted terms."""
+    from datetime import date
 
-    # Case 1: 100% free waiver offer
-    free_offer = {
-        "id": "oracle-oci-generative-ai-cert",
-        "title": "Oracle OCI Generative AI Professional",
-        "value_usd": 245,
-        "application_flow_type": "Automated Account Link Waiver",
-        "cart_balance_verified": "$0.00 (100% Free / Waiver Confirmed)",
-        "voucher_code": "ORACLE_GENAI_WAVE_FREE_ATTEMPT",
-    }
-    free_res = assert_cart_balance(free_offer)
-    assert free_res.is_zero_dollar is True
-    assert free_res.is_copay_required is False
-    assert free_res.copay_amount_usd == 0.0
-    assert "$0.00" in free_res.cart_balance_str
+    policies = json.loads((ROOT / "data" / "curated_policies.json").read_text(encoding="utf-8"))
+    by_id = {p["offer_id"]: p for p in policies["policies"]} if isinstance(policies.get("policies"), list) else policies
+    active_offers = [o for o in loaded_data.get("offers", []) if o.get("status") == "Active"]
+    assert len(active_offers) > 0, "Expected Active offers with quoted policies"
 
-    # Case 2: Known copay policy offer (Juniper 75% waiver with $50 Pearson VUE fee)
-    copay_offer = {
-        "id": "juniper-open-learning",
-        "title": "Juniper Open Learning JNCIA",
-        "value_usd": 200,
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$50.00 (75% Discount / $50 Fee)",
-    }
-    copay_res = assert_cart_balance(copay_offer)
-    assert copay_res.is_zero_dollar is False
-    assert copay_res.is_copay_required is True
-    assert copay_res.copay_amount_usd == 50.0
-    assert "Copay" in copay_res.cart_balance_str
-
-
-def test_cryptographic_audit_ledger_invariants(tmp_path):
-    """
-    Asserts that record_audit_entry appends tamper-evident SHA-256 receipts
-    and verify_ledger_integrity validates 100% cryptographic soundness.
-    """
-    from src.audit_ledger import read_audit_entries, record_audit_entry, verify_ledger_integrity
-
-    ledger_file = tmp_path / "test_audit.jsonl"
-    dummy_dom = "<html><body><h1>Oracle MyLearn</h1><p>Enroll for Free</p></body></html>"
-
-    # Record receipt
-    receipt = record_audit_entry(
-        offer_id="test-crypt-offer",
-        url="https://mylearn.oracle.com/test",
-        dom_text=dummy_dom,
-        screenshot_path=None,
-        status="Active",
-        actionability_verdict="ACTIONABLE_FULFILLMENT_PORTAL",
-        cart_balance_verified="$0.00",
-        ledger_path=ledger_file,
-    )
-
-    assert receipt.offer_id == "test-crypt-offer"
-    assert len(receipt.sha256_dom) == 64
-    assert receipt.status_assigned == "Active"
-
-    # Read back entries
-    entries = read_audit_entries(limit=10, ledger_path=ledger_file)
-    assert len(entries) == 1
-    assert entries[0].sha256_dom == receipt.sha256_dom
-
-    # Verify ledger integrity
-    audit_summary = verify_ledger_integrity(ledger_path=ledger_file)
-    assert audit_summary["total_receipts"] == 1
-    assert audit_summary["valid_dom_hashes"] == 1
-    assert audit_summary["integrity_rate"] == 1.0
+    for o in active_offers:
+        oid = o["id"]
+        assert "voucher_code" not in o, f"Offer {oid} must never carry voucher_code"
+        pol = by_id.get(oid)
+        assert pol is not None, f"Active offer {oid} missing from curated_policies.json"
+        assert pol.get("enforce_status") == "Active", f"Active offer {oid} policy enforce_status != Active"
+        assert str(pol.get("evidence_url", "")).startswith("https://")
+        assert len(str(pol.get("evidence_quote", "")).strip()) >= 12, f"Active offer {oid} has trivial quote"
+        reviewed_on = date.fromisoformat(pol["reviewed_on"])
+        due_date = date.fromisoformat(pol["review_due_utc"][:10])
+        assert (due_date - reviewed_on).days <= 30, f"Active offer {oid} review window > 30 days"
 
 
 def test_two_strike_grace_period_invariant():

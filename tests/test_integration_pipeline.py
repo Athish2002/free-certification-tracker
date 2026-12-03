@@ -26,7 +26,7 @@ from src.authenticity import audit_offer_authenticity
 from src.builders import build_all, load_news, load_offers
 from src.collector import fetch_vendor_blog_leads
 from src.main import apply_self_healing, normalize_url
-from src.truth_oracle import audit_and_enrich_offers
+from src.policy_engine import enrich_with_policy_notes
 
 ROOT = Path(__file__).resolve().parent.parent
 OFFERS_SCHEMA_FILE = ROOT / "data" / "schema.json"
@@ -182,11 +182,11 @@ class TestTruthOracleIntegration:
             },
         ]
 
-        enriched, summary = audit_and_enrich_offers(sample_offers, strict_enforcement=True)
+        enriched, summary = enrich_with_policy_notes(sample_offers, strict_enforcement=True)
         assert len(enriched) == 2
         for offer in enriched:
-            assert "truth_verification" in offer
-            tv = offer["truth_verification"]
+            assert "policy_note" in offer
+            tv = offer["policy_note"]
             assert tv["verified_discount_pct"] == 100
             assert tv["real_exam_cost_usd"] == 0.0
             assert "valid_through_utc" in tv
@@ -204,21 +204,21 @@ class TestTruthOracleIntegration:
                 "is_historical_archive": True,
             }
         ]
-        enriched, _ = audit_and_enrich_offers(expired_policy_offer, strict_enforcement=True)
-        tv = enriched[0]["truth_verification"]
+        enriched, _ = enrich_with_policy_notes(expired_policy_offer, strict_enforcement=True)
+        tv = enriched[0]["policy_note"]
         assert tv["confidence_downgraded"] is True
 
 
 # ==============================================================================
-# 4. Self-Healing State Machine & Zero-Dollar Guard Integration
+# 4. Monotonic State Machine & Unidirectional Promotion Guard Integration
 # ==============================================================================
 
 
 class TestSelfHealingStateGuardsIntegration:
-    """Verifies that offers can only heal to Active when affirmative $0 terms are confirmed."""
+    """Verifies that automated checks NEVER auto-promote non-Active offers to Active."""
 
     def test_self_healing_requires_affirmative_zero_dollar(self):
-        """Offer in 'Review Needed' attempts healing without $0 confirmation -> Must remain 'Review Needed'."""
+        """Offer in 'Review Needed' stays 'Review Needed' when zero_dollar_confirmed is False."""
         stale_offer = {
             "id": "test-offer-1",
             "title": "Cloud Certification",
@@ -226,7 +226,6 @@ class TestSelfHealingStateGuardsIntegration:
             "url": "https://aws.amazon.com/certification/",
         }
 
-        # Inspection claims 'Active' but zero_dollar_confirmed is False
         unverified_inspection = {
             "status": "Active",
             "zero_dollar_confirmed": False,
@@ -236,10 +235,9 @@ class TestSelfHealingStateGuardsIntegration:
         }
         res = apply_self_healing(stale_offer, unverified_inspection)
         assert res["status"] == "Review Needed"
-        assert "zero-dollar" in res["inspection_notes"].lower()
 
-    def test_self_healing_succeeds_with_affirmative_zero_dollar(self):
-        """Offer in 'Review Needed' recovers to 'Active' when zero_dollar_confirmed is True."""
+    def test_self_healing_never_promotes_triage_to_active(self):
+        """Even when an automated page check passes, Review Needed must await curated_policies.json."""
         stale_offer = {
             "id": "test-offer-2",
             "title": "Cloud Certification",
@@ -252,13 +250,12 @@ class TestSelfHealingStateGuardsIntegration:
             "zero_dollar_confirmed": True,
             "maintenance_detected": False,
             "paid_catalog_detected": False,
+            "reason": "HTTP 200 OK",
             "screenshot_path": "docs/screenshots/test2.png",
         }
         res = apply_self_healing(stale_offer, confirmed_inspection)
-        assert res["status"] == "Active"
-        assert res.get("self_healing_event") is not None
-        assert res["self_healing_event"]["previous_status"] == "Review Needed"
-        assert res["self_healing_event"]["healed_status"] == "Active"
+        assert res["status"] == "Review Needed"
+        assert "curated_policies.json" in res["inspection_notes"]
 
 
 # ==============================================================================
@@ -306,7 +303,7 @@ class TestIntegratedBuildAndTelemetryContract:
         signals = summary_data["signals_breakdown"]
         for sig_key in [
             "dom_inspected",
-            "oracle_corroborated",
+            "policy_notes_attached",
             "authentic_vendors",
             "zero_dollar_confirmed",
             "historical_archives",

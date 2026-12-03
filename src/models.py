@@ -73,16 +73,20 @@ class VisualProof(BaseModel):
         default=None,
         description="Optional web URI or relative link for UI embedding",
     )
+    captured_url: str | None = Field(
+        default=None,
+        description="Exact HTTPS vendor URL from which the screenshot was captured",
+    )
     captured_at: str | None = Field(
         default=None,
         description="ISO 8601 UTC timestamp of the most recent visual capture",
     )
     status: VisualProofStatus = Field(
-        default="placeholder",
+        default="missing",
         description="Visual verification health: verified | missing | failed | placeholder",
     )
     zero_dollar_confirmed: bool = Field(
-        default=True,
+        default=False,
         description="Affirmative verification that screenshot/page confirms $0.00 waiver/scholarship terms",
     )
     maintenance_detected: bool = Field(
@@ -94,42 +98,14 @@ class VisualProof(BaseModel):
         description="True if capture resolved to full-price commercial catalog without waiver",
     )
 
-    # --- Milestone 2 Tier 3 Additions ---
-    vlm_verdict: dict[str, Any] | None = Field(
-        default=None,
-        description="Serialized VLMSemanticVerdict payload from Multimodal VLM Semantic Gate",
-    )
-    visual_confidence_score: float | None = Field(
-        default=None,
-        ge=0.0,
-        le=1.0,
-        description="Visual confidence rating between 0.00 and 1.00",
-    )
-    badge_phash_matched: bool = Field(
-        default=False,
-        description="True if official certification badge was perceptually matched",
-    )
-    ocr_text_snippet: str | None = Field(
-        default=None,
-        description="Extracted OCR text snippet from viewport screenshot",
-    )
-
     @property
     def is_verified(self) -> bool:
-        """Returns True if screenshot is captured and affirmatively verifies zero-dollar terms."""
-        vlm_ok = True
-        if self.vlm_verdict is not None:
-            vlm_ok = (
-                self.vlm_verdict.get("has_zero_dollar_waiver", True)
-                and not self.vlm_verdict.get("requires_payment_or_copay", False)
-                and self.vlm_verdict.get("registration_status") == "open"
-            )
+        """Returns True if screenshot is captured and terms check is clean."""
         return (
             self.status == "verified"
             and self.zero_dollar_confirmed
             and not self.maintenance_detected
             and not self.paid_catalog_detected
-            and vlm_ok
         )
 
 
@@ -154,91 +130,6 @@ class RedemptionGuide(BaseModel):
         if "$0.00" not in v:
             raise ValueError(f"verified_cart_balance must confirm '$0.00', got: {v}")
         return v
-
-
-# --- 3B. Network Provenance & Temporal Longevity Schemas (Tier 1 & Tier 2) ---
-
-
-class NetworkProvenance(BaseModel):
-    """
-    Tier 1 Network Provenance & Cryptographic Verification Payload.
-    Enforces ASN BGP route origin, TLS X.509 SCT Certificate Transparency,
-    and DNSSEC/CAA domain integrity invariants.
-    """
-
-    model_config = ConfigDict(extra="ignore", populate_by_name=True)
-
-    asn: int | None = Field(default=None, description="Autonomous System Number (e.g. 8075 for Microsoft)")
-    asn_org: str | None = Field(default=None, description="BGP route origin organization handle")
-    ip_address: str | None = Field(default=None, description="Resolved IPv4/IPv6 host address")
-    is_vendor_infra: bool = Field(
-        default=True, description="True if IP maps to authorized vendor ASN or enterprise CDN"
-    )
-    tls_ct_verified: bool = Field(default=True, description="True if certificate carries valid embedded RFC 6962 SCTs")
-    sct_count: int = Field(default=0, ge=0, description="Count of embedded Signed Certificate Timestamps")
-    dnssec_valid: bool = Field(default=False, description="True if DNSSEC AD flag confirms cryptographic trust")
-    caa_authorized: bool = Field(default=True, description="True if certificate issuer is permitted by CAA records")
-    verified_at_utc: str = Field(
-        default_factory=lambda: datetime.now(UTC).isoformat(),
-        description="ISO 8601 UTC timestamp of verification",
-    )
-
-    # Diagnostic telemetry
-    dnssec_verdict: str | None = Field(default="INSECURE_STANDARD")
-    authorized_cas: list[str] = Field(default_factory=list)
-    sct_log_operators: list[str] = Field(default_factory=list)
-    security_flags: list[str] = Field(default_factory=list)
-
-
-class TemporalLongevity(BaseModel):
-    """
-    Tier 2 Temporal Longevity & Promotional Recurrence Payload.
-    Enforces Wayback CDX historical archive durability, Anti-Fly-by-Night
-    domain age scoring (<60 days penalized), and seasonal recurrence classification.
-    """
-
-    model_config = ConfigDict(extra="ignore", populate_by_name=True)
-
-    first_seen_archive_utc: str | None = Field(
-        default=None,
-        description="ISO 8601 UTC timestamp of earliest recorded Internet Archive snapshot",
-    )
-    domain_age_days: int | None = Field(
-        default=None,
-        description="Calculated domain age in days since earliest archive snapshot",
-    )
-    snapshot_count: int = Field(
-        default=0,
-        ge=0,
-        description="Total count of historical snapshots retrieved",
-    )
-    is_anti_fly_by_night_passed: bool = Field(
-        default=True,
-        description="True if domain age >= 60 days or belongs to whitelisted vendor directory",
-    )
-    is_seasonal_recurrent: bool = Field(
-        default=False,
-        description="True if offer URL shows multi-year recurrence or periodic challenge cadence",
-    )
-    longevity_score: int = Field(
-        default=100,
-        ge=0,
-        le=100,
-        description="Calculated longevity trust score (0-100)",
-    )
-    recurrence_classification: str = Field(
-        default="unknown",
-        description="Classification: annual_window | periodic_challenge_wave | evergreen | event_driven | unknown",
-    )
-    verified_at_utc: str = Field(
-        default_factory=lambda: datetime.now(UTC).isoformat(),
-        description="ISO 8601 UTC timestamp when temporal analysis was performed",
-    )
-    source: str = Field(
-        default="live_cdx",
-        description="Provenance of verdict: live_cdx | cache | vendor_whitelist_fallback | offline_fallback",
-    )
-    warning_flags: list[str] = Field(default_factory=list)
 
 
 # --- 4. Canonical Offer Schema ---
@@ -310,15 +201,8 @@ class Offer(BaseModel):
     authenticity_score: int = Field(default=90, ge=0, le=100)
     authenticity_details: dict[str, Any] | None = None
 
-    # Tier 1 Network Provenance & Tier 2 Temporal Longevity (M1)
-    network_provenance: NetworkProvenance | None = None
-    temporal_longevity: TemporalLongevity | None = None
-
-    # Online Truth Oracle Verification
-    truth_verification: dict[str, Any] | None = None
-    oracle_timeout: bool | None = Field(
-        default=None, description="True if Truth Oracle circuit breaker timed out during audit"
-    )
+    # Policy Engine & Curated Policy Notes
+    policy_note: dict[str, Any] | None = None
 
     # Visual Proof Metadata (R2, R3)
     visual_proof: VisualProof | None = None
@@ -335,6 +219,7 @@ class Offer(BaseModel):
     offer_type: str | None = "100% Free Exam Voucher"
     exam_code: str | None = None
     is_historical_archive: bool = Field(default=False)
+    archive_url: str | None = Field(default=None, description="Archive or Wayback link for historical campaigns")
     concluded_date: str | None = None
     expiry_date: str | None = None
     consecutive_transient_failures: int = Field(
@@ -411,16 +296,15 @@ class Offer(BaseModel):
                 self.verification_state = "VERIFIED_AUTHENTIC"
 
         # Ensure visual_proof is initialized
-        expected_path = f"docs/screenshots/{self.id}.png"
         if self.visual_proof is None:
             self.visual_proof = VisualProof(
-                screenshot_path=self.screenshot_path or expected_path,
-                screenshot_url=f"docs/screenshots/{self.id}.png",
-                status="placeholder",
-                zero_dollar_confirmed=True,
+                screenshot_path=self.screenshot_path,
+                screenshot_url=self.screenshot_path,
+                status="missing",
+                zero_dollar_confirmed=False,
             )
-        elif not self.visual_proof.screenshot_path and self.visual_proof.status != "missing":
-            self.visual_proof.screenshot_path = expected_path
+        elif not self.visual_proof.screenshot_path and self.visual_proof.status == "verified":
+            self.visual_proof.screenshot_path = f"docs/screenshots/{self.id}.png"
 
         # Sync screenshot_path top-level attribute
         self.screenshot_path = self.visual_proof.screenshot_path
@@ -500,8 +384,8 @@ class CandidateLead(BaseModel):
             "authenticity_score": auth_score,
             "authenticity_details": authenticity_result if authenticity_result else None,
             "visual_proof": {
-                "screenshot_path": f"docs/screenshots/{offer_id}.png",
-                "status": "placeholder",
+                "screenshot_path": None,
+                "status": "missing",
                 "zero_dollar_confirmed": False,
             },
         }
@@ -518,7 +402,6 @@ class OffersDatabase(BaseModel):
     schema_version: str | None = Field(default="./schema.json", alias="$schema")
     last_updated: str | None = None
     last_inspected: str | None = None
-    last_truth_corroborated: str | None = None
     last_sync: str | None = None
     total_offers: int | None = None
     offers: list[Offer] = Field(default_factory=list)

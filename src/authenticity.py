@@ -177,7 +177,12 @@ PLATFORM_DOMAINS: dict[str, list[str]] = {
     "MongoDB": ["mongodb.com", "learn.mongodb.com"],
     "Salesforce": ["salesforce.com", "trailhead.salesforce.com"],
     "Postman": ["postman.com", "academy.postman.com"],
-    "Juniper Networks": ["juniper.net", "learningportal.juniper.net"],
+    "Juniper Networks": [
+        "juniper.net",
+        "learningportal.juniper.net",
+        "hpe.com",
+        "networking-training.hpe.com",
+    ],
     "Qualys": ["qualys.com", "www.qualys.com"],
     "Databricks": ["databricks.com", "academy.databricks.com"],
     "Fortinet": ["fortinet.com", "training.fortinet.com"],
@@ -372,6 +377,12 @@ DECEPTIVE_CONTENT_PATTERNS: list[re.Pattern] = [
     re.compile(r"\bvoucher code (is )?(invalid|expired|no longer valid)\b", re.IGNORECASE),
     re.compile(r"\bclick here to reveal (the )?(promo|coupon|voucher) code\b", re.IGNORECASE),
     re.compile(r"\bcoupon code revealed\b", re.IGNORECASE),
+    # Unofficial voucher resellers & proxy-exam fraud
+    re.compile(r"\bbuy\s+(?:discounted\s+)?(?:exam\s+)?vouchers?\b", re.IGNORECASE),
+    re.compile(r"\b(?:telegram|whatsapp)\b[^.\n]{0,40}\bvoucher\b", re.IGNORECASE),
+    re.compile(r"\bproxy\s+exam\b", re.IGNORECASE),
+    re.compile(r"\bpay\s+after\s+pass\b", re.IGNORECASE),
+    re.compile(r"(?<!\bno\s)(?<!\bwithout\s)\bvalid credit card (?:is )?required\b", re.IGNORECASE),
 ]
 
 # Positive corroboration markers for authentic technical certifications
@@ -392,9 +403,120 @@ POSITIVE_CORROBORATION_SIGNALS: list[str] = [
     "continuing education",
     "accredited",
     "verify",
-    " Pearson ",
-    " PSI ",
+    "pearson",
+    "psi",
 ]
+
+_EXAM_WAIVER_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bfree\s+(?:\w+\s+){0,2}(?:exam|exams|retake)\b", re.IGNORECASE),
+    re.compile(r"\bexam\s+voucher\b", re.IGNORECASE),
+    re.compile(r"\b100%\s*(?:off|discount|waiver)\b", re.IGNORECASE),
+    re.compile(r"\b(?:exam\s+)?fee\s+waiv(?:ed|er)\b", re.IGNORECASE),
+    re.compile(r"\bwaiver\s+code\b", re.IGNORECASE),
+    re.compile(r"\bsponsored\s+seat\b", re.IGNORECASE),
+    re.compile(r"\bscholarship\b", re.IGNORECASE),
+    re.compile(r"\$0\.00\b", re.IGNORECASE),
+    re.compile(r"\b0\.00\s*usd\b", re.IGNORECASE),
+)
+
+_PARTIAL_DISCOUNT_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\b([1-9]\d?)\s*%\s*(?:off|discount)\b", re.IGNORECASE),
+    re.compile(r"\bmaking\s+it\s+just\s+\$\s*\d+", re.IGNORECASE),
+    re.compile(r"\bco-?pay\b", re.IGNORECASE),
+    re.compile(r"\bhalf\s+(?:off|price)\b", re.IGNORECASE),
+)
+
+_PROCTORED_DELIVERY_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bpearson(?:\s+vue)?\b", re.IGNORECASE),
+    re.compile(r"\bkryterion\b", re.IGNORECASE),
+    re.compile(r"\bwebassessor\b", re.IGNORECASE),
+    re.compile(r"\bpsi\b", re.IGNORECASE),
+    re.compile(r"\bcertiverse\b", re.IGNORECASE),
+    re.compile(r"\bproctored\b", re.IGNORECASE),
+)
+
+_PAID_PRICE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\$\s*\d+(?:\.\d{2})?\b"),
+    re.compile(r"[€£]\s*\d+(?:\.\d{2})?\b"),
+    re.compile(r"\b(?:add to cart|buy exam|purchase exam|proceed to checkout|exam fee|registration fee|list price)\b", re.IGNORECASE),
+)
+
+_TRAINING_ONLY_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bfree\s+(?:self-paced\s+|on-demand\s+|online\s+)?(?:training|courses?|learning(?:\s+path)?|audit)\b", re.IGNORECASE),
+    re.compile(r"\bfree\s+skills?\s+assessment\b", re.IGNORECASE),
+    re.compile(r"\b(?:skill|digital|training)\s+badges?\b", re.IGNORECASE),
+    re.compile(r"\bunproctored\b", re.IGNORECASE),
+    re.compile(r"\b(?:hands-on\s+labs?|interactive\s+labs?)\b", re.IGNORECASE),
+    re.compile(r"\bcompletely\s+for\s+free\b", re.IGNORECASE),
+)
+
+_ELIGIBILITY_GATE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bstudents?\b", re.IGNORECASE),
+    re.compile(r"\beducators?\b", re.IGNORECASE),
+    re.compile(r"\bacademic\b", re.IGNORECASE),
+    re.compile(r"\bwebinar\b", re.IGNORECASE),
+    re.compile(r"\bsweepstakes\b", re.IGNORECASE),
+    re.compile(r"\bno\s+purchase\s+necessary\b", re.IGNORECASE),
+    re.compile(r"\bwaitlist\b", re.IGNORECASE),
+    re.compile(r"\blimited\s+time\b", re.IGNORECASE),
+)
+
+
+def inspect_exam_offer_signals(body_text: str, exam_code: str = "") -> dict[str, Any]:
+    """Extracts structured evidence signals distinguishing exam waivers/discounts from training-only or paid pages."""
+    text = (body_text or "").strip()
+    if len(text) < 200:
+        return {
+            "offer_authenticity_class": "unreadable_or_empty",
+            "exam_waiver_signals": [],
+            "partial_discount_signals": [],
+            "proctored_delivery_signals": [],
+            "paid_price_signals": [],
+            "training_only_signals": [],
+            "eligibility_gate_signals": [],
+        }
+
+    def _collect(patterns: tuple[re.Pattern[str], ...]) -> list[str]:
+        found: list[str] = []
+        for pat in patterns:
+            m = pat.search(text)
+            if m:
+                val = m.group(0).strip()
+                if val not in found:
+                    found.append(val)
+        return found
+
+    waivers = _collect(_EXAM_WAIVER_PATTERNS)
+    partials = _collect(_PARTIAL_DISCOUNT_PATTERNS)
+    delivery = _collect(_PROCTORED_DELIVERY_PATTERNS)
+    if exam_code:
+        for code in (c.strip() for c in exam_code.split(",") if c.strip()):
+            if re.search(rf"\b{re.escape(code)}\b", text, re.IGNORECASE) and code.upper() not in delivery:
+                delivery.append(code.upper())
+    paid = _collect(_PAID_PRICE_PATTERNS)
+    training = _collect(_TRAINING_ONLY_PATTERNS)
+    gates = _collect(_ELIGIBILITY_GATE_PATTERNS)
+
+    if waivers:
+        offer_class = "exam_waiver_terms"
+    elif partials:
+        offer_class = "partial_exam_discount"
+    elif paid:
+        offer_class = "paid_exam_catalog"
+    elif training:
+        offer_class = "free_training_or_badge"
+    else:
+        offer_class = "generic_vendor_page"
+
+    return {
+        "offer_authenticity_class": offer_class,
+        "exam_waiver_signals": waivers,
+        "partial_discount_signals": partials,
+        "proctored_delivery_signals": delivery,
+        "paid_price_signals": paid,
+        "training_only_signals": training,
+        "eligibility_gate_signals": gates,
+    }
 
 
 def clean_hostname(url_or_netloc: str) -> str:
@@ -759,30 +881,41 @@ def corroborate_content(
     if warnings:
         return False, -50, positives, warnings
 
+    signals = inspect_exam_offer_signals(body_text, exam_code=exam_code)
+    substantive = len(body_text.strip()) >= 200
+
     # 2. Corroborate vendor / platform name
-    if platform:
+    if platform and substantive:
         platform_tokens = [tok.lower() for tok in re.split(r"[\s/]+", platform) if len(tok) > 2]
         if any(tok in lower_text for tok in platform_tokens):
             positives.append("VENDOR_NAME_MATCHED")
-            score_delta += 5
+            score_delta += 3
 
     # 3. Corroborate exam code if present
-    if exam_code:
+    if exam_code and substantive:
         exam_tokens = [c.strip().lower() for c in exam_code.split(",") if c.strip()]
         for code in exam_tokens:
             if code in lower_text:
                 positives.append(f"EXAM_CODE_MATCHED ({code.upper()})")
-                score_delta += 5
+                score_delta += 4
                 break
 
     # 4. Corroborate positive credentialing keywords
-    matched_kws = [kw for kw in POSITIVE_CORROBORATION_SIGNALS if kw.lower() in lower_text]
-    if len(matched_kws) >= 2:
-        positives.append(f"CREDENTIAL_SIGNALS_FOUND ({len(matched_kws)})")
-        score_delta += 5
-    elif len(matched_kws) == 1:
-        positives.append("SINGLE_CREDENTIAL_SIGNAL")
-        score_delta += 3
+    if substantive:
+        matched_kws = [kw for kw in POSITIVE_CORROBORATION_SIGNALS if re.search(rf"\b{re.escape(kw.strip().lower())}\b", lower_text)]
+        if len(matched_kws) >= 2:
+            positives.append(f"CREDENTIAL_SIGNALS_FOUND ({len(matched_kws)})")
+            score_delta += 3
+        elif len(matched_kws) == 1:
+            positives.append("SINGLE_CREDENTIAL_SIGNAL")
+            score_delta += 1
+
+        if signals["exam_waiver_signals"] or signals["partial_discount_signals"]:
+            positives.append("EXAM_OFFER_TERMS_MATCHED")
+            score_delta += 3
+        if signals["proctored_delivery_signals"]:
+            positives.append("PROCTORED_DELIVERY_MATCHED")
+            score_delta += 2
 
     passed = len(warnings) == 0
     return passed, score_delta, positives, warnings
@@ -853,6 +986,7 @@ def audit_offer_authenticity(
     score += corr_delta
     checks_passed.extend(corr_positives)
     warning_flags.extend(corr_warnings)
+    offer_signals = inspect_exam_offer_signals(body_text=body_text, exam_code=exam_code)
 
     # Layer 5: Network Provenance Integration (Tier 1)
     prov_obj = network_provenance or offer.get("network_provenance")
@@ -948,20 +1082,25 @@ def audit_offer_authenticity(
     if has_critical_scam_flags:
         verdict = "DECEPTIVE_SCAM"
         is_authentic = False
+        offer_class = "deceptive_or_scam"
     elif not domain_ok or not ssl_ok or not redirect_ok or not corr_ok or has_suspicious_flags:
         verdict = "SUSPICIOUS_UNTRUSTED"
         is_authentic = False
+        offer_class = "deceptive_or_scam"
     elif final_score >= 80:
         verdict = "VERIFIED_AUTHENTIC"
         is_authentic = True
+        offer_class = offer_signals["offer_authenticity_class"]
     else:
         verdict = "INCONCLUSIVE"
         is_authentic = False
+        offer_class = offer_signals["offer_authenticity_class"]
 
     summary = (
         f"{final_score}% Authenticity: {trust_tier} "
         f"({'TLS Verified' if ssl_ok else 'TLS Failed'}, "
-        f"{'Clean Destination' if redirect_ok else 'Redirect Alert'})"
+        f"{'Clean Destination' if redirect_ok else 'Redirect Alert'}, "
+        f"Content: {offer_class})"
     )
 
     res = {
@@ -973,6 +1112,8 @@ def audit_offer_authenticity(
         "ssl_verified": ssl_ok,
         "redirect_secure": redirect_ok,
         "corroboration_passed": corr_ok,
+        "offer_authenticity_class": offer_class,
+        "offer_signals": offer_signals,
         "checks_passed": list(dict.fromkeys(checks_passed)),
         "warning_flags": list(dict.fromkeys(warning_flags)),
         "summary": summary,

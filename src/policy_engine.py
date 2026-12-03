@@ -1,18 +1,12 @@
 """
-Truth Oracle: Authoritative Online Policy Corroboration Engine for CertPulse.
+Policy Engine: Attaches hand-maintained policy notes from data/curated_policies.json and enforces status rules.
 
-Capabilities:
-1. Ground Truth Knowledge Base: Authoritative registry of vendor certification policies,
-   real candidate copay costs, verified discount percentages, seasonality windows, and official truth sources.
-2. Anti-Misleading Invariant Gate: Automatically intercepts and corrects deceptive representations:
-   - Partial discount vouchers (e.g. Juniper 75% off) requiring $50 candidate copay are never falsely claimed as $0.00 free.
-   - Concluded annual scholarship windows (e.g. Linux Foundation LiFT, which closed April 30) are quarantined to Registrations Closed.
-   - Historical community waves (e.g. HashiCorp Terraform Associate, standard $70.50) are moved to Expired / Historical Archive.
-   - Student-restricted opportunities (e.g. GitHub Foundations $99 waiver) clearly state academic prerequisites.
-3. Structured Truth Verification Payload: Injects verifiable audit metadata onto each Offer
-   (policy_type, real_exam_cost_usd, verified_discount_pct, truth_source_name, truth_source_url, verdict_notes).
-4. Pipeline Integration: Synchronizes with src/inspector.py, src/main.py, and src/builder.py
-   to ensure 100% transparent reporting in README.md and docs/index.html.
+Functions:
+- load_curated_policies: Reads policy notes from data/curated_policies.json.
+- enrich_with_policy_notes: Attaches policy notes to offers and updates status based on review dates and quote checks.
+- apply_policy_note: Builds the policy note dictionary for a single offer.
+- derive_policy_note: Derives default policy metadata from offer fields.
+- assert_policy_invariants: Checks that no offer violates policy rules (e.g. closed windows or undisclosed co-pays).
 """
 
 from __future__ import annotations
@@ -24,13 +18,19 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.evidence_check import quote_missing as _quote_missing, quote_missing_note as _quote_missing_note
+from src.constants import RETIRE_UNREADABLE_AFTER_FAILURES, RETIRE_UNREVIEWED_AFTER_DAYS
+from src.evidence_check import (
+    quote_missing as _quote_missing,
+    quote_missing_note as _quote_missing_note,
+    quote_unreadable as _quote_unreadable,
+    quote_unreadable_note as _quote_unreadable_note,
+)
 
-logger = logging.getLogger("certpulse.truth_oracle")
+logger = logging.getLogger("certpulse.policy_engine")
 
-# Canonical Truth Policy Types
+# Policy Types
 POLICY_VERIFIED_100PCT_FREE = "verified_100pct_free"
 POLICY_STUDENT_VERIFIED_ONLY = "student_verified_only"
 POLICY_PARTIAL_DISCOUNT_COPAY = "partial_discount_copay"
@@ -46,29 +46,50 @@ CURATED_POLICIES_PATH = Path(__file__).resolve().parent.parent / "data" / "curat
 
 
 class CuratedPolicyModel(BaseModel):
-    """Schema invariant model for authoritative vendor policy overrides."""
+    """Schema model for hand-maintained vendor policy notes."""
 
     model_config = ConfigDict(extra="allow")
 
     provider: str = Field(..., description="Certification vendor/provider")
     exam_name: str = Field(..., description="Certification or exam title")
-    policy_type: str = Field(..., description="Truth policy classification enum")
+    policy_type: str = Field(..., description="Policy classification enum")
     real_exam_cost_usd: float = 0.0
     verified_discount_pct: int | float = 100
-    truth_source_name: str | None = None
-    truth_source_url: str | None = None
+    source_name: str | None = None
+    source_url: str | None = None
     verdict_notes: str | None = None
     enforce_status: str | None = None
-    zero_dollar_confirmed: bool = True
+    zero_dollar_confirmed: bool = False
     valid_through_utc: str | None = None
     review_due_utc: str | None = None
     canonical_direct_url: str | None = None
     is_historical_archive: bool = False
-    # Provenance of the last manual check. An Active curated policy without all four is not shown as Active.
+    archive_url: str | None = Field(None, description="Archive or Wayback link for historical campaigns")
+    # Provenance of the manual check. An Active curated policy without all four is not shown as Active.
     reviewed_by: str | None = Field(None, description="Who read the vendor page (a person's name or handle)")
     reviewed_on: str | None = Field(None, description="ISO date the vendor page was read")
     evidence_url: str | None = Field(None, description="Vendor page that states the terms")
     evidence_quote: str | None = Field(None, description="Exact sentence copied from evidence_url")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _normalize_legacy_source_keys(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            copied = dict(data)
+            if not copied.get("source_name") and copied.get("truth_source_name"):
+                copied["source_name"] = copied.pop("truth_source_name")
+            else:
+                copied.pop("truth_source_name", None)
+            if not copied.get("source_url") and copied.get("truth_source_url"):
+                copied["source_url"] = copied.pop("truth_source_url")
+            else:
+                copied.pop("truth_source_url", None)
+            return copied
+        return data
+
+
+# Plain name model alias
+PolicyNoteModel = CuratedPolicyModel
 
 
 _EMBEDDED_POLICY_FALLBACK: dict[str, dict[str, Any]] = {
@@ -78,8 +99,8 @@ _EMBEDDED_POLICY_FALLBACK: dict[str, dict[str, Any]] = {
         "policy_type": POLICY_VERIFIED_100PCT_FREE,
         "real_exam_cost_usd": 0.0,
         "verified_discount_pct": 100,
-        "truth_source_name": "Oracle University MyLearn Portal",
-        "truth_source_url": "https://mylearn.oracle.com/",
+        "source_name": "Oracle University MyLearn Portal",
+        "source_url": "https://mylearn.oracle.com/",
         "verdict_notes": "Oracle University provides 100% free digital learning paths and embedded free proctored online exam attempts.",
         "enforce_status": "Active",
         "zero_dollar_confirmed": True,
@@ -91,8 +112,8 @@ _EMBEDDED_POLICY_FALLBACK: dict[str, dict[str, Any]] = {
         "policy_type": POLICY_ANNUAL_WINDOW_CLOSED,
         "real_exam_cost_usd": 0.0,
         "verified_discount_pct": 100,
-        "truth_source_name": "ISC2 One Million CC Official Program",
-        "truth_source_url": "https://www.isc2.org/landing/1mcc",
+        "source_name": "ISC2 One Million CC Official Program",
+        "source_url": "https://www.isc2.org/landing/1mcc",
         "verdict_notes": "ISC2 1MCC enrollment reached capacity and closed new enrollments. Pre-enrolled candidates have until December 31, 2026.",
         "enforce_status": "Registrations Closed",
         "zero_dollar_confirmed": False,
@@ -104,7 +125,7 @@ _EMBEDDED_POLICY_FALLBACK: dict[str, dict[str, Any]] = {
 
 def load_curated_policies() -> dict[str, dict[str, Any]]:
     """
-    Loads authoritative curated policy overrides from data/curated_policies.json
+    Loads curated policy overrides from data/curated_policies.json
     with Pydantic validation and defensive embedded fallback.
     """
     if CURATED_POLICIES_PATH.exists():
@@ -127,9 +148,7 @@ def load_curated_policies() -> dict[str, dict[str, Any]]:
     return dict(_EMBEDDED_POLICY_FALLBACK)
 
 
-# Authoritative Curated Policy Overrides for tracked offers (loaded from decoupled JSON)
 CURATED_POLICY_OVERRIDES: dict[str, dict[str, Any]] = load_curated_policies()
-
 
 for _policy_key, _policy_entry in CURATED_POLICY_OVERRIDES.items():
     if _policy_entry.get("is_historical_archive") or _policy_entry.get("policy_type") == POLICY_HISTORICAL_EVENT_WAVE:
@@ -199,9 +218,9 @@ def review_overdue_note(review_due_str: str) -> str:
     )
 
 
-def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
+def derive_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
     """
-    Derives truth policy dictionary dynamically from offer metadata.
+    Derives policy dictionary dynamically from offer metadata.
     Extracts official URL, terms URL, domain, authority rules, category,
     and expected verification patterns.
     """
@@ -255,7 +274,7 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
     override = CURATED_POLICY_OVERRIDES.get(oid, {})
 
     # Determine base policy type
-    tv = offer.get("truth_verification") or {}
+    tv = offer.get("policy_note") or offer.get("truth_verification") or {}
     if override.get("policy_type"):
         policy_type = override["policy_type"]
     elif tv.get("policy_type"):
@@ -279,11 +298,6 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
         policy_type = POLICY_CE_RECERTIFICATION_CREDITS
     elif is_proctored:
         policy_type = POLICY_VERIFIED_100PCT_FREE
-    elif credential_tier in ("skill_badge_lab", "unproctored_lab") or offer.get("proctoring_type") in (
-        "skill_badge_lab",
-        "unproctored_lab",
-    ):
-        policy_type = "skill_badge_lab"
     else:
         policy_type = POLICY_FREE_UNPROCTORED_BADGE
 
@@ -320,27 +334,27 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
     else:
         discount_pct = 100
 
-    # Truth source name & URL
-    truth_source_name = (
-        override.get("truth_source_name")
+    # Policy source name & URL
+    source_name = (
+        override.get("source_name")
+        or override.get("truth_source_name")
+        or tv.get("source_name")
         or tv.get("truth_source_name")
         or f"{provider} Official Policy & Credentials Portal"
     )
-    truth_source_url = (
-        override.get("truth_source_url")
+    source_url = (
+        override.get("source_url")
+        or override.get("truth_source_url")
+        or tv.get("source_url")
         or tv.get("truth_source_url")
-        or (
-            official_url
-            if official_url.startswith("https://")
-            else (f"https://{domain}" if domain else "https://certpulse.org/truth")
-        )
+        or (official_url if official_url.startswith("https://") else (f"https://{domain}" if domain else ""))
     )
 
     # Verdict notes
     verdict_notes = (
         override.get("verdict_notes")
         or tv.get("verdict_notes")
-        or f"Authoritative certification policy dynamically derived from {provider} catalog."
+        or f"Policy metadata derived from {provider} listing."
     )
 
     enforce_status = override.get("enforce_status", status)
@@ -354,8 +368,8 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
         "policy_type": policy_type,
         "real_exam_cost_usd": real_cost,
         "verified_discount_pct": discount_pct,
-        "truth_source_name": truth_source_name,
-        "truth_source_url": truth_source_url,
+        "source_name": source_name,
+        "source_url": source_url,
         "verdict_notes": verdict_notes,
         "enforce_status": enforce_status,
         "zero_dollar_confirmed": zero_dollar_confirmed,
@@ -376,6 +390,7 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
         "is_historical_archive",
         "valid_through_utc",
         "review_due_utc",
+        "archive_url",
         *EVIDENCE_FIELDS,
     ]:
         if override.get(k) is not None:
@@ -386,10 +401,13 @@ def derive_truth_policy(offer: dict[str, Any]) -> dict[str, Any]:
     return policy
 
 
+# Backward-compatible alias
+derive_truth_policy = derive_policy_note
+
+
 def build_dynamic_policy_registry(offers_file: str | Path | None = None) -> dict[str, Any]:
     """
-    Dynamically constructs the Truth Policy Registry from data/offers.json,
-    corroborating against authoritative metadata and curated ground truth overrides.
+    Constructs the Policy Registry from data/offers.json and curated overrides.
     """
     registry: dict[str, dict[str, Any]] = {}
 
@@ -405,7 +423,7 @@ def build_dynamic_policy_registry(offers_file: str | Path | None = None) -> dict
             for offer in offers:
                 oid = offer.get("id")
                 if oid:
-                    registry[oid] = derive_truth_policy(offer)
+                    registry[oid] = derive_policy_note(offer)
         except Exception as e:
             logger.warning(f"Failed to load offers from {target_path} for dynamic policy registry: {e}")
 
@@ -417,19 +435,19 @@ def build_dynamic_policy_registry(offers_file: str | Path | None = None) -> dict
     return registry
 
 
-# Backward compatibility: dynamically initialize registry upon module load
-TRUTH_POLICY_REGISTRY: dict[str, dict[str, Any]] = build_dynamic_policy_registry()
+POLICY_REGISTRY: dict[str, dict[str, Any]] = build_dynamic_policy_registry()
+TRUTH_POLICY_REGISTRY = POLICY_REGISTRY
 
 
-def get_truth_policy(offer_id: str, offer: dict[str, Any] | None = None) -> dict[str, Any]:
+def get_policy_note(offer_id: str, offer: dict[str, Any] | None = None) -> dict[str, Any]:
     """
-    Retrieves truth policy from dynamic registry, falling back to dynamic derivation.
+    Retrieves policy note from dynamic registry, falling back to dynamic derivation.
     """
-    if offer_id in TRUTH_POLICY_REGISTRY:
-        return TRUTH_POLICY_REGISTRY[offer_id]
+    if offer_id in POLICY_REGISTRY:
+        return POLICY_REGISTRY[offer_id]
     if offer:
-        policy = derive_truth_policy(offer)
-        TRUTH_POLICY_REGISTRY[offer_id] = policy
+        policy = derive_policy_note(offer)
+        POLICY_REGISTRY[offer_id] = policy
         return policy
     if offer_id in CURATED_POLICY_OVERRIDES:
         return dict(CURATED_POLICY_OVERRIDES[offer_id])
@@ -437,41 +455,39 @@ def get_truth_policy(offer_id: str, offer: dict[str, Any] | None = None) -> dict
         "policy_type": POLICY_FREE_UNPROCTORED_BADGE,
         "real_exam_cost_usd": 0.0,
         "verified_discount_pct": 100,
-        "truth_source_name": "Primary Vendor Portal",
-        "truth_source_url": "https://certpulse.org/truth",
-        "verdict_notes": "Pending dynamic policy derivation.",
-        "enforce_status": "Active",
+        "source_name": "Primary Vendor Portal",
+        "source_url": "",
+        "verdict_notes": "Pending policy review.",
+        "enforce_status": "Review Needed",
         "zero_dollar_confirmed": False,
     }
 
 
-def register_truth_policy(offer_id: str, policy: dict[str, Any]) -> None:
-    """Explicitly registers or updates a ground-truth policy entry in TRUTH_POLICY_REGISTRY."""
-    TRUTH_POLICY_REGISTRY[offer_id] = policy
+def register_policy_note(offer_id: str, policy: dict[str, Any]) -> None:
+    """Registers or updates a policy entry in POLICY_REGISTRY."""
+    POLICY_REGISTRY[offer_id] = policy
 
 
-def corroborate_offer(offer: dict[str, Any]) -> dict[str, Any]:
+def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
     """
-    Corroborates a single offer against the authoritative Truth Policy Registry.
-    Attaches truth_verification payload and rectifies misleading statuses, copay terms,
-    or dead links.
+    Checks a single offer against the Policy Registry.
+    Attaches policy note payload and flags misleading statuses, copay terms,
+    or closed windows.
     """
     oid = offer.get("id", "")
-    policy_entry = TRUTH_POLICY_REGISTRY.get(oid) or CURATED_POLICY_OVERRIDES.get(oid) or derive_truth_policy(offer)
+    policy_entry = POLICY_REGISTRY.get(oid) or CURATED_POLICY_OVERRIDES.get(oid) or derive_policy_note(offer)
     now_iso = datetime.now(UTC).isoformat()
 
     if not policy_entry:
-        # Fallback for unknown / incoming offers
         is_proctored = offer.get("credential_tier") == "proctored_exam"
-        float(offer.get("value_usd") or 0.0)
         return {
             "policy_type": POLICY_VERIFIED_100PCT_FREE if is_proctored else POLICY_FREE_UNPROCTORED_BADGE,
             "real_exam_cost_usd": 0.0,
             "verified_discount_pct": 100,
-            "truth_source_name": offer.get("platform", "Primary Vendor Portal"),
-            "truth_source_url": offer.get("url", ""),
-            "verdict_notes": "Pending deep truth corroboration against vendor policy registry.",
-            "last_corroborated": now_iso,
+            "source_name": offer.get("platform", "Primary Vendor Portal"),
+            "source_url": offer.get("url", ""),
+            "verdict_notes": "Pending policy verification against vendor terms.",
+            "checked_at": now_iso,
             "is_misleading": False,
             "valid_through_utc": None,
             "review_due_utc": None,
@@ -481,9 +497,9 @@ def corroborate_offer(offer: dict[str, Any]) -> dict[str, Any]:
     policy_type = policy_entry["policy_type"]
     real_cost = policy_entry["real_exam_cost_usd"]
     discount_pct = policy_entry["verified_discount_pct"]
-    source_name = policy_entry["truth_source_name"]
-    source_url = policy_entry["truth_source_url"]
-    notes = policy_entry["verdict_notes"]
+    source_name = policy_entry.get("source_name") or policy_entry.get("truth_source_name") or offer.get("platform", "Vendor")
+    source_url = policy_entry.get("source_url") or policy_entry.get("truth_source_url") or offer.get("url", "")
+    notes = policy_entry.get("verdict_notes") or ""
 
     valid_through_str = policy_entry.get("valid_through_utc")
     review_due_str = policy_entry.get("review_due_utc")
@@ -494,7 +510,7 @@ def corroborate_offer(offer: dict[str, Any]) -> dict[str, Any]:
             if datetime.now(UTC) > vt_dt:
                 is_stale_policy = True
                 logger.warning(
-                    f"[TRUTH ORACLE STALE OVERRIDE] Policy override for '{oid}' has expired "
+                    f"[POLICY ENGINE STALE OVERRIDE] Policy override for '{oid}' has expired "
                     f"(valid_through: {valid_through_str}). Downgrading confidence."
                 )
         except Exception as e:
@@ -532,10 +548,10 @@ def corroborate_offer(offer: dict[str, Any]) -> dict[str, Any]:
         "policy_type": policy_type,
         "real_exam_cost_usd": real_cost,
         "verified_discount_pct": discount_pct,
-        "truth_source_name": source_name,
-        "truth_source_url": source_url,
+        "source_name": source_name,
+        "source_url": source_url,
         "verdict_notes": notes,
-        "last_corroborated": now_iso,
+        "checked_at": now_iso,
         "is_misleading": is_misleading,
         "misleading_reasons": misleading_reasons,
         "valid_through_utc": valid_through_str,
@@ -546,43 +562,75 @@ def corroborate_offer(offer: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def audit_and_enrich_offers(
+def _unreviewed_age_days(
+    offer: dict[str, Any], policy_entry: dict[str, Any], today_date: Any
+) -> tuple[str | None, int]:
+    """
+    Returns (anchor_iso, age_days) from the most recent manual review date (`reviewed_on`) or
+    last active confirmation (`last_zero_dollar_confirmed_date`). Returns (None, 0) if absent.
+    """
+    candidates = []
+    for raw in (policy_entry.get("reviewed_on"), offer.get("last_zero_dollar_confirmed_date")):
+        if isinstance(raw, str) and len(raw.strip()) >= 10:
+            try:
+                candidates.append(datetime.strptime(raw.strip()[:10], "%Y-%m-%d").date())
+            except ValueError:
+                pass
+    if not candidates:
+        return None, 0
+    anchor = max(candidates)
+    return anchor.isoformat(), (today_date - anchor).days
+
+
+def enrich_with_policy_notes(
     offers: list[dict[str, Any]], strict_enforcement: bool = True
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """
-    Audits every offer against online truth sources, attaches the truth_verification payload,
-    and if strict_enforcement is True, auto-corrects misleading representations.
+    Audits every offer against vendor policies, attaches the policy note payload,
+    and if strict_enforcement is True, applies degrade/retire lifecycle and anti-misleading guards.
     """
     enriched: list[dict[str, Any]] = []
     corrections_applied = 0
     policy_counts: dict[str, int] = {}
+    policy_hold_prefixes = ("No Recorded Check:", "Policy Review Overdue:", "Quote Missing:", "Quoted Source Gone:", "Policy note:")
+    today_date = datetime.now(UTC).date()
+    screenshots_dir = CURATED_POLICIES_PATH.parent.parent / "docs" / "screenshots"
 
     for raw_offer in offers:
         offer = dict(raw_offer)
         oid = offer.get("id", "")
-        truth = corroborate_offer(offer)
-        offer["truth_verification"] = truth
+        note = apply_policy_note(offer)
+        offer["policy_note"] = note
+        offer.pop("truth_verification", None)
 
-        ptype = truth["policy_type"]
+        ptype = note["policy_type"]
         policy_counts[ptype] = policy_counts.get(ptype, 0) + 1
 
-        reg_entry = TRUTH_POLICY_REGISTRY.get(oid)
+        reg_entry = POLICY_REGISTRY.get(oid)
         if not reg_entry and oid:
-            # Dynamically auto-register newly ingested / candidate-promoted offers into TRUTH_POLICY_REGISTRY
-            reg_entry = derive_truth_policy(offer)
-            TRUTH_POLICY_REGISTRY[oid] = reg_entry
+            reg_entry = derive_policy_note(offer)
+            POLICY_REGISTRY[oid] = reg_entry
 
         if strict_enforcement and reg_entry:
-            # Enforce status corrections
+            # Enforce status corrections (never promote live link/closure failures back to Active)
             enforced_status = reg_entry.get("enforce_status")
             overdue_since = review_overdue_since(reg_entry)
+            current_status = offer.get("status")
+            orig_status = current_status
+            current_notes = str(offer.get("inspection_notes") or "")
+            ec = offer.get("evidence_check")
+            ec_unreadable_cnt = int(ec.get("consecutive_unreadable") or 0) if isinstance(ec, dict) else 0
+            was_broken_or_unreadable = orig_status in ("Broken Link", "Server Error") or (
+                current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired (Broken", "Retired (Unreadable", "Retired (Quoted Page Unreadable"))
+                or (offer.get("authenticity_details") or {}).get("offer_authenticity_class") == "unreadable_or_empty"
+            )
             if overdue_since and enforced_status == "Active":
                 # A hand-maintained policy past its review date cannot keep an offer Active.
                 overdue_note = review_overdue_note(overdue_since)
-                if offer.get("status") != "Review Needed" or offer.get("inspection_notes") != overdue_note:
+                if current_status != "Review Needed" or current_notes != overdue_note:
                     logger.warning(
-                        f"[TRUTH ENFORCEMENT] Policy for '{offer.get('title')}' overdue for review since "
-                        f"{overdue_since}; status '{offer.get('status')}' -> 'Review Needed'"
+                        f"[POLICY ENFORCEMENT] Policy for '{offer.get('title')}' overdue for review since "
+                        f"{overdue_since}; status '{current_status}' -> 'Review Needed'"
                     )
                     offer["status"] = "Review Needed"
                     offer["inspection_notes"] = overdue_note
@@ -590,29 +638,75 @@ def audit_and_enrich_offers(
             elif enforced_status == "Active" and oid in CURATED_POLICY_OVERRIDES and missing_evidence_fields(reg_entry):
                 # A curated policy with no recorded manual check cannot keep an offer Active.
                 evidence_note = missing_evidence_note(missing_evidence_fields(reg_entry))
-                if offer.get("status") != "Review Needed" or offer.get("inspection_notes") != evidence_note:
+                if current_status != "Review Needed" or current_notes != evidence_note:
                     logger.warning(
-                        f"[TRUTH ENFORCEMENT] No recorded check for '{offer.get('title')}'; "
-                        f"status '{offer.get('status')}' -> 'Review Needed'"
+                        f"[POLICY ENFORCEMENT] No recorded check for '{offer.get('title')}'; "
+                        f"status '{current_status}' -> 'Review Needed'"
                     )
                     offer["status"] = "Review Needed"
                     offer["inspection_notes"] = evidence_note
                     corrections_applied += 1
-            elif enforced_status == "Active" and _quote_missing(offer.get("evidence_check")):
+            elif enforced_status == "Active" and _quote_missing(ec):
                 # The automated quote check no longer finds the recorded sentence on the vendor page.
                 gone_note = _quote_missing_note(str(reg_entry.get("evidence_url") or "the vendor page"))
-                if offer.get("status") != "Review Needed" or offer.get("inspection_notes") != gone_note:
+                if current_status != "Review Needed" or current_notes != gone_note:
                     offer["status"] = "Review Needed"
                     offer["inspection_notes"] = gone_note
                     corrections_applied += 1
-            elif enforced_status and offer.get("status") != enforced_status:
+            elif enforced_status == "Active" and _quote_unreadable(ec):
+                ev_u = str(reg_entry.get("evidence_url") or "the vendor page")
+                if ec_unreadable_cnt >= RETIRE_UNREADABLE_AFTER_FAILURES:
+                    retired_note = (
+                        f"Retired (Quoted Page Unreadable x{ec_unreadable_cnt}): "
+                        f"{ev_u} stayed unreadable across consecutive runs."
+                    )
+                    if current_status != "Expired" or current_notes != retired_note:
+                        offer["status"] = "Expired"
+                        offer["inspection_notes"] = retired_note
+                        corrections_applied += 1
+                else:
+                    unreadable_note = _quote_unreadable_note(ev_u)
+                    if current_status != "Review Needed" or current_notes != unreadable_note:
+                        offer["status"] = "Review Needed"
+                        offer["inspection_notes"] = unreadable_note
+                        corrections_applied += 1
+            elif enforced_status and enforced_status != "Active" and current_status != enforced_status:
                 logger.warning(
-                    f"[TRUTH ENFORCEMENT] Correcting '{offer.get('title')}' status: "
-                    f"'{offer.get('status')}' -> '{enforced_status}' ({truth['verdict_notes']})"
+                    f"[POLICY ENFORCEMENT] Correcting '{offer.get('title')}' status: "
+                    f"'{current_status}' -> '{enforced_status}' ({note['verdict_notes']})"
                 )
                 offer["status"] = enforced_status
-                offer["inspection_notes"] = f"Policy note: {truth['verdict_notes']}"
+                offer["inspection_notes"] = f"Policy note: {note['verdict_notes']}"
                 corrections_applied += 1
+            elif enforced_status == "Active" and current_status != "Active":
+                # Unidirectional safety: do NOT resurrect live Broken Link / Server Error / Closed / Expired
+                # failures back to Active, and only lift a policy-hold Review Needed back to Active.
+                can_lift_hold = (
+                    current_status == "Review Needed"
+                    and not current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired ("))
+                    and (not current_notes or current_notes.startswith(policy_hold_prefixes))
+                )
+                if can_lift_hold:
+                    logger.info(
+                        f"[POLICY ENFORCEMENT] Lifting resolved policy hold for '{offer.get('title')}' -> 'Active'"
+                    )
+                    offer["status"] = "Active"
+                    offer["inspection_notes"] = f"Policy note: {note['verdict_notes']}"
+                    corrections_applied += 1
+
+            # 7-Day Unreviewed Retirement: retire non-historical Review Needed / Broken Link / Server Error entries
+            is_hist = bool(offer.get("is_historical_archive") or reg_entry.get("is_historical_archive"))
+            if not is_hist and offer.get("status") in ("Review Needed", "Broken Link", "Server Error"):
+                anchor_str, age_days = _unreviewed_age_days(offer, reg_entry, today_date)
+                if anchor_str is not None and age_days > RETIRE_UNREVIEWED_AFTER_DAYS:
+                    retired_msg = (
+                        f"Retired (Unreviewed {age_days}d > {RETIRE_UNREVIEWED_AFTER_DAYS}d since {anchor_str}): "
+                        f"Moved from {offer.get('status')} to Expired archive until manually re-read."
+                    )
+                    logger.warning("[RETIREMENT POLICY] '%s': %s", offer.get("title"), retired_msg)
+                    offer["status"] = "Expired"
+                    offer["inspection_notes"] = retired_msg
+                    corrections_applied += 1
 
             # An offer kept Active by a quoted source carries the date the vendor page was read.
             if (
@@ -628,30 +722,51 @@ def audit_and_enrich_offers(
                 offer["is_historical_archive"] = True
                 corrections_applied += 1
 
-            # Enforce zero_dollar_confirmed alignment
-            if "zero_dollar_confirmed" in reg_entry:
+            # Propagate archive_url if present
+            if reg_entry.get("archive_url") and not offer.get("archive_url"):
+                offer["archive_url"] = reg_entry["archive_url"]
+
+            # Enforce zero_dollar_confirmed & visual_proof alignment (never mark dead/retired failure screenshots verified)
+            final_notes_lower = str(offer.get("inspection_notes") or "").lower()
+            retired_on_failure = offer.get("status") == "Expired" and (
+                was_broken_or_unreadable
+                or final_notes_lower.startswith(("retired (broken", "retired (unreadable", "retired (quoted page unreadable"))
+                or ("404" in final_notes_lower and "retired" in final_notes_lower)
+            )
+            is_dead_offer = offer.get("status") in ("Broken Link", "Server Error") or retired_on_failure
+            if retired_on_failure and oid:
+                (screenshots_dir / f"{oid}.png").unlink(missing_ok=True)
+            if "zero_dollar_confirmed" in reg_entry or is_dead_offer:
                 req_zd = (
-                    bool(reg_entry["zero_dollar_confirmed"])
+                    offer.get("status") == "Active"
+                    and bool(reg_entry.get("zero_dollar_confirmed"))
                     and not (overdue_since and reg_entry.get("enforce_status") == "Active")
                     and not (oid in CURATED_POLICY_OVERRIDES and missing_evidence_fields(reg_entry))
-                    and not _quote_missing(offer.get("evidence_check"))
+                    and not _quote_missing(ec)
+                    and not _quote_unreadable(ec)
                 )
                 vp = offer.get("visual_proof")
-                if isinstance(vp, dict):
-                    vp["zero_dollar_confirmed"] = req_zd
+                if not isinstance(vp, dict):
+                    vp = {}
+                vp["zero_dollar_confirmed"] = req_zd
+                if is_dead_offer:
+                    vp["status"] = "missing"
+                    vp["screenshot_path"] = None
+                    vp["screenshot_url"] = None
+                    offer["screenshot_path"] = None
+                else:
                     sc_p = Path(vp.get("screenshot_path") or f"docs/screenshots/{oid}.png")
                     if sc_p.exists() and sc_p.stat().st_size >= 4096:
                         vp["status"] = "verified"
-                        # A record whose path was cleared must get it back when a capture exists,
-                        # or it is marked as having a screenshot while pointing at none.
-                        vp["screenshot_path"] = vp["screenshot_url"] = sc_p.as_posix()
+                        offer["screenshot_path"] = vp["screenshot_path"] = vp["screenshot_url"] = sc_p.as_posix()
                         if not vp.get("captured_at"):
                             vp["captured_at"] = datetime.fromtimestamp(sc_p.stat().st_mtime, UTC).isoformat()
-                    elif offer.get("status") in ["Broken Link", "Server Error"]:
-                        vp["status"] = "failed"
                     else:
                         vp["status"] = "missing"
-                    offer["visual_proof"] = vp
+                        vp["screenshot_path"] = None
+                        vp["screenshot_url"] = None
+                        offer["screenshot_path"] = None
+                offer["visual_proof"] = vp
 
             # Enforce cart balance clarity
             if reg_entry.get("cart_balance_clarification"):
@@ -688,45 +803,47 @@ def audit_and_enrich_offers(
     }
 
     logger.info(
-        f"[TRUTH ORACLE AUDIT] Finished: {len(offers)} audited, "
+        f"[POLICY ENGINE AUDIT] Finished: {len(offers)} audited, "
         f"{corrections_applied} corrections applied. Breakdown: {summary['policy_breakdown']}"
     )
 
     return enriched, summary
 
 
-def verify_truth_invariants(offers: list[dict[str, Any]]) -> list[str]:
+audit_and_enrich_offers = enrich_with_policy_notes
+
+
+def assert_policy_invariants(offers: list[dict[str, Any]]) -> list[str]:
     """
-    Rigorously validates that no offer in the provided collection violates truth invariants:
+    Rigorously validates that no offer in the provided collection violates policy invariants:
     1. Zero deceptive $0.00 claims on partial discount programs.
     2. Zero Active claims for concluded annual windows.
     3. Zero Active claims for concluded historical waves.
-    4. Every offer must have an authoritative truth_verification payload.
-    5. No unproctored lab badge is classified as a proctored exam.
+    4. Every offer must have an authoritative policy_note payload with valid HTTPS source_url and source_name.
     """
     violations: list[str] = []
 
     for offer in offers:
         oid = offer.get("id", "")
-        tv = offer.get("truth_verification")
+        tv = offer.get("policy_note") or offer.get("truth_verification")
 
         if not tv or not isinstance(tv, dict):
-            violations.append(f"Offer {oid} is missing truth_verification payload")
+            violations.append(f"Offer {oid} is missing policy_note payload")
             continue
 
         ptype = tv.get("policy_type")
         real_cost = tv.get("real_exam_cost_usd", 0.0)
         status = offer.get("status")
 
-        # Invariant 1: LiFT and 1MCC cannot be Active
+        # Invariant 1: Annual windows closed cannot be Active
         if ptype == POLICY_ANNUAL_WINDOW_CLOSED and status == "Active":
             violations.append(f"Deceptive: Offer {oid} is an annual window closed but is marked Active")
 
-        # Invariant 2: HashiCorp community wave cannot be Active
+        # Invariant 2: Concluded historical event waves cannot be Active
         if ptype == POLICY_HISTORICAL_EVENT_WAVE and status == "Active":
             violations.append(f"Deceptive: Offer {oid} is a concluded event wave but is marked Active")
 
-        # Invariant 3: Juniper partial discount cannot claim full 100% free without copay disclosure
+        # Invariant 3: Partial discounts cannot claim full 100% free without copay disclosure
         if ptype == POLICY_PARTIAL_DISCOUNT_COPAY and real_cost > 0.0:
             cart_bal = offer.get("cart_balance_verified", "")
             if "Co-Pay" not in cart_bal and "$50" not in cart_bal:
@@ -734,14 +851,15 @@ def verify_truth_invariants(offers: list[dict[str, Any]]) -> list[str]:
                     f"Deceptive: Offer {oid} requires ${real_cost:.2f} fee but cart_balance does not disclose copay"
                 )
 
-        # Invariant 4: Truth source URL must be valid HTTPS
-        ts_url = tv.get("truth_source_url", "")
+        # Invariant 4: Source URL must be valid HTTPS
+        ts_url = tv.get("source_url") or tv.get("truth_source_url") or ""
         if not ts_url.startswith("https://"):
-            violations.append(f"Invalid truth_source_url for {oid}: '{ts_url}'")
+            violations.append(f"Invalid source_url for {oid}: '{ts_url}'")
 
-        # Invariant 5: Truth source name must be non-empty
-        ts_name = tv.get("truth_source_name", "")
+        # Invariant 5: Source name must be non-empty
+        ts_name = tv.get("source_name") or tv.get("truth_source_name") or ""
         if not ts_name.strip():
-            violations.append(f"Missing truth_source_name for {oid}")
+            violations.append(f"Missing source_name for {oid}")
 
     return violations
+

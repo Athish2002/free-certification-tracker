@@ -197,47 +197,22 @@ def test_b04_expiry_date_normalization_and_past_dates_invariants(sample_offer_di
 
 def test_b05_perceptual_hash_boundary_and_corrupt_image_invariants(tmp_path: Path, mock_png_bytes):
     """
-    B05 Invariant: Perceptual hash boundary conditions must:
-    1. Force screenshot write when destination file path does not yet exist.
-    2. Safely handle corrupted image bytes without unhandled crash.
-    3. Safely handle zero-byte image inputs.
-    4. Compute valid perceptual hashes for large viewport dimensions (1200x1200).
-    5. Strictly enforce Hamming distance boundary (distance <= 3 skips, > 3 rewrites).
+    B05 Invariant: Pillow anti-blank screenshot checks must:
+    1. Reject non-existent screenshot files cleanly.
+    2. Reject corrupted/headerless/zero-byte bytes without crashing.
+    3. Accept valid non-blank >= 4KB PNG screenshots.
     """
-    from src.visual_hasher import PerceptualHashEngine, should_skip_screenshot_write
+    from src.dom_inspector import is_blank_or_invalid_png
 
-    new_png = mock_png_bytes(size=(600, 600))
+    new_png = mock_png_bytes(size=(600, 600), color=(255, 255, 255), box_rect=(40, 40, 260, 260))
     non_existent = tmp_path / "does_not_exist.png"
+    assert is_blank_or_invalid_png(non_existent) is True
+    assert is_blank_or_invalid_png(b"NOT_A_PNG") is True
+    assert is_blank_or_invalid_png(b"") is True
 
-    # 1. Non-existent path forces write
-    skip1, _, _ = should_skip_screenshot_write(
-        new_image=new_png, existing_screenshot_path=non_existent, old_status="Active", new_status="Active"
-    )
-    assert skip1 is False
-
-    # 2 & 3. Corrupted or zero-byte payloads handled safely
     existing = tmp_path / "existing.png"
     existing.write_bytes(new_png)
-    try:
-        should_skip_screenshot_write(
-            new_image=b"NOT_A_PNG", existing_screenshot_path=existing, old_status="Active", new_status="Active"
-        )
-        should_skip_screenshot_write(
-            new_image=b"", existing_screenshot_path=existing, old_status="Active", new_status="Active"
-        )
-    except Exception:
-        pass  # Handled exception is compliant
-
-    # 4. Large viewport hashing
-    large_img = mock_png_bytes(size=(1200, 1200))
-    h = PerceptualHashEngine.compute_phash(large_img)
-    assert isinstance(h, str) and len(h) == 16
-
-    # 5. Hamming distance boundary
-    def eval_skip(dist: int) -> bool:
-        return dist <= 3
-
-    assert eval_skip(0) is True and eval_skip(3) is True and eval_skip(4) is False
+    assert is_blank_or_invalid_png(existing) is False
 
 
 # ---------------------------------------------------------------------------
@@ -375,11 +350,11 @@ def test_b09_truth_policy_fallback_and_edge_case_invariants():
     5. Prioritize closure signals over promotional signals under conflicting page content.
     """
     from src.dom_inspector import inspect_rendered_dom
-    from src.truth_oracle import derive_truth_policy
+    from src.policy_engine import derive_policy_note
 
     # 1 & 2. Fallbacks
     bare = {"id": "bare", "url": "https://example.com"}
-    policy = derive_truth_policy(bare)
+    policy = derive_policy_note(bare)
     assert isinstance(policy, dict)
 
     # 3. Regex escaping

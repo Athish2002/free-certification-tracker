@@ -154,3 +154,463 @@ async def test_playwright_mgr_stopped_if_chromium_launch_fails(tmp_path):
         await run_inspection_async(use_headless=True, concurrency=1)
 
     mock_pw_mgr.stop.assert_awaited_once()
+
+
+def test_proctored_exam_rejects_training_only_and_paid_fee_bait():
+    """Proctored exam offers require exam-level waiver/discount terms, not generic free-training text."""
+    from src.authenticity import audit_offer_authenticity
+    from src.dom_inspector import inspect_rendered_dom
+
+    training_only = (
+        "Build your cloud skills at your own pace, on your own time, and completely for free. "
+        "Earn digital training badges and prepare for industry certifications."
+    )
+    res_train = inspect_rendered_dom(
+        training_only,
+        rendered_title="Free Cloud Training",
+        credential_tier="proctored_exam",
+    )
+    assert res_train["status"] == "Review Needed"
+    assert res_train["category"] == "training_only_no_exam_waiver"
+    assert res_train["zero_dollar_confirmed"] is False
+
+    free_prep_paid_exam = (
+        "Start free self-paced training today! Certification exam registration fee: $200 USD at Pearson VUE checkout."
+    )
+    res_paid = inspect_rendered_dom(
+        free_prep_paid_exam,
+        rendered_title="Certification Training",
+        credential_tier="proctored_exam",
+    )
+    assert res_paid["status"] == "Review Needed"
+    assert res_paid["paid_catalog_detected"] is True
+    assert res_paid["zero_dollar_confirmed"] is False
+
+    auth_train = audit_offer_authenticity(
+        {"platform": "Amazon Web Services", "url": "https://aws.amazon.com/education/awseducate/"},
+        body_text=training_only + (" Cloud skills labs and modules." * 8),
+    )
+    assert auth_train["offer_authenticity_class"] == "free_training_or_badge"
+
+    real_waiver = (
+        "Complete the challenge to receive a 100% discount exam voucher for your proctored Pearson VUE certification exam ($0.00)."
+    )
+    res_waiver = inspect_rendered_dom(real_waiver, credential_tier="proctored_exam")
+    assert res_waiver["status"] == "Active"
+    assert res_waiver["zero_dollar_confirmed"] is True
+
+
+def test_redirect_chain_extracts_intermediate_playwright_hops():
+    """extract_playwright_redirect_chain preserves intermediate hops so cloaked bounces cannot hide."""
+    from src.authenticity import audit_offer_authenticity
+    from src.dom_inspector import extract_playwright_redirect_chain
+
+    hop1 = MagicMock(url="https://learn.microsoft.com/en-us/promo", redirected_from=None)
+    hop2 = MagicMock(url="https://bit.ly/cloaked-hop", redirected_from=hop1)
+    hop3 = MagicMock(url="https://learn.microsoft.com/en-us/credentials", redirected_from=hop2)
+    resp = MagicMock(request=hop3)
+
+    chain = extract_playwright_redirect_chain(
+        resp,
+        initial_url="https://learn.microsoft.com/en-us/promo",
+        final_url="https://learn.microsoft.com/en-us/credentials",
+    )
+    assert chain == [
+        "https://learn.microsoft.com/en-us/promo",
+        "https://bit.ly/cloaked-hop",
+        "https://learn.microsoft.com/en-us/credentials",
+    ]
+    auth = audit_offer_authenticity(
+        {"platform": "Microsoft Azure", "url": "https://learn.microsoft.com/en-us/promo"},
+        redirect_chain=chain,
+    )
+    assert auth["is_authentic_vendor"] is False
+    assert "REDIRECT_THROUGH_SHORTENER" in auth["warning_flags"]
+
+
+def test_playwright_quote_anchor_tab_preservation_and_shadow_hydration(tmp_path):
+    """HeadlessDOMInspector waits for Shadow DOM hydration, preserves matching tab, hides cookie overlays, and anchors to evidence_quote."""
+    from src.dom_inspector import HeadlessDOMInspector, is_blank_or_invalid_png
+
+    quote = "Badges are free, unproctored assessments that show what you learned."
+    html = f"""<!DOCTYPE html>
+    <html><head><title>Vendor Certs</title></head>
+    <body style="margin:0;font-family:sans-serif;">
+      <header style="position:sticky;top:0;height:60px;background:#111;color:#fff;z-index:100;">Vendor Nav</header>
+      <div id="cookie-banner" role="dialog" style="position:fixed;bottom:0;left:0;right:0;height:140px;background:#222;color:#fff;z-index:200;">
+        Cookie Privacy Notice <button id="onetrust-reject-all-handler">Reject All</button>
+      </div>
+      <div style="height:900px;padding:24px;">Hero section</div>
+      <div role="tablist">
+        <button role="tab" aria-selected="true" id="tab-acc">Accreditations</button>
+        <button role="tab" aria-selected="false" id="tab-ren">Renewals and Certifications</button>
+      </div>
+      <div id="panel-acc" style="padding:24px;border:1px solid #ccc;max-width:600px;">
+        <h2>Free Badges</h2>
+        <p id="target-quote">{quote}</p>
+      </div>
+      <div id="panel-ren" hidden style="padding:24px;">Renewal exams cost $200.</div>
+      <div id="shadow-host"></div>
+      <div class="spinner" role="progressbar" style="width:40px;height:40px;">Loading...</div>
+      <footer><a href="/contact">Contact us about training</a></footer>
+      <script>
+        document.getElementById('tab-ren').addEventListener('click', () => {{
+          document.getElementById('panel-acc').hidden = true;
+          document.getElementById('panel-ren').hidden = false;
+        }});
+        setTimeout(() => {{
+          document.querySelector('.spinner').style.display = 'none';
+          const root = document.getElementById('shadow-host').attachShadow({{mode: 'open'}});
+          const p = document.createElement('p');
+          p.textContent = 'Shadow DOM loaded cleanly after hydration delay. '.repeat(6);
+          root.appendChild(p);
+        }}, 120);
+      </script>
+    </body></html>"""
+
+    test_url = "https://www.databricks.com/learn/training/certification-test"
+    offer_id = "test-quote-anchor-capture"
+
+    from pathlib import Path
+
+    repo_shot = Path(__file__).resolve().parent.parent / "docs" / "screenshots" / f"{offer_id}.png"
+    repo_shot.unlink(missing_ok=True)
+    try:
+        offer = {
+            "id": offer_id,
+            "title": "Databricks Badges",
+            "platform": "Databricks",
+            "credential_tier": "skill_badge_lab",
+            "url": test_url,
+            "status": "Active",
+            "policy_note": {
+                "policy_type": "free_unproctored_badge",
+                "evidence_url": test_url,
+                "evidence_quote": quote,
+            },
+        }
+        with HeadlessDOMInspector(headless=True, timeout_ms=8000) as inspector:
+            inspector.route(test_url, lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+            status, reason, _final_url, _auth = inspector.inspect_url(test_url, offer=offer)
+        assert status == "Active", f"Expected Active, got {status}: {reason}"
+        assert repo_shot.is_file() and not is_blank_or_invalid_png(repo_shot)
+        assert offer["visual_proof"]["captured_url"] == test_url
+    finally:
+        repo_shot.unlink(missing_ok=True)
+
+
+def test_skill_badge_contrast_faq_preserves_active_badge_offer():
+    """Skill-badge FAQ text mentioning proctored exam cost without checkout barrier stays Active."""
+    from src.dom_inspector import inspect_rendered_dom
+
+    faq_body = (
+        "Databricks Generative AI Fundamentals Accreditation. "
+        "Earn a free digital badge by passing the short unproctored quiz at no cost. "
+        "FAQ: What is the difference between a badge and a certification? "
+        "Certifications are proctored exams that cost $200, whereas Accreditation badges are free and never expire."
+    )
+    res = inspect_rendered_dom(
+        rendered_text=faq_body,
+        rendered_title="Generative AI Fundamentals Accreditation",
+        final_url="https://www.databricks.com/learn/training/generative-ai-fundamentals",
+        original_url="https://www.databricks.com/learn/training/generative-ai-fundamentals",
+        credential_tier="skill_badge_lab",
+        policy_type="free_unproctored_badge",
+    )
+    assert res["status"] == "Active", f"Expected Active for free badge FAQ contrast, got {res['status']}: {res['reason']}"
+    assert res["is_paid_catalog"] is False
+    assert res["paid_catalog_detected"] is False
+    assert res["zero_dollar_confirmed"] is True
+
+
+def test_fixed_spa_shell_preserved_during_overlay_suppression():
+    """Full-viewport position:fixed SPA shells must not be hidden during screenshot capture."""
+    from pathlib import Path
+
+    from src.dom_inspector import HeadlessDOMInspector, is_blank_or_invalid_png
+
+    quote = "Complete this self-paced cybersecurity course to earn a free digital badge at no cost."
+    html = f"""<!doctype html><html><head><style>
+      body {{ margin: 0; font-family: sans-serif; }}
+      .app-shell {{ position: fixed; inset: 0; background: #0b1b34; color: #f8fafc; padding: 36px; }}
+    </style></head><body>
+      <div class="app-shell">
+        <header><h1>Networking Academy Catalog</h1></header>
+        <main>
+          <h2>Network Defense Essentials</h2>
+          <p>{quote}</p>
+          <p>{"Self-paced cybersecurity curriculum with hands-on virtual labs and assessment. " * 6}</p>
+        </main>
+      </div>
+      <div id="cookie-banner" role="dialog" style="position:fixed;bottom:0;left:0;right:0;height:120px;background:#111;color:#fff;z-index:999;">
+        Cookie notice <button type="button">Close</button>
+      </div>
+    </body></html>"""
+
+    test_url = "https://www.netacad.com/courses/network-defense-test"
+    offer_id = "test-fixed-spa-shell"
+    repo_shot = Path(__file__).resolve().parent.parent / "docs" / "screenshots" / f"{offer_id}.png"
+    repo_shot.unlink(missing_ok=True)
+    try:
+        offer = {
+            "id": offer_id,
+            "title": "Cisco NetAcad Test",
+            "platform": "Cisco",
+            "credential_tier": "skill_badge_lab",
+            "url": test_url,
+            "status": "Active",
+            "policy_note": {
+                "policy_type": "free_unproctored_badge",
+                "evidence_url": test_url,
+                "evidence_quote": quote,
+            },
+        }
+        with HeadlessDOMInspector(headless=True, timeout_ms=8000) as inspector:
+            inspector.route(test_url, lambda r: r.fulfill(status=200, content_type="text/html", body=html))
+            status, reason, _final_url, _auth = inspector.inspect_url(test_url, offer=offer)
+        assert status == "Active", f"Expected Active, got {status}: {reason}"
+        assert repo_shot.is_file() and not is_blank_or_invalid_png(repo_shot)
+    finally:
+        repo_shot.unlink(missing_ok=True)
+
+
+def test_spinner_dom_with_free_title_marks_unreadable_and_degrades_in_2_strikes(tmp_path):
+    """Unreadable spinner DOMs (<200 body chars) degrade in 2 strikes and retire cleanly after 6 failures."""
+    from src.dom_inspector import inspect_rendered_dom
+    from src.inspector import apply_degrade_and_retire
+
+    spinner_eval = inspect_rendered_dom(
+        rendered_text="Explore Search Login Sign up",
+        rendered_title="Free Network Defense Course by Cisco",
+        final_url="https://www.netacad.com/courses/network-defense",
+    )
+    assert spinner_eval["status"] == "Review Needed"
+    assert spinner_eval["category"] == "unreadable_dom"
+    assert spinner_eval["zero_dollar_confirmed"] is False
+
+    stale_shot = tmp_path / "test-unreadable-offer.png"
+    stale_shot.write_bytes(b"fake-png" * 600)
+    offer = {"id": "test-unreadable-offer", "title": "Spinner Offer", "status": "Active"}
+
+    # Strike 1 preserves Active with grace warning
+    st1, reason1, zd1 = apply_degrade_and_retire(
+        offer,
+        new_status=spinner_eval["status"],
+        reason=spinner_eval["reason"],
+        zero_dollar_confirmed=False,
+        is_unreadable=True,
+        screenshots_dir=tmp_path,
+    )
+    offer["status"] = st1
+    assert st1 == "Active" and "Strike 1" in reason1 and zd1 is False
+    assert offer["consecutive_failures"] == 1
+
+    # Strike 2 degrades to Review Needed and retains failure counter (not reset to 0)
+    st2, reason2, _ = apply_degrade_and_retire(
+        offer,
+        new_status=spinner_eval["status"],
+        reason=spinner_eval["reason"],
+        zero_dollar_confirmed=False,
+        is_unreadable=True,
+        screenshots_dir=tmp_path,
+    )
+    offer["status"] = st2
+    assert st2 == "Review Needed" and "unreadable" in reason2.lower()
+    assert offer["consecutive_failures"] == 2
+
+    # Strikes 3..5 stay Review Needed, Strike 6 retires to Expired and deletes stale PNG
+    for _ in range(3):
+        st_n, _, _ = apply_degrade_and_retire(
+            offer,
+            new_status="Review Needed",
+            reason=spinner_eval["reason"],
+            zero_dollar_confirmed=False,
+            is_unreadable=True,
+            screenshots_dir=tmp_path,
+        )
+        offer["status"] = st_n
+        assert st_n == "Review Needed"
+
+    st6, reason6, _ = apply_degrade_and_retire(
+        offer,
+        new_status="Review Needed",
+        reason=spinner_eval["reason"],
+        zero_dollar_confirmed=False,
+        is_unreadable=True,
+        screenshots_dir=tmp_path,
+    )
+    assert st6 == "Expired" and "Retired (Unreadable/Failed x6)" in reason6
+    assert not stale_shot.exists()
+
+
+def test_broken_link_retires_after_4_failures_and_clears_visual_proof(tmp_path):
+    """Persistent 404 Broken Link clears screenshot metadata and retires to Expired on Strike 4."""
+    from src.inspector import apply_degrade_and_retire
+
+    stale_shot = tmp_path / "test-404-offer.png"
+    stale_shot.write_bytes(b"fake-png" * 600)
+    offer = {
+        "id": "test-404-offer",
+        "title": "Broken Path",
+        "status": "Active",
+        "screenshot_path": "docs/screenshots/test-404-offer.png",
+        "visual_proof": {"status": "verified", "screenshot_path": "docs/screenshots/test-404-offer.png"},
+    }
+
+    for expected_failures in (1, 2, 3):
+        st, _, _ = apply_degrade_and_retire(
+            offer,
+            new_status="Broken Link",
+            reason="HTTP 404 Page Not Found",
+            http_status=404,
+            zero_dollar_confirmed=False,
+            screenshots_dir=tmp_path,
+        )
+        offer["status"] = st
+        assert st == "Broken Link"
+        assert offer["consecutive_failures"] == expected_failures
+        assert offer["screenshot_path"] is None
+        assert offer["visual_proof"]["status"] == "missing"
+
+    st4, reason4, _ = apply_degrade_and_retire(
+        offer,
+        new_status="Broken Link",
+        reason="HTTP 404 Page Not Found",
+        http_status=404,
+        zero_dollar_confirmed=False,
+        screenshots_dir=tmp_path,
+    )
+    assert st4 == "Expired" and "Retired (Broken Link x4)" in reason4
+    assert not stale_shot.exists()
+
+
+def test_partial_discount_and_waf_block_lifecycle(tmp_path):
+    """Documented partial_discount_copay stays Active cleanly; WAF 403 does not auto-retire on failure count."""
+    from src.inspector import apply_degrade_and_retire
+
+    juniper = {"id": "juniper-open-learning", "title": "Juniper JNCIA", "status": "Active"}
+    st_j, _, zd_j = apply_degrade_and_retire(
+        juniper,
+        new_status="Active",
+        reason="Page check passed",
+        zero_dollar_confirmed=False,
+        allow_partial_discount=True,
+        screenshots_dir=tmp_path,
+    )
+    assert st_j == "Active" and zd_j is False and juniper["consecutive_failures"] == 0
+
+    waf_offer = {"id": "gitlab-test", "title": "GitLab", "status": "Review Needed", "consecutive_failures": 10}
+    st_w, _, _ = apply_degrade_and_retire(
+        waf_offer,
+        new_status="Review Needed",
+        reason="Restricted Gateway: HTTP 403 Bot Protected",
+        http_status=403,
+        zero_dollar_confirmed=False,
+        screenshots_dir=tmp_path,
+    )
+    assert st_w == "Review Needed"
+
+
+def test_evidence_check_2_misses_and_2_unreadable_degrade():
+    """Quote checks use a 2-run threshold for both missing quotes and persistent unreadable loads."""
+    from src.evidence_check import (
+        FOUND,
+        MISSES_BEFORE_DEMOTION,
+        NOT_FOUND,
+        UNREADABLE,
+        quote_missing,
+        quote_unreadable,
+        update_record,
+    )
+
+    assert MISSES_BEFORE_DEMOTION == 2
+    rec = update_record(None, UNREADABLE)
+    assert rec["consecutive_unreadable"] == 1 and quote_unreadable(rec) is False
+    rec = update_record(rec, UNREADABLE)
+    assert rec["consecutive_unreadable"] == 2 and quote_unreadable(rec) is True
+
+    rec = update_record(rec, FOUND)
+    assert rec["consecutive_unreadable"] == 0 and rec["consecutive_misses"] == 0
+
+    rec = update_record(rec, NOT_FOUND)
+    rec = update_record(rec, NOT_FOUND)
+    assert rec["consecutive_misses"] == 2 and quote_missing(rec) is True
+
+
+def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
+    """Offers unreviewed >7d in Review Needed/Broken Link retire to Expired; broken links stay failed in visual_proof."""
+    from datetime import timedelta
+
+    from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
+
+    today = datetime.now(UTC).date()
+    old_date = (today - timedelta(days=10)).isoformat()
+    recent_date = (today - timedelta(days=3)).isoformat()
+    future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
+
+    old_oid = "test-unreviewed-old"
+    recent_oid = "test-unreviewed-recent"
+    broken_oid = "databricks-genai-engineer-path"
+    backup = {k: POLICY_REGISTRY.get(k) for k in (old_oid, recent_oid)}
+    try:
+        POLICY_REGISTRY[old_oid] = {
+            "provider": "Test",
+            "exam_name": "Old Review",
+            "policy_type": "free_unproctored_badge",
+            "real_exam_cost_usd": 0.0,
+            "verified_discount_pct": 100,
+            "enforce_status": "Review Needed",
+            "zero_dollar_confirmed": False,
+            "reviewed_on": old_date,
+            "review_due_utc": future_due,
+        }
+        POLICY_REGISTRY[recent_oid] = {
+            "provider": "Test",
+            "exam_name": "Recent Review",
+            "policy_type": "free_unproctored_badge",
+            "real_exam_cost_usd": 0.0,
+            "verified_discount_pct": 100,
+            "enforce_status": "Review Needed",
+            "zero_dollar_confirmed": False,
+            "reviewed_on": recent_date,
+            "review_due_utc": future_due,
+        }
+        offers = [
+            {
+                "id": old_oid,
+                "title": "Old Review",
+                "platform": "Test",
+                "status": "Review Needed",
+                "url": "https://example.com/a",
+            },
+            {
+                "id": recent_oid,
+                "title": "Recent Review",
+                "platform": "Test",
+                "status": "Review Needed",
+                "url": "https://example.com/b",
+            },
+            {
+                "id": broken_oid,
+                "title": "Broken",
+                "platform": "Databricks",
+                "status": "Broken Link",
+                "url": "https://www.databricks.com/learn/training/generative-ai-engineer",
+                "visual_proof": {"status": "verified", "screenshot_path": "docs/screenshots/databricks-genai-engineer-path.png"},
+                "screenshot_path": "docs/screenshots/databricks-genai-engineer-path.png",
+            },
+        ]
+        enriched, _ = enrich_with_policy_notes(offers, strict_enforcement=True)
+        by_id = {o["id"]: o for o in enriched}
+        assert by_id[old_oid]["status"] == "Expired"
+        assert "Unreviewed 10d > 7d" in by_id[old_oid]["inspection_notes"]
+        assert by_id[recent_oid]["status"] == "Review Needed"
+        assert by_id[broken_oid]["status"] == "Expired"
+        assert by_id[broken_oid]["visual_proof"]["status"] == "missing"
+        assert by_id[broken_oid]["screenshot_path"] is None
+    finally:
+        for k, v in backup.items():
+            if v is None:
+                POLICY_REGISTRY.pop(k, None)
+            else:
+                POLICY_REGISTRY[k] = v

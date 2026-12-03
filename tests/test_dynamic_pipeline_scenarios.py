@@ -12,7 +12,7 @@ from pathlib import Path
 from src.builder import generate_readme, generate_web_dashboard
 from src.collector import classify_credential_tier, vet_candidate_lead
 from src.models import Offer
-from src.truth_oracle import corroborate_offer
+from src.policy_engine import apply_policy_note
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -255,7 +255,7 @@ def test_scenario_truth_oracle_on_incoming_offer():
         "url": "https://newtech.example.com/cert",
     }
 
-    truth_payload = corroborate_offer(new_offer)
+    truth_payload = apply_policy_note(new_offer)
     assert isinstance(truth_payload, dict)
     assert truth_payload["policy_type"] == "verified_100pct_free"
     assert truth_payload["is_misleading"] is False

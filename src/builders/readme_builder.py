@@ -143,7 +143,9 @@ def _source_cell(o: dict[str, Any]) -> str:
     Markdown table cell naming where the terms come from. When a person has recorded reading the
     vendor page, shows the quoted sentence, who read it and when; otherwise says so plainly.
     """
-    tv = o.get("truth_verification") if isinstance(o.get("truth_verification"), dict) else {}
+    tv = o.get("policy_note") or o.get("truth_verification")
+    if not isinstance(tv, dict):
+        tv = {}
     quote = tv.get("evidence_quote")
     evidence_url = tv.get("evidence_url")
     if quote and evidence_url and tv.get("reviewed_on") and tv.get("reviewed_by"):
@@ -156,8 +158,8 @@ def _source_cell(o: dict[str, Any]) -> str:
             f'[Vendor terms]({evidence_url}): "{_escape_md(quote)}"'
             f"<br><sub>Read by {_escape_md(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>"
         )
-    name = _escape_md(tv.get("truth_source_name") or f"{o.get('platform')} Policy")
-    url = tv.get("truth_source_url") or o.get("direct_verified_url") or o.get("url")
+    name = _escape_md(tv.get("source_name") or tv.get("truth_source_name") or f"{o.get('platform')} Policy")
+    url = tv.get("source_url") or tv.get("truth_source_url") or o.get("direct_verified_url") or o.get("url")
     return f"[{name}]({url})<br><sub>No quoted source recorded</sub>"
 
 
@@ -195,7 +197,9 @@ def _watchlist_rows() -> list[str]:
 
 def copay_terms(o: dict[str, Any]) -> str | None:
     """For partial discounts, returns e.g. '75% off; you pay about $50'. None for other offers."""
-    tv = o.get("truth_verification") if isinstance(o.get("truth_verification"), dict) else {}
+    tv = o.get("policy_note") or o.get("truth_verification")
+    if not isinstance(tv, dict):
+        tv = {}
     cost = tv.get("real_exam_cost_usd") or 0
     if tv.get("policy_type") != "partial_discount_copay" or cost <= 0:
         return None
@@ -206,7 +210,7 @@ def copay_terms(o: dict[str, Any]) -> str | None:
 
 def classify_offer_tier(o: dict[str, Any]) -> str:
     """Classifies an offer into 'wave' (limited-time exam wave), 'discount' (active ongoing discount/voucher), or 'badge' (skill badge & lab)."""
-    tv = o.get("truth_verification") or {}
+    tv = o.get("policy_note") or o.get("truth_verification") or {}
     otype = (o.get("offer_type") or "").lower()
     seas = (o.get("seasonality") or "").lower()
     oid = (o.get("id") or "").lower()
@@ -214,8 +218,14 @@ def classify_offer_tier(o: dict[str, Any]) -> str:
     rec = (o.get("recurrence_pattern") or "").lower()
 
     # 1. Partial / Ongoing Discounts & Student Vouchers
-    is_partial_copay = tv.get("policy_type") == "partial_discount_copay" or (tv.get("real_exam_cost_usd") or 0) > 0
-    is_student_discount = "student" in seas or "student" in otype or "student" in oid
+    ptype = tv.get("policy_type", "")
+    is_partial_copay = ptype == "partial_discount_copay" or (tv.get("real_exam_cost_usd") or 0) > 0
+    is_student_discount = (
+        ptype in ("student_verified_only", "promotional_sweepstakes")
+        or "student" in seas
+        or "student" in otype
+        or "student" in oid
+    )
     is_discount_type = ("discount" in otype and "100% free" not in otype) or ("%" in otype and "100%" not in otype)
     if is_partial_copay or is_student_discount or is_discount_type:
         return "discount"
@@ -292,7 +302,6 @@ def generate_readme(
     last_sync_raw = (
         last_sync
         or (data.get("last_sync") if isinstance(data, dict) else None)
-        or (data.get("last_truth_corroborated") if isinstance(data, dict) else None)
         or (data.get("last_inspected") if isinstance(data, dict) else None)
         or (data.get("last_updated") if isinstance(data, dict) else None)
     )
@@ -480,6 +489,8 @@ def generate_readme(
             period = _escape_md(o.get("time_period", "Concluded"))
             recur = _escape_md(o.get("recurrence_pattern", "Annual / Rolling"))
             notes = _escape_md(o.get("inspection_notes", "Concluded"))
+            if o.get("archive_url"):
+                notes += f" • [Archive]({o['archive_url']})"
             lines.append(f"| **{provider}** | **{cert}**{exam} | `{otype}` | {val} | {period} | {recur} | {notes} |")
         lines.append("")
         lines.append("</details>")
@@ -518,12 +529,15 @@ def generate_readme(
             "> Recent posts pulled automatically from official vendor engineering blogs and RSS/Atom feeds. Items are filtered by source domain and keywords; the summaries come from the feeds and are not reviewed by a person."
         )
         lines.append("")
+        top_news = news_items[:10]
         lines.append("<details>")
-        lines.append(f"<summary><b>View news items ({len(news_items)})</b> — <i>Click to expand</i></summary>")
+        lines.append(
+            f"<summary><b>View latest {len(top_news)} of {len(news_items)} news items</b> — <i>Click to expand</i></summary>"
+        )
         lines.append("")
         lines.append("| Published | Vendor | Category | Tag | Headline & Feed Summary | Source |")
         lines.append("| :--- | :--- | :--- | :---: | :--- | :--- |")
-        for item in news_items:
+        for item in top_news:
             date = item.get("published_date", "")
             company = _escape_md(item.get("company", ""))
             cat = _escape_md(item.get("category", ""))
@@ -538,6 +552,11 @@ def generate_readme(
             source_cell = f"[{source_name}]({url})<br>`{domain}`"
             lines.append(f"| `{date}` | **{company}** | {cat} | {badge} | {headline_cell} | {source_cell} |")
         lines.append("")
+        if len(news_items) > len(top_news):
+            lines.append(
+                f"Browse all **{len(news_items)}** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/)."
+            )
+            lines.append("")
         lines.append("</details>")
         lines.append("")
 
@@ -650,7 +669,7 @@ def generate_readme(
         "3. **Screenshots**: where a capture succeeded, a screenshot of the page as loaded is stored in `docs/screenshots/`. Offers without one show a dash."
     )
     lines.append(
-        "4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If it is missing in two consecutive runs, the offer stops being shown as Active. A page that does not load or shows no text is recorded as unreadable and counts neither way."
+        "4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer degrades to Review Needed; broken links (4+ checks), sustained unreadable pages (6+ checks), or entries left unreviewed past 7 days retire to Expired."
     )
     lines.append(
         "5. **Watched program pages**: a fixed list of vendor pages is compared with the previous run, and an issue is opened when the wording about offers changes. This finds pages worth reading; it does not find or confirm offers."

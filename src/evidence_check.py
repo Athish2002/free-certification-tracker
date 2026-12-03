@@ -3,15 +3,16 @@ Quote check: is the sentence recorded as evidence still on the vendor page?
 
 Each Active policy note in data/curated_policies.json records `evidence_url` and `evidence_quote`,
 the sentence a reader copied from the vendor page. This module loads that page in headless
-Chromium and looks for the sentence in the page title and visible text.
+Chromium (including open Shadow DOM roots) and looks for the sentence in the visible text or title.
 
 What a result means:
-- found: the sentence is still on the page. The terms it states were true when it was read and
-  the vendor has not removed the sentence. It does not prove the offer is open to a given person.
-- not found: the page loaded with readable text and the sentence is not there. After
-  MISSES_BEFORE_DEMOTION consecutive runs the offer stops being shown as Active.
-- unreadable: the page did not load or showed almost no text (blocked, login wall, slow render).
-  This is recorded but never counts for or against the offer.
+- found: the page returned readable text (>= MIN_READABLE_CHARS) with HTTP < 400 and the sentence appears on it.
+  This confirms the vendor has not removed the sentence; it does not prove open eligibility for any individual.
+- not_found: the page loaded with HTTP < 400 and readable text (>= MIN_READABLE_CHARS) and the sentence is absent.
+  After MISSES_BEFORE_DEMOTION consecutive misses, the offer stops being shown as Active.
+- unreadable: the page failed, returned HTTP >= 400 (including 403/429 challenges), or showed fewer than
+  MIN_READABLE_CHARS characters. After MISSES_BEFORE_DEMOTION consecutive unreadable runs, the offer degrades
+  to Review Needed, and sustained failures retire cleanly instead of lingering indefinitely.
 """
 
 from __future__ import annotations
@@ -22,14 +23,34 @@ import unicodedata
 from datetime import UTC, datetime
 from typing import Any
 
+from src.constants import DEGRADE_AFTER_CONSECUTIVE_FAILURES, MIN_READABLE_CHARS
+
 logger = logging.getLogger("certpulse.evidence_check")
 
-MISSES_BEFORE_DEMOTION = 2
-MIN_READABLE_CHARS = 200
+MISSES_BEFORE_DEMOTION = DEGRADE_AFTER_CONSECUTIVE_FAILURES
 
 FOUND = "found"
 NOT_FOUND = "not_found"
 UNREADABLE = "unreadable"
+
+# Extract visible innerText plus text from open Shadow DOM roots (e.g. Web Components on netacad.com).
+SHADOW_DOM_TEXT_JS = """() => {
+    const root = document.body || document.documentElement;
+    const base = root ? (root.innerText || '') : '';
+    const extra = [];
+    function walkShadow(node) {
+        if (!node || !node.querySelectorAll) return;
+        for (const el of node.querySelectorAll('*')) {
+            if (el.shadowRoot) {
+                const t = (el.shadowRoot.innerText || el.shadowRoot.textContent || '').trim();
+                if (t) extra.push(t);
+                walkShadow(el.shadowRoot);
+            }
+        }
+    }
+    walkShadow(document);
+    return extra.length ? base + '\\n' + extra.join('\\n') : base;
+}"""
 
 # Curly quotes, dashes and non-breaking spaces mapped to their plain forms (by code point).
 _PUNCT_MAP = {
@@ -58,42 +79,61 @@ def quote_on_page(quote: str, page_text: str, page_title: str = "") -> bool:
     return needle in normalize_text(page_title) or needle in normalize_text(page_text)
 
 
-def classify_page(quote: str, page_text: str | None, page_title: str = "") -> str:
+def classify_page(
+    quote: str,
+    page_text: str | None,
+    page_title: str = "",
+    http_status: int | None = None,
+) -> str:
     """Returns FOUND, NOT_FOUND or UNREADABLE for one loaded page."""
     if page_text is None:
         return UNREADABLE
-    if quote_on_page(quote, page_text, page_title):
-        return FOUND
+    if http_status is not None and http_status >= 400:
+        return UNREADABLE
     if len(page_text.strip()) < MIN_READABLE_CHARS:
         return UNREADABLE
+    if quote_on_page(quote, page_text, page_title):
+        return FOUND
     return NOT_FOUND
 
 
 def update_record(previous: dict[str, Any] | None, result: str, now: datetime | None = None) -> dict[str, Any]:
     """
     Folds one check result into the stored record for an offer.
-    consecutive_misses counts NOT_FOUND results in a row; FOUND resets it; UNREADABLE leaves it unchanged.
+    consecutive_misses counts NOT_FOUND results in a row; consecutive_unreadable counts UNREADABLE runs
+    (e.g. blocked or empty spinner pages). FOUND resets both counters.
     """
     prev = previous if isinstance(previous, dict) else {}
     stamp = (now or datetime.now(UTC)).isoformat()
     misses = int(prev.get("consecutive_misses") or 0)
+    unreadable_cnt = int(prev.get("consecutive_unreadable") or 0)
     record = {
         "result": result,
         "checked_at": stamp,
         "consecutive_misses": misses,
+        "consecutive_unreadable": unreadable_cnt,
         "last_found_at": prev.get("last_found_at"),
     }
     if result == FOUND:
         record["consecutive_misses"] = 0
+        record["consecutive_unreadable"] = 0
         record["last_found_at"] = stamp
     elif result == NOT_FOUND:
         record["consecutive_misses"] = misses + 1
+        record["consecutive_unreadable"] = 0
+    elif result == UNREADABLE:
+        record["consecutive_unreadable"] = unreadable_cnt + 1
     return record
 
 
 def quote_missing(record: dict[str, Any] | None) -> bool:
     """True when the quote has been absent for enough consecutive runs to stop showing the offer as Active."""
     return isinstance(record, dict) and int(record.get("consecutive_misses") or 0) >= MISSES_BEFORE_DEMOTION
+
+
+def quote_unreadable(record: dict[str, Any] | None) -> bool:
+    """True when the quoted evidence page stayed unreadable for enough consecutive runs to degrade."""
+    return isinstance(record, dict) and int(record.get("consecutive_unreadable") or 0) >= MISSES_BEFORE_DEMOTION
 
 
 def quote_missing_note(evidence_url: str) -> str:
@@ -104,23 +144,39 @@ def quote_missing_note(evidence_url: str) -> str:
     )
 
 
+def quote_unreadable_note(evidence_url: str) -> str:
+    return (
+        "Quoted Page Unreadable: the evidence page "
+        f"{evidence_url} failed to render readable text in {MISSES_BEFORE_DEMOTION} consecutive checks. "
+        "Degraded to Review Needed until the page renders reliably or is replaced."
+    )
+
+
 def fetch_page(page: Any, url: str, timeout_ms: int = 30000, settle_ms: int = 6000) -> tuple[str | None, str]:
-    """Loads `url` in an existing Playwright page. Returns (visible text or None if it failed, title)."""
+    """Loads `url` in an isolated Playwright page. Returns (visible text or None if failed/HTTP error, title)."""
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        response = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        status = getattr(response, "status", 200) if response is not None else 200
+        if isinstance(status, int) and status >= 400:
+            logger.warning("Quote check HTTP %s on %s; treating as unreadable.", status, url)
+            return None, ""
         page.wait_for_timeout(settle_ms)
-        text = page.evaluate("() => (document.body || document.documentElement).innerText || ''")
+        text = page.evaluate(SHADOW_DOM_TEXT_JS)
         return text, page.title()
     except Exception as err:
         logger.warning("Quote check could not load %s: %s", url, err)
         return None, ""
 
 
-def run_quote_checks(offers: list[dict[str, Any]], policies: dict[str, dict[str, Any]]) -> dict[str, int]:
+def run_quote_checks(
+    offers: list[dict[str, Any]],
+    policies: dict[str, dict[str, Any]],
+    prefetched: dict[str, tuple[str | None, str]] | None = None,
+) -> dict[str, int]:
     """
     Checks every offer whose policy records an evidence_url and evidence_quote, and stores the
     outcome on the offer under `evidence_check`. Mutates `offers` in place.
-    Returns counts per result. If Playwright or Chromium is unavailable, nothing is changed.
+    Reuses prefetched (text, title) pairs when supplied; uses an isolated Playwright page per remaining URL.
     """
     targets = [
         (offer, policies[offer.get("id")])
@@ -132,28 +188,56 @@ def run_quote_checks(offers: list[dict[str, Any]], policies: dict[str, dict[str,
     counts = {FOUND: 0, NOT_FOUND: 0, UNREADABLE: 0}
     if not targets:
         return counts
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        logger.warning("Playwright is not installed; quote checks skipped.")
-        return counts
 
-    from src.constants import BROWSER_HEADERS, PLAYWRIGHT_LAUNCH_ARGS
+    cache: dict[str, tuple[str | None, str]] = {}
+    if prefetched:
+        for u, payload in prefetched.items():
+            if isinstance(payload, tuple) and len(payload) == 2 and payload[0] is not None:
+                cache[u.rstrip("/")] = payload
 
-    try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True, args=PLAYWRIGHT_LAUNCH_ARGS)
-            context = browser.new_context(
-                user_agent=BROWSER_HEADERS["User-Agent"], locale="en-US", viewport={"width": 1280, "height": 800}
-            )
-            page = context.new_page()
-            for offer, policy in targets:
-                text, title = fetch_page(page, policy["evidence_url"])
-                result = classify_page(policy["evidence_quote"], text, title)
-                offer["evidence_check"] = update_record(offer.get("evidence_check"), result)
-                counts[result] += 1
-                logger.info("Quote check %s: %s", offer.get("id"), result)
-            browser.close()
-    except Exception as err:
-        logger.warning("Quote checks stopped early: %s", err)
+    uncached_targets = [
+        (offer, policy)
+        for offer, policy in targets
+        if policy["evidence_url"].rstrip("/") not in cache
+    ]
+
+    if uncached_targets:
+        try:
+            from playwright.sync_api import sync_playwright
+
+            from src.constants import BROWSER_HEADERS, PLAYWRIGHT_LAUNCH_ARGS
+
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(headless=True, args=PLAYWRIGHT_LAUNCH_ARGS)
+                context = browser.new_context(
+                    user_agent=BROWSER_HEADERS["User-Agent"], locale="en-US", viewport={"width": 1280, "height": 800}
+                )
+                for _offer, policy in uncached_targets:
+                    url = policy["evidence_url"]
+                    key = url.rstrip("/")
+                    if key in cache:
+                        continue
+                    page = context.new_page()
+                    try:
+                        cache[key] = fetch_page(page, url)
+                    finally:
+                        try:
+                            page.close()
+                        except Exception:
+                            pass
+                browser.close()
+        except ImportError:
+            logger.warning("Playwright is not installed; uncached quote checks skipped.")
+        except Exception as err:
+            logger.warning("Quote checks stopped early: %s", err)
+
+    for offer, policy in targets:
+        key = policy["evidence_url"].rstrip("/")
+        if key not in cache:
+            continue
+        text, title = cache[key]
+        result = classify_page(policy["evidence_quote"], text, title)
+        offer["evidence_check"] = update_record(offer.get("evidence_check"), result)
+        counts[result] += 1
+        logger.info("Quote check %s: %s", offer.get("id"), result)
     return counts

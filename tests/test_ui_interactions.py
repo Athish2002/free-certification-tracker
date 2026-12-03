@@ -117,27 +117,27 @@ class TestSeparationOfWavesAndDiscounts:
         all_pill = browser_page.query_selector("#tierPillAll")
         wave_pill = browser_page.query_selector("#tierPillWave")
         discount_pill = browser_page.query_selector("#tierPillDiscount")
-        badges_pill = browser_page.query_selector("#tierPillBadges")
+        badges_pill = browser_page.query_selector("#tierPillBadge")
 
-        assert all_pill is not None, "All Credentials pill must exist"
-        assert wave_pill is not None, "🌊 Exam Waves pill must exist"
-        assert discount_pill is not None, "🏷️ Active Discounts pill must exist"
-        assert badges_pill is not None, "🎓 Skill Badges pill must exist"
+        assert all_pill is not None, "All Offers pill must exist"
+        assert wave_pill is not None, "Time-Limited Free Exam Offers pill must exist"
+        assert discount_pill is not None, "Discounts and Student-Only Offers pill must exist"
+        assert badges_pill is not None, "Always-Free Courses and Badges pill must exist"
 
-        assert "Time-limited exams" in wave_pill.inner_text()
-        assert "Discounts" in discount_pill.inner_text()
+        assert "Time-Limited Free Exam Offers" in wave_pill.inner_text()
+        assert "Discounts and Student-Only Offers" in discount_pill.inner_text()
         assert "Active" not in discount_pill.inner_text()
-        assert "Courses & badges" in badges_pill.inner_text()
+        assert "Always-Free Courses and Badges" in badges_pill.inner_text()
 
     def test_bento_grid_counters_reflect_segmented_counts(self, browser_page: Page):
-        """Hero Bento boxes must display distinct metrics for Waves, Discounts, and Badges."""
+        """Summary tiles must display counts for Active Offers, Needs Review / Closed, and Screenshots Captured."""
         cards = browser_page.query_selector_all(".primer-card")
-        assert len(cards) >= 4, "Must have at least 4 hero bento cards"
+        assert len(cards) >= 1, "Must have active offer cards"
 
         page_text = browser_page.inner_text("#vouchersSection")
-        assert "time-limited" in page_text
-        assert "discounted" in page_text
-        assert "courses and badges" in page_text
+        assert "Active Offers" in page_text
+        assert "Needs Review / Closed" in page_text
+        assert "Screenshots Captured" in page_text
 
     def test_all_view_renders_distinct_section_headers(self, browser_page: Page):
         """In 'all' view, the catalog must display clear section headers separating categories."""
@@ -169,10 +169,15 @@ class TestSeparationOfWavesAndDiscounts:
         visible_cards = browser_page.query_selector_all("#offersGrid .primer-card")
         assert len(visible_cards) > 0, "Must have visible cards for Exam Waves"
 
-        # Verify section title indicates wave-filtered state or each card is an exam wave
+        # Verify section title indicates wave-filtered state or each card is an exam offer
         card_badges = [c.inner_text() for c in visible_cards]
         for badge_text in card_badges:
-            assert "🌊 Exam Wave" in badge_text or "Wave" in badge_text or "Challenge" in badge_text
+            assert (
+                "Time-Limited Free Exam Offer" in badge_text
+                or "Wave" in badge_text
+                or "Challenge" in badge_text
+                or "Free Exam" in badge_text
+            )
 
     def test_filter_by_active_discounts_shows_only_discounts(self, browser_page: Page):
         """Clicking Active Discounts pill filters catalog strictly to ongoing discounts & student vouchers."""
@@ -193,17 +198,17 @@ class TestSeparationOfWavesAndDiscounts:
             )
 
     def test_filter_by_skill_badges_shows_only_badges(self, browser_page: Page):
-        """Clicking Skill Badges pill filters catalog to digital badges and labs."""
+        """Clicking Always-Free Courses and Badges pill filters catalog to digital badges and courses."""
         _require_active_offers()
-        browser_page.query_selector("#tierPillBadges").click()
+        browser_page.query_selector("#tierPillBadge").click()
         browser_page.wait_for_timeout(300)
 
         visible_cards = browser_page.query_selector_all("#offersGrid .primer-card")
-        assert len(visible_cards) > 0, "Must have visible cards for Skill Badges"
+        assert len(visible_cards) > 0, "Must have visible cards for Always-Free Courses and Badges"
 
         card_badges = [c.inner_text() for c in visible_cards]
         for badge_text in card_badges:
-            assert "🎓 Skill Badge" in badge_text or "Badge" in badge_text or "Lab" in badge_text
+            assert "Always-Free Course or Badge" in badge_text or "Badge" in badge_text or "Lab" in badge_text
 
 
 class TestProofButtonClickabilityAndModalContent:
@@ -238,7 +243,7 @@ class TestProofButtonClickabilityAndModalContent:
 
         img = browser_page.query_selector("#proofModalImage")
         assert not img.is_visible(), "No image may be shown for an offer without a screenshot"
-        fallback_text = browser_page.inner_text("#proofImageFallback")
+        fallback_text = browser_page.inner_text("#proofModalFallback")
         assert "No screenshot has been captured" in fallback_text
         assert "No screenshot captured" in browser_page.inner_text("#proofModalCapturedAt")
 
@@ -285,9 +290,14 @@ class TestProofButtonClickabilityAndModalContent:
 
             # Verify tier label is populated
             tier = browser_page.inner_text("#proofModalTier")
-            assert any(t in tier for t in ["Exam Wave", "Active Discount", "Skill Badge", "Proctored Exam"]), (
-                f"Invalid tier label '{tier}'"
-            )
+            assert any(
+                t in tier
+                for t in [
+                    "Time-Limited Free Exam Offer",
+                    "Discounts and Student-Only Offer",
+                    "Always-Free Course or Badge",
+                ]
+            ), f"Invalid tier label '{tier}'"
 
             # Verify candidate eligibility is populated
             elig = browser_page.inner_text("#proofModalEligibility")
@@ -305,27 +315,25 @@ class TestProofButtonClickabilityAndModalContent:
 
             assert not modal.is_visible(), "Modal must be hidden after clicking close button"
 
-    def test_card_back_flip_shows_policy_note_without_fake_fingerprint(self, browser_page: Page):
-        """Flipping a card must display the policy note and no fake fingerprints, savings or verified-waiver claims."""
-        flip_btn = browser_page.query_selector("#offersGrid button[title*='Policy']")
-        if flip_btn:
-            flip_btn.scroll_into_view_if_needed()
-            flip_btn.click()
-            browser_page.wait_for_timeout(300)
+    def test_details_modal_shows_policy_note_without_fake_fingerprint(self, browser_page: Page):
+        """Opening Details modal must display policy note & quoted source and no fake fingerprints or savings."""
+        _require_active_offers()
+        details_btn = browser_page.query_selector("#offersGrid button[data-details-id]")
+        assert details_btn is not None, "Every card must provide a Details button"
+        details_btn.scroll_into_view_if_needed()
+        details_btn.click()
+        browser_page.wait_for_timeout(200)
 
-            grid_text = browser_page.inner_text("#offersGrid")
-            assert "POLICY NOTE & CLAIM STEPS" in grid_text
-            assert "SHA-256 Fingerprint:" not in grid_text
-            assert "curl -sI" not in grid_text
-            assert "Tuition Saved:" not in grid_text
-            assert "Waiver Status:" not in grid_text
-            assert "Expected cost:" in grid_text
+        modal_text = browser_page.inner_text("#proofModal")
+        assert "Policy Note & Quoted Source" in modal_text
+        assert "Expected checkout balance:" in modal_text
+        assert "SHA-256 Fingerprint:" not in modal_text
+        assert "curl -sI" not in modal_text
+        assert "Tuition Saved:" not in modal_text
+        assert "Waiver Status:" not in modal_text
 
-            # Flip back so front face buttons remain clickable for subsequent tests
-            return_btn = browser_page.query_selector("#offersGrid button:has-text('Return to Voucher')")
-            if return_btn:
-                return_btn.click()
-            browser_page.wait_for_timeout(300)
+        browser_page.query_selector("#closeProofModalBtn").click()
+        browser_page.wait_for_timeout(200)
 
     def test_proof_modal_closes_on_escape_key(self, browser_page: Page):
         """Opening modal and pressing Escape key must close it cleanly."""
@@ -396,14 +404,14 @@ class TestNavigationAndTabs:
     """Verifies tab switching and keyboard hotkeys."""
 
     def test_tab_switching_navigation(self, browser_page: Page):
-        """Clicking tabs must switch between Vouchers, Tech Radar, and Redemption sections."""
-        # Switch to Industry Tech Radar
+        """Clicking tabs must switch between Vouchers, Vendor Engineering News, and Where & How Vouchers Are Applied sections."""
+        # Switch to Vendor Engineering News
         browser_page.query_selector("#tabBtnNews").click()
         browser_page.wait_for_timeout(300)
         assert browser_page.is_visible("#newsSection"), "News section must be visible"
         assert not browser_page.is_visible("#vouchersSection"), "Vouchers section must be hidden"
 
-        # Switch to Where Offers Are Applied (Redemption)
+        # Switch to Where & How Vouchers Are Applied (Checkout Guide)
         browser_page.query_selector("#tabBtnRedemption").click()
         browser_page.wait_for_timeout(300)
         assert browser_page.is_visible("#redemptionSection"), "Redemption section must be visible"

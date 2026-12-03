@@ -20,13 +20,13 @@ from src.news_collector import (
     parse_feed_date,
     save_news_feed,
 )
-from src.truth_oracle import (
+from src.policy_engine import (
     POLICY_FREE_UNPROCTORED_BADGE,
+    POLICY_REGISTRY,
     POLICY_VERIFIED_100PCT_FREE,
-    TRUTH_POLICY_REGISTRY,
     build_dynamic_policy_registry,
-    derive_truth_policy,
-    get_truth_policy,
+    derive_policy_note,
+    get_policy_note,
 )
 from tests.test_invariants import APPROVED_NEWS_DOMAINS
 
@@ -57,9 +57,9 @@ class TestDynamicTruthPolicyDerivation:
             assert oid in registry, f"Offer '{oid}' was not dynamically registered in policy registry"
 
     def test_derive_truth_policy_structure_and_authority_rules(self, canonical_offers):
-        """derive_truth_policy must extract official URL, terms URL, domain, authority rules, and expected patterns."""
+        """derive_policy_note must extract official URL, terms URL, domain, authority rules, and expected patterns."""
         for offer in canonical_offers:
-            policy = derive_truth_policy(offer)
+            policy = derive_policy_note(offer)
             oid = offer["id"]
 
             # Required top-level attributes
@@ -69,8 +69,8 @@ class TestDynamicTruthPolicyDerivation:
                 "policy_type",
                 "real_exam_cost_usd",
                 "verified_discount_pct",
-                "truth_source_name",
-                "truth_source_url",
+                "source_name",
+                "source_url",
                 "verdict_notes",
                 "category",
                 "official_url",
@@ -96,19 +96,18 @@ class TestDynamicTruthPolicyDerivation:
             assert "proctoring_type" in exp_patterns
 
             # Invariant assertions
-            assert policy["truth_source_url"].startswith("https://"), (
-                f"Offer '{oid}' truth_source_url not HTTPS: {policy['truth_source_url']}"
+            assert policy["source_url"].startswith("https://"), (
+                f"Offer '{oid}' source_url not HTTPS: {policy['source_url']}"
             )
-            assert "." in policy["truth_source_url"]
-            assert len(policy["truth_source_name"].strip()) >= 5
+            assert "." in policy["source_url"]
+            assert len(policy["source_name"].strip()) >= 5
             assert len(policy["verdict_notes"].strip()) >= 15
             assert policy["real_exam_cost_usd"] >= 0.0
             assert 0 <= policy["verified_discount_pct"] <= 100
 
     def test_get_truth_policy_lookup_and_dynamic_fallback(self):
-        """get_truth_policy must retrieve existing policies and dynamically derive for new offers."""
-        # Known offer in registry
-        known = get_truth_policy("oracle-oci-free-cert")
+        """get_policy_note must retrieve existing policies and dynamically derive for new offers."""
+        known = get_policy_note("oracle-oci-free-cert")
         assert known["policy_type"] == POLICY_VERIFIED_100PCT_FREE
         assert known["real_exam_cost_usd"] == 0.0
 
@@ -124,23 +123,23 @@ class TestDynamicTruthPolicyDerivation:
             "value_usd": 150.0,
             "cart_balance_verified": "$0.00 (100% Free / Waiver Confirmed)",
         }
-        derived = get_truth_policy("new-test-cloud-provider-exam", unseen_offer)
+        derived = get_policy_note("new-test-cloud-provider-exam", unseen_offer)
         assert derived["provider"] == "TestCloud"
         assert derived["policy_type"] == POLICY_VERIFIED_100PCT_FREE
         assert derived["domain"] == "testcloud.example.com"
-        assert "new-test-cloud-provider-exam" in TRUTH_POLICY_REGISTRY
+        assert "new-test-cloud-provider-exam" in POLICY_REGISTRY
 
-        # Unknown offer without metadata fallback
-        fallback = get_truth_policy("completely-unknown-offer-no-data")
+        # Unknown offer without metadata fallback never manufactures a fake URL
+        fallback = get_policy_note("completely-unknown-offer-no-data")
         assert fallback["policy_type"] == POLICY_FREE_UNPROCTORED_BADGE
-        assert fallback["truth_source_url"].startswith("https://")
+        assert fallback["source_url"] == ""
 
     def test_module_load_initializes_truth_policy_registry(self, canonical_offers):
-        """TRUTH_POLICY_REGISTRY must be populated upon module load for backward compatibility."""
-        assert isinstance(TRUTH_POLICY_REGISTRY, dict)
-        assert len(TRUTH_POLICY_REGISTRY) >= 47
+        """POLICY_REGISTRY must be populated upon module load."""
+        assert isinstance(POLICY_REGISTRY, dict)
+        assert len(POLICY_REGISTRY) >= 47
         for offer in canonical_offers:
-            assert offer["id"] in TRUTH_POLICY_REGISTRY
+            assert offer["id"] in POLICY_REGISTRY
 
 
 class TestNewsFeedExpansionAndConfigurations:

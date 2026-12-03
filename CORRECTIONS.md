@@ -2,6 +2,28 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2026-11-27: Degrade-and-retire lifecycle and cleanup of NetAcad / broken Databricks entries
+
+**What was wrong.**
+1. `cisco-netacad-cyberops` remained `Active` even though its tracked course URL (`https://www.netacad.com/courses/introduction-to-cybersecurity`) failed to hydrate beyond the spinner shell in automated headless checks (`unreadable_or_empty`), relying instead on a generic sentence from `https://www.netacad.com/`. `cisco-netacad-network-defense` similarly rendered only a header and spinner while `<title>` caused `"Page check passed..."` to be logged in `inspection_notes`.
+2. `databricks-genai-engineer-path` had returned HTTP `404` since `2026-11-16`, yet `policy_engine.py` re-marked its pre-404 screenshot (`docs/screenshots/databricks-genai-engineer-path.png`) as `visual_proof.status = "verified"`.
+3. `src/evidence_check.py` left `UNREADABLE` runs neutral forever and used `MISSES_BEFORE_DEMOTION = 4` (while the README documented `2`), and degraded/broken offers had no automatic retirement after sitting unreviewed.
+
+**What changed.**
+- Standardized Degrade & Retire rules in `src/constants.py`, `src/dom_inspector.py`, `src/inspector.py`, `src/evidence_check.py`, `src/main.py`, and `src/policy_engine.py`:
+  - Pages rendering `< 200` readable body characters without affirmative body text now count as unreadable rather than `"Page check passed"`.
+  - Two consecutive missing quotes, unreadable quote pages, or transient/unreadable DOM loads degrade `Active` entries to `Review Needed` (`MISSES_BEFORE_DEMOTION = 2`).
+  - Persistently broken links (`4+` failures), sustained unreadable pages (`6+` failures), or degraded/broken entries left unreviewed past `7` days retire cleanly to `Expired`, and stale failure screenshots are cleared rather than marked `"verified"`.
+- Downgraded `cisco-netacad-cyberops` to `Review Needed` in `data/curated_policies.json`, retired `databricks-genai-engineer-path` to `Expired`, and deleted its stale pre-404 screenshot (`docs/screenshots/databricks-genai-engineer-path.png`). Entries unreviewed past 7 days (`cisco-rev-up-recert`, `postman-api-expert`) retire to `Expired` automatically on rebuild.
+
+## 2026-11-21: Re-read of active quotes, resolution of 13 unconfirmed offers, and historical campaign sourcing
+
+- **AWS Educate quote update and re-read:** The AWS Educate quote had changed on the vendor landing page and accumulated headless load misses. It was updated to the current live vendor sentence ('Build your cloud skills at your own pace, on your own time, and completely for free'), tested, and restored to 0 consecutive misses. All 10 active quotes were re-read and verified for review due date 2026-12-16.
+- **13 Unconfirmed offers sourced:** Located current vendor pages and recorded verbatim quotes for the 13 triage offers previously lacking source quotes, with automated sentence checks confirming 13/13 matches on live vendor domains.
+- **13 Historical archive rows sourced:** Verified Wayback Machine archive links resolving to actual vendor snapshots for each historical campaign row.
+- **Dashboard section titles synchronized:** Renamed navigation and section headers to match the README ('Vendor Engineering News' and 'Where and How Vouchers Are Applied (Checkout Guide)').
+- **Grandiose internals renamed:** Renamed 'truth oracle' and 'truth verification' to plain names ('policy engine' and 'policy note'), test-guarded across codebase.
+
 ## 2026-11-16: Verification claims were overstated and some proofs were not real
 
 A review of the repository found that it claimed more checking than it performed. Much of the earlier content was produced by AI coding agents and was not checked by a person before publication. The following was wrong and has been changed.
@@ -66,3 +88,24 @@ Found in a review of the dashboard in a browser.
 - **Leftover wording.** Labels still said "vouchers" (the site holds none), "Active Discounts 18" (a count of all statuses; 1 discount was active), "verifiable Credly/Skill badges" (some entries are courses), and status messages in the screenshot dialog said "the screenshot below captures the campaign portal as audited" for past campaigns whose screenshots had been deleted, and "Official 75% Discount Voucher". These are reworded to what the data supports.
 - **A test image was published again.** `docs/screenshots/test-spa-offer.png`, deleted on 2026-11-16, was re-created by a test and committed by the scheduled run. The test now removes it and `docs/screenshots/test-*.png` is ignored by git.
 - **Sounds were on by default.** The page played synthesised click sounds on interactions unless turned off. They are now off unless the visitor turns them on.
+
+## 2026-11-26: Overhaul of verification pipeline, data quotes, and dashboard
+
+**What was wrong.**
+1. Several inactive or fabricated subsystems remained in `src/` and persisted noisy or misleading fields into `data/offers.json` (`vlm_verdict`, `visual_confidence_score`, `badge_phash_matched`, duplicate `truth_verification` blocks, `self_healing_event`, `last_truth_corroborated`, `https://certpulse.org/truth` fallback URLs).
+2. `src/evidence_check.py` matched quotes before enforcing `MIN_READABLE_CHARS` and reused a single Playwright page after `ERR_NAME_NOT_RESOLVED`, allowing error/empty pages to fail downstream checks.
+3. Automated checks in `src/main.py` (`apply_self_healing`), `src/inspector.py`, and `src/collector.py` retained paths that could promote non-Active records or new leads to `Active` without curated quotes.
+4. `cisco-netacad-cyberops` and `cisco-netacad-network-defense` relied on single-word `"evidence_quote": "FREE"`, and `cisco-netacad-network-defense` was mislabeled `verified_100pct_free` despite being an unproctored course. `mongodb-developer-cert` and `aws-cloud-quest-practitioner` still pointed at 404 URLs. `ms-applied-skills` cited an ended March 2026 challenge URL.
+
+**What changed.**
+- Removed unused heuristic/theatrical modules (`vlm/`, `network/`, `vlm_engine.py`, `network_verifier.py`, `visual_hasher.py`, `cart_emulator.py`, `temporal_analyzer.py`, `adaptive_verifier.py`, `accessibility_scanner.py`, `audit_ledger.py`, `truth_oracle.py`) and replaced blank/invalid screenshot checks with a Pillow check in `src/dom_inspector.py`.
+- Enforced strict unidirectional governance: automated crawlers never promote triage/closed/candidate offers to `Active`; live failures are not overwritten back to `Active`.
+- Re-read live vendor pages on `2026-11-26`:
+  - `cisco-netacad-cyberops`: updated evidence to verbatim sentence on `https://www.netacad.com/`.
+  - `cisco-netacad-network-defense`: recategorized to `free_unproctored_badge` and demoted to `Review Needed` (no full prose pricing sentence on course page).
+  - `mongodb-developer-cert`: updated URL to `https://learn.mongodb.com/pages/certification-program` with verbatim Students/Educators FREE exam quote and 50% discount disclosure, and re-captured screenshot.
+  - `aws-cloud-quest-practitioner`: updated URL to `https://aws.amazon.com/training/digital/immersive-learning/` with verbatim limited-access quote (`Review Needed`), and re-captured screenshot.
+  - `ms-applied-skills`: removed ended March 2, 2026 challenge quote; retained `Review Needed` on `https://learn.microsoft.com/en-us/credentials/applied-skills/`.
+  - Updated `reviewed_on` (`2026-11-26`), `reviewed_by` (`agent:Gemini (page read by an AI agent, not re-read by a person)`), and `review_due_utc` (`2026-12-26T00:00:00Z`) for all live-checked entries.
+- Rebuilt `docs/index.html` from Jinja2 templates (`src/builders/templates/` & `src/builders/static/`) without external CSS CDNs or decorative animations, and capped inline README news at the 10 newest items.
+

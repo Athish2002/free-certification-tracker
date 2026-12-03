@@ -1,16 +1,16 @@
 {
-  "active": 9,
-  "review_needed": 14,
-  "expired": 18,
+  "active": 8,
+  "review_needed": 15,
+  "expired": 21,
   "total": 47,
-  "last_updated": "2026-11-21T19:24:12.797359+00:00",
-  "last_successful_run": "2026-11-21T19:26:26.892334+00:00",
+  "last_updated": "2026-11-27T17:03:30.457906+00:00",
+  "last_successful_run": "2026-12-03T01:19:16.793582+00:00",
   "signals_breakdown": {
     "dom_inspected": 34,
-    "oracle_corroborated": 47,
-    "authentic_vendors": 46,
-    "zero_dollar_confirmed": 8,
-    "screenshots_captured": 34,
+    "policy_notes_attached": 47,
+    "authentic_vendors": 47,
+    "zero_dollar_confirmed": 7,
+    "screenshots_captured": 30,
     "historical_archives": 13
   }
 }

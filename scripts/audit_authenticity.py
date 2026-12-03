@@ -18,7 +18,7 @@ def audit_offers():
         tier = o.get("credential_tier", "unknown")
         val = o.get("value_usd", 0)
         auth = o.get("authenticity_score", 0)
-        tv = o.get("truth_verification", {})
+        tv = o.get("policy_note", {})
         policy = tv.get("policy_type", "none")
         print(f"• [{o['platform']}] {o['title']}")
         print(f"  ID: {o['id']} | Tier: {tier} | Value: ${val} | Auth Score: {auth}%")

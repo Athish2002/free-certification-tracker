@@ -22,16 +22,12 @@ from unittest.mock import MagicMock, patch
 
 import httpx
 
-import src.vlm as vlm_pkg
-import src.vlm_engine as vlm_facade
-from src.audit_ledger import compact_audit_log
 from src.builders import build_all, compute_build_fingerprint
 from src.collector import VendorBlogCollector
 from src.inspector import check_and_flag_stale_offers
 from src.main import apply_self_healing, normalize_url
-from src.network_verifier import ASNRouteVerifier, is_whitelisted_domain
 from src.news_collector import compute_news_fingerprint
-from src.truth_oracle import CURATED_POLICY_OVERRIDES, corroborate_offer
+from src.policy_engine import CURATED_POLICY_OVERRIDES, apply_policy_note
 
 
 class TestVendorBlogCollector:
@@ -175,8 +171,8 @@ class TestTruthOracleExpiry:
                     "policy_type": "verified_100pct_free",
                     "real_exam_cost_usd": 0.0,
                     "verified_discount_pct": 100,
-                    "truth_source_name": "Oracle",
-                    "truth_source_url": "https://mylearn.oracle.com/",
+                    "source_name": "Oracle",
+                    "source_url": "https://mylearn.oracle.com/",
                     "verdict_notes": "Notes",
                     "enforce_status": "Active",
                     "zero_dollar_confirmed": True,
@@ -185,7 +181,7 @@ class TestTruthOracleExpiry:
                 }
             },
         ):
-            assert corroborate_offer(offer)["confidence_downgraded"] is True
+            assert apply_policy_note(offer)["confidence_downgraded"] is True
 
         # 3. Fresh policy preserves confidence
         future_dt = (datetime.now(UTC) + timedelta(days=60)).isoformat()
@@ -198,8 +194,8 @@ class TestTruthOracleExpiry:
                     "policy_type": "verified_100pct_free",
                     "real_exam_cost_usd": 0.0,
                     "verified_discount_pct": 100,
-                    "truth_source_name": "Oracle",
-                    "truth_source_url": "https://mylearn.oracle.com/",
+                    "source_name": "Oracle",
+                    "source_url": "https://mylearn.oracle.com/",
                     "verdict_notes": "Notes",
                     "enforce_status": "Active",
                     "zero_dollar_confirmed": True,
@@ -208,28 +204,7 @@ class TestTruthOracleExpiry:
                 }
             },
         ):
-            assert corroborate_offer(offer)["confidence_downgraded"] is False
-
-
-class TestAuditLogCompaction:
-    """Verifies compact_audit_log rotation and gzip archival."""
-
-    def test_audit_log_compaction_and_archival_invariants(self, tmp_path: Path):
-        ledger = tmp_path / "audit_log.jsonl"
-        archive = tmp_path / "audit_log_archive.jsonl.gz"
-
-        # 1. Under threshold is a no-op
-        entries_small = [json.dumps({"id": f"entry-{i}"}) for i in range(10)]
-        ledger.write_text("\n".join(entries_small) + "\n", encoding="utf-8")
-        res_small = compact_audit_log(ledger_path=ledger, keep_recent=50)
-        assert res_small["total_before"] == 10 and res_small["retained"] == 10 and res_small["archived"] == 0
-
-        # 2. Over threshold archives and retains correct bounds
-        entries_large = [json.dumps({"id": f"entry-{i}"}) for i in range(25)]
-        ledger.write_text("\n".join(entries_large) + "\n", encoding="utf-8")
-        res_large = compact_audit_log(ledger_path=ledger, archive_path=archive, keep_recent=10, archive_gz=True)
-        assert res_large["total_before"] == 25 and res_large["retained"] == 10 and res_large["archived"] == 15
-        assert archive.exists()
+            assert apply_policy_note(offer)["confidence_downgraded"] is False
 
 
 class TestBuildArtifacts:
@@ -249,49 +224,6 @@ class TestBuildArtifacts:
         data = json.loads(summary.read_text(encoding="utf-8"))
         for k in ["active", "review_needed", "expired", "total", "last_updated"]:
             assert k in data, f"Missing key '{k}' in summary.json"
-
-
-class TestVLMModularization:
-    """Verifies that src/vlm and src/vlm_engine re-exports match 100% and run offline."""
-
-    def test_vlm_modularization_facade_and_heuristics_invariants(self):
-        for symbol in vlm_facade.__all__:
-            assert hasattr(vlm_pkg, symbol), f"vlm package missing symbol: {symbol}"
-            assert getattr(vlm_facade, symbol) is getattr(vlm_pkg, symbol)
-
-        verdict = vlm_pkg.evaluate_visual_semantics_heuristic(
-            offer_id="test-heuristic",
-            dom_text="Claim your 100% free exam voucher now for AWS AI Practitioner",
-            dom_title="AWS Free Exam Voucher Promotion",
-            platform="Amazon Web Services",
-        )
-        assert verdict.has_zero_dollar_waiver is True and verdict.registration_status == "open"
-
-        engine = vlm_pkg.get_ocr_engine()
-        dom = '<div class="voucher-banner">100% Free Certification Exam Voucher</div>'
-        result = engine.extract_text(image_source=None, rendered_dom=dom)
-        assert result.status == "fallback" and "100% free" in result.text.lower()
-
-
-class TestASNSecondaryValidation:
-    """Verifies that non-canonical hosts on cloud CDNs are not attributed to vendors."""
-
-    def test_asn_route_verification_and_whitelist_invariants(self):
-        verifier = ASNRouteVerifier()
-        with patch.object(
-            verifier,
-            "query_cymru_asn_doh",
-            return_value={"asn": 16509, "prefix": "52.94.76.0/24", "country": "US", "registry": "arin"},
-        ):
-            result = verifier.verify_route_origin(
-                "https://phishing-claim-free-certs.xyz/voucher",
-                platform="Amazon Web Services",
-                ip_override="52.94.76.1",
-            )
-        assert "CLOUD_CDN_COINCIDENCE_NON_CANONICAL_DOMAIN" in result.flags
-        assert result.is_vendor_infra is False
-
-        assert is_whitelisted_domain("aws.amazon.com", "Amazon Web Services") is True
 
 
 class TestNewsDeduplication:
@@ -317,19 +249,19 @@ class TestURLNormalization:
         assert normalize_url("https://learn.microsoft.com/en-us/training?challenge=1") == f"{base}?challenge=1"
 
 
-class TestSelfHealingZeroDollarDate:
-    """Verifies last_zero_dollar_confirmed_date stamping on affirmative verification."""
+class TestMonotonicStatusAndZeroDollarDate:
+    """Verifies unidirectional non-promotion and last_zero_dollar_confirmed_date stamping."""
 
-    def test_self_healing_zero_dollar_date_invariants(self):
-        offer = {
+    def test_monotonic_status_and_zero_dollar_date_invariants(self):
+        # 1. Active offer passing check refreshes date
+        active_offer = {
             "id": "oracle-test",
             "title": "Oracle OCI Foundations",
-            "status": "Review Needed",
+            "status": "Active",
             "verification_date": "2026-09-01",
         }
-        # Affirmative inspection stamps date
-        healed = apply_self_healing(
-            offer,
+        refreshed = apply_self_healing(
+            active_offer,
             {
                 "status": "Active",
                 "reason": "DOM confirmed $0.00 cart balance",
@@ -338,18 +270,24 @@ class TestSelfHealingZeroDollarDate:
                 "paid_catalog_detected": False,
             },
         )
-        assert healed["status"] == "Active"
-        assert healed["last_zero_dollar_confirmed_date"] == datetime.now(UTC).strftime("%Y-%m-%d")
+        assert refreshed["status"] == "Active"
+        assert refreshed["last_zero_dollar_confirmed_date"] == datetime.now(UTC).strftime("%Y-%m-%d")
 
-        # Non-zero dollar inspection does NOT heal to Active
-        unhealed = apply_self_healing(
-            offer,
+        # 2. Triage offer never auto-promotes to Active
+        triage_offer = {
+            "id": "triage-test",
+            "title": "Unconfirmed Offer",
+            "status": "Review Needed",
+            "verification_date": "2026-09-01",
+        }
+        res = apply_self_healing(
+            triage_offer,
             {
                 "status": "Active",
-                "reason": "Catalog price found",
-                "zero_dollar_confirmed": False,
+                "reason": "Page loaded cleanly",
+                "zero_dollar_confirmed": True,
                 "maintenance_detected": False,
-                "paid_catalog_detected": True,
+                "paid_catalog_detected": False,
             },
         )
-        assert unhealed["status"] == "Review Needed"
+        assert res["status"] == "Review Needed"

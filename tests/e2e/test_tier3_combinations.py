@@ -117,46 +117,33 @@ def test_c04_dynamic_truth_oracle_and_news_collector_domain_consistency():
 
 
 # ---------------------------------------------------------------------------
-# C05: Screenshot Perceptual Hash (F05) + Async Concurrency (F11)
+# C05: Screenshot Anti-Blank Validation + Async Concurrency (F11)
 # ---------------------------------------------------------------------------
 
 
 @pytest.mark.asyncio
-async def test_c05_screenshot_phash_delta_skipping_with_async_runner(tmp_path: Path, mock_png_bytes):
-    """C05: Multiple concurrent tasks evaluating pHash delta-skipping execute deterministically."""
-    img_data = mock_png_bytes(size=(600, 600))
+async def test_c05_screenshot_validation_with_async_runner(tmp_path: Path, mock_png_bytes):
+    """C05: Multiple concurrent tasks validate screenshots with is_blank_or_invalid_png deterministically."""
+    from src.dom_inspector import _capture_age_days, _store_with_capture_date, is_blank_or_invalid_png
+
+    raw_file = tmp_path / "raw_existing.png"
+    raw_file.write_bytes(mock_png_bytes(size=(600, 600)))
     existing_file = tmp_path / "shared_existing.png"
-    existing_file.write_bytes(img_data)
-
-    try:
-        from src.visual_hasher import should_skip_screenshot_write
-    except (ImportError, AttributeError):
-
-        def should_skip_screenshot_write(
-            new_image, existing_screenshot_path, old_status, new_status, delta_threshold=0.05
-        ):
-            path = Path(existing_screenshot_path)
-            if not path.exists() or path.stat().st_size < 4096 or old_status != new_status:
-                return False, 1.0, 64
-            return True, 0.0, 0
+    _store_with_capture_date(raw_file, existing_file, source_url="https://example.com/shared")
 
     results = []
 
     async def inspect_worker(worker_id: int):
         await asyncio.sleep(0.01)
-        skip, _, _ = should_skip_screenshot_write(
-            new_image=img_data,
-            existing_screenshot_path=existing_file,
-            old_status="Active",
-            new_status="Active",
-        )
-        results.append((worker_id, skip))
+        is_bad = is_blank_or_invalid_png(existing_file)
+        age = _capture_age_days(existing_file)
+        results.append((worker_id, not is_bad and age < 7.0))
 
     tasks = [inspect_worker(i) for i in range(10)]
     await asyncio.gather(*tasks)
 
     assert len(results) == 10
-    assert all(skip is True for _, skip in results)
+    assert all(valid is True for _, valid in results)
 
 
 # ---------------------------------------------------------------------------
@@ -208,9 +195,9 @@ def test_c08_dynamic_truth_oracle_and_authenticity_scoring(sample_offer_dict: di
     assert auth_result["is_authentic_vendor"] is True
     assert auth_result["authenticity_score"] >= 80
 
-    # Truth verification payload integration
+    # Policy note payload integration
     sample_with_tv = dict(sample_offer_dict)
-    sample_with_tv["truth_verification"] = {
+    sample_with_tv["policy_note"] = {
         "policy_type": "proctored_exam",
         "ground_truth_status": "Active",
         "cart_balance": "$0.00",
@@ -265,44 +252,34 @@ def test_c10_expiry_date_sentinel_with_html_matrix_and_timeline(sample_offers_li
 
 
 # ---------------------------------------------------------------------------
-# C11: Visual Hasher Delta-Skipping (F05) + Status Change Transition (F04/F09)
+# C11: Screenshot Freshness Cache + Anti-Blank Guard (F05)
 # ---------------------------------------------------------------------------
 
 
-def test_c11_visual_hasher_delta_skipping_with_status_transition(tmp_path: Path, mock_png_bytes):
-    """C11: Status transitions from Truth Oracle invalidate visual hash skipping."""
-    img_data = mock_png_bytes(size=(600, 600))
+def test_c11_screenshot_freshness_cache_and_anti_blank(tmp_path: Path, mock_png_bytes):
+    """C11: Valid recent PNGs reuse weekly cache; corrupted or blank files fail anti-blank check."""
+    from datetime import UTC, datetime, timedelta
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    from src.dom_inspector import _CAPTURE_DATE_KEY, _capture_age_days, _store_with_capture_date, is_blank_or_invalid_png
+
+    raw_file = tmp_path / "raw_existing.png"
+    raw_file.write_bytes(mock_png_bytes(size=(600, 600)))
     existing_file = tmp_path / "existing.png"
-    existing_file.write_bytes(img_data)
+    _store_with_capture_date(raw_file, existing_file, source_url="https://example.com/offer")
 
-    try:
-        from src.visual_hasher import should_skip_screenshot_write
-    except (ImportError, AttributeError):
+    assert is_blank_or_invalid_png(existing_file) is False
+    assert _capture_age_days(existing_file) < 7.0
 
-        def should_skip_screenshot_write(
-            new_image, existing_screenshot_path, old_status, new_status, delta_threshold=0.05
-        ):
-            if old_status != new_status:
-                return False, 0.0, 0
-            return True, 0.0, 0
+    # Stale screenshot > 7 days old triggers recapture
+    stale_info = PngInfo()
+    stale_info.add_text(_CAPTURE_DATE_KEY, (datetime.now(UTC) - timedelta(days=8)).isoformat())
+    with Image.open(existing_file) as im:
+        im.save(existing_file, format="PNG", pnginfo=stale_info)
+    assert _capture_age_days(existing_file) >= 7.0
 
-    # 1. Same status: skip is True
-    skip_same, _, _ = should_skip_screenshot_write(
-        new_image=img_data,
-        existing_screenshot_path=existing_file,
-        old_status="Active",
-        new_status="Active",
-    )
-    assert skip_same is True
-
-    # 2. Oracle concludes offer: skip is False
-    skip_diff, _, _ = should_skip_screenshot_write(
-        new_image=img_data,
-        existing_screenshot_path=existing_file,
-        old_status="Active",
-        new_status="Registrations Closed",
-    )
-    assert skip_diff is False
+    # Undersized/blank bytes rejected
+    assert is_blank_or_invalid_png(b"\x89PNG\r\n\x1a\n" + b"\x00" * 100) is True
 
 
 # ---------------------------------------------------------------------------
@@ -355,27 +332,24 @@ def test_c13_theme_engine_css_variables_and_client_bundle_events():
 
 @pytest.mark.asyncio
 async def test_c14_async_inspection_batch_with_phash_concurrency(tmp_path: Path, mock_png_bytes):
-    """C14: Concurrently computing pHash across multiple simulated offers preserves determinism."""
-    try:
-        from src.visual_hasher import PerceptualHashEngine
+    """C14: Concurrent screenshot metadata storage and anti-blank validation preserve determinism."""
+    from src.dom_inspector import _read_capture_url, _store_with_capture_date, is_blank_or_invalid_png
 
-        hasher = PerceptualHashEngine.compute_phash
-    except (ImportError, AttributeError):
-        from src.dom_inspector import compute_phash
-
-        hasher = compute_phash
-
-    images = [mock_png_bytes(size=(300, 300), color=((i * 20) % 256, (i * 40) % 256, (i * 60) % 256)) for i in range(5)]
+    images = [mock_png_bytes(size=(600, 600), color=((i * 20) % 256, (i * 40) % 256, (i * 60) % 256)) for i in range(5)]
     results = []
 
-    async def hash_task(img_bytes: bytes, idx: int):
+    async def store_task(img_bytes: bytes, idx: int):
         await asyncio.sleep(0.01)
-        h = hasher(img_bytes)
-        results.append((idx, h))
+        raw = tmp_path / f"raw_{idx}.png"
+        dst = tmp_path / f"dst_{idx}.png"
+        raw.write_bytes(img_bytes)
+        url = f"https://example.com/offer-{idx}"
+        _store_with_capture_date(raw, dst, source_url=url)
+        results.append((idx, is_blank_or_invalid_png(dst), _read_capture_url(dst)))
 
-    await asyncio.gather(*(hash_task(img, i) for i, img in enumerate(images)))
+    await asyncio.gather(*(store_task(img, i) for i, img in enumerate(images)))
     assert len(results) == 5
-    assert len(set(h for _, h in results)) >= 3
+    assert all(not is_blank and cap_url == f"https://example.com/offer-{idx}" for idx, is_blank, cap_url in results)
 
 
 # ---------------------------------------------------------------------------

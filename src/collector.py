@@ -582,14 +582,7 @@ def vet_candidate_lead(
     if insp_status == "Registrations Closed":
         return None, f"REGISTRATIONS_CLOSED: {reason}"
     if insp_status != "Active" or not zero_dollar:
-        return None, f"UNVERIFIED: Dual gate failed ({reason})"
-
-    # Check synthetic cart emulator assertion
-    from src.cart_emulator import assert_cart_balance
-
-    cart_verdict = assert_cart_balance(stub)
-    if not cart_verdict.is_zero_dollar or cart_verdict.is_copay_required:
-        return None, f"COPAY_REQUIRED: Cart balance did not assert to $0.00 ({cart_verdict.reason})"
+        return None, f"UNVERIFIED: Page check failed ({reason})"
 
     # Check screenshot file exists and is valid PNG >= 1KB
     screenshots_dir = (Path(__file__).resolve().parent.parent / "docs" / "screenshots").resolve()
@@ -602,20 +595,21 @@ def vet_candidate_lead(
     if not shot_file.exists() or shot_file.stat().st_size < 1000:
         return None, f"MISSING_SCREENSHOT: Screenshot proof file not found or invalid ({shot_file.name})"
 
-    # 8. Construct validated promoted Offer
+    # 8. Construct validated candidate Offer (always enters as Review Needed until curated quote is added)
     promoted_offer_dict = dict(stub)
-    promoted_offer_dict["status"] = "Active"
+    promoted_offer_dict["status"] = "Review Needed"
     promoted_offer_dict["url"] = inspection_res.get("canonical_url") or vendor_url
     promoted_offer_dict["verified_vendor_url"] = inspection_res.get("canonical_url") or vendor_url
     promoted_offer_dict["verification_date"] = inspection_res.get("verification_date", today_iso)
-    promoted_offer_dict["last_zero_dollar_confirmed_date"] = today_iso
-    promoted_offer_dict["inspection_notes"] = reason
-    promoted_offer_dict["inspection_method"] = "Autonomous Candidate Ingestion Gate"
+    promoted_offer_dict["inspection_notes"] = (
+        f"Automated pre-check passed ({reason}); awaiting quoted vendor terms in data/curated_policies.json."
+    )
+    promoted_offer_dict["inspection_method"] = "Automated Candidate Triage"
     promoted_offer_dict["authenticity_score"] = inspection_res.get("auth_score", 95)
 
-    # Update visual proof
+    # Update visual proof (unconfirmed until human policy quote is recorded)
     vp["status"] = "verified"
-    vp["zero_dollar_confirmed"] = True
+    vp["zero_dollar_confirmed"] = False
     vp["captured_at"] = datetime.now(UTC).isoformat()
     promoted_offer_dict["visual_proof"] = vp
     promoted_offer_dict["screenshot_path"] = vp.get("screenshot_path", f"docs/screenshots/{lead_id}.png")
@@ -624,7 +618,7 @@ def vet_candidate_lead(
         from src.models import Offer
 
         valid_offer = Offer(**promoted_offer_dict)
-        return valid_offer.model_dump(), "PROMOTED: Dual visual verification gate confirmed zero-dollar offer"
+        return valid_offer.model_dump(), "QUEUED_FOR_REVIEW: Automated pre-check passed; awaiting curated policy quote"
     except Exception as val_err:
         logger.error(f"Candidate {lead_id} validation failed against Offer schema: {val_err}")
         return None, f"SCHEMA_VALIDATION_ERROR: {val_err}"

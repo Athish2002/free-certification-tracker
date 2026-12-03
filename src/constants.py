@@ -288,3 +288,10 @@ PROCTORED_EXAM_KEYWORDS: list[str] = [
 
 # Staleness threshold in days for active offers
 STALENESS_THRESHOLD_DAYS: int = 14
+
+# Degrade & Retire lifecycle thresholds
+MIN_READABLE_CHARS: int = 200
+DEGRADE_AFTER_CONSECUTIVE_FAILURES: int = 2
+RETIRE_BROKEN_AFTER_FAILURES: int = 4
+RETIRE_UNREADABLE_AFTER_FAILURES: int = 6
+RETIRE_UNREVIEWED_AFTER_DAYS: int = 7

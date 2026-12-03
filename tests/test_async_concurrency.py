@@ -153,10 +153,17 @@ class TestAsyncConcurrencyEngine:
         mock_page.url = "https://vendor-cloud.example.com/voucher-1"
         mock_page.title.return_value = "Vendor 100% Free Certification Exam Voucher"
         mock_page.evaluate.return_value = "Registration open for free exam certification voucher. Balance: $0.00."
-        # Provide valid PNG bytes >= 4096 bytes
-        from tests.test_visual_delta_skipping import _generate_png_bytes
+        # Provide valid non-blank PNG bytes >= 4096 bytes
+        import io
+        from PIL import Image, ImageDraw
 
-        mock_page.screenshot.return_value = _generate_png_bytes(seed=777)
+        img = Image.new("RGB", (600, 400), color=(24, 30, 40))
+        draw = ImageDraw.Draw(img)
+        for offset in range(20, 380, 24):
+            draw.rectangle([offset, offset // 2, offset + 120, offset // 2 + 40], fill=(88, 166, 255))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        mock_page.screenshot.return_value = buf.getvalue()
         mock_page.route = AsyncMock()
         mock_page.wait_for_load_state = AsyncMock()
 

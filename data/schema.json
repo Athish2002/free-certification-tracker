@@ -28,12 +28,6 @@
         "null"
       ]
     },
-    "last_truth_corroborated": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
     "last_sync": {
       "type": [
         "string",
@@ -239,21 +233,15 @@
         "is_authentic_vendor": {
           "type": "boolean"
         },
-        "network_provenance": {
+        "policy_note": {
           "type": [
             "object",
             "null"
           ]
         },
-        "temporal_longevity": {
+        "archive_url": {
           "type": [
-            "object",
-            "null"
-          ]
-        },
-        "truth_verification": {
-          "type": [
-            "object",
+            "string",
             "null"
           ]
         },
@@ -310,13 +298,7 @@
             "null"
           ]
         },
-        "self_healing_event": {
-          "type": [
-            "object",
-            "null"
-          ]
-        },
-        "oracle_timeout": {
+        "policy_timeout": {
           "type": [
             "boolean",
             "null"

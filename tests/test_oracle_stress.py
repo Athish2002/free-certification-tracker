@@ -11,16 +11,16 @@ from typing import Any
 
 import pytest
 
-from src.truth_oracle import (
+from src.policy_engine import (
     CURATED_POLICY_OVERRIDES,
     POLICY_FREE_UNPROCTORED_BADGE,
     POLICY_PARTIAL_DISCOUNT_COPAY,
+    POLICY_REGISTRY,
     POLICY_STUDENT_VERIFIED_ONLY,
     POLICY_VERIFIED_100PCT_FREE,
-    TRUTH_POLICY_REGISTRY,
     build_dynamic_policy_registry,
-    derive_truth_policy,
-    get_truth_policy,
+    derive_policy_note,
+    get_policy_note,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,7 +46,7 @@ class TestEmpiricalCanonicalInvariants:
         for offer in canonical_offers:
             oid = offer.get("id")
             assert oid, "Offer missing ID"
-            policy = derive_truth_policy(offer)
+            policy = derive_policy_note(offer)
 
             # Invariant 1: Top-level required keys
             for key in [
@@ -55,8 +55,8 @@ class TestEmpiricalCanonicalInvariants:
                 "policy_type",
                 "real_exam_cost_usd",
                 "verified_discount_pct",
-                "truth_source_name",
-                "truth_source_url",
+                "source_name",
+                "source_url",
                 "verdict_notes",
                 "enforce_status",
                 "category",
@@ -67,13 +67,13 @@ class TestEmpiricalCanonicalInvariants:
             ]:
                 assert key in policy, f"Offer '{oid}' missing policy key '{key}'"
 
-            # Invariant 2: Truth source URL must be valid HTTPS
-            ts_url = policy["truth_source_url"]
-            assert ts_url.startswith("https://"), f"Offer '{oid}' truth_source_url is not HTTPS: {ts_url}"
-            assert "." in ts_url, f"Offer '{oid}' truth_source_url missing domain dot: {ts_url}"
+            # Invariant 2: Source URL must be valid HTTPS
+            ts_url = policy["source_url"]
+            assert ts_url.startswith("https://"), f"Offer '{oid}' source_url is not HTTPS: {ts_url}"
+            assert "." in ts_url, f"Offer '{oid}' source_url missing domain dot: {ts_url}"
 
             # Invariant 3: Descriptive text length
-            assert len(policy["truth_source_name"].strip()) >= 5, f"Offer '{oid}' truth_source_name too short"
+            assert len(policy["source_name"].strip()) >= 5, f"Offer '{oid}' source_name too short"
             assert len(policy["verdict_notes"].strip()) >= 15, f"Offer '{oid}' verdict_notes too short"
 
             # Invariant 4: Financial realism
@@ -116,15 +116,14 @@ class TestEmpiricalDynamicDerivationNewOffers:
             "value_usd": 200.0,
         }
 
-        # get_truth_policy must derive dynamically and cache in registry
-        policy = get_truth_policy(new_id, offer=new_offer)
+        policy = get_policy_note(new_id, offer=new_offer)
         assert policy["provider"] == "ChallengerCloud"
         assert policy["policy_type"] == POLICY_VERIFIED_100PCT_FREE
         assert policy["domain"] == "challengercloud.example.org"
-        assert policy["truth_source_url"] == "https://challengercloud.example.org/certifications/solutions-architect"
+        assert policy["source_url"] == "https://challengercloud.example.org/certifications/solutions-architect"
         assert policy["real_exam_cost_usd"] == 0.0
         assert policy["verified_discount_pct"] == 100
-        assert new_id in TRUTH_POLICY_REGISTRY
+        assert new_id in POLICY_REGISTRY
 
     def test_unseen_student_offer_derives_student_policy(self):
         student_id = "new-student-academic-pass"
@@ -138,9 +137,9 @@ class TestEmpiricalDynamicDerivationNewOffers:
             "url": "https://academicdb.edu/students",
             "eligibility": "Verified Student Only (SheerID)",
         }
-        policy = derive_truth_policy(student_offer)
+        policy = derive_policy_note(student_offer)
         assert policy["policy_type"] == POLICY_STUDENT_VERIFIED_ONLY
-        assert policy["truth_source_url"] == "https://academicdb.edu/students"
+        assert policy["source_url"] == "https://academicdb.edu/students"
 
     def test_unseen_copay_offer_derives_copay_policy(self):
         copay_id = "new-network-copay-voucher"
@@ -152,7 +151,7 @@ class TestEmpiricalDynamicDerivationNewOffers:
             "url": "https://netcorp.com/voucher",
             "cart_balance_verified": "75% Discount applied with $50 Co-Pay required at Pearson VUE",
         }
-        policy = derive_truth_policy(copay_offer)
+        policy = derive_policy_note(copay_offer)
         assert policy["policy_type"] == POLICY_PARTIAL_DISCOUNT_COPAY
         assert policy["real_exam_cost_usd"] == 50.0
         assert policy["verified_discount_pct"] == 75
@@ -193,45 +192,44 @@ class TestEmpiricalRegistryFallbacks:
 
 
 class TestEmpiricalPathologicalInputs:
-    """Stress-tests derive_truth_policy with minimal, missing, strange, and boundary inputs."""
+    """Stress-tests derive_policy_note with minimal, missing, strange, and boundary inputs."""
 
     def test_empty_dictionary_input(self):
-        policy = derive_truth_policy({})
+        policy = derive_policy_note({})
         assert isinstance(policy, dict)
         assert policy["policy_type"] == POLICY_FREE_UNPROCTORED_BADGE
-        assert policy["truth_source_url"] == "https://certpulse.org/truth"
+        assert policy["source_url"] == ""
         assert policy["provider"] == "Vendor"
 
     def test_minimal_dict_with_only_id(self):
-        policy = derive_truth_policy({"id": "bare-minimum-id"})
+        policy = derive_policy_note({"id": "bare-minimum-id"})
         assert policy["policy_type"] == POLICY_FREE_UNPROCTORED_BADGE
-        assert policy["truth_source_url"] == "https://certpulse.org/truth"
+        assert policy["source_url"] == ""
 
     def test_empty_category_and_empty_company(self):
-        policy = derive_truth_policy({"id": "empty-fields", "category": "", "company": ""})
+        policy = derive_policy_note({"id": "empty-fields", "category": "", "company": ""})
         assert policy["category"] == ""
-        assert policy["truth_source_url"] == "https://certpulse.org/truth"
+        assert policy["source_url"] == ""
 
     @pytest.mark.parametrize(
         "strange_url,expected_source_url",
         [
-            ("javascript:alert(1)", "https://certpulse.org/truth"),
-            ("mailto:support@certpulse.org", "https://certpulse.org/truth"),
+            ("javascript:alert(1)", ""),
+            ("mailto:support@certpulse.org", ""),
             ("ftp://files.example.org/exam.pdf", "https://files.example.org"),
-            ("not-a-valid-url-format", "https://certpulse.org/truth"),
+            ("not-a-valid-url-format", ""),
             ("http://192.168.1.50:8080/portal", "https://192.168.1.50:8080"),
             ("http://10.0.0.1/cert", "https://10.0.0.1"),
             ("http://insecure.vendor.com/exam", "https://insecure.vendor.com"),
         ],
     )
     def test_strange_urls_and_internal_ips(self, strange_url, expected_source_url):
-        policy = derive_truth_policy({"id": "test-url", "url": strange_url, "company": "UrlVendor"})
-        assert policy["truth_source_url"].startswith("https://")
-        assert policy["truth_source_url"] == expected_source_url
+        policy = derive_policy_note({"id": "test-url", "url": strange_url, "company": "UrlVendor"})
+        assert policy["source_url"] == expected_source_url
 
     def test_missing_nested_metadata_dictionaries(self):
         """Omitting authenticity_details, visual_proof, and redemption_guide defaults safely."""
-        policy = derive_truth_policy(
+        policy = derive_policy_note(
             {
                 "id": "test-no-nested",
                 "url": "https://example.com/cert",
@@ -248,14 +246,11 @@ class TestEmpiricalPathologicalInputs:
         Documents empirical behavior when input dictionaries contain explicit None values
         (from raw untyped JSON deserialization).
         """
-        # When 'id' is explicitly None, startswith fails
         with pytest.raises(AttributeError):
-            derive_truth_policy({"id": None})
+            derive_policy_note({"id": None})
 
-        # When 'platform' is explicitly None and 'company' is missing, provider is None and provider.lower() fails
         with pytest.raises(AttributeError):
-            derive_truth_policy({"id": "test", "platform": None})
+            derive_policy_note({"id": "test", "platform": None})
 
-        # When 'url' is explicitly None and no other URL keys exist, official_url.startswith fails
         with pytest.raises(AttributeError):
-            derive_truth_policy({"id": "test", "url": None})
+            derive_policy_note({"id": "test", "url": None})

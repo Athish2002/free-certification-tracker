@@ -49,21 +49,21 @@ class TestThemeEngine:
         assert len(light_themes) == 1, "Must have exactly 1 light theme"
         assert len(dark_themes) == 1, "Must have exactly 1 dark theme"
 
-        required_keys = {"id", "name", "type", "dot", "meta", "css_vars"}
+        required_keys = {"id", "name", "type", "dot", "meta", "vars"}
         required_css_tokens = {
-            "--bg-primary",
-            "--bg-card",
-            "--text-primary",
-            "--text-muted",
-            "--border-color",
-            "--accent-color",
-            "--accent-bg",
+            "--canvas-default",
+            "--canvas-subtle",
+            "--fg-default",
+            "--fg-muted",
+            "--border-default",
+            "--accent-fg",
+            "--accent-subtle",
         }
         for theme in THEMES:
             assert required_keys.issubset(theme.keys()), f"Missing keys in theme {theme['id']}"
             assert theme["type"] in ("light", "dark")
             assert theme["dot"].startswith("#") or theme["dot"].startswith("rgb")
-            css_keys = set(theme["css_vars"].keys())
+            css_keys = set(theme["vars"].keys())
             assert required_css_tokens.issubset(css_keys), f"Missing CSS tokens in theme {theme['id']}"
 
         # get_theme_by_id and fallback
@@ -72,13 +72,13 @@ class TestThemeEngine:
         assert get_theme_by_id("non-existent-theme-xyz")["id"] == DEFAULT_THEME
 
     def test_theme_engine_code_generation_invariants(self):
-        """CSS variables, zero-FOIT script, dropdown HTML, and JSON representations must be valid."""
+        """CSS variables, zero-FOIT script, dropdown HTML, and theme tokens must be valid."""
         css = generate_css_variables()
         assert ":root" in css
-        assert f'[data-theme="{DEFAULT_THEME}"]' in css
-        assert '[data-theme="light"]' in css and '[data-theme="dark"]' in css
+        assert f"[data-theme='{DEFAULT_THEME}']" in css
         for theme in THEMES:
-            assert f'[data-theme="{theme["id"]}"]' in css
+            assert f"[data-theme='{theme['id']}']" in css
+            assert "--canvas-default" in css
 
         script = generate_zero_foit_script()
         assert "<script>" in script and "</script>" in script and "certpulse_theme" in script
@@ -89,15 +89,13 @@ class TestThemeEngine:
         for theme in THEMES:
             assert f'value="{theme["id"]}"' in dropdown_html
 
-    def test_theme_engine_cyber_cursor_and_platform_icons_css(self):
-        """Theme engine must output cyber cursor and platform brand icon animation styles."""
+    def test_theme_engine_clean_enterprise_tokens_and_no_theatrics(self):
+        """Theme CSS must provide clean GitHub tokens without cyber-cursor theatrics."""
         css = generate_css_variables()
-        assert ".cyber-cursor-dot" in css
-        assert ".cyber-cursor-ring" in css
-        assert "@media (hover: none)" in css
-        assert ".platform-brand-icon" in css
-        assert "brandGlowPulse" in css
-        assert "var(--accent-fg)" in css
+        assert "--btn-primary-bg" in css
+        assert "--btn-default-bg" in css
+        assert ".cyber-cursor-dot" not in css
+        assert ".cyber-cursor-ring" not in css
 
 
 # ==============================================================================
@@ -107,62 +105,39 @@ class TestThemeEngine:
 
 class TestClientBundle:
     def test_client_bundle_rendering_and_injection_invariants(self):
-        """Bundle must define all 5 core render routines, modal controllers, and inject datasets."""
+        """Bundle must define grid/table/news/guide/modal routines and XSS sanitizers."""
         js = generate_client_bundle()
         assert isinstance(js, str) and len(js) > 1000
 
         required_functions = [
+            "function escapeHtml",
+            "function escapeJs",
+            "function sanitizeUrl",
             "function renderGridView",
             "function renderTableView",
-            "function renderTimelineView",
-            "function renderMatrixView",
-            "function renderRedemption",
+            "function renderRedemptionMatrix",
+            "function renderNews",
             "function openProofModal",
             "function closeProofModal",
-            "function handleProofModalBackdrop",
         ]
         for fn in required_functions:
             assert fn in js, f"Missing routine: {fn}"
 
-        for dom_id in ["proofModal", "proofModalTitle", "proofModalPlatform", "proofModalImage", "closeProofModalBtn"]:
+        for dom_id in ["proofModal", "proofModalTitle", "proofModalPolicyCard", "proofModalImage", "closeProofModalBtn"]:
             assert dom_id in js, f"Missing modal DOM ID reference: {dom_id}"
 
-        # Test dataset injection
-        sample_offers = json.dumps([{"id": "test-cert", "title": "Test Certification"}])
-        sample_news = json.dumps([{"id": "test-news", "title": "Test News"}])
-        injected = generate_client_bundle(
-            offers_json_str=sample_offers, news_json_str=sample_news, last_sync_iso_js="2026-10-23T12:00:00Z"
-        )
-        assert "Test Certification" in injected
-        assert "Test News" in injected
-        assert "2026-10-23T12:00:00Z" in injected
+        # Self-contained bundle uses embedded JSON <script id="certpulse-data"> in HTML template
+        assert 'document.getElementById("certpulse-data")' in js
+        assert 'document.getElementById("certpulse-news-data")' in js
 
-    def test_client_bundle_cyber_cursor_and_dual_icons(self):
-        """Client bundle must implement initCyberCursor and authentic brand SVGs with .platform-brand-icon."""
+    def test_client_bundle_uses_policy_note_without_theatrical_effects(self):
+        """Client bundle must prefer policy_note over legacy keys and omit cyber-cursor or fake audio/ping code."""
         js = generate_client_bundle()
-        assert "function initCyberCursor()" in js
-        assert "cyber-cursor-dot" in js
-        assert "cyber-cursor-ring" in js
-        assert "cursor-hover" in js
-        assert "function getPlatformIconSvg(platform)" in js
-
-        # Test brand SVGs across all 12 key platforms
-        for brand in [
-            "AWS",
-            "Microsoft Azure",
-            "Google Cloud",
-            "Oracle Cloud",
-            "Cisco",
-            "Databricks",
-            "ISC2",
-            "Linux Foundation",
-            "Snowflake",
-            "Splunk",
-            "IBM",
-            "Harvard",
-        ]:
-            assert "platform-brand-icon" in js
-            assert brand.lower().split()[0] in js.lower()
+        assert "offer.policy_note" in js
+        assert "initCyberCursor" not in js
+        assert "cyber-cursor-dot" not in js
+        assert "AudioContext" not in js
+        assert "manualPingOracle" not in js
 
 
 # ==============================================================================
@@ -274,12 +249,13 @@ class TestHtmlBuilder:
         """generate_web_dashboard must render required containers and neutralize XSS payloads."""
         html = generate_web_dashboard([], [], "2026-10-23T12:00:00Z")
         assert "<!DOCTYPE html>" in html and '<html lang="en"' in html
+        assert 'id="proofModal"' in html
         for container in [
-            "proofModal",
-            "cardsViewContainer",
-            "listViewContainer",
-            "timelineViewContainer",
-            "matrixViewContainer",
+            "vouchersSection",
+            "newsSection",
+            "redemptionSection",
+            "offersGrid",
+            "offersTableContainer",
         ]:
             assert f'id="{container}"' in html
 
@@ -302,45 +278,36 @@ class TestHtmlBuilder:
         xss_html = generate_web_dashboard(malicious, [], "2026-10-23T12:00:00Z")
         assert "<script>alert('XSS')</script>" not in xss_html
 
-    def test_html_builder_cyber_cursor_and_no_toy_laboratory(self):
-        """Dashboard must contain cyber cursor DOM elements and must omit experimental mock docks."""
+    def test_html_builder_no_cdn_no_theatrics(self):
+        """Self-contained dashboard must omit external Tailwind CDN, cyber-cursor, and removed bloat containers."""
         html = generate_web_dashboard([], [], "2026-10-23T12:00:00Z")
-        assert 'id="cyber-cursor-dot"' in html
-        assert 'id="cyber-cursor-ring"' in html
-        assert "cyber-cursor-dot pointer-events-none fixed z-[9999]" in html
-        assert "cyber-cursor-ring pointer-events-none fixed z-[9998]" in html
+        assert "cdn.tailwindcss.com" not in html
+        assert "cyber-cursor-dot" not in html
+        assert "cyber-cursor-ring" not in html
         assert "ANIMATED SVG MICRO-INTERACTIONS LABORATORY" not in html
         assert "SYNERGY QUEST PATHWAY" not in html
         assert "SHA-256 Fingerprint:" not in html
         assert "curl -sI" not in html
         assert "TRUTH ORACLE SPEC SHEET" not in html
-        assert 'id="trackedGoalsBtn"' in html
-        assert 'id="trackedGoalsCountBadge"' in html
+        assert 'id="certpulse-data"' in html
+        assert 'id="certpulse-news-data"' in html
         assert 'id="proofModalEligibility"' in html
         assert 'id="proofModalFullResLink"' in html
-        assert "DOM Viewport: Anchored to Exam Terms" in html
+        assert 'id="proofModalPolicyCard"' in html
 
-    def test_client_bundle_goal_tracking_and_no_stubs(self):
-        """Client bundle must implement real localStorage goal tracking, verified claim specs, and zero empty wrapper stubs."""
+    def test_client_bundle_saved_offers_and_no_stubs(self):
+        """Client bundle must implement localStorage saved list, quoted policy display, and zero stubs."""
         js = generate_client_bundle()
-        # Verify real logic implementations
-        assert "function getTrackedOffers()" in js
-        assert "certpulse_tracked_offers" in js
+        assert "certpulse_checked_offers" in js
         assert "function isOfferTracked(id)" in js
-        assert "function toggleOfferChecked(id)" in js
-        assert "function clearAllChecked()" in js
-        assert "function updateGoalCounters()" in js
-        assert "POLICY NOTE & CLAIM STEPS" in js
+        assert "window.toggleOfferChecked = function toggleOfferChecked(id)" in js
+        assert "Policy Note" in js or "policy_note" in js
         assert "VERIFIED CLAIM" not in js
         assert "proofModalFullResLink" in js
-        # Verify no fake fingerprints or cosmetic curl replays
         assert "SHA-256 Fingerprint:" not in js
         assert "curl -sI" not in js
         assert "TRUTH ORACLE SPEC SHEET" not in js
-        # Verify no empty stubs
         assert "function toggleOfferChecked() {}" not in js
-        assert "function clearAllChecked() {}" not in js
-        assert "function closeThemeDropdown() {}" not in js
         assert "toggleLockState" not in js
 
 
@@ -398,13 +365,13 @@ def test_readme_shows_quoted_source_and_never_duplicates_an_offer():
     from src.builders.readme_builder import generate_readme
 
     def offer(oid, tier, evidence):
-        tv = {
+        pn = {
             "policy_type": "verified_100pct_free",
-            "truth_source_name": "Vendor",
-            "truth_source_url": "https://v.example/",
+            "source_name": "Vendor",
+            "source_url": "https://v.example/",
         }
         if evidence:
-            tv.update(
+            pn.update(
                 reviewed_by="A. Maintainer",
                 reviewed_on="2026-11-16",
                 evidence_url="https://v.example/terms",
@@ -419,7 +386,7 @@ def test_readme_shows_quoted_source_and_never_duplicates_an_offer():
             "credential_tier": tier,
             "seasonality": "periodic_challenge_wave" if tier == "proctored_exam" else "evergreen",
             "url": f"https://v.example/{oid}",
-            "truth_verification": tv,
+            "policy_note": pn,
         }
 
     md = generate_readme(

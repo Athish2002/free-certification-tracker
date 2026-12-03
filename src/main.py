@@ -22,7 +22,7 @@ from src.constants import (
     COUPON_EXPIRED_PATTERNS,
     REGISTRATION_CLOSED_PATTERNS,
 )
-from src.inspector import run_inspection
+from src.inspector import apply_degrade_and_retire, run_inspection
 from src.io_utils import atomic_write_json
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -39,170 +39,41 @@ def apply_self_healing(
     offer: dict[str, Any], inspection_res: dict[str, Any], proof_path: str | None = None
 ) -> dict[str, Any]:
     """
-    Self-Healing Recovery & Flapping Status Hysteresis Engine:
-    During scheduled refresh, coordinates self-healing recovery, 2-strike hysteresis
-    for transient outages, and immediate Strike-1 demotion for hard closures.
+    Hysteresis & Monotonic Status Transition Handler:
+    Delegates Degrade & Retire rules to src.inspector.apply_degrade_and_retire so scheduled runs
+    cannot drift from direct unit/integration calls.
     """
     updated = dict(offer)
-    old_status = updated.get("status")
-    new_status = inspection_res.get("status")
-
+    new_status = str(inspection_res.get("status") or updated.get("status") or "Review Needed")
     insp_vp = inspection_res.get("visual_proof") if isinstance(inspection_res.get("visual_proof"), dict) else {}
-    zero_dollar = inspection_res.get(
-        "zero_dollar_confirmed", insp_vp.get("zero_dollar_confirmed", new_status == "Active")
+    zero_dollar = bool(
+        inspection_res.get("zero_dollar_confirmed", insp_vp.get("zero_dollar_confirmed", new_status == "Active"))
     )
-    maintenance = inspection_res.get("maintenance_detected", insp_vp.get("maintenance_detected", False))
-    paid_catalog = inspection_res.get("paid_catalog_detected", insp_vp.get("paid_catalog_detected", False))
-    reason = inspection_res.get("reason", "")
+    maintenance = bool(inspection_res.get("maintenance_detected", insp_vp.get("maintenance_detected", False)))
+    paid_catalog = bool(inspection_res.get("paid_catalog_detected", insp_vp.get("paid_catalog_detected", False)))
+    reason = str(inspection_res.get("reason") or "")
     http_status = inspection_res.get("http_status", 200)
+    is_unreadable = "unreadable" in reason.lower() or "empty rendered dom" in reason.lower()
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
 
-    triage_statuses = ["Review Needed", "Registrations Closed", "Broken Link", "Expired"]
-    if (
-        old_status in triage_statuses
-        and new_status == "Active"
-        and zero_dollar
-        and not maintenance
-        and not paid_catalog
-    ):
-        now_iso = datetime.now(UTC).isoformat()
-        today = datetime.now(UTC).strftime("%Y-%m-%d")
-        offer_id = updated.get("id", "healed-offer")
-        shot_path = proof_path or updated.get("screenshot_path", f"docs/screenshots/{offer_id}.png")
-
-        updated["status"] = "Active"
-        updated["verification_date"] = today
-        updated["last_zero_dollar_confirmed_date"] = today
-        updated["screenshot_path"] = shot_path
-        updated["consecutive_transient_failures"] = 0
-        updated["consecutive_failures"] = 0
-        updated.pop("in_grace_period", None)
-
-        # Ensure visual proof metadata is refreshed directly from inspection result
-        vp = updated.get("visual_proof")
-        if isinstance(vp, dict):
-            vp["status"] = "verified"
-            vp["captured_at"] = now_iso
-            vp["zero_dollar_confirmed"] = zero_dollar
-            vp["maintenance_detected"] = maintenance
-            vp["paid_catalog_detected"] = paid_catalog
-            vp["screenshot_path"] = shot_path
-            updated["visual_proof"] = vp
-        else:
-            updated["visual_proof"] = {
-                "screenshot_path": shot_path,
-                "screenshot_url": shot_path,
-                "captured_at": now_iso,
-                "status": "verified",
-                "zero_dollar_confirmed": zero_dollar,
-                "maintenance_detected": maintenance,
-                "paid_catalog_detected": paid_catalog,
-            }
-
-        updated["self_healing_event"] = {
-            "previous_status": old_status,
-            "healed_status": "Active",
-            "timestamp": now_iso,
-            "proof_image": shot_path,
-        }
-        logger.warning(
-            f"[SELF-HEALING RECOVERY] Offer '{updated.get('title')}' successfully recovered from "
-            f"'{old_status}' to 'Active'. Fresh visual proof attached at {shot_path}."
-        )
-    elif new_status in ["Active", "Registrations Closed", "Broken Link", "Expired", "Review Needed", "Server Error"]:
-        is_hard_closure = new_status in ["Registrations Closed", "Expired"] or any(
-            pat.lower() in reason.lower()
-            for pat in REGISTRATION_CLOSED_PATTERNS + COUPON_EXPIRED_PATTERNS + CAPACITY_PATTERNS
-        )
-
-        is_transient = (
-            maintenance
-            or (isinstance(http_status, int) and 500 <= http_status <= 599)
-            or "500" in reason
-            or "502" in reason
-            or "503" in reason
-            or "504" in reason
-            or "timeout" in reason.lower()
-            or "connection" in reason.lower()
-            or "maintenance" in reason.lower()
-            or new_status == "Server Error"
-            or (
-                new_status == "Review Needed"
-                and ("rate limit" in reason.lower() or "bot protect" in reason.lower() or "gateway" in reason.lower())
-            )
-        )
-
-        consecutive_transient = updated.get("consecutive_transient_failures", updated.get("consecutive_failures", 0))
-
-        if is_hard_closure:
-            # Fast-path: immediately demote on Strike 1
-            updated["status"] = (
-                new_status if new_status in ["Registrations Closed", "Expired"] else "Registrations Closed"
-            )
-            updated["consecutive_transient_failures"] = 0
-            updated["consecutive_failures"] = 0
-            updated.pop("in_grace_period", None)
-            if reason:
-                updated["inspection_notes"] = reason
-        elif old_status == "Active" and is_transient:
-            consecutive_transient += 1
-            updated["consecutive_transient_failures"] = consecutive_transient
-            updated["consecutive_failures"] = consecutive_transient
-            if consecutive_transient < 2:
-                updated["status"] = "Active"
-                updated["in_grace_period"] = True
-                warning_note = (
-                    f"Active (Warning: Transient Outage Strike 1): {reason}"
-                    if reason
-                    else "Active (Warning: Transient Outage Strike 1)"
-                )
-                updated["inspection_notes"] = warning_note
-                logger.warning(
-                    "Active (Warning: Transient Outage Strike 1) for '%s': %s", updated.get("title"), warning_note
-                )
-            else:
-                updated["status"] = "Broken Link" if http_status in [404, 410] else "Review Needed"
-                updated.pop("in_grace_period", None)
-                if reason:
-                    updated["inspection_notes"] = reason
-        elif new_status == "Active":
-            if not zero_dollar or maintenance or paid_catalog:
-                if old_status == "Active" and (maintenance or is_transient):
-                    consecutive_transient += 1
-                    updated["consecutive_transient_failures"] = consecutive_transient
-                    updated["consecutive_failures"] = consecutive_transient
-                    if consecutive_transient < 2:
-                        updated["status"] = "Active"
-                        updated["in_grace_period"] = True
-                        warning_note = (
-                            f"Active (Warning: Transient Outage Strike 1): {reason}"
-                            if reason
-                            else "Active (Warning: Transient Outage Strike 1)"
-                        )
-                        updated["inspection_notes"] = warning_note
-                    else:
-                        updated["status"] = "Review Needed"
-                        updated.pop("in_grace_period", None)
-                        updated["inspection_notes"] = (
-                            reason or "Inspection did not confirm affirmative zero-dollar terms"
-                        )
-                else:
-                    updated["status"] = "Review Needed"
-                    updated["inspection_notes"] = reason or "Inspection did not confirm affirmative zero-dollar terms"
-            else:
-                updated["status"] = "Active"
-                updated["consecutive_transient_failures"] = 0
-                updated["consecutive_failures"] = 0
-                updated.pop("in_grace_period", None)
-                updated["last_zero_dollar_confirmed_date"] = datetime.now(UTC).strftime("%Y-%m-%d")
-                if reason:
-                    updated["inspection_notes"] = reason
-        else:
-            updated["status"] = new_status
-            if reason:
-                updated["inspection_notes"] = reason
-
-        updated["verification_date"] = datetime.now(UTC).strftime("%Y-%m-%d")
-
+    final_status, final_reason, final_zero_dollar = apply_degrade_and_retire(
+        updated,
+        new_status=new_status,
+        reason=reason,
+        http_status=http_status if isinstance(http_status, int) else 200,
+        maintenance_detected=maintenance,
+        paid_catalog_detected=paid_catalog,
+        zero_dollar_confirmed=zero_dollar,
+        is_unreadable=is_unreadable,
+        screenshots_dir=SCREENSHOTS_DIR,
+    )
+    if final_status in ("Active", "Registrations Closed", "Broken Link", "Expired", "Review Needed", "Server Error"):
+        updated["status"] = final_status
+        if final_reason:
+            updated["inspection_notes"] = final_reason
+        if final_status == "Active" and final_zero_dollar:
+            updated["last_zero_dollar_confirmed_date"] = today
+    updated["verification_date"] = today
     return updated
 
 
@@ -408,32 +279,37 @@ def run_pipeline(
         logger.info("=== CertPulse Pipeline Completed Successfully ===")
         return
 
-    # 3. Deep site inspection & self-healing recovery engine
+    # 3. Single-pass site inspection & screenshot capture
     healed_count = 0
+    prefetched_pages: dict[str, tuple[str | None, str]] = {}
+    quote_counts: dict[str, int] = {}
+    watch_changes: list[Any] = []
     if not skip_inspection and not dry_run:
-        healed_count, _ = run_self_healing_refresh(use_headless=True)
+        inspection_res = run_inspection(use_headless=True)
+        prefetched_pages = getattr(inspection_res, "rendered_pages", {}) or {}
     elif dry_run:
         logger.info("[DRY RUN] Skipping Playwright DOM inspection.")
 
-    # 3.5 Authoritative Online Truth Oracle Corroboration Gate (with 30s circuit breaker)
+    # 3.5 Policy Engine Review & Anti-Misleading Audit Gate (with 30s circuit breaker)
     if not dry_run:
-        logger.info("Executing Truth Oracle policy corroboration and anti-misleading audit...")
+        logger.info("Executing policy engine review and anti-misleading audit...")
         import concurrent.futures
 
-        from src.truth_oracle import audit_and_enrich_offers
+        from src.policy_engine import CURATED_POLICY_OVERRIDES, enrich_with_policy_notes
 
         if DATA_FILE.exists():
             with open(DATA_FILE, encoding="utf-8") as f:
                 o_data = json.load(f)
             initial_offers = o_data.get("offers", [])
             corrections_applied = 0
-            # Quote check: is each recorded evidence sentence still on its vendor page?
+            # Quote check: reuse prefetched rendered DOM from step 3 where possible
             if not skip_inspection:
                 try:
                     from src.evidence_check import run_quote_checks
-                    from src.truth_oracle import CURATED_POLICY_OVERRIDES
 
-                    quote_counts = run_quote_checks(initial_offers, CURATED_POLICY_OVERRIDES)
+                    quote_counts = run_quote_checks(
+                        initial_offers, CURATED_POLICY_OVERRIDES, prefetched=prefetched_pages
+                    )
                     logger.info(f"Quote checks: {quote_counts}")
                     if any(quote_counts.values()):
                         corrections_applied += 1  # persist the updated evidence_check records
@@ -442,19 +318,19 @@ def run_pipeline(
             offers_payload = copy.deepcopy(initial_offers)
             executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
             try:
-                future = executor.submit(audit_and_enrich_offers, offers_payload, strict_enforcement=True)
+                future = executor.submit(enrich_with_policy_notes, offers_payload, strict_enforcement=True)
                 enriched, summary = future.result(timeout=30.0)
                 o_data["offers"] = enriched
                 corrections_applied += summary.get("corrections_applied", 0)
-                logger.info(f"Truth Oracle corroboration complete: {corrections_applied} corrections applied.")
+                logger.info(f"Policy engine review complete: {corrections_applied} corrections applied.")
             except (concurrent.futures.TimeoutError, TimeoutError):
-                logger.error("Truth Oracle corroboration timed out after 30 seconds. Marking oracle_timeout on offers.")
+                logger.error("Policy engine review timed out after 30 seconds. Marking policy_timeout on offers.")
                 for off in o_data.get("offers", []):
-                    off["oracle_timeout"] = True
+                    off["policy_timeout"] = True
                 corrections_applied = 1
-            except Exception as oracle_err:
+            except Exception as policy_err:
                 logger.error(
-                    f"Truth Oracle corroboration encountered unexpected error: {oracle_err}. Preserving offers.",
+                    f"Policy engine review encountered unexpected error: {policy_err}. Preserving offers.",
                     exc_info=True,
                 )
             finally:
@@ -486,9 +362,10 @@ def run_pipeline(
 
             if has_changes:
                 now_iso = datetime.now(UTC).isoformat()
-                o_data["last_truth_corroborated"] = now_iso
+                o_data["last_policy_reviewed"] = now_iso
                 o_data["last_sync"] = now_iso
                 o_data["last_updated"] = now_iso
+                o_data.pop("last_truth_corroborated", None)
                 if "$schema" not in o_data:
                     o_data["$schema"] = "./schema.json"
                 o_data["total_offers"] = len(o_data.get("offers", []))
@@ -498,16 +375,7 @@ def run_pipeline(
             else:
                 logger.info("No substantive offer changes detected; preserved on-disk data to eliminate git churn.")
 
-    # 3.6 Compact and rotate audit ledger
-    if not dry_run:
-        try:
-            from src.audit_ledger import compact_audit_log
-
-            compact_audit_log()
-        except Exception as cl_err:
-            logger.warning(f"Audit log compaction failed: {cl_err}")
-
-    # 3.7 Watchlist: report vendor program pages whose offer wording changed since the last run
+    # 3.6 Watchlist: report vendor program pages whose offer wording changed since the last run
     if not dry_run and not skip_inspection:
         try:
             from src.watchlist import run_watchlist
@@ -516,6 +384,29 @@ def run_pipeline(
             logger.info(f"Watchlist: {len(watch_changes)} watched page(s) changed.")
         except Exception as watch_err:
             logger.warning(f"Watchlist check failed: {watch_err}")
+
+    # 3.7 Write overwritten run telemetry snapshot (no append-only JSONL churn)
+    if not dry_run and DATA_FILE.exists():
+        try:
+            with open(DATA_FILE, encoding="utf-8") as f:
+                snap = json.load(f)
+            snap_offers = snap.get("offers", [])
+            status_counts: dict[str, int] = {}
+            for off in snap_offers:
+                st = str(off.get("status", "Unknown"))
+                status_counts[st] = status_counts.get(st, 0) + 1
+            telemetry = {
+                "run_at_utc": datetime.now(UTC).isoformat(),
+                "offers_total": len(snap_offers),
+                "status_counts": status_counts,
+                "quote_checks": quote_counts,
+                "watchlist_changes": len(watch_changes),
+                "skip_inspection": skip_inspection,
+                "skip_leads": skip_leads,
+            }
+            atomic_write_json(ROOT_DIR / "data" / "run_telemetry.json", telemetry, schema_path=None)
+        except Exception as tel_err:
+            logger.debug("Telemetry write notice: %s", tel_err)
 
     # 4. Ingest verified engineering and cloud intelligence feeds
     if not dry_run:
