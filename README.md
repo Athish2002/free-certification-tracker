@@ -343,14 +343,14 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | no change seen yet | 2026-11-27 |
 | **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | no change seen yet | 2026-11-27 |
 | **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | 2026-11-27 | 2026-11-27 |
-| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | no change seen yet | 2026-11-27 |
+| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | 2026-11-21 | 2026-11-27 |
 | **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | no change seen yet | 2026-11-27 |
 | **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | no change seen yet | 2026-11-27 |
 | **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | no change seen yet | 2026-11-27 |
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | no change seen yet | 2026-11-27 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | no change seen yet | 2026-11-27 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | no change seen yet | 2026-11-27 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | 2026-11-17 | 2026-11-27 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | 2026-11-21 | 2026-11-27 |
 
 ---
 

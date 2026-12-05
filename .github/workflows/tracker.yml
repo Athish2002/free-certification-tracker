@@ -109,7 +109,7 @@ jobs:
       - name: Run CertPulse Pipeline
         run: |
           python -m src.main
-          pytest tests/test_invariants.py -q
+          pytest tests/ -n auto --dist loadscope -q
 
       - name: Publish Run Telemetry Summary
         if: always()

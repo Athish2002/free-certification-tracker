@@ -29,7 +29,7 @@ On 2026-11-16 a review found fabricated proof images, invented voucher codes and
 
 8. **Tests.** Run `python -m pytest tests -q` before saying anything works, and report the real output. Do not delete or weaken a test to get a pass. Do not add tests that only exercise mocks of the thing being claimed. The repository's `.venv` does not have pytest installed; use an interpreter that does and say which one you used.
 
-9. **Git.** Do not commit or push unless asked. The scheduled workflow (`.github/workflows/tracker.yml`) commits data changes as "CertPulse Bot"; rebase before pushing.
+9. **Git.** Do not commit or push unless asked. The scheduled workflow (`.github/workflows/tracker.yml`) commits data changes as "CertPulse Bot"; rebase before pushing. Never resolve rebases over bot commits with `-X theirs`/`-X ours` on `data/offers.json` or generated outputs—take the code changes, run `python -m src.builders` (or `python -m src.main --skip-leads`) if `data/` changed, and always run `python -m pytest tests -q` and `python tests/e2e/runner.py` **after** the rebase finishes and **before** pushing.
 
 10. **Record corrections.** When you find something published here that was wrong, fix it and add an entry to `CORRECTIONS.md` saying what was wrong and what changed.
 

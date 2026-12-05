@@ -1198,7 +1198,7 @@
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
-        "redirect_secure": false,
+        "redirect_secure": true,
         "corroboration_passed": true,
         "offer_authenticity_class": "exam_waiver_terms",
         "offer_signals": {
@@ -1228,7 +1228,8 @@
           "CANONICAL_URL_STRUCTURE",
           "VENDOR_NAME_MATCHED",
           "CREDENTIAL_SIGNALS_FOUND (7)",
-          "EXAM_OFFER_TERMS_MATCHED"
+          "EXAM_OFFER_TERMS_MATCHED",
+          "CLEAN_REDIRECT_CHAIN"
         ],
         "warning_flags": [],
         "summary": "94% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: exam_waiver_terms)"
@@ -3440,7 +3441,7 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://skillsbuild.org/",
-        "evidence_quote": "Whether you’re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."
+        "evidence_quote": "Whether you\u2019re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."
       }
     },
     {
@@ -3674,7 +3675,7 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://www.databricks.com/learn/training/certification",
-        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."
+        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training \u2014 then earn a badge you can share on your LinkedIn profile or resume."
       }
     },
     {

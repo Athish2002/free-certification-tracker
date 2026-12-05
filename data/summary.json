@@ -4,7 +4,7 @@
   "expired": 21,
   "total": 47,
   "last_updated": "2026-11-27T17:03:30.457906+00:00",
-  "last_successful_run": "2026-12-03T01:19:16.793582+00:00",
+  "last_successful_run": "2026-12-05T04:24:03.195752+00:00",
   "signals_breakdown": {
     "dom_inspected": 34,
     "policy_notes_attached": 47,
