@@ -4,10 +4,10 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) 
 ![Active Offers](https://img.shields.io/badge/Active%20Offers-8-success.svg) 
-![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-47-blue.svg) 
+![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-42-blue.svg) 
 ![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-1%20Active-success.svg) 
 ![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-30%2F47%20Captured-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-25%2F42%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -20,11 +20,11 @@
 | Metric | Value | What it means |
 | :--- | :--- | :--- |
 | **Active Offers** | **8** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
-| **Proctored Exam Offers** | **1 Active** (22 Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |
-| **Free Skill Badges & Labs** | **7 Active** (25 Tracked) | Unproctored courses, labs and digital badges |
-| **Offers Tracked** | **47 Total** (8 Active, 26 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
-| **Needs Review** | **15** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **30/47 (64%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Proctored Exam Offers** | **1 Active** (21 Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |
+| **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
+| **Offers Tracked** | **42 Total** (8 Active, 21 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
+| **Needs Review** | **11** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
+| **Screenshots Captured** | **25/42 (60%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Historical Archive** | **13 Campaigns** | Past campaigns written up by hand; no screenshots of the original pages exist |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
@@ -54,7 +54,7 @@
 
 ---
 
-## Always-Free Courses and Badges (7 Active / 25 Tracked)
+## Always-Free Courses and Badges (7 Active / 21 Tracked)
 > Unproctored courses, labs and digital badges that vendors offer free as a matter of course. They are not exam vouchers and no price or saving is shown.
 
 | Provider | Credential & Assessment | Category | Tier | Status | Screenshot | Source of Terms | Link |
@@ -95,7 +95,7 @@
 ---
 
 <details>
-<summary><b>Needs Re-Check, Closed or Expired (26)</b> — <i>Click to expand</i></summary>
+<summary><b>Needs Re-Check, Closed or Expired (21)</b> — <i>Click to expand</i></summary>
 
 > Offers that are closed, expired, or could not be confirmed: the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
 
@@ -120,13 +120,8 @@
 | **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
 | **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-netacad-cyberops.png) | DOM Render Invariant: Empty rendered DOM or failed client-side hydration |
 | **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
-| **Google Cloud** | Google Cloud Digital Leader & Skill Badges | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/gcp-cloud-digital-leader-genai.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
-| **Microsoft Learn** | Applied Skills Credential (Azure OpenAI Service) | 🔴 Expired | [📸 Screenshot](docs/screenshots/ms-applied-skills-azure-openai.png) | Policy note: Retired by the vendor. The credential page shows a retirement notice. |
 | **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/aws-cloud-quest-practitioner.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
-| **AWS** | AWS Educate Machine Learning Foundations | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/aws-educate-machine-learning.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
-| **Cisco** | Network Defense Verified Digital Credential | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-netacad-network-defense.png) | DOM Render Invariant: Empty rendered DOM or failed client-side hydration |
 | **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
-| **Oracle Cloud** | OCI Security Professional (1Z0-1104) Free Prep & Assessment | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/oracle-oci-security-cert-prep.png) | DOM Render Invariant: Empty rendered DOM or failed client-side hydration |
 
 </details>
 
@@ -327,30 +322,33 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 ## Watched Program Pages
 > Free exam offers are usually announced on a handful of vendor pages, without notice. These pages are loaded twice a day and compared with the previous run. When the wording about offers on a page changes, an issue labelled `watchlist` is opened so that someone reads the page. A change is a reason to look, not a confirmed offer. To be told about changes, watch this repository's issues.
 
-| Vendor | Page | Offer wording last changed | Last read |
-| :--- | :--- | :---: | :---: |
-| **Microsoft** | [Microsoft Learn credentials hub](https://learn.microsoft.com/en-us/credentials/) | no change seen yet | 2026-11-27 |
-| **Microsoft** | [Microsoft Learn challenges](https://learn.microsoft.com/en-us/training/challenges) | no change seen yet | 2026-11-27 |
-| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | no change seen yet | 2026-11-27 |
-| **Oracle** | [Oracle certification page](https://www.oracle.com/education/certification/) | no change seen yet | 2026-11-27 |
-| **Linux Foundation** | [LiFT scholarships](https://www.linuxfoundation.org/about/lift-scholarships) | no change seen yet | 2026-11-27 |
-| **Linux Foundation** | [Linux Foundation training scholarships](https://training.linuxfoundation.org/about/scholarships/) | no change seen yet | 2026-11-27 |
-| **CNCF** | [CNCF scholarships](https://www.cncf.io/scholarships/) | no change seen yet | 2026-11-27 |
-| **ISC2** | [One Million Certified in Cybersecurity](https://www.isc2.org/landing/1mcc) | no change seen yet | 2026-11-27 |
-| **GitHub** | [GitHub Student Developer Pack](https://education.github.com/pack) | 2026-11-18 | 2026-11-27 |
-| **GitHub** | [GitHub Universe event page](https://githubuniverse.com/) | no change seen yet | 2026-11-27 |
-| **Cisco** | [Rev Up to Recert community](https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community) | no change seen yet | 2026-11-27 |
-| **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | no change seen yet | 2026-11-27 |
-| **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | no change seen yet | 2026-11-27 |
-| **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | 2026-11-27 | 2026-11-27 |
-| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | 2026-11-21 | 2026-11-27 |
-| **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | no change seen yet | 2026-11-27 |
-| **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | no change seen yet | 2026-11-27 |
-| **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | no change seen yet | 2026-11-27 |
-| **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | no change seen yet | 2026-11-27 |
-| **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | no change seen yet | 2026-11-27 |
-| **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | no change seen yet | 2026-11-27 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | 2026-11-21 | 2026-11-27 |
+| Vendor | Page | Detected Signals | Offer wording last changed | Last read |
+| :--- | :--- | :--- | :---: | :---: |
+| **Microsoft** | [Microsoft Learn credentials hub](https://learn.microsoft.com/en-us/credentials/) | — | no change seen yet | 2026-11-27 |
+| **Microsoft** | [Microsoft Learn challenges](https://learn.microsoft.com/en-us/training/challenges) | — | no change seen yet | 2026-11-27 |
+| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | — | no change seen yet | 2026-11-27 |
+| **Oracle** | [Oracle certification page](https://www.oracle.com/education/certification/) | — | no change seen yet | 2026-11-27 |
+| **Linux Foundation** | [LiFT scholarships](https://www.linuxfoundation.org/about/lift-scholarships) | — | no change seen yet | 2026-11-27 |
+| **Linux Foundation** | [Linux Foundation training scholarships](https://training.linuxfoundation.org/about/scholarships/) | — | no change seen yet | 2026-11-27 |
+| **CNCF** | [CNCF scholarships](https://www.cncf.io/scholarships/) | — | no change seen yet | 2026-11-27 |
+| **ISC2** | [One Million Certified in Cybersecurity](https://www.isc2.org/landing/1mcc) | — | no change seen yet | 2026-11-27 |
+| **GitHub** | [GitHub Student Developer Pack](https://education.github.com/pack) | — | 2026-11-18 | 2026-11-27 |
+| **GitHub** | [GitHub Universe event page](https://githubuniverse.com/) | — | no change seen yet | 2026-11-27 |
+| **Cisco** | [Rev Up to Recert community](https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community) | — | no change seen yet | 2026-11-27 |
+| **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | — | no change seen yet | 2026-11-27 |
+| **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | — | no change seen yet | 2026-11-27 |
+| **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | — | 2026-11-27 | 2026-11-27 |
+| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | — | 2026-11-21 | 2026-11-27 |
+| **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | — | no change seen yet | 2026-11-27 |
+| **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | — | no change seen yet | 2026-11-27 |
+| **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | — | no change seen yet | 2026-11-27 |
+| **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | no change seen yet | 2026-11-27 |
+| **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-11-27 |
+| **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-11-27 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-11-27 |
+| **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | not yet |
+| **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | not yet |
+| **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | not yet |
 
 ---
 
@@ -404,7 +402,7 @@ flowchart TD
 1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.
 2. **Exams and badges kept apart**: proctored exam offers are listed separately from unproctored skill badges and learning paths.
 3. **Page checks and screenshots**: headless Chromium renders each page, screens it for closure and maintenance wording, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds.
-4. **Status changes**: when a previously closed page loads again without a closure notice, the status can return to Active on the next run. This is a page-level signal and can be wrong; the hand-maintained policy note takes precedence.
+4. **Status changes**: automated checks never auto-promote a degraded or closed offer back to Active. Only a maintainer re-reading the vendor's terms and updating `data/curated_policies.json` can restore an entry to Active; degraded or broken entries unreviewed past 7 days retire to Expired.
 5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains.
 6. **Single source**: `README.md` and `docs/index.html` are both generated from `data/offers.json` and `data/news.json`.
 

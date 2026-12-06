@@ -189,8 +189,17 @@ def _watchlist_rows() -> list[str]:
             read = "could not be read"
         else:
             read = str(st.get("checked_at") or "")[:10] or "not yet"
+        sig = st.get("campaign_signals") if isinstance(st.get("campaign_signals"), dict) else {}
+        sig_parts = []
+        kind = sig.get("offer_kind")
+        if kind and kind not in ("none", "free_training_badge"):
+            sig_parts.append(f"`{kind}`")
+        codes = sig.get("exam_codes") or []
+        if codes:
+            sig_parts.append(", ".join(codes[:4]))
+        sig_cell = " • ".join(sig_parts) if sig_parts else "—"
         rows.append(
-            f"| **{_escape_md(page.get('vendor'))}** | [{_escape_md(page.get('name'))}]({page.get('url')}) | {changed} | {read} |"
+            f"| **{_escape_md(page.get('vendor'))}** | [{_escape_md(page.get('name'))}]({page.get('url')}) | {sig_cell} | {changed} | {read} |"
         )
     return rows
 
@@ -648,8 +657,8 @@ def generate_readme(
             "repository's issues."
         )
         lines.append("")
-        lines.append("| Vendor | Page | Offer wording last changed | Last read |")
-        lines.append("| :--- | :--- | :---: | :---: |")
+        lines.append("| Vendor | Page | Detected Signals | Offer wording last changed | Last read |")
+        lines.append("| :--- | :--- | :--- | :---: | :---: |")
         lines.extend(watch_rows)
         lines.append("")
 
@@ -726,7 +735,7 @@ def generate_readme(
         "3. **Page checks and screenshots**: headless Chromium renders each page, screens it for closure and maintenance wording, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."
     )
     lines.append(
-        "4. **Status changes**: when a previously closed page loads again without a closure notice, the status can return to Active on the next run. This is a page-level signal and can be wrong; the hand-maintained policy note takes precedence."
+        "4. **Status changes**: automated checks never auto-promote a degraded or closed offer back to Active. Only a maintainer re-reading the vendor's terms and updating `data/curated_policies.json` can restore an entry to Active; degraded or broken entries unreviewed past 7 days retire to Expired."
     )
     lines.append(
         "5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains."

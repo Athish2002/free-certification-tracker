@@ -123,3 +123,33 @@ def test_published_watchlist_is_well_formed():
     assert len(pages) >= 10
     assert len(ids) == len(set(ids))
     assert all(p["url"].startswith("https://") and p.get("vendor") and p.get("name") for p in pages)
+
+
+def test_extract_campaign_signals_detects_exam_codes_and_data_days_voucher():
+    """Campaign signal extractor detects Microsoft Data Days style voucher offers and exam codes."""
+    from src.watchlist import extract_campaign_signals
+
+    text = (
+        "Microsoft Data Days: Attend the free virtual event and receive a 100% free exam voucher "
+        "for DP-600, DP-700, or AI-900. Apply by December 20."
+    )
+    sig = extract_campaign_signals(text, title="Microsoft Data Days", url="https://learn.microsoft.com/en-us/training/")
+    assert sig["offer_kind"] == "free_voucher"
+    assert set(sig["exam_codes"]) == {"AI-900", "DP-600", "DP-700"}
+    assert sig["deadline_hints"]
+
+    prev = {"lines": ["existing line"], "checked_at": NOW, "last_result": "read", "baseline_at": NOW}
+    state_after, change = compare(prev, f"{text}\n" + ("Additional Microsoft Learn program overview details. " * 3), NOW)
+    assert change is not None
+    assert state_after["campaign_signals"]["offer_kind"] == "free_voucher"
+    body = issue_body(
+        {
+            "vendor": "Microsoft",
+            "name": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/training/",
+            "detected_at": NOW,
+            "campaign_signals": state_after["campaign_signals"],
+            **change,
+        }
+    )
+    assert "DP-600" in body and "free_voucher" in body

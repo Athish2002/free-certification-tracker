@@ -132,6 +132,24 @@
       "vendor": "Snowflake",
       "name": "Snowflake certifications",
       "url": "https://www.snowflake.com/en/resources/learn/certifications/"
+    },
+    {
+      "id": "ms-learn-training",
+      "vendor": "Microsoft",
+      "name": "Microsoft Learn training catalog",
+      "url": "https://learn.microsoft.com/en-us/training/"
+    },
+    {
+      "id": "aws-training-events",
+      "vendor": "AWS",
+      "name": "AWS Training events & live sessions",
+      "url": "https://aws.amazon.com/training/events/"
+    },
+    {
+      "id": "netacad-catalog",
+      "vendor": "Cisco",
+      "name": "Cisco Networking Academy course catalog",
+      "url": "https://www.netacad.com/catalogs/courses"
     }
   ]
 }

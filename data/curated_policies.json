@@ -468,7 +468,7 @@
     "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
     "source_name": "Cisco Networking Academy",
     "source_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
-    "canonical_direct_url": "https://www.netacad.com/courses/introduction-to-cybersecurity"
+    "canonical_direct_url": "https://www.netacad.com/catalogs/courses"
   },
   "hist-msft-build-2024": {
     "provider": "Microsoft Azure",
@@ -662,42 +662,6 @@
     "source_name": "Splunk .conf24 Official",
     "source_url": "https://lantern.splunk.com/"
   },
-  "gcp-cloud-digital-leader-genai": {
-    "provider": "Google Cloud",
-    "exam_name": "Google Cloud Digital Leader & Skill Badges",
-    "policy_type": "verified_100pct_free",
-    "real_exam_cost_usd": 0.0,
-    "verified_discount_pct": 100,
-    "verdict_notes": "Google Cloud Digital Leader registration fee is $99. Training is free on Cloud Skills Boost, but proctored exam is paid unless specific event waiver applies.",
-    "enforce_status": "Review Needed",
-    "zero_dollar_confirmed": false,
-    "valid_through_utc": "2026-12-31T23:59:59Z",
-    "review_due_utc": "2026-12-26T00:00:00Z",
-    "reviewed_on": "2026-11-26",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-    "evidence_url": "https://cloud.google.com/learn/certification/cloud-digital-leader",
-    "evidence_quote": "Registration fee: $99 (plus tax where applicable)",
-    "source_name": "Google Cloud Skills Boost Official Directory",
-    "source_url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
-  },
-  "ms-applied-skills-azure-openai": {
-    "provider": "Microsoft Learn",
-    "exam_name": "Applied Skills Credential (Azure OpenAI Service)",
-    "policy_type": "verified_100pct_free",
-    "real_exam_cost_usd": 0.0,
-    "verified_discount_pct": 100,
-    "verdict_notes": "Retired by the vendor. The credential page shows a retirement notice.",
-    "enforce_status": "Expired",
-    "zero_dollar_confirmed": false,
-    "valid_through_utc": "2026-12-31T23:59:59Z",
-    "review_due_utc": "2026-12-16T00:00:00Z",
-    "reviewed_on": "2026-11-16",
-    "reviewed_by": "agent:Claude Fable 5.2 (page read by an AI agent, not re-read by a person)",
-    "evidence_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/develop-generative-ai-solutions-with-azure-openai-service/",
-    "evidence_quote": "This Applied Skill assessment has been retired.",
-    "source_name": "Microsoft Learn Applied Skills Documentation",
-    "source_url": "https://learn.microsoft.com/en-us/credentials/"
-  },
   "aws-cloud-quest-practitioner": {
     "provider": "AWS",
     "exam_name": "AWS Cloud Quest: Cloud Practitioner Badge",
@@ -717,24 +681,6 @@
     "evidence_url": "https://aws.amazon.com/training/digital/immersive-learning/",
     "evidence_quote": "Free account learners get limited access to most immersive learning experiences plus 900+ digital courses."
   },
-  "aws-educate-machine-learning": {
-    "provider": "AWS",
-    "exam_name": "AWS Educate Machine Learning Foundations",
-    "policy_type": "student_verified_only",
-    "real_exam_cost_usd": 0.0,
-    "verified_discount_pct": 100,
-    "verdict_notes": "AWS Educate provides free training badges. Machine Learning specialty certification requires standard paid Pearson VUE voucher.",
-    "enforce_status": "Review Needed",
-    "zero_dollar_confirmed": false,
-    "valid_through_utc": "2026-12-31T23:59:59Z",
-    "review_due_utc": "2026-12-26T00:00:00Z",
-    "reviewed_on": "2026-11-26",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-    "evidence_url": "https://aws.amazon.com/education/awseducate/",
-    "evidence_quote": "Build your cloud skills at your own pace, on your own time, and completely for free",
-    "source_name": "AWS Educate Official Portal",
-    "source_url": "https://aws.amazon.com/education/awseducate/"
-  },
   "linux-foundation-intro-linux": {
     "provider": "Linux Foundation",
     "exam_name": "Introduction to Linux (LFS101x) Free Audit & Completion Certificate",
@@ -753,24 +699,6 @@
     "source_name": "Linux Foundation Training Portal",
     "source_url": "https://training.linuxfoundation.org/training/introduction-to-linux/"
   },
-  "cisco-netacad-network-defense": {
-    "provider": "Cisco",
-    "exam_name": "Network Defense Verified Digital Credential",
-    "policy_type": "free_unproctored_badge",
-    "real_exam_cost_usd": 0.0,
-    "verified_discount_pct": 100,
-    "verdict_notes": "Previously kept Active with invalid single-word quote 'FREE' and misclassified as verified_100pct_free. Live page on 2026-11-26 shows a 'FREE' tag and title 'Free Network Defense Course by Cisco: Cybersecurity Career', without a full prose sentence in body text stating credential pricing terms.",
-    "enforce_status": "Review Needed",
-    "zero_dollar_confirmed": false,
-    "valid_through_utc": "2026-12-16T00:00:00Z",
-    "review_due_utc": "2026-12-26T00:00:00Z",
-    "evidence_url": "https://www.netacad.com/courses/network-defense",
-    "reviewed_on": "2026-11-26",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-    "canonical_direct_url": "https://www.netacad.com/courses/network-defense",
-    "source_name": "Cisco Networking Academy",
-    "source_url": "https://www.netacad.com/courses/network-defense"
-  },
   "databricks-genai-engineer-path": {
     "provider": "Databricks",
     "exam_name": "Databricks Generative AI Engineer Accreditation",
@@ -786,23 +714,5 @@
     "reviewed_by": "agent:Claude Fable 5.2 (page read by an AI agent, not re-read by a person)",
     "source_name": "Databricks Academy Portal",
     "source_url": "https://www.databricks.com/learn/training"
-  },
-  "oracle-oci-security-cert-prep": {
-    "provider": "Oracle Cloud",
-    "exam_name": "OCI Security Professional (1Z0-1104) Free Prep & Assessment",
-    "policy_type": "verified_100pct_free",
-    "real_exam_cost_usd": 0.0,
-    "verified_discount_pct": 100,
-    "verdict_notes": "Oracle Cloud Security certification prep course is free on MyLearn; exam attempts require promo window or paid Pearson VUE voucher.",
-    "enforce_status": "Review Needed",
-    "zero_dollar_confirmed": false,
-    "valid_through_utc": "2026-12-31T23:59:59Z",
-    "review_due_utc": "2026-12-26T00:00:00Z",
-    "reviewed_on": "2026-11-26",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-    "evidence_url": "https://www.oracle.com/education/certification/",
-    "evidence_quote": "Build essential Oracle and AI skills with free training and certifications across Oracle Cloud Infrastructure, Oracle Fusion Cloud Applications, and AI.",
-    "source_name": "Oracle University MyLearn Portal",
-    "source_url": "https://www.oracle.com/education/certification/"
   }
 }

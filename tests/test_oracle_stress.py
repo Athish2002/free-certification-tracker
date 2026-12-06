@@ -39,7 +39,7 @@ class TestEmpiricalCanonicalInvariants:
     """Empirically asserts that all 47 canonical offers in data/offers.json produce valid truth policies."""
 
     def test_canonical_offer_count_is_exactly_39(self, canonical_offers):
-        assert len(canonical_offers) == 47, f"Expected exactly 47 offers, got {len(canonical_offers)}"
+        assert len(canonical_offers) == 42, f"Expected exactly 42 offers, got {len(canonical_offers)}"
 
     def test_all_39_offers_produce_valid_https_policies(self, canonical_offers):
         """Every canonical offer must derive a complete, valid truth policy with HTTPS truth source URL."""

@@ -120,7 +120,7 @@ class TestSchemaValidationInvariants:
             offers_data = json.load(f)
 
         offers = offers_data.get("offers", [])
-        assert len(offers) == 47, f"Expected 47 offers, found {len(offers)}"
+        assert len(offers) == 42, f"Expected 42 offers, found {len(offers)}"
 
         instantiated_models = []
         for idx, raw_offer in enumerate(offers):
@@ -131,7 +131,7 @@ class TestSchemaValidationInvariants:
             assert model.url.startswith("https://") or model.url.startswith("http://")
             instantiated_models.append(model)
 
-        assert len(instantiated_models) == 47
+        assert len(instantiated_models) == 42
 
     def test_schema_preflight_rejection_of_invalid_payloads(self):
         """Ensure validate_payload strictly rejects invalid schemas, bad types, and missing fields."""
@@ -201,7 +201,7 @@ class TestPolicyEngineAdversarialConsistency:
     def test_dynamic_policy_registry_builds_and_resolves(self):
         """Assert build_dynamic_policy_registry indexes all offers and get_policy_note resolves."""
         registry = build_dynamic_policy_registry(OFFERS_FILE)
-        assert len(registry) == 47
+        assert len(registry) == 42
 
         with open(OFFERS_FILE, encoding="utf-8") as f:
             offers = json.load(f)["offers"]

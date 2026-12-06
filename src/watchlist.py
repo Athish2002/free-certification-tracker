@@ -44,6 +44,73 @@ OFFER_WORDING = re.compile(
     re.IGNORECASE,
 )
 
+EXAM_CODE_RE = re.compile(
+    r"\b(?:"
+    r"(?:AZ|DP|AI|SC|MS|PL|MB|GH)-\d{3}|"
+    r"(?:SAA|SOA|DVA|DOP|SAP|ANS|SCS|MLS|DBS|PAS|AIF|MLA|DEA|CLF)-C\d{2}|"
+    r"1Z0-\d{3,4}|"
+    r"JN0-\d{3}|"
+    r"CKA|CKAD|CKS|KCNA|KCSA|LFCS|LFCE|RHCSA|RHCE|EX\d{3}"
+    r")\b",
+    re.IGNORECASE,
+)
+_FREE_VOUCHER_RE = re.compile(
+    r"\b(?:100%\s*free|100%\s*off|free\s+(?:certification\s+)?exam|exam\s+voucher|complimentary\s+exam|fee\s+waived)\b",
+    re.IGNORECASE,
+)
+_DISCOUNT_RE = re.compile(r"\b(?:\d+\s?%\s?off|discount|half[- ]price|co-?pay)\b", re.IGNORECASE)
+_EVENT_CHALLENGE_RE = re.compile(
+    r"\b(?:virtual\s+training\s+day|data\s+days|skills\s+challenge|cloud\s+skills|race\s+to\s+certification|sweepstakes|scholarship)\b",
+    re.IGNORECASE,
+)
+_DEADLINE_RE = re.compile(
+    r"\b(?:apply by|register by|ends on|valid through|valid until|through|until)\s+[A-Za-z0-9, ]{3,28}",
+    re.IGNORECASE,
+)
+
+
+def extract_campaign_signals(text: str, title: str = "", url: str = "") -> dict[str, Any]:
+    """
+    Extracts structured limited-time offer / campaign signals from official vendor text:
+    - exam_codes: vendor exam codes mentioned (e.g. DP-700, AZ-900, SAA-C03, 1Z0-1127)
+    - offer_kind: free_voucher | discount | event_challenge | free_training_badge
+    - discount_mentions: deduplicated matched voucher/discount terms
+    - deadline_hints: short deadline/window phrases if present
+    """
+    combined = f"{title}\n{text}\n{url}".strip()
+    exam_codes = sorted({m.group(0).upper() for m in EXAM_CODE_RE.finditer(combined)})[:12]
+
+    discount_mentions: list[str] = []
+    for pat in (_FREE_VOUCHER_RE, _DISCOUNT_RE):
+        for m in pat.finditer(combined):
+            tok = normalize_text(m.group(0))
+            if tok and tok not in discount_mentions:
+                discount_mentions.append(tok)
+
+    if _FREE_VOUCHER_RE.search(combined):
+        offer_kind = "free_voucher"
+    elif _DISCOUNT_RE.search(combined):
+        offer_kind = "discount"
+    elif _EVENT_CHALLENGE_RE.search(combined):
+        offer_kind = "event_challenge"
+    else:
+        offer_kind = "free_training_badge"
+
+    deadline_hints: list[str] = []
+    for m in _DEADLINE_RE.finditer(combined):
+        hint = re.sub(r"\s+", " ", m.group(0)).strip(" .,;")
+        if hint and hint not in deadline_hints:
+            deadline_hints.append(hint)
+        if len(deadline_hints) >= 3:
+            break
+
+    return {
+        "offer_kind": offer_kind,
+        "exam_codes": exam_codes,
+        "discount_mentions": discount_mentions[:5],
+        "deadline_hints": deadline_hints,
+    }
+
 
 def relevant_lines(page_text: str) -> list[str]:
     """Normalized, de-duplicated, sorted lines of a page that mention offer wording."""
@@ -65,8 +132,10 @@ def compare(previous: dict[str, Any] | None, page_text: str | None, now_iso: str
         return {**prev, "checked_at": now_iso, "last_result": "unreadable"}, None
 
     lines = relevant_lines(page_text)
+    signals = extract_campaign_signals("\n".join(lines))
     state = {
         "lines": lines,
+        "campaign_signals": signals,
         "checked_at": now_iso,
         "last_result": "read",
         "baseline_at": prev.get("baseline_at") or now_iso,
@@ -129,6 +198,7 @@ def run_watchlist(
             new_state, change = compare(state.get(page["id"]), text, now_iso)
             state[page["id"]] = new_state
             if change:
+                added_sig = extract_campaign_signals("\n".join(change.get("added") or []))
                 run_changes.append(
                     {
                         "id": page["id"],
@@ -136,6 +206,7 @@ def run_watchlist(
                         "name": page.get("name"),
                         "url": page["url"],
                         "detected_at": now_iso,
+                        "campaign_signals": added_sig,
                         **change,
                     }
                 )
@@ -196,6 +267,17 @@ def issue_body(change: dict[str, Any]) -> str:
         "Read the page. If it states a free or discounted exam offer, add it with the exact sentence "
         "quoted (`data/curated_policies.json`), otherwise close this issue.",
     ]
+    sig = change.get("campaign_signals")
+    if isinstance(sig, dict) and (sig.get("exam_codes") or sig.get("discount_mentions") or sig.get("deadline_hints")):
+        parts += ["", "**Detected Campaign Signals (from added wording):**"]
+        if sig.get("offer_kind"):
+            parts.append(f"- Offer kind: `{sig['offer_kind']}`")
+        if sig.get("exam_codes"):
+            parts.append(f"- Exam codes: {', '.join(sig['exam_codes'])}")
+        if sig.get("discount_mentions"):
+            parts.append(f"- Terms mentioned: {', '.join(sig['discount_mentions'])}")
+        if sig.get("deadline_hints"):
+            parts.append(f"- Window/deadline hints: {'; '.join(sig['deadline_hints'])}")
     for label, key in (("Wording added", "added"), ("Wording removed", "removed")):
         lines = change.get(key) or []
         if lines:

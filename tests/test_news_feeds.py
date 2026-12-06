@@ -49,9 +49,9 @@ class TestDynamicTruthPolicyDerivation:
 
     def test_dynamic_registry_loads_all_39_offers(self, canonical_offers):
         """Dynamic registry builder must load and index every offer in data/offers.json."""
-        assert len(canonical_offers) == 47, f"Expected 47 canonical offers, found {len(canonical_offers)}"
+        assert len(canonical_offers) == 42, f"Expected 42 canonical offers, found {len(canonical_offers)}"
         registry = build_dynamic_policy_registry(OFFERS_FILE)
-        assert len(registry) >= 47
+        assert len(registry) >= 42
         for offer in canonical_offers:
             oid = offer["id"]
             assert oid in registry, f"Offer '{oid}' was not dynamically registered in policy registry"
@@ -137,7 +137,7 @@ class TestDynamicTruthPolicyDerivation:
     def test_module_load_initializes_truth_policy_registry(self, canonical_offers):
         """POLICY_REGISTRY must be populated upon module load."""
         assert isinstance(POLICY_REGISTRY, dict)
-        assert len(POLICY_REGISTRY) >= 47
+        assert len(POLICY_REGISTRY) >= 42
         for offer in canonical_offers:
             assert offer["id"] in POLICY_REGISTRY
 

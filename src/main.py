@@ -250,23 +250,25 @@ def run_pipeline(
     if dry_run:
         logger.info("[DRY RUN MODE ACTIVE] Actions will be simulated without disk mutation.")
 
-    # 1. Fetch community leads from Reddit Atom feeds and official vendor blogs
+    # 1. Fetch official vendor training/certification announcements (no Reddit/forum scraping)
     if not skip_leads and not dry_run:
-        logger.info("Scanning public community feeds and vendor blogs for new certification vouchers...")
-        from src.collector import fetch_reddit_leads, fetch_vendor_blog_leads
+        logger.info("Scanning official vendor training and certification blogs for new offers...")
+        from src.collector import fetch_vendor_blog_leads
 
-        leads = fetch_reddit_leads()
+        leads: list[dict[str, Any]] = []
         try:
-            blog_leads = fetch_vendor_blog_leads()
-            leads.extend(blog_leads)
+            leads = fetch_vendor_blog_leads()
         except Exception as blog_err:
             logger.warning(f"Vendor blog leads fetching failed: {blog_err}")
 
-        if leads:
-            logger.info(f"Saving {len(leads)} community leads to {CANDIDATES_FILE.name}...")
-            CANDIDATES_FILE.parent.mkdir(parents=True, exist_ok=True)
-            with open(CANDIDATES_FILE, "w", encoding="utf-8") as f:
-                json.dump({"total_candidates": len(leads), "leads": leads}, f, indent=2)
+        logger.info(f"Saving {len(leads)} official vendor candidate leads to {CANDIDATES_FILE.name}...")
+        CANDIDATES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(CANDIDATES_FILE, "w", encoding="utf-8") as f:
+            json.dump(
+                {"total_candidates": len(leads), "leads": leads, "last_fetched": datetime.now(UTC).isoformat()},
+                f,
+                indent=2,
+            )
 
     # 2. Autonomous Candidate Vetting Loop
     promoted_count, _rejected_count = 0, 0
