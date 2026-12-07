@@ -546,6 +546,7 @@ def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
     today = datetime.now(UTC).date()
     old_date = (today - timedelta(days=10)).isoformat()
     recent_date = (today - timedelta(days=3)).isoformat()
+    past_due = (today - timedelta(days=1)).strftime("%Y-%m-%dT00:00:00Z")
     future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
 
     old_oid = "test-unreviewed-old"
@@ -562,7 +563,7 @@ def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
             "enforce_status": "Review Needed",
             "zero_dollar_confirmed": False,
             "reviewed_on": old_date,
-            "review_due_utc": future_due,
+            "review_due_utc": past_due,
         }
         POLICY_REGISTRY[recent_oid] = {
             "provider": "Test",
@@ -608,6 +609,87 @@ def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
         assert by_id[broken_oid]["status"] == "Expired"
         assert by_id[broken_oid]["visual_proof"]["status"] == "missing"
         assert by_id[broken_oid]["screenshot_path"] is None
+    finally:
+        for k, v in backup.items():
+            if v is None:
+                POLICY_REGISTRY.pop(k, None)
+            else:
+                POLICY_REGISTRY[k] = v
+
+
+def test_policy_engine_avoids_expired_churn_and_recovers_readable_quote():
+    """Already-retired Review Needed entries do not flip-flop Expired->Review Needed->Expired; recovered quote holds lift to Active."""
+    from datetime import timedelta
+
+    from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
+
+    today = datetime.now(UTC).date()
+    old_date = (today - timedelta(days=12)).isoformat()
+    recent_date = (today - timedelta(days=2)).isoformat()
+    future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
+
+    churn_oid = "test-retired-churn"
+    rec_oid = "test-quote-recovered"
+    backup = {k: POLICY_REGISTRY.get(k) for k in (churn_oid, rec_oid)}
+    try:
+        POLICY_REGISTRY[churn_oid] = {
+            "provider": "Test",
+            "exam_name": "Retired Entry",
+            "policy_type": "ce_recertification_credits",
+            "real_exam_cost_usd": 0.0,
+            "verified_discount_pct": 100,
+            "enforce_status": "Review Needed",
+            "zero_dollar_confirmed": False,
+            "reviewed_on": old_date,
+            "review_due_utc": future_due,
+            "verdict_notes": "Periodic sprints.",
+        }
+        POLICY_REGISTRY[rec_oid] = {
+            "provider": "Test",
+            "exam_name": "Recovered Quote Entry",
+            "policy_type": "student_verified_only",
+            "real_exam_cost_usd": 0.0,
+            "verified_discount_pct": 100,
+            "enforce_status": "Active",
+            "zero_dollar_confirmed": False,
+            "reviewed_on": old_date,
+            "review_due_utc": future_due,
+            "reviewed_by": "agent:Test",
+            "evidence_url": "https://example.com/cert",
+            "evidence_quote": "Free exam for students.",
+            "verdict_notes": "Free for students.",
+        }
+        offers = [
+            {
+                "id": churn_oid,
+                "title": "Retired Entry",
+                "platform": "Test",
+                "status": "Expired",
+                "eligibility": "Students",
+                "inspection_notes": f"Retired (Unreviewed 12d > 7d since {old_date}): Moved from Review Needed to Expired archive until manually re-read.",
+                "url": "https://example.com/retired",
+            },
+            {
+                "id": rec_oid,
+                "title": "Recovered Quote Entry",
+                "platform": "Test",
+                "status": "Review Needed",
+                "eligibility": "Students",
+                "inspection_notes": "Quoted Page Unreadable: failed in 2 checks.",
+                "evidence_check": {"result": "found", "consecutive_misses": 0, "consecutive_unreadable": 0},
+                "url": "https://example.com/cert",
+            },
+        ]
+        enriched, summary = enrich_with_policy_notes(offers, strict_enforcement=True)
+        by_id = {o["id"]: o for o in enriched}
+        assert by_id[churn_oid]["status"] == "Expired"
+        assert summary["corrections_applied"] == 1  # only the recovered active offer lifted
+        assert by_id[rec_oid]["status"] == "Active"
+
+        # Freshly reviewed (>7d rule no longer triggers) should restore Expired -> Review Needed
+        POLICY_REGISTRY[churn_oid]["reviewed_on"] = recent_date
+        enriched2, _ = enrich_with_policy_notes([offers[0]], strict_enforcement=True)
+        assert enriched2[0]["status"] == "Review Needed"
     finally:
         for k, v in backup.items():
             if v is None:

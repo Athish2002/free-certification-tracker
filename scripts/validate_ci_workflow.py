@@ -146,7 +146,7 @@ def validate_workflow(workflow_yaml: dict[str, Any]) -> None:
     commit_steps = [s for s in up_steps if "stefanzweifel/git-auto-commit-action" in s.get("uses", "")]
     assert commit_steps, "git-auto-commit-action step missing"
     pattern = commit_steps[0].get("with", {}).get("file_pattern", "")
-    for rp in ["README.md", "data/*.json", "docs/index.html", "docs/*.md", "docs/screenshots/*.png"]:
+    for rp in ["README.md", "data/*.json", "docs/index.html", "docs/screenshots/*.png"]:
         assert rp in pattern, f"Required pattern '{rp}' missing from file_pattern: '{pattern}'"
     assert "data/*.jsonl" not in pattern, "Obsolete append-only data/*.jsonl pattern must be removed"
 

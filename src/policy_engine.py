@@ -620,6 +620,15 @@ def enrich_with_policy_notes(
             current_notes = str(offer.get("inspection_notes") or "")
             ec = offer.get("evidence_check")
             ec_unreadable_cnt = int(ec.get("consecutive_unreadable") or 0) if isinstance(ec, dict) else 0
+            is_hist = bool(offer.get("is_historical_archive") or reg_entry.get("is_historical_archive"))
+            anchor_str, age_days = _unreviewed_age_days(offer, reg_entry, today_date)
+            already_retired_unreviewed = (
+                not is_hist
+                and current_status == "Expired"
+                and enforced_status in ("Review Needed", "Broken Link", "Server Error")
+                and anchor_str is not None
+                and age_days > RETIRE_UNREVIEWED_AFTER_DAYS
+            )
             was_broken_or_unreadable = orig_status in ("Broken Link", "Server Error") or (
                 current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired (Broken", "Retired (Unreadable", "Retired (Quoted Page Unreadable"))
                 or (offer.get("authenticity_details") or {}).get("offer_authenticity_class") == "unreadable_or_empty"
@@ -670,7 +679,12 @@ def enrich_with_policy_notes(
                         offer["status"] = "Review Needed"
                         offer["inspection_notes"] = unreadable_note
                         corrections_applied += 1
-            elif enforced_status and enforced_status != "Active" and current_status != enforced_status:
+            elif (
+                enforced_status
+                and enforced_status != "Active"
+                and current_status != enforced_status
+                and not already_retired_unreviewed
+            ):
                 logger.warning(
                     f"[POLICY ENFORCEMENT] Correcting '{offer.get('title')}' status: "
                     f"'{current_status}' -> '{enforced_status}' ({note['verdict_notes']})"
@@ -681,10 +695,13 @@ def enrich_with_policy_notes(
             elif enforced_status == "Active" and current_status != "Active":
                 # Unidirectional safety: do NOT resurrect live Broken Link / Server Error / Closed / Expired
                 # failures back to Active, and only lift a policy-hold Review Needed back to Active.
+                quote_recovered = isinstance(ec, dict) and ec.get("result") == "found"
+                liftable_prefixes = policy_hold_prefixes + (("Quoted Page Unreadable:",) if quote_recovered else ())
                 can_lift_hold = (
                     current_status == "Review Needed"
-                    and not current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired ("))
-                    and (not current_notes or current_notes.startswith(policy_hold_prefixes))
+                    and not current_notes.startswith(("DOM Render Invariant:", "Retired ("))
+                    and (quote_recovered or not current_notes.startswith("Quoted Page Unreadable:"))
+                    and (not current_notes or current_notes.startswith(liftable_prefixes))
                 )
                 if can_lift_hold:
                     logger.info(
@@ -694,10 +711,15 @@ def enrich_with_policy_notes(
                     offer["inspection_notes"] = f"Policy note: {note['verdict_notes']}"
                     corrections_applied += 1
 
-            # 7-Day Unreviewed Retirement: retire non-historical Review Needed / Broken Link / Server Error entries
-            is_hist = bool(offer.get("is_historical_archive") or reg_entry.get("is_historical_archive"))
-            if not is_hist and offer.get("status") in ("Review Needed", "Broken Link", "Server Error"):
-                anchor_str, age_days = _unreviewed_age_days(offer, reg_entry, today_date)
+            # 7-Day Unreviewed Retirement: retire non-historical Broken Link / Server Error entries,
+            # or Review Needed entries that are overdue or lack a future review_due_utc.
+            if not is_hist and (
+                offer.get("status") in ("Broken Link", "Server Error")
+                or (
+                    offer.get("status") == "Review Needed"
+                    and (overdue_since is not None or not reg_entry.get("review_due_utc"))
+                )
+            ):
                 if anchor_str is not None and age_days > RETIRE_UNREVIEWED_AFTER_DAYS:
                     retired_msg = (
                         f"Retired (Unreviewed {age_days}d > {RETIRE_UNREVIEWED_AFTER_DAYS}d since {anchor_str}): "
