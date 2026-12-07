@@ -29,7 +29,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-12-07 04:18 UTC` (09:48 IST • 23:18 EST • 05:18 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-07 08:23 UTC` (13:53 IST • 03:23 EST • 09:23 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -356,7 +356,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | — | no change seen yet | 2026-12-07 |
 | **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | `free_voucher` | no change seen yet | 2026-12-07 |
 | **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | `event_challenge` | 2026-11-27 | 2026-12-07 |
-| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | `discount` | 2026-11-21 | 2026-12-07 |
+| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | `discount` | 2026-12-07 | 2026-12-07 |
 | **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | `event_challenge` | no change seen yet | 2026-12-07 |
 | **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | — | no change seen yet | 2026-12-07 |
 | **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | — | no change seen yet | 2026-12-07 |
@@ -444,4 +444,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-07 04:18 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-07 08:23 UTC`.*
