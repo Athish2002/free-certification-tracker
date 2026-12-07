@@ -1,6 +1,6 @@
 {
   "$schema": "./schema.json",
-  "last_updated": "2026-11-27T17:03:30.457906+00:00",
+  "last_updated": "2026-12-07T04:18:51.329662+00:00",
   "offers": [
     {
       "id": "isc2-one-million-cc",
@@ -13,7 +13,7 @@
       "eligibility": "Global (First-time ISC2 candidates)",
       "url": "https://www.isc2.org/landing/1mcc",
       "status": "Registrations Closed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "2026-12-31",
       "claim_steps": "Sign up for a free ISC2 Candidate account, complete the free self-paced CC course, and book the Pearson VUE exam with the 100% discount promo code.",
       "inspection_notes": "Closure Invariant: Campaign concluded or registrations closed ('has concluded')",
@@ -94,7 +94,7 @@
         "screenshot_path": "docs/screenshots/isc2-one-million-cc.png",
         "screenshot_url": "docs/screenshots/isc2-one-million-cc.png",
         "captured_url": "https://www.isc2.org/landing/1mcc",
-        "captured_at": "2026-11-27T17:01:20.914542+00:00",
+        "captured_at": "2026-12-07T04:18:13.926146+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -110,7 +110,7 @@
         "source_name": "ISC2 One Million CC Official Program",
         "source_url": "https://www.isc2.org/landing/1mcc",
         "verdict_notes": "ISC2 1MCC enrollment reached 1M capacity and closed new enrollments May 20, 2026. Pre-enrolled candidates have until December 31, 2026 to take their free Pearson VUE proctored exam.",
-        "checked_at": "2026-11-27T17:03:30.435615+00:00",
+        "checked_at": "2026-12-07T04:18:51.327961+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -134,7 +134,7 @@
       "eligibility": "Global (Free Oracle University account)",
       "url": "https://www.oracle.com/education/certification/",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "claim_steps": "Enroll in Oracle University OCI learning paths. Complete the training modules to unlock free proctored online exam attempts during the promotional cycle.",
       "inspection_notes": "Training / Course Gate: Free training or badge signals found without proctored exam voucher, discount, or fee waiver",
@@ -205,7 +205,7 @@
         "screenshot_path": "docs/screenshots/oracle-oci-free-cert.png",
         "screenshot_url": "docs/screenshots/oracle-oci-free-cert.png",
         "captured_url": "https://www.oracle.com/education/certification",
-        "captured_at": "2026-11-27T17:01:21.716718+00:00",
+        "captured_at": "2026-12-07T04:18:11.970432+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -216,10 +216,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.333765+00:00",
+        "checked_at": "2026-12-07T04:18:51.183370+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.333765+00:00"
+        "last_found_at": "2026-12-07T04:18:51.183370+00:00"
       },
       "policy_note": {
         "policy_type": "verified_100pct_free",
@@ -228,7 +228,7 @@
         "source_name": "Oracle University MyLearn Portal",
         "source_url": "https://www.oracle.com/education/certification/",
         "verdict_notes": "The Oracle certification portal notes free training and certifications across OCI and AI, but exam free attempt windows are seasonal. Verified URL and quote present; review required before marking active.",
-        "checked_at": "2026-11-27T17:03:30.436122+00:00",
+        "checked_at": "2026-12-07T04:18:51.328050+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -252,7 +252,7 @@
       "eligibility": "Anyone holding active Cisco certifications",
       "url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Complete designated free learning paths on Cisco U. CE credits are automatically posted to your Cisco Certification Tracking System to recertify without retaking exams.",
       "inspection_notes": "Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read.",
@@ -284,7 +284,7 @@
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
           "VENDOR_NAME_MATCHED",
-          "CREDENTIAL_SIGNALS_FOUND (2)"
+          "CREDENTIAL_SIGNALS_FOUND (3)"
         ],
         "warning_flags": [],
         "summary": "91% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: generic_vendor_page)"
@@ -320,7 +320,7 @@
         "screenshot_path": null,
         "screenshot_url": null,
         "captured_url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
-        "captured_at": "2026-11-27T17:01:21.451477+00:00",
+        "captured_at": "2026-12-07T04:18:13.403671+00:00",
         "status": "missing",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -331,10 +331,10 @@
       "consecutive_transient_failures": 1,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.335107+00:00",
+        "checked_at": "2026-12-07T04:18:51.184509+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.335107+00:00"
+        "last_found_at": "2026-12-07T04:18:51.184509+00:00"
       },
       "policy_note": {
         "policy_type": "ce_recertification_credits",
@@ -343,7 +343,7 @@
         "source_name": "Cisco Learning Network Community",
         "source_url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
         "verdict_notes": "Cisco Rev Up to Recert community runs periodic sprints for Continuing Education credits. Active sprints announced on forum.",
-        "checked_at": "2026-11-27T17:03:30.437134+00:00",
+        "checked_at": "2026-12-07T04:18:51.328159+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -367,7 +367,7 @@
       "eligibility": "Global (Free for all)",
       "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Select an Applied Skills topic on Microsoft Learn, complete the 2-hour interactive cloud lab assessment, and earn a verifiable Microsoft credential badge.",
       "inspection_notes": "Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured)",
@@ -402,7 +402,7 @@
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
           "VENDOR_NAME_MATCHED",
-          "CREDENTIAL_SIGNALS_FOUND (5)"
+          "CREDENTIAL_SIGNALS_FOUND (6)"
         ],
         "warning_flags": [],
         "summary": "91% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: generic_vendor_page)"
@@ -438,7 +438,7 @@
         "screenshot_path": "docs/screenshots/ms-applied-skills.png",
         "screenshot_url": "docs/screenshots/ms-applied-skills.png",
         "captured_url": "https://learn.microsoft.com/en-us/credentials/applied-skills",
-        "captured_at": "2026-11-27T17:01:13.220412+00:00",
+        "captured_at": "2026-12-07T04:18:12.609625+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -454,7 +454,7 @@
         "source_name": "Microsoft Learn Applied Skills",
         "source_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
         "verdict_notes": "AI Challenge sweepstakes page ended March 2, 2026. Canonical overview page at learn.microsoft.com/en-us/credentials/applied-skills/ loaded HTTP 200 on 2026-11-26 without stating fee terms.",
-        "checked_at": "2026-11-27T17:03:30.437615+00:00",
+        "checked_at": "2026-12-07T04:18:51.328206+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -478,7 +478,7 @@
       "eligibility": "Global (Google Account)",
       "url": "https://cloud.google.com/innovators",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Join Google Cloud Innovators to receive free monthly credits for Cloud Skills Boost, complete quest labs, and earn shareable skill credentials.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -548,7 +548,7 @@
         "screenshot_path": "docs/screenshots/gcp-cloud-skills-boost.png",
         "screenshot_url": "docs/screenshots/gcp-cloud-skills-boost.png",
         "captured_url": "https://www.skills.google/paths",
-        "captured_at": "2026-11-27T17:01:17.989778+00:00",
+        "captured_at": "2026-12-07T04:18:12.830408+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -559,10 +559,10 @@
       "last_zero_dollar_confirmed_date": "2026-11-26",
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.336703+00:00",
+        "checked_at": "2026-12-07T04:18:51.185032+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.336703+00:00"
+        "last_found_at": "2026-12-07T04:18:51.185032+00:00"
       },
       "consecutive_transient_failures": 0,
       "policy_note": {
@@ -572,7 +572,7 @@
         "source_name": "Google Cloud Innovators Program",
         "source_url": "https://www.skills.google/paths",
         "verdict_notes": "Google Cloud Skills Boost now redirects to Google Skills. The no-cost subscription gives 35 credits a month for hands-on labs, so free use is limited by credits. The Arcade page could not be read on this date. Certification exams are separate and paid.",
-        "checked_at": "2026-11-27T17:03:30.438660+00:00",
+        "checked_at": "2026-12-07T04:18:51.328235+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -596,7 +596,7 @@
       "eligibility": "Global (Application-based scholarship for underrepresented & students)",
       "url": "https://www.linuxfoundation.org/about/lift-scholarships",
       "status": "Registrations Closed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Annual Windows",
       "claim_steps": "Submit an application during the annual LiFT scholarship window describing your career goals. Winners receive a 100% free exam voucher + training course.",
       "inspection_notes": "Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027.",
@@ -672,7 +672,7 @@
         "screenshot_path": "docs/screenshots/linux-foundation-lift.png",
         "screenshot_url": "docs/screenshots/linux-foundation-lift.png",
         "captured_url": "https://www.linuxfoundation.org/about/lift-scholarships",
-        "captured_at": "2026-11-27T17:01:24.366728+00:00",
+        "captured_at": "2026-12-07T04:18:14.799922+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -688,7 +688,7 @@
         "source_name": "Linux Foundation LiFT Scholarships Policy",
         "source_url": "https://www.linuxfoundation.org/about/lift-scholarships",
         "verdict_notes": "The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027.",
-        "checked_at": "2026-11-27T17:03:30.438660+00:00",
+        "checked_at": "2026-12-07T04:18:51.328276+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2027-04-01T00:00:00Z",
@@ -712,7 +712,7 @@
       "eligibility": "Global (Free registration)",
       "url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Enroll in the free Snowflake Hands-on Essentials track on Snowflake University. Complete interactive SQL lab exercises to earn verified Accredible badges.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -782,7 +782,7 @@
         "screenshot_path": "docs/screenshots/snowflake-hands-on-essentials.png",
         "screenshot_url": "docs/screenshots/snowflake-hands-on-essentials.png",
         "captured_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track",
-        "captured_at": "2026-11-27T17:01:25.585196+00:00",
+        "captured_at": "2026-12-07T04:18:15.617980+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -794,10 +794,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.337791+00:00",
+        "checked_at": "2026-12-07T04:18:51.185342+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.337791+00:00"
+        "last_found_at": "2026-12-07T04:18:51.185342+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -806,7 +806,7 @@
         "source_name": "Snowflake Learn Essentials Track",
         "source_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
         "verdict_notes": "The vendor page says the courses are free and that many, not all, of the badges are free. The SnowPro proctored exams are separate and paid.",
-        "checked_at": "2026-11-27T17:03:30.438660+00:00",
+        "checked_at": "2026-12-07T04:18:51.328297+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -829,31 +829,41 @@
       "value_usd": 150,
       "eligibility": "Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise)",
       "url": "https://learn.mongodb.com/pages/certification-program",
-      "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "status": "Active",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Complete free developer learning paths on MongoDB University. Students can claim 100% free certification exam vouchers through the GitHub Student Developer Pack.",
-      "inspection_notes": "Quoted Page Unreadable: the evidence page https://learn.mongodb.com/pages/certification-program failed to render readable text in 2 consecutive checks. Degraded to Review Needed until the page renders reliably or is replaced.",
+      "inspection_notes": "Policy note: URL moved from /pages/certification (404) to /pages/certification-program. Live page confirms FREE certification exam for Students & Educators after completing a Learning Path (50% off for other learners).",
       "is_authentic_vendor": true,
-      "authenticity_score": 88,
+      "authenticity_score": 94,
       "authenticity_details": {
         "is_authentic_vendor": true,
-        "authenticity_score": 88,
+        "authenticity_score": 94,
         "verdict": "VERIFIED_AUTHENTIC",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
         "redirect_secure": true,
         "corroboration_passed": true,
-        "offer_authenticity_class": "generic_vendor_page",
+        "offer_authenticity_class": "exam_waiver_terms",
         "offer_signals": {
-          "offer_authenticity_class": "generic_vendor_page",
-          "exam_waiver_signals": [],
-          "partial_discount_signals": [],
+          "offer_authenticity_class": "exam_waiver_terms",
+          "exam_waiver_signals": [
+            "FREE exam",
+            "100% Off"
+          ],
+          "partial_discount_signals": [
+            "50% off"
+          ],
           "proctored_delivery_signals": [],
           "paid_price_signals": [],
-          "training_only_signals": [],
-          "eligibility_gate_signals": []
+          "training_only_signals": [
+            "Digital Badge"
+          ],
+          "eligibility_gate_signals": [
+            "Students",
+            "Educators"
+          ]
         },
         "checks_passed": [
           "OFFICIAL_PRIMARY_VENDOR_DOMAIN",
@@ -861,10 +871,12 @@
           "STANDARD_PORT_SECURITY",
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
-          "VENDOR_NAME_MATCHED"
+          "VENDOR_NAME_MATCHED",
+          "CREDENTIAL_SIGNALS_FOUND (6)",
+          "EXAM_OFFER_TERMS_MATCHED"
         ],
         "warning_flags": [],
-        "summary": "88% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: generic_vendor_page)"
+        "summary": "94% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: exam_waiver_terms)"
       },
       "difficulty_tier": "Associate",
       "time_period": "Continuous",
@@ -897,7 +909,7 @@
         "screenshot_path": "docs/screenshots/mongodb-developer-cert.png",
         "screenshot_url": "docs/screenshots/mongodb-developer-cert.png",
         "captured_url": "https://learn.mongodb.com/pages/certification-program",
-        "captured_at": "2026-11-27T02:37:52.925940+00:00",
+        "captured_at": "2026-12-07T04:18:18.522602+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -905,7 +917,7 @@
       },
       "screenshot_path": "docs/screenshots/mongodb-developer-cert.png",
       "zero_dollar_confirmed": false,
-      "consecutive_failures": 3,
+      "consecutive_failures": 0,
       "last_zero_dollar_confirmed_date": "2026-11-26",
       "policy_note": {
         "policy_type": "student_verified_only",
@@ -914,7 +926,7 @@
         "source_name": "MongoDB University Certification Program",
         "source_url": "https://learn.mongodb.com/pages/certification-program",
         "verdict_notes": "URL moved from /pages/certification (404) to /pages/certification-program. Live page confirms FREE certification exam for Students & Educators after completing a Learning Path (50% off for other learners).",
-        "checked_at": "2026-11-27T17:03:30.439198+00:00",
+        "checked_at": "2026-12-07T04:18:51.328331+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -927,13 +939,13 @@
         "evidence_quote": "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs."
       },
       "evidence_check": {
-        "result": "unreadable",
-        "checked_at": "2026-11-27T17:03:30.337791+00:00",
+        "result": "found",
+        "checked_at": "2026-12-07T04:18:51.188639+00:00",
         "consecutive_misses": 0,
-        "consecutive_unreadable": 3,
-        "last_found_at": "2026-11-27T02:46:48.556300+00:00"
+        "consecutive_unreadable": 0,
+        "last_found_at": "2026-12-07T04:18:51.188639+00:00"
       },
-      "consecutive_transient_failures": 3
+      "consecutive_transient_failures": 0
     },
     {
       "id": "salesforce-trailhead-quests",
@@ -946,7 +958,7 @@
       "eligibility": "Global (Trailhead users)",
       "url": "https://trailhead.salesforce.com/quests",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Monthly Quests",
       "claim_steps": "Complete monthly designated Trailhead Quests or certification preparation trails to enter sweepstakes for $200 free Salesforce certification vouchers.",
       "inspection_notes": "Training / Course Gate: Free training or badge signals found without proctored exam voucher, discount, or fee waiver",
@@ -972,6 +984,9 @@
             "free online learning"
           ],
           "eligibility_gate_signals": [
+            "students",
+            "educators",
+            "Academic",
             "Sweepstakes",
             "No purchase necessary"
           ]
@@ -983,7 +998,7 @@
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
           "VENDOR_NAME_MATCHED",
-          "CREDENTIAL_SIGNALS_FOUND (6)"
+          "CREDENTIAL_SIGNALS_FOUND (8)"
         ],
         "warning_flags": [],
         "summary": "91% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: free_training_or_badge)"
@@ -1019,7 +1034,7 @@
         "screenshot_path": "docs/screenshots/salesforce-trailhead-quests.png",
         "screenshot_url": "docs/screenshots/salesforce-trailhead-quests.png",
         "captured_url": "https://trailhead.salesforce.com/quests",
-        "captured_at": "2026-11-27T17:01:32.734882+00:00",
+        "captured_at": "2026-12-07T04:18:18.301521+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -1030,10 +1045,10 @@
       "consecutive_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.340591+00:00",
+        "checked_at": "2026-12-07T04:18:51.192369+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.340591+00:00"
+        "last_found_at": "2026-12-07T04:18:51.192369+00:00"
       },
       "policy_note": {
         "policy_type": "promotional_sweepstakes",
@@ -1042,7 +1057,7 @@
         "source_name": "Salesforce Trailhead Quests Program",
         "source_url": "https://trailhead.salesforce.com/quests",
         "verdict_notes": "Trailhead quests offer sweepstakes drawings for certification vouchers. Not a guaranteed free voucher.",
-        "checked_at": "2026-11-27T17:03:30.439739+00:00",
+        "checked_at": "2026-12-07T04:18:51.328438+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1066,7 +1081,7 @@
       "eligibility": "Global (Free for all developers & students)",
       "url": "https://academy.postman.com/path/postman-api-fundamentals-student-expert",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "2026-03-23",
       "claim_steps": "Historical Archive: The Postman Student Expert program concluded on March 23, 2026. Self-paced challenge workspaces (30 Days of Postman) remain available on the Public API Network for skill development.",
       "inspection_notes": "Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read.",
@@ -1138,7 +1153,7 @@
         "screenshot_path": null,
         "screenshot_url": null,
         "captured_url": "https://academy.postman.com/path/postman-api-fundamentals-student-expert",
-        "captured_at": "2026-11-27T17:01:38.803198+00:00",
+        "captured_at": "2026-12-07T04:18:19.898543+00:00",
         "status": "missing",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -1149,9 +1164,9 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "unreadable",
-        "checked_at": "2026-11-27T17:03:30.340591+00:00",
+        "checked_at": "2026-12-07T04:18:51.192406+00:00",
         "consecutive_misses": 0,
-        "consecutive_unreadable": 3,
+        "consecutive_unreadable": 4,
         "last_found_at": "2026-11-21T15:32:21.536578+00:00"
       },
       "policy_note": {
@@ -1161,7 +1176,7 @@
         "source_name": "Postman Academy Student Programs",
         "source_url": "https://community.postman.com/t/important-update-regarding-your-postman-student-expert-course/89518",
         "verdict_notes": "Postman updated the Student Expert course structure in late 2026. Needs review to confirm current badge workflow.",
-        "checked_at": "2026-11-27T17:03:30.439739+00:00",
+        "checked_at": "2026-12-07T04:18:51.328473+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1185,15 +1200,15 @@
       "eligibility": "Global (Participants of Open Learning webinars)",
       "url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Enrol in a free Juniper Open Learning track and score 70%+ on the Voucher Assessment Test to receive a 75% discount voucher. About $50 remains payable at Pearson VUE checkout.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
       "is_authentic_vendor": true,
-      "authenticity_score": 94,
+      "authenticity_score": 96,
       "authenticity_details": {
         "is_authentic_vendor": true,
-        "authenticity_score": 94,
+        "authenticity_score": 96,
         "verdict": "VERIFIED_AUTHENTIC",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
@@ -1210,7 +1225,9 @@
             "75% discount",
             "making it just $50"
           ],
-          "proctored_delivery_signals": [],
+          "proctored_delivery_signals": [
+            "psi"
+          ],
           "paid_price_signals": [
             "$50"
           ],
@@ -1226,13 +1243,14 @@
           "STRICT_HTTPS_PROTOCOL",
           "STANDARD_PORT_SECURITY",
           "CANONICAL_URL_STRUCTURE",
+          "CLEAN_REDIRECT_CHAIN",
           "VENDOR_NAME_MATCHED",
-          "CREDENTIAL_SIGNALS_FOUND (7)",
+          "CREDENTIAL_SIGNALS_FOUND (9)",
           "EXAM_OFFER_TERMS_MATCHED",
-          "CLEAN_REDIRECT_CHAIN"
+          "PROCTORED_DELIVERY_MATCHED"
         ],
         "warning_flags": [],
-        "summary": "94% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: exam_waiver_terms)"
+        "summary": "96% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: exam_waiver_terms)"
       },
       "difficulty_tier": "Associate",
       "time_period": "Quarterly",
@@ -1265,7 +1283,7 @@
         "screenshot_path": "docs/screenshots/juniper-open-learning.png",
         "screenshot_url": "docs/screenshots/juniper-open-learning.png",
         "captured_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
-        "captured_at": "2026-11-27T17:01:40.756406+00:00",
+        "captured_at": "2026-12-07T04:18:20.342071+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -1276,10 +1294,10 @@
       "last_zero_dollar_confirmed_date": "2026-11-26",
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.341129+00:00",
+        "checked_at": "2026-12-07T04:18:51.223140+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.341129+00:00"
+        "last_found_at": "2026-12-07T04:18:51.223140+00:00"
       },
       "policy_note": {
         "policy_type": "partial_discount_copay",
@@ -1288,7 +1306,7 @@
         "source_name": "Juniper Open Learning Voucher Policy",
         "source_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
         "verdict_notes": "Not free: a 75% discount voucher, leaving $50 to pay, after passing the Voucher Assessment Test with 70% or higher. The page is now branded 'Free HPE Networking Training' and requires a login to register.",
-        "checked_at": "2026-11-27T17:03:30.440281+00:00",
+        "checked_at": "2026-12-07T04:18:51.328503+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -1313,7 +1331,7 @@
       "eligibility": "Global (Free registration)",
       "url": "https://www.qualys.com/training",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Create an account on the Qualys Training portal, complete the self-paced video labs, and take the online proctored exam to earn certification.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -1384,7 +1402,7 @@
         "screenshot_path": "docs/screenshots/qualys-certified-specialist.png",
         "screenshot_url": "docs/screenshots/qualys-certified-specialist.png",
         "captured_url": "https://www.qualys.com/training",
-        "captured_at": "2026-11-27T17:01:30.896076+00:00",
+        "captured_at": "2026-12-07T04:18:18.666410+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -1396,10 +1414,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.342784+00:00",
+        "checked_at": "2026-12-07T04:18:51.223873+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.342784+00:00"
+        "last_found_at": "2026-12-07T04:18:51.223873+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -1408,7 +1426,7 @@
         "source_name": "Qualys Training Official Portal",
         "source_url": "https://www.qualys.com/training",
         "verdict_notes": "The Qualys training page describes its training as free. The page does not list each certificate separately.",
-        "checked_at": "2026-11-27T17:03:30.440841+00:00",
+        "checked_at": "2026-12-07T04:18:51.328543+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -1432,7 +1450,7 @@
       "eligibility": "Global (Free for all)",
       "url": "https://www.databricks.com/learn/training/certification",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Watch the free 4-module video course on Databricks Academy and pass the 20-question knowledge exam to receive your official Databricks badge.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -1508,7 +1526,7 @@
         "screenshot_path": "docs/screenshots/databricks-genai-fundamentals.png",
         "screenshot_url": "docs/screenshots/databricks-genai-fundamentals.png",
         "captured_url": "https://www.databricks.com/learn/training/certification",
-        "captured_at": "2026-11-27T17:01:34.220632+00:00",
+        "captured_at": "2026-12-07T04:18:21.934154+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -1520,10 +1538,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.344435+00:00",
+        "checked_at": "2026-12-07T04:18:51.224818+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.344435+00:00"
+        "last_found_at": "2026-12-07T04:18:51.224818+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -1532,7 +1550,7 @@
         "source_name": "Databricks Academy Accreditations",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "Databricks states that badges are free and unproctored, and separately that certifications are proctored exams that cost $200. This entry is the free badge, not a certification.",
-        "checked_at": "2026-11-27T17:03:30.441395+00:00",
+        "checked_at": "2026-12-07T04:18:51.328572+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -1556,7 +1574,7 @@
       "eligibility": "Global (Fortinet Training Institute)",
       "url": "https://training.fortinet.com/",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Create a free account on the Fortinet Training Institute portal. Complete the 'Introduction to the Threat Landscape' course and pass the quiz to claim your certificate.",
       "inspection_notes": "DOM Catalog Check: No active free voucher or waiver signal found in rendered DOM",
@@ -1626,7 +1644,7 @@
         "screenshot_path": "docs/screenshots/fortinet-cybersecurity-fundamentals.png",
         "screenshot_url": "docs/screenshots/fortinet-cybersecurity-fundamentals.png",
         "captured_url": "https://www.fortinet.com/training/cybersecurity-professionals",
-        "captured_at": "2026-11-27T17:01:48.872992+00:00",
+        "captured_at": "2026-12-07T04:18:25.443592+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -1637,10 +1655,10 @@
       "consecutive_failures": 17,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.353129+00:00",
+        "checked_at": "2026-12-07T04:18:51.229461+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.353129+00:00"
+        "last_found_at": "2026-12-07T04:18:51.229461+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -1649,7 +1667,7 @@
         "source_name": "Fortinet Training Institute",
         "source_url": "https://www.fortinet.com/training/cybersecurity-professionals",
         "verdict_notes": "Fortinet offers free self-paced cybersecurity training. Proctored exam vouchers require partner or academic enrollment.",
-        "checked_at": "2026-11-27T17:03:30.441969+00:00",
+        "checked_at": "2026-12-07T04:18:51.328598+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1673,7 +1691,7 @@
       "eligibility": "Active students verified via GitHub Student Developer Pack",
       "url": "https://education.github.com/pack",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Verify student status on GitHub Education, claim the certification discount code from the benefits page, and register through PSI or Pearson VUE.",
       "inspection_notes": "Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits.",
@@ -1750,7 +1768,7 @@
         "screenshot_path": "docs/screenshots/github-student-foundations.png",
         "screenshot_url": "docs/screenshots/github-student-foundations.png",
         "captured_url": "https://education.github.com/pack",
-        "captured_at": "2026-11-27T17:02:03.049001+00:00",
+        "captured_at": "2026-12-07T04:18:25.136594+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -1766,7 +1784,7 @@
         "source_name": "GitHub Education Student Pack",
         "source_url": "https://education.github.com/pack",
         "verdict_notes": "Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits.",
-        "checked_at": "2026-11-27T17:03:30.442519+00:00",
+        "checked_at": "2026-12-07T04:18:51.328620+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-11-01T23:59:59Z",
@@ -1791,7 +1809,7 @@
       "eligibility": "Global (No credit card required)",
       "url": "https://aws.amazon.com/education/awseducate/",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Permanent",
       "claim_steps": "Sign up for AWS Educate without an AWS account or credit card. Complete hands-on cloud labs to earn industry-recognized digital credentials.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -1862,7 +1880,7 @@
         "screenshot_path": "docs/screenshots/aws-educate-badges.png",
         "screenshot_url": "docs/screenshots/aws-educate-badges.png",
         "captured_url": "https://aws.amazon.com/education/awseducate",
-        "captured_at": "2026-11-27T17:01:45.123761+00:00",
+        "captured_at": "2026-12-07T04:18:24.308345+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -1873,10 +1891,10 @@
       "last_zero_dollar_confirmed_date": "2026-11-26",
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.354220+00:00",
+        "checked_at": "2026-12-07T04:18:51.230061+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.354220+00:00"
+        "last_found_at": "2026-12-07T04:18:51.230061+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -1885,7 +1903,7 @@
         "source_name": "AWS Educate Program",
         "source_url": "https://aws.amazon.com/education/awseducate/",
         "verdict_notes": "The AWS Educate page says the training is free and that learners can earn shareable digital badges. AWS certification exams are separate and paid.",
-        "checked_at": "2026-11-27T17:03:30.443040+00:00",
+        "checked_at": "2026-12-07T04:18:51.328676+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -1993,7 +2011,7 @@
         "source_name": "Microsoft Build Cloud Skills Challenge",
         "source_url": "https://learn.microsoft.com/en-us/training/challenges",
         "verdict_notes": "Concluded June 2024. Eligible challenge completers received 100% free Pearson VUE exam vouchers.",
-        "checked_at": "2026-11-27T17:03:30.443599+00:00",
+        "checked_at": "2026-12-07T04:18:51.328714+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2100,7 +2118,7 @@
         "source_name": "Microsoft Ignite Challenge",
         "source_url": "https://learn.microsoft.com/en-us/training/challenges",
         "verdict_notes": "Concluded January 2024. Vouchers were redeemable for AZ-104, AZ-204, MS-102.",
-        "checked_at": "2026-11-27T17:03:30.444144+00:00",
+        "checked_at": "2026-12-07T04:18:51.328781+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2207,7 +2225,7 @@
         "source_name": "Oracle University Race to Certification",
         "source_url": "https://education.oracle.com/oracle-cloud-infrastructure",
         "verdict_notes": "Concluded July 2024. Two free exam attempts were provided for associate & professional levels.",
-        "checked_at": "2026-11-27T17:03:30.444704+00:00",
+        "checked_at": "2026-12-07T04:18:51.328854+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2314,7 +2332,7 @@
         "source_name": "Cisco U. Learning",
         "source_url": "https://u.cisco.com/",
         "verdict_notes": "Concluded wave awarding 16 CE credits upon course completion.",
-        "checked_at": "2026-11-27T17:03:30.444704+00:00",
+        "checked_at": "2026-12-07T04:18:51.328891+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2421,7 +2439,7 @@
         "source_name": "AWS Training & Certification",
         "source_url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
         "verdict_notes": "Concluded beta registration wave for early AI practitioner candidates.",
-        "checked_at": "2026-11-27T17:03:30.445256+00:00",
+        "checked_at": "2026-12-07T04:18:51.328923+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2529,7 +2547,7 @@
         "source_name": "Google Cloud Skills Boost",
         "source_url": "https://www.cloudskillsboost.google/",
         "verdict_notes": "Concluded challenge providing free Webassessor exam seats to top finishers.",
-        "checked_at": "2026-11-27T17:03:30.445802+00:00",
+        "checked_at": "2026-12-07T04:18:51.328954+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2637,7 +2655,7 @@
         "source_name": "Databricks Academy",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "Concluded introductory accreditation campaign.",
-        "checked_at": "2026-11-27T17:03:30.446348+00:00",
+        "checked_at": "2026-12-07T04:18:51.328986+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2744,7 +2762,7 @@
         "source_name": "GitHub Universe Official",
         "source_url": "https://githubuniverse.com/",
         "verdict_notes": "Concluded conference wave providing free exam codes to virtual attendees.",
-        "checked_at": "2026-11-27T17:03:30.446890+00:00",
+        "checked_at": "2026-12-07T04:18:51.329014+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2769,7 +2787,7 @@
       "eligibility": "Global (Free Red Hat Developer / Learn Account)",
       "url": "https://www.redhat.com/en/services/skills-assessment",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "RH-DO180",
       "time_period": "Rolling 2026-2027",
@@ -2841,7 +2859,7 @@
         "screenshot_path": "docs/screenshots/redhat-skills-assessment-rhel.png",
         "screenshot_url": "docs/screenshots/redhat-skills-assessment-rhel.png",
         "captured_url": "https://skills.ole.redhat.com/en",
-        "captured_at": "2026-11-27T17:02:04.913576+00:00",
+        "captured_at": "2026-12-07T04:18:30.300996+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -2851,10 +2869,10 @@
       "consecutive_failures": 17,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.400480+00:00",
+        "checked_at": "2026-12-07T04:18:51.263289+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.400480+00:00"
+        "last_found_at": "2026-12-07T04:18:51.263289+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -2863,7 +2881,7 @@
         "source_name": "Red Hat Developer Program",
         "source_url": "https://skills.ole.redhat.com/en",
         "verdict_notes": "Red Hat skills assessments are free diagnostics; proctored RHCSA certification exams remain paid.",
-        "checked_at": "2026-11-27T17:03:30.446890+00:00",
+        "checked_at": "2026-12-07T04:18:51.329047+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -2970,7 +2988,7 @@
         "source_name": "HashiCorp Official Certification Program",
         "source_url": "https://developer.hashicorp.com/certifications/terraform-associate",
         "verdict_notes": "HashiCorp standard exam fee is $70.50 USD. HashiCorp does not offer evergreen open free vouchers; free seats occur strictly during HashiConf or partner training webinars. Community wave concluded.",
-        "checked_at": "2026-11-27T17:03:30.447517+00:00",
+        "checked_at": "2026-12-07T04:18:51.329075+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2995,7 +3013,7 @@
       "eligibility": "Global (Free Palo Alto Networks Beacon Account)",
       "url": "https://www.paloaltonetworks.com/services/education/certification",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "PCCET",
       "time_period": "Rolling 2026",
@@ -3067,11 +3085,11 @@
         "screenshot_path": "docs/screenshots/paloalto-pccet-cybersecurity.png",
         "screenshot_url": "docs/screenshots/paloalto-pccet-cybersecurity.png",
         "captured_url": "https://www.paloaltonetworks.com/services/education/certification",
-        "captured_at": "2026-11-27T17:01:53.496283+00:00",
+        "captured_at": "2026-12-07T04:18:26.364934+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
-        "paid_catalog_detected": true
+        "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/paloalto-pccet-cybersecurity.png",
       "policy_note": {
@@ -3081,7 +3099,7 @@
         "source_name": "Palo Alto Networks Beacon",
         "source_url": "https://learn.paloaltonetworks.com/learn",
         "verdict_notes": "PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired.",
-        "checked_at": "2026-11-27T17:03:30.448063+00:00",
+        "checked_at": "2026-12-07T04:18:51.329130+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3106,32 +3124,34 @@
       "eligibility": "Open to all developers and GitLab community members",
       "url": "https://university.gitlab.com/pages/certifications",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "GL-ASSOC",
       "time_period": "Rolling 2026",
       "recurrence_pattern": "Ongoing GitLab University Track",
       "claim_steps": "Sign up on GitLab University. Complete the self-paced Git & GitLab CI/CD fundamentals modules and pass the knowledge verification quiz to receive the official GitLab badge.",
-      "inspection_notes": "HTTP 521 Host Down",
+      "inspection_notes": "Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured)",
       "is_authentic_vendor": true,
-      "authenticity_score": 88,
+      "authenticity_score": 91,
       "authenticity_details": {
         "is_authentic_vendor": true,
-        "authenticity_score": 88,
+        "authenticity_score": 91,
         "verdict": "VERIFIED_AUTHENTIC",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
         "redirect_secure": true,
         "corroboration_passed": true,
-        "offer_authenticity_class": "generic_vendor_page",
+        "offer_authenticity_class": "free_training_or_badge",
         "offer_signals": {
-          "offer_authenticity_class": "generic_vendor_page",
+          "offer_authenticity_class": "free_training_or_badge",
           "exam_waiver_signals": [],
           "partial_discount_signals": [],
           "proctored_delivery_signals": [],
           "paid_price_signals": [],
-          "training_only_signals": [],
+          "training_only_signals": [
+            "Digital Badge"
+          ],
           "eligibility_gate_signals": []
         },
         "checks_passed": [
@@ -3140,10 +3160,11 @@
           "STANDARD_PORT_SECURITY",
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
-          "VENDOR_NAME_MATCHED"
+          "VENDOR_NAME_MATCHED",
+          "CREDENTIAL_SIGNALS_FOUND (7)"
         ],
         "warning_flags": [],
-        "summary": "88% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: generic_vendor_page)"
+        "summary": "91% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: free_training_or_badge)"
       },
       "redemption_portal": "https://university.gitlab.com/pages/certifications",
       "checkout_field": "Course Checkout -> 'Have a discount code?' field",
@@ -3170,23 +3191,23 @@
       "verified_vendor_url": "https://university.gitlab.com/pages/certifications",
       "direct_verified_url": "https://university.gitlab.com/pages/certifications",
       "visual_proof": {
-        "screenshot_path": null,
-        "screenshot_url": null,
-        "captured_url": "https://university.gitlab.com/pages/certifications",
-        "captured_at": null,
-        "status": "missing",
+        "screenshot_path": "docs/screenshots/gitlab-certified-associate.png",
+        "screenshot_url": "docs/screenshots/gitlab-certified-associate.png",
+        "captured_url": "https://about.gitlab.com/professional-services/education",
+        "captured_at": "2026-12-07T04:18:30.822079+00:00",
+        "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
         "paid_catalog_detected": false
       },
-      "screenshot_path": null,
-      "consecutive_failures": 2,
+      "screenshot_path": "docs/screenshots/gitlab-certified-associate.png",
+      "consecutive_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.403600+00:00",
+        "checked_at": "2026-12-07T04:18:51.264747+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.403600+00:00"
+        "last_found_at": "2026-12-07T04:18:51.264747+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -3195,7 +3216,7 @@
         "source_name": "GitLab University",
         "source_url": "https://about.gitlab.com/professional-services/education/",
         "verdict_notes": "GitLab education services provide free access to fundamentals and DevSecOps training. Proctored certification badges require paid assessment.",
-        "checked_at": "2026-11-27T17:03:30.448611+00:00",
+        "checked_at": "2026-12-07T04:18:51.329149+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3207,7 +3228,7 @@
         "evidence_url": "https://about.gitlab.com/professional-services/education/",
         "evidence_quote": "Free access to a wide range of content covering everything from GitLab fundamentals to advanced DevSecOps practices, enabling users to learn at their own pace."
       },
-      "consecutive_transient_failures": 2
+      "consecutive_transient_failures": 0
     },
     {
       "id": "splunk-certified-defense-analyst",
@@ -3221,7 +3242,7 @@
       "eligibility": "Global (Free Splunk.com account)",
       "url": "https://lantern.splunk.com/",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "SPLK-1001",
       "time_period": "Rolling 2026",
@@ -3289,7 +3310,7 @@
         "screenshot_path": "docs/screenshots/splunk-certified-defense-analyst.png",
         "screenshot_url": "docs/screenshots/splunk-certified-defense-analyst.png",
         "captured_url": "https://lantern.splunk.com",
-        "captured_at": "2026-11-27T17:02:07.987689+00:00",
+        "captured_at": "2026-12-07T04:18:28.890501+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -3300,10 +3321,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.405186+00:00",
+        "checked_at": "2026-12-07T04:18:51.265500+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.405186+00:00"
+        "last_found_at": "2026-12-07T04:18:51.265500+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -3312,7 +3333,7 @@
         "source_name": "Splunk Lantern & Training",
         "source_url": "https://lantern.splunk.com/",
         "verdict_notes": "Splunk Lantern provides free guidance and learning materials. Defense Analyst certification exam is proctored via Pearson VUE ($130).",
-        "checked_at": "2026-11-27T17:03:30.449141+00:00",
+        "checked_at": "2026-12-07T04:18:51.329174+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3337,7 +3358,7 @@
       "eligibility": "Global (Open to all students, jobseekers, and engineers)",
       "url": "https://skillsbuild.org/learning-catalog",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "IBM-SB-SEC",
       "time_period": "Continuous 2026-2027",
@@ -3408,7 +3429,7 @@
         "screenshot_path": "docs/screenshots/ibm-skillsbuild-cybersecurity.png",
         "screenshot_url": "docs/screenshots/ibm-skillsbuild-cybersecurity.png",
         "captured_url": "https://skillsbuild.org",
-        "captured_at": "2026-11-27T17:02:16.038384+00:00",
+        "captured_at": "2026-12-07T04:18:31.551108+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -3419,10 +3440,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.406766+00:00",
+        "checked_at": "2026-12-07T04:18:51.266311+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.406766+00:00"
+        "last_found_at": "2026-12-07T04:18:51.266311+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -3431,7 +3452,7 @@
         "source_name": "IBM SkillsBuild Global Initiative",
         "source_url": "https://skillsbuild.org/",
         "verdict_notes": "IBM SkillsBuild offers 100% free courses and digital credentials on Credly. Specific enterprise cybersecurity path requires learner login.",
-        "checked_at": "2026-11-27T17:03:30.449688+00:00",
+        "checked_at": "2026-12-07T04:18:51.329196+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3441,7 +3462,7 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://skillsbuild.org/",
-        "evidence_quote": "Whether you\u2019re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."
+        "evidence_quote": "Whether you’re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."
       }
     },
     {
@@ -3456,7 +3477,7 @@
       "eligibility": "Open source community members, underrepresented groups, students",
       "url": "https://www.cncf.io/scholarships/",
       "status": "Registrations Closed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Quarterly Cohorts",
       "exam_code": "CKA, CKAD, KCNA",
       "time_period": "Q4 2026 - Q1 2027",
@@ -3524,7 +3545,7 @@
         "screenshot_path": "docs/screenshots/cncf-dan-kohn-scholarship.png",
         "screenshot_url": "docs/screenshots/cncf-dan-kohn-scholarship.png",
         "captured_url": "https://www.cncf.io/scholarships",
-        "captured_at": "2026-11-27T17:02:01.930005+00:00",
+        "captured_at": "2026-12-07T04:18:28.959400+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -3540,7 +3561,7 @@
         "source_name": "CNCF Scholarships Program",
         "source_url": "https://www.cncf.io/scholarships/",
         "verdict_notes": "CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships.",
-        "checked_at": "2026-11-27T17:03:30.450227+00:00",
+        "checked_at": "2026-12-07T04:18:51.329216+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3565,7 +3586,7 @@
       "eligibility": "Global (Free Databricks Academy account)",
       "url": "https://www.databricks.com/learn/training/certification",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "DB-LAKEHOUSE",
       "time_period": "Rolling 2026",
@@ -3641,7 +3662,7 @@
         "screenshot_path": "docs/screenshots/databricks-lakehouse-fundamentals.png",
         "screenshot_url": "docs/screenshots/databricks-lakehouse-fundamentals.png",
         "captured_url": "https://www.databricks.com/learn/training/certification",
-        "captured_at": "2026-11-27T17:02:08.235341+00:00",
+        "captured_at": "2026-12-07T04:18:32.454296+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -3653,10 +3674,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.408359+00:00",
+        "checked_at": "2026-12-07T04:18:51.267122+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.408359+00:00"
+        "last_found_at": "2026-12-07T04:18:51.267122+00:00"
       },
       "policy_note": {
         "policy_type": "free_unproctored_badge",
@@ -3665,7 +3686,7 @@
         "source_name": "Databricks Academy",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "Listed on the page as 'Databricks Fundamentals': free on-demand training with a badge. Databricks certifications are separate proctored exams that cost $200.",
-        "checked_at": "2026-11-27T17:03:30.450777+00:00",
+        "checked_at": "2026-12-07T04:18:51.329233+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -3675,7 +3696,7 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://www.databricks.com/learn/training/certification",
-        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training \u2014 then earn a badge you can share on your LinkedIn profile or resume."
+        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."
       }
     },
     {
@@ -3690,7 +3711,7 @@
       "eligibility": "Global (Free Oracle University account)",
       "url": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-generative-ai-certified-professional-2024/134444",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "1Z0-1127-24",
       "time_period": "Rolling 2026-2027",
@@ -3763,8 +3784,8 @@
       "visual_proof": {
         "screenshot_path": "docs/screenshots/oracle-oci-generative-ai-cert.png",
         "screenshot_url": "docs/screenshots/oracle-oci-generative-ai-cert.png",
-        "captured_url": "https://mylearn.oracle.com/arrivals-gate?access_t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjdlZWRhZWY4LWNjMTAtNDA2Ny1iNzFmLTBhOWYxYjlhM2UzMCIsImZpcnN0TmFtZSI6Ikd1ZXN0IiwibGFzdE5hbWUiOiJVc2VyIiwiZW1haWwiOiJteS5sZWFybi5ndWVzdEBvcmFjbGUuY29tIiwibGVnYWN5R3VpZCI6bnVsbCwiaXNHdWVzdCI6dHJ1ZSwicGVybWlzc2lvbnMiOlsic3R1ZGVudF9wcm9maWxlIiwibm90aWZpY2F0aW9uIiwiaW50ZWdyYXRpb24iXSwiaW5kZXhlcyI6WyJtbHByb2RfY29udGVudF9vdV9pbmRleCIsIm1scHJvZF9jb250ZW50X2Zvb2RuYmV2X2luZGV4IiwibWxwcm9kX2NvbnRlbnRfcHJvZHVjdF9zdXBwb3J0X2luZGV4IiwibWxwcm9kX2NvbnRlbnRfb3Vfc2llYmVsX2luZGV4Il0sImNvbnRlbnRPd25lcnMiOlt7ImlkIjoiMTlmZDIwN2YtYjdlNC00MzdlLWIyOTYtM2M4Njc1ZGUwOWZkIiwibmFtZSI6Ik9VIiwibGVnYWN5TGVhcm5Pd25lcklkIjoxLCJsYWJlbCI6Ik9VIn0seyJpZCI6Ijg3ZGVjM2JmLTAxNmMtNGM5Ni05ZDVjLTE2MmM0ODhkOTJhNCIsIm5hbWUiOiJGT09ETkJFViIsImxlZ2FjeUxlYXJuT3duZXJJZCI6OCwibGFiZWwiOiJGT09ETkJFViJ9LHsiaWQiOiJmMGViMWNkMS1iMGIzLTRmODgtODVmZi05ZDFmOTk3ZmRmMmQiLCJuYW1lIjoiUFJPRFVDVF9TVVBQT1JUIiwibGVnYWN5TGVhcm5Pd25lcklkIjo2LCJsYWJlbCI6IlBST0RVQ1RfU1VQUE9SVCJ9LHsiaWQiOiJkMWM5M2IwYi1jY2M3LTRmNWYtYjVkMy05OThmZDBjZDM0Y2QiLCJuYW1lIjoiSE9TUElUQUxJVFkiLCJsZWdhY3lMZWFybk93bmVySWQiOjcsImxhYmVsIjoiSE9TUElUQUxJVFkifV0sImxlYXJuZXJSb2xlUHJvZmlsZUlkIjoiMWMwZmNjNDMtNTFiNy00NDRmLWI2OTAtOTFmZTU4NGM0MjkzIiwiaWF0IjoxNzk1NzQ3MTI4LCJleHAiOjE3OTU3NDgzMjh9.WZTSNbkOmUWFqwQiy_vYKj7nbvQBKauJSs07vy7AuyU&goTo=https%3A%2F%2Fmylearn.oracle.com%2Fou%2Flearning-path%2Fbecome-an-oci-generative-ai-certified-professional-2024%2F134444",
-        "captured_at": "2026-11-27T17:02:31.534440+00:00",
+        "captured_url": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-generative-ai-certified-professional-2024/134444",
+        "captured_at": "2026-12-07T04:18:37.856223+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -3774,10 +3795,10 @@
       "consecutive_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.408885+00:00",
+        "checked_at": "2026-12-07T04:18:51.267220+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.408885+00:00"
+        "last_found_at": "2026-12-07T04:18:51.267220+00:00"
       },
       "policy_note": {
         "policy_type": "verified_100pct_free",
@@ -3786,7 +3807,7 @@
         "source_name": "Oracle University AI Skilling Initiative",
         "source_url": "https://mylearn.oracle.com/",
         "verdict_notes": "The tracked Oracle MyLearn learning path is no longer available.",
-        "checked_at": "2026-11-27T17:03:30.451338+00:00",
+        "checked_at": "2026-12-07T04:18:51.329262+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3812,32 +3833,34 @@
       "eligibility": "Global (Free Cisco NetAcad / Skills for All account)",
       "url": "https://www.netacad.com/catalogs/courses",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Cycles",
       "exam_code": "CISCO-JCA",
       "time_period": "Rolling 2026",
       "recurrence_pattern": "Skills for All Lifelong Learning",
       "claim_steps": "Create a free account on Cisco U or Cisco Networking Academy. Complete the Junior Cybersecurity Analyst learning path and take the final qualification exam for your digital credential.",
-      "inspection_notes": "DOM Render Invariant: Empty rendered DOM or failed client-side hydration",
+      "inspection_notes": "Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured)",
       "is_authentic_vendor": true,
-      "authenticity_score": 85,
+      "authenticity_score": 91,
       "authenticity_details": {
         "is_authentic_vendor": true,
-        "authenticity_score": 85,
+        "authenticity_score": 91,
         "verdict": "VERIFIED_AUTHENTIC",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
         "redirect_secure": true,
         "corroboration_passed": true,
-        "offer_authenticity_class": "unreadable_or_empty",
+        "offer_authenticity_class": "free_training_or_badge",
         "offer_signals": {
-          "offer_authenticity_class": "unreadable_or_empty",
+          "offer_authenticity_class": "free_training_or_badge",
           "exam_waiver_signals": [],
           "partial_discount_signals": [],
           "proctored_delivery_signals": [],
           "paid_price_signals": [],
-          "training_only_signals": [],
+          "training_only_signals": [
+            "free courses"
+          ],
           "eligibility_gate_signals": []
         },
         "checks_passed": [
@@ -3846,10 +3869,11 @@
           "STANDARD_PORT_SECURITY",
           "CANONICAL_URL_STRUCTURE",
           "CLEAN_REDIRECT_CHAIN",
-          "CONTENT_INSPECTION_BYPASS"
+          "VENDOR_NAME_MATCHED",
+          "CREDENTIAL_SIGNALS_FOUND (7)"
         ],
         "warning_flags": [],
-        "summary": "85% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: unreadable_or_empty)"
+        "summary": "91% Authenticity: Official Vendor Portal (TLS Verified, Clean Destination, Content: free_training_or_badge)"
       },
       "redemption_portal": "https://www.skillsforall.com/",
       "checkout_field": "NetAcad Course Completion -> 'Request Exam Discount' voucher form",
@@ -3878,8 +3902,8 @@
       "visual_proof": {
         "screenshot_path": "docs/screenshots/cisco-netacad-cyberops.png",
         "screenshot_url": "docs/screenshots/cisco-netacad-cyberops.png",
-        "captured_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
-        "captured_at": "2026-11-27T17:02:15.741312+00:00",
+        "captured_url": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+        "captured_at": "2026-12-07T04:18:43.983350+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -3887,8 +3911,8 @@
       },
       "screenshot_path": "docs/screenshots/cisco-netacad-cyberops.png",
       "last_zero_dollar_confirmed_date": "2026-11-27",
-      "consecutive_failures": 1,
-      "consecutive_transient_failures": 1,
+      "consecutive_failures": 0,
+      "consecutive_transient_failures": 0,
       "policy_note": {
         "policy_type": "free_unproctored_badge",
         "real_exam_cost_usd": 0.0,
@@ -3896,7 +3920,7 @@
         "source_name": "Cisco Networking Academy",
         "source_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "verdict_notes": "Degraded to Review Needed: tracked course URL https://www.netacad.com/courses/introduction-to-cybersecurity repeatedly rendered only a loading spinner shell (<200 readable chars) during automated inspection while previous evidence pointed to the generic NetAcad homepage.",
-        "checked_at": "2026-11-27T17:03:30.451900+00:00",
+        "checked_at": "2026-12-07T04:18:51.329285+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -3910,8 +3934,8 @@
       },
       "evidence_check": {
         "result": "not_found",
-        "checked_at": "2026-11-27T17:03:30.409976+00:00",
-        "consecutive_misses": 3,
+        "checked_at": "2026-12-07T04:18:51.267641+00:00",
+        "consecutive_misses": 4,
         "consecutive_unreadable": 0,
         "last_found_at": "2026-11-27T02:46:48.588246+00:00"
       }
@@ -3928,7 +3952,7 @@
       "eligibility": "Verified Students (GitHub Student Developer Pack)",
       "url": "https://education.github.com/pack",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling Waves",
       "exam_code": "GH-FOUNDATIONS",
       "time_period": "Q4 2026 Wave",
@@ -4005,7 +4029,7 @@
         "screenshot_path": "docs/screenshots/github-foundations-cert-wave.png",
         "screenshot_url": "docs/screenshots/github-foundations-cert-wave.png",
         "captured_url": "https://education.github.com/pack",
-        "captured_at": "2026-11-27T17:02:41.096932+00:00",
+        "captured_at": "2026-12-07T04:18:37.661945+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -4020,7 +4044,7 @@
         "source_name": "GitHub Student Developer Pack & DataCamp Integration",
         "source_url": "https://education.github.com/pack",
         "verdict_notes": "The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active.",
-        "checked_at": "2026-11-27T17:03:30.452441+00:00",
+        "checked_at": "2026-12-07T04:18:51.329309+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-11-01T23:59:59Z",
@@ -4128,7 +4152,7 @@
         "source_name": "Red Hat Summit Official",
         "source_url": "https://developers.redhat.com/",
         "verdict_notes": "Concluded May 2024. In-person and virtual summit promo codes expired.",
-        "checked_at": "2026-11-27T17:03:30.452994+00:00",
+        "checked_at": "2026-12-07T04:18:51.329350+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4235,7 +4259,7 @@
         "source_name": "HashiCorp Developer Hub",
         "source_url": "https://developer.hashicorp.com/",
         "verdict_notes": "Concluded 2023 challenge wave providing free Kryterion voucher codes.",
-        "checked_at": "2026-11-27T17:03:30.453535+00:00",
+        "checked_at": "2026-12-07T04:18:51.329387+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4342,7 +4366,7 @@
         "source_name": "Palo Alto Networks Ignite",
         "source_url": "https://learn.paloaltonetworks.com/learn",
         "verdict_notes": "Concluded December 2023 onsite testing room wave.",
-        "checked_at": "2026-11-27T17:03:30.453535+00:00",
+        "checked_at": "2026-12-07T04:18:51.329421+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4449,7 +4473,7 @@
         "source_name": "Splunk .conf24 Official",
         "source_url": "https://lantern.splunk.com/",
         "verdict_notes": "Concluded June 2024. Exam voucher codes expired August 2024.",
-        "checked_at": "2026-11-27T17:03:30.454092+00:00",
+        "checked_at": "2026-12-07T04:18:51.329453+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4473,7 +4497,7 @@
       "eligibility": "Global (Free AWS Skill Builder account)",
       "url": "https://aws.amazon.com/training/digital/immersive-learning/",
       "status": "Review Needed",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Log in to AWS Skill Builder, launch the 3D role-playing game Cloud Quest, solve real cloud architecture quests, and claim your Credly digital badge.",
       "inspection_notes": "Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured)",
@@ -4544,7 +4568,7 @@
         "screenshot_path": "docs/screenshots/aws-cloud-quest-practitioner.png",
         "screenshot_url": "docs/screenshots/aws-cloud-quest-practitioner.png",
         "captured_url": "https://aws.amazon.com/training/digital/immersive-learning",
-        "captured_at": "2026-11-27T17:02:31.703936+00:00",
+        "captured_at": "2026-12-07T04:18:37.363599+00:00",
         "status": "verified",
         "zero_dollar_confirmed": false,
         "maintenance_detected": false,
@@ -4560,7 +4584,7 @@
         "source_name": "AWS Immersive Learning Portal",
         "source_url": "https://aws.amazon.com/training/digital/immersive-learning/",
         "verdict_notes": "Old Skill Builder URL redirected to search not-found; AWS moved Cloud Quest overview to /training/digital/immersive-learning/. Free accounts now get limited access rather than guaranteed full badge completion.",
-        "checked_at": "2026-11-27T17:03:30.455193+00:00",
+        "checked_at": "2026-12-07T04:18:51.329482+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -4574,10 +4598,10 @@
       },
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.413768+00:00",
+        "checked_at": "2026-12-07T04:18:51.268371+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.413768+00:00"
+        "last_found_at": "2026-12-07T04:18:51.268371+00:00"
       }
     },
     {
@@ -4591,7 +4615,7 @@
       "eligibility": "Global Open Enrollment",
       "url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
       "status": "Active",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Enroll in LFS101x directly on Linux Foundation Training portal. Progress through system administration, CLI, and networking modules for verified course completion.",
       "inspection_notes": "Page check passed: HTTP 200, no closure notice found, screenshot captured",
@@ -4668,7 +4692,7 @@
         "screenshot_path": "docs/screenshots/linux-foundation-intro-linux.png",
         "screenshot_url": "docs/screenshots/linux-foundation-intro-linux.png",
         "captured_url": "https://training.linuxfoundation.org/training/introduction-to-linux",
-        "captured_at": "2026-11-27T17:02:51.163790+00:00",
+        "captured_at": "2026-12-07T04:18:39.564770+00:00",
         "status": "verified",
         "zero_dollar_confirmed": true,
         "maintenance_detected": false,
@@ -4680,10 +4704,10 @@
       "consecutive_transient_failures": 0,
       "evidence_check": {
         "result": "found",
-        "checked_at": "2026-11-27T17:03:30.419796+00:00",
+        "checked_at": "2026-12-07T04:18:51.270121+00:00",
         "consecutive_misses": 0,
         "consecutive_unreadable": 0,
-        "last_found_at": "2026-11-27T17:03:30.419796+00:00"
+        "last_found_at": "2026-12-07T04:18:51.270121+00:00"
       },
       "policy_note": {
         "policy_type": "verified_100pct_free",
@@ -4692,7 +4716,7 @@
         "source_name": "Linux Foundation Training Portal",
         "source_url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
         "verdict_notes": "The course page describes the training as free. The page text read on this date did not state whether a completion certificate is free, so only the course is confirmed.",
-        "checked_at": "2026-11-27T17:03:30.455732+00:00",
+        "checked_at": "2026-12-07T04:18:51.329508+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -4716,7 +4740,7 @@
       "eligibility": "Global (Free Databricks Academy account)",
       "url": "https://www.databricks.com/learn/training/generative-ai-engineer",
       "status": "Expired",
-      "verification_date": "2026-11-27",
+      "verification_date": "2026-12-07",
       "expiry_date": "Rolling",
       "claim_steps": "Sign in to Databricks Academy, enroll in the Generative AI Engineer track, complete the hands-on notebook labs, and pass the accreditation test.",
       "inspection_notes": "Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered).",
@@ -4801,7 +4825,7 @@
         "source_name": "Databricks Academy Portal",
         "source_url": "https://www.databricks.com/learn/training",
         "verdict_notes": "Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered).",
-        "checked_at": "2026-11-27T17:03:30.456275+00:00",
+        "checked_at": "2026-12-07T04:18:51.329538+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -4815,8 +4839,8 @@
       }
     }
   ],
-  "last_inspected": "2026-11-27T17:02:58.842043+00:00",
-  "last_sync": "2026-11-27T17:03:30.457906+00:00",
+  "last_inspected": "2026-12-07T04:18:44.034449+00:00",
+  "last_sync": "2026-12-07T04:18:51.329662+00:00",
   "total_offers": 42,
-  "last_policy_reviewed": "2026-11-27T17:03:30.457906+00:00"
+  "last_policy_reviewed": "2026-12-07T04:18:51.329662+00:00"
 }

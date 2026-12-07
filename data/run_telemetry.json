@@ -1,18 +1,18 @@
 {
-  "run_at_utc": "2026-11-27T17:06:21.288139+00:00",
-  "offers_total": 47,
+  "run_at_utc": "2026-12-07T04:21:20.709304+00:00",
+  "offers_total": 42,
   "status_counts": {
     "Registrations Closed": 3,
-    "Review Needed": 15,
-    "Expired": 21,
-    "Active": 8
+    "Review Needed": 10,
+    "Expired": 20,
+    "Active": 9
   },
   "quote_checks": {
-    "found": 22,
+    "found": 19,
     "not_found": 1,
-    "unreadable": 2
+    "unreadable": 1
   },
-  "watchlist_changes": 0,
+  "watchlist_changes": 3,
   "skip_inspection": false,
-  "skip_leads": true
+  "skip_leads": false
 }

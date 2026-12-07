@@ -3,11 +3,11 @@
 > A list of free and discounted certification exam offers, free skill badges, and continuing education credits from vendors such as AWS, Microsoft, Google Cloud, Cisco, ISC2, Oracle, Linux Foundation / CNCF, Snowflake, Databricks, Red Hat, GitLab, Splunk, IBM and GitHub. Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) 
-![Active Offers](https://img.shields.io/badge/Active%20Offers-8-success.svg) 
+![Active Offers](https://img.shields.io/badge/Active%20Offers-9-success.svg) 
 ![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-42-blue.svg) 
-![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-1%20Active-success.svg) 
+![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-2%20Active-success.svg) 
 ![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-25%2F42%20Captured-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-26%2F42%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -19,17 +19,17 @@
 
 | Metric | Value | What it means |
 | :--- | :--- | :--- |
-| **Active Offers** | **8** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
-| **Proctored Exam Offers** | **1 Active** (21 Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |
+| **Active Offers** | **9** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
+| **Proctored Exam Offers** | **2 Active** (21 Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |
 | **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
-| **Offers Tracked** | **42 Total** (8 Active, 21 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
-| **Needs Review** | **11** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **25/42 (60%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Offers Tracked** | **42 Total** (9 Active, 20 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
+| **Needs Review** | **10** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
+| **Screenshots Captured** | **26/42 (62%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Historical Archive** | **13 Campaigns** | Past campaigns written up by hand; no screenshots of the original pages exist |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-11-27 17:03 UTC` (22:33 IST • 12:03 EST • 18:03 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-07 04:18 UTC` (09:48 IST • 23:18 EST • 05:18 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -45,12 +45,13 @@
 
 ---
 
-## Discounts and Student-Only Offers (1 Active)
+## Discounts and Student-Only Offers (2 Active)
 > Ongoing student offers and partial discounts. A partial discount is not a free exam: the amount you still pay is shown in the cost column.
 
 | Provider | Discount / Voucher Program | Category | Terms & Prereqs | Cost to You | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Juniper Networks** | JNCIA-Junos / JNCIA-SEC Associate | Networking | Global (Participants of Open Learning webinars) | 75% off; you pay about $50 | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
+| **MongoDB** | MongoDB Associate Developer / DBA | AI & Data | Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise) | See vendor terms | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | [Vendor terms](https://learn.mongodb.com/pages/certification-program): "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://learn.mongodb.com/pages/certification-program) |
+| **Juniper Networks** | JNCIA-Junos / JNCIA-SEC Associate | Networking | Global (Participants of Open Learning webinars) | 75% off; you pay about $50 | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
 
 ---
 
@@ -59,13 +60,13 @@
 
 | Provider | Credential & Assessment | Category | Tier | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Google Cloud** | Google Cloud Skill Badges & Arcade Milestones | Cloud & AI | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://www.skills.google/paths) |
-| **Snowflake** | Snowflake Data Warehousing & Data Applications Badges | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
-| **Qualys** | Vulnerability Management & CSAM Specialist | Security | `Associate` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
-| **Databricks** | Generative AI Fundamentals | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Amazon Web Services** | AWS Educate Graduate & Practitioner Badges | Cloud Computing | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
-| **Databricks** | Databricks Lakehouse Fundamentals Accreditation | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Linux Foundation** | Introduction to Linux (LFS101x) Free Audit & Completion Certificate | DevOps & Cloud Native | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-11-27</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
+| **Google Cloud** | Google Cloud Skill Badges & Arcade Milestones | Cloud & AI | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://www.skills.google/paths) |
+| **Snowflake** | Snowflake Data Warehousing & Data Applications Badges | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
+| **Qualys** | Vulnerability Management & CSAM Specialist | Security | `Associate` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
+| **Databricks** | Generative AI Fundamentals | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Amazon Web Services** | AWS Educate Graduate & Practitioner Badges | Cloud Computing | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
+| **Databricks** | Databricks Lakehouse Fundamentals Accreditation | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Linux Foundation** | Introduction to Linux (LFS101x) Free Audit & Completion Certificate | DevOps & Cloud Native | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-11-26</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-11-26; sentence still on the page at the automated check of 2026-12-07</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
 
 ---
 
@@ -95,7 +96,7 @@
 ---
 
 <details>
-<summary><b>Needs Re-Check, Closed or Expired (21)</b> — <i>Click to expand</i></summary>
+<summary><b>Needs Re-Check, Closed or Expired (20)</b> — <i>Click to expand</i></summary>
 
 > Offers that are closed, expired, or could not be confirmed: the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
 
@@ -106,19 +107,18 @@
 | **Cisco** | Cisco Continuing Education (Recertification) | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
 | **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027. |
-| **MongoDB** | MongoDB Associate Developer / DBA | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | Quoted Page Unreadable: the evidence page https://learn.mongodb.com/pages/certification-program failed to render readable text in 2 consecutive checks. Degraded to Review Needed until the page renders reliably or is replaced. |
 | **Salesforce** | Salesforce Certified Administrator / App Builder | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/salesforce-trailhead-quests.png) | Training / Course Gate: Free training or badge signals found without proctored exam voucher, discount, or fee waiver |
 | **Postman** | Postman API Fundamentals Student / Pro Expert | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
 | **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/fortinet-cybersecurity-fundamentals.png) | DOM Catalog Check: No active free voucher or waiver signal found in rendered DOM |
 | **GitHub** | GitHub Foundations | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-student-foundations.png) | Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits. |
 | **Red Hat** | Red Hat Enterprise Linux & OpenShift Technical Accreditations | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/redhat-skills-assessment-rhel.png) | Marketing Funnel Invariant: Page is a corporate marketing/sales lead portal ('contact sales') without actionable course enrollment or exam scheduling CTAs |
 | **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
-| **GitLab** | GitLab Certified Associate | 🟡 Review Needed | — | HTTP 521 Host Down |
+| **GitLab** | GitLab Certified Associate | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/gitlab-certified-associate.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **Splunk** | Splunk Core Observability & Defense Fundamentals | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/splunk-certified-defense-analyst.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **IBM** | IBM Enterprise Cybersecurity Practitioner | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/ibm-skillsbuild-cybersecurity.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
 | **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
-| **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-netacad-cyberops.png) | DOM Render Invariant: Empty rendered DOM or failed client-side hydration |
+| **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/cisco-netacad-cyberops.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
 | **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🟡 Review Needed | [📸 Screenshot](docs/screenshots/aws-cloud-quest-practitioner.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) |
 | **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
@@ -135,16 +135,16 @@
 
 | Published | Vendor | Category | Tag | Headline & Feed Summary | Source |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| `2026-12-03` | **Red Hat** | Linux & Enterprise | `Linux & Enterprise` | **[Nationwide Saves 5,800 Days of Engineering Time with Red Hat Ansible Automation Platform](https://www.redhat.com/en/about/press-releases/nationwide-saves-5800-days-engineering-time-red-hat-ansible-automation-platform)**<br>Red Hat, the world's leading provider of open source solutions, today announced that Nationwide Building Society has enhanced time to market, operational resilience and team productivity with Red Hat Ansible Automation Platform.Nationwide B... | [Red Hat Press Releases](https://www.redhat.com/en/about/press-releases/nationwide-saves-5800-days-engineering-time-red-hat-ansible-automation-platform)<br>`redhat.com` |
+| `2026-12-03` | **Red Hat** | Linux & Enterprise | `Linux & Enterprise` | **[Italtel Modernizes Production Voice Routing Platform on Red Hat OpenShift Virtualization](https://www.redhat.com/en/about/press-releases/italtel-modernizes-production-voice-routing-platform-on-red-hat-openshift-virtualization)**<br>Red Hat, the world's leading provider of open source solutions, today announced that Italtel, a multinational ICT company, has migrated its i-RPS Routing Policy Server onto Red Hat OpenShift, using Red Hat OpenShift Virtualization. The move... | [Red Hat Press Releases](https://www.redhat.com/en/about/press-releases/italtel-modernizes-production-voice-routing-platform-on-red-hat-openshift-virtualization)<br>`redhat.com` |
+| `2026-12-04` | **Cisco** | Tech Development | `Enterprise Networking` | **[Hit fast-forward on Wi Fi security for the quantum era](https://blogs.cisco.com/networking/hit-fast-forward-on-wi-fi-security-for-the-quantum-era)**<br>Accelerate the transition to post-quantum cryptography for wireless infrastructure to counter emerging quantum threats. See how integrated quantum-resilient secure boot, PQC over the air, and Auto MACsec help secure the entire wireless envi... | [Cisco Blogs](https://blogs.cisco.com/networking/hit-fast-forward-on-wi-fi-security-for-the-quantum-era)<br>`blogs.cisco.com` |
+| `2026-12-05` | **Cisco** | Tech Development | `Enterprise Networking` | **[Map the cryptography in your Cisco network: A PQC field guide](https://blogs.cisco.com/networking/map-the-cryptography-in-your-cisco-network-a-pqc-field-guide)**<br>To effectively assess quantum exposure, network teams need to identify how each connection establishes keys, authenticates devices, and protects software. | [Cisco Blogs](https://blogs.cisco.com/networking/map-the-cryptography-in-your-cisco-network-a-pqc-field-guide)<br>`blogs.cisco.com` |
+| `2026-12-04` | **Google Cloud** | Infrastructure & Silicon | `Cloud Platform` | **[Add a knowledge and context layer to Gemini with the Neo4j Agent](https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/)**<br>With Gemini, you can bring third-party agents from leading enterprise applications into one place and use them together to answer complex questions. But those agents don't know how the entities in one system relate to the entities in anothe... | [Google Cloud Blog](https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/)<br>`cloud.google.com` |
 | `2026-11-20` | **HashiCorp** | Infrastructure & DevOps | `Infrastructure as Code` | **[Nomad in 2026: A Year of Scale, Security, and Ecosystem Velocity](https://www.hashicorp.com/blog/nomad-in-2026-a-year-of-scale-security-and-ecosystem-velocity)**<br>From the milestone release of Nomad 2.0 to the latest Nomad 2.1 capabilities, a look at how engineering advancements across Core Platform, Drivers, Autoscaler, and Terraform empower modern infrastructure teams. | [HashiCorp Blog](https://www.hashicorp.com/blog/nomad-in-2026-a-year-of-scale-security-and-ecosystem-velocity)<br>`hashicorp.com` |
 | `2026-11-23` | **HashiCorp** | Infrastructure & DevOps | `Infrastructure as Code` | **[Terraform introduces tfpolicy support for Stacks, SCIM support, and more](https://www.hashicorp.com/blog/terraform-introduces-tfpolicy-support-for-stacks-scim-support-and-more)**<br>HCP Terraform and Terraform Enterprise enhance orchestration, AI-ready workflows, and governance to help teams scale infrastructure securely and efficiently. | [HashiCorp Blog](https://www.hashicorp.com/blog/terraform-introduces-tfpolicy-support-for-stacks-scim-support-and-more)<br>`hashicorp.com` |
 | `2026-11-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[Expanding the Defender's Window with Self-defending Infrastructure](https://blogs.cisco.com/news/expanding-the-defenders-window-with-self-defending-infrastructure)**<br>Announcing Shirudo, an open-source project we are co-developing to enable systems to defend themselves and extend the defender's window. | [Cisco Blogs](https://blogs.cisco.com/news/expanding-the-defenders-window-with-self-defending-infrastructure)<br>`blogs.cisco.com` |
 | `2026-11-24` | **Cisco** | Tech Development | `Enterprise Networking` | **[The intelligent workplace is taking shape. We're building it ourselves.](https://blogs.cisco.com/networking/the-intelligent-workplace-is-taking-shape-were-building-it-ourselves)**<br>Cisco's Intelligent Workplace Experience: bringing collaboration, secure connectivity, and workplace intelligence together to help organizations create more connected, adaptable workplaces. | [Cisco Blogs](https://blogs.cisco.com/networking/the-intelligent-workplace-is-taking-shape-were-building-it-ourselves)<br>`blogs.cisco.com` |
 | `2026-11-25` | **GitHub** | Tech Development | `Developer Tooling` | **[How to choose the next safe step in application modernization](https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/)**<br>Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe step in application modernization appeared first on The GitHub Blog. | [GitHub Engineering Blog](https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/)<br>`github.blog` |
-| `2026-11-25` | **GitHub** | Tech Development | `Developer Tooling` | **[Art of play in the age of AI](https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/)**<br>Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here's what we can learn through that process as developers. The post Art of play in the age of AI appeared first on The GitHub Blog. | [GitHub Engineering Blog](https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/)<br>`github.blog` |
-| `2026-11-24` | **Google Cloud** | Infrastructure & Silicon | `Cloud Platform` | **[Enabling zero trust: ALLEN's move to Chrome Enterprise Premium](https://cloud.google.com/blog/products/chrome-enterprise/enabling-zero-trust-allens-move-to-chrome-enterprise-premium/)**<br>Editor's note: Founded in 1988 in Kota, Rajasthan, ALLEN is one of India's leading coaching institutions, serving over 400,000 students across 350+ classroom campuses in 78 cities. Here, the IT and Cybersecurity Leadership Team shares how t... | [Google Cloud Blog](https://cloud.google.com/blog/products/chrome-enterprise/enabling-zero-trust-allens-move-to-chrome-enterprise-premium/)<br>`cloud.google.com` |
-| `2026-11-24` | **Google Cloud** | Infrastructure & Silicon | `Cloud Platform` | **[Built for trust and control: Powering the next wave of AI agents across Google Workspace and Google Cloud](https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise/)**<br>For over 20 years, we have protected 4 billion users and 13 million organizations in Workspace, and critical enterprise and government systems on Google Cloud. From personal and financial records to board materials, regulated workloads, app... | [Google Cloud Blog](https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise/)<br>`cloud.google.com` |
-| `2026-11-20` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[AI coding agents on Amazon EC2 Mac: How Cognition scales Devin for macOS](https://aws.amazon.com/blogs/architecture/ai-coding-agents-on-amazon-ec2-mac-how-cognition-scales-devin-for-macos/)**<br>Cognition gave its AI software engineer, Devin, a cloud Mac. Each Devin session gets a fresh macOS VM on Amazon EC2 Mac bare metal hosts, so Devin can build, run, and test iOS and macOS apps. Learn how Cognition built it with disk snapshots... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/ai-coding-agents-on-amazon-ec2-mac-how-cognition-scales-devin-for-macos/)<br>`aws.amazon.com` |
-| `2026-11-20` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[How Bee implemented Zero Operator Access for personal AI on AWS](https://aws.amazon.com/blogs/architecture/how-bee-implemented-zero-operator-access-for-personal-ai-on-aws/)**<br>Bee, an Amazon company, built a personal AI wearable with no mechanism for operators (Bee engineers, other Amazon employees, or AWS infrastructure operators) to access customer data. Learn how Bee uses Amazon EC2 instance attestation and th... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/how-bee-implemented-zero-operator-access-for-personal-ai-on-aws/)<br>`aws.amazon.com` |
 
 Browse all **100** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/).
 
@@ -153,7 +153,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 ---
 
 <details>
-<summary><b>📋 How to Claim (All 8 Active Offers)</b> — <i>Click to expand</i></summary>
+<summary><b>📋 How to Claim (All 9 Active Offers)</b> — <i>Click to expand</i></summary>
 
 > These steps are written by hand from the vendor pages and are not tested end to end. Vendors change their flows; follow what the vendor page says if it differs.
 
@@ -168,6 +168,12 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 - **Eligibility:** Global (Free registration)
 - **Steps to Claim:** Enroll in the free Snowflake Hands-on Essentials track on Snowflake University. Complete interactive SQL lab exercises to earn verified Accredible badges.
 - **Official Link:** [https://learn.snowflake.com/en/pages/hands-on-essentials-track/](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
+
+#### MongoDB University Free Courses & Associate Exam Drives
+- **Provider:** MongoDB
+- **Eligibility:** Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise)
+- **Steps to Claim:** Complete free developer learning paths on MongoDB University. Students can claim 100% free certification exam vouchers through the GitHub Student Developer Pack.
+- **Official Link:** [https://learn.mongodb.com/pages/certification-program](https://learn.mongodb.com/pages/certification-program)
 
 #### Juniper Open Learning - JNCIA Associate Certification Vouchers
 - **Provider:** Juniper Networks
@@ -217,6 +223,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | **Google Cloud** | Google Cloud Skill Badges & Arcade Milestones | [Google Cloud Skills Boost Portal](https://www.cloudskillsboost.google/quests) | `Account Settings -> 'Subscriptions' / Quest Checkout -> 'Apply Credits'` | `Checkout Promo Code` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 | **Snowflake** | Snowflake Data Warehousing & Data Applications Badges | [Snowflake University Learning Portal](https://learn.snowflake.com/en/tracks/hands-on-essentials/) | `Course Catalog -> 'Enroll for Free' button` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **MongoDB** | MongoDB Associate Developer / DBA | [MongoDB University Certification Center](https://learn.mongodb.com/pages/certification) | `Registration Checkout -> 'Have a coupon or voucher?' input` | `Checkout Promo Code` | **$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners** |
 | **Juniper Networks** | JNCIA-Junos / JNCIA-SEC Associate | [Pearson VUE (Juniper Networks)](https://home.pearsonvue.com/junipernetworks) | `Checkout Screen -> 'Add Voucher or Promo Code' modal` | `Checkout Promo Code` | **About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)** |
 | **Qualys** | Vulnerability Management & CSAM Specialist | [Qualys Training Academy Portal](https://www.qualys.com/training/) | `Qualys Training Portal -> 'Launch Certification Exam' button` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 | **Databricks** | Generative AI Fundamentals | [Databricks Academy Certification Portal](https://www.databricks.com/learn/certification/generative-ai-fundamentals) | `Course Checkout -> 'Promo Code' input or Instant Free Launch` | `Training Milestone Token` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
@@ -225,7 +232,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Linux Foundation** | Introduction to Linux (LFS101x) Free Audit & Completion Certificate | [Linux Foundation Training & Certification](https://training.linuxfoundation.org/training/introduction-to-linux/) | `Linux Foundation -> Courses -> Introduction to Linux -> Enroll Free` | `Automated Account Link Waiver` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 
 <details>
-<summary><b>🔍 Step-by-Step Checkout Guides (All 8 Active Offers)</b> — <i>Click to expand</i></summary>
+<summary><b>🔍 Step-by-Step Checkout Guides (All 9 Active Offers)</b> — <i>Click to expand</i></summary>
 
 #### Google Cloud Skills Boost & Innovators Free Badges
 - **Official Redemption Portal:** [Google Cloud Skills Boost Portal](https://www.cloudskillsboost.google/quests)
@@ -248,6 +255,17 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
   1. Select Hands-On Essentials (Data Warehousing, Data Applications, or Data Engineering).
   1. Complete the guided labs inside a free 30-day Snowflake trial instance.
   1. Submit validation queries; passing grade instantly issues verifiable Credly badge at $0.00.
+
+#### MongoDB University Free Courses & Associate Exam Drives
+- **Official Redemption Portal:** [MongoDB University Certification Center](https://learn.mongodb.com/pages/certification)
+- **Checkout Field Location:** `Registration Checkout -> 'Have a coupon or voucher?' input`
+- **Application Flow Type:** `Checkout Promo Code`
+- **Expected Cost (not test-purchased):** **$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners**
+- **Checkout Steps:**
+  1. Complete the developer curriculum path on MongoDB University.
+  1. Claim your 100% student voucher via GitHub Student Developer Pack or academic partner link.
+  1. Proceed to schedule Associate Developer exam registration.
+  1. Paste voucher into 'Have a coupon or voucher?' field to drop $150 registration fee to $0.00.
 
 #### Juniper Open Learning - JNCIA Associate Certification Vouchers
 - **Official Redemption Portal:** [Pearson VUE (Juniper Networks)](https://home.pearsonvue.com/junipernetworks)
@@ -324,31 +342,31 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 
 | Vendor | Page | Detected Signals | Offer wording last changed | Last read |
 | :--- | :--- | :--- | :---: | :---: |
-| **Microsoft** | [Microsoft Learn credentials hub](https://learn.microsoft.com/en-us/credentials/) | — | no change seen yet | 2026-11-27 |
-| **Microsoft** | [Microsoft Learn challenges](https://learn.microsoft.com/en-us/training/challenges) | — | no change seen yet | 2026-11-27 |
-| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | — | no change seen yet | 2026-11-27 |
-| **Oracle** | [Oracle certification page](https://www.oracle.com/education/certification/) | — | no change seen yet | 2026-11-27 |
-| **Linux Foundation** | [LiFT scholarships](https://www.linuxfoundation.org/about/lift-scholarships) | — | no change seen yet | 2026-11-27 |
-| **Linux Foundation** | [Linux Foundation training scholarships](https://training.linuxfoundation.org/about/scholarships/) | — | no change seen yet | 2026-11-27 |
-| **CNCF** | [CNCF scholarships](https://www.cncf.io/scholarships/) | — | no change seen yet | 2026-11-27 |
-| **ISC2** | [One Million Certified in Cybersecurity](https://www.isc2.org/landing/1mcc) | — | no change seen yet | 2026-11-27 |
-| **GitHub** | [GitHub Student Developer Pack](https://education.github.com/pack) | — | 2026-11-18 | 2026-11-27 |
-| **GitHub** | [GitHub Universe event page](https://githubuniverse.com/) | — | no change seen yet | 2026-11-27 |
-| **Cisco** | [Rev Up to Recert community](https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community) | — | no change seen yet | 2026-11-27 |
-| **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | — | no change seen yet | 2026-11-27 |
-| **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | — | no change seen yet | 2026-11-27 |
-| **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | — | 2026-11-27 | 2026-11-27 |
-| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | — | 2026-11-21 | 2026-11-27 |
-| **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | — | no change seen yet | 2026-11-27 |
-| **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | — | no change seen yet | 2026-11-27 |
-| **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | — | no change seen yet | 2026-11-27 |
-| **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | no change seen yet | 2026-11-27 |
-| **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-11-27 |
-| **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-11-27 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-11-27 |
-| **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | not yet |
-| **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | not yet |
-| **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | not yet |
+| **Microsoft** | [Microsoft Learn credentials hub](https://learn.microsoft.com/en-us/credentials/) | — | no change seen yet | 2026-12-07 |
+| **Microsoft** | [Microsoft Learn challenges](https://learn.microsoft.com/en-us/training/challenges) | — | no change seen yet | 2026-12-07 |
+| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | — | 2026-12-07 | 2026-12-07 |
+| **Oracle** | [Oracle certification page](https://www.oracle.com/education/certification/) | — | no change seen yet | 2026-12-07 |
+| **Linux Foundation** | [LiFT scholarships](https://www.linuxfoundation.org/about/lift-scholarships) | `event_challenge` • CKA, CKS, LFCS | no change seen yet | 2026-12-07 |
+| **Linux Foundation** | [Linux Foundation training scholarships](https://training.linuxfoundation.org/about/scholarships/) | `event_challenge` | 2026-12-07 | 2026-12-07 |
+| **CNCF** | [CNCF scholarships](https://www.cncf.io/scholarships/) | — | no change seen yet | 2026-12-07 |
+| **ISC2** | [One Million Certified in Cybersecurity](https://www.isc2.org/landing/1mcc) | `free_voucher` | no change seen yet | 2026-12-07 |
+| **GitHub** | [GitHub Student Developer Pack](https://education.github.com/pack) | `discount` | 2026-11-18 | 2026-12-07 |
+| **GitHub** | [GitHub Universe event page](https://githubuniverse.com/) | — | no change seen yet | 2026-12-07 |
+| **Cisco** | [Rev Up to Recert community](https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community) | — | 2026-12-07 | 2026-12-07 |
+| **Databricks** | [Databricks certification and badges](https://www.databricks.com/learn/training/certification) | — | no change seen yet | 2026-12-07 |
+| **Juniper / HPE Networking** | [Open Learning voucher page](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | `free_voucher` | no change seen yet | 2026-12-07 |
+| **Salesforce** | [Trailblazer Quests](https://trailhead.salesforce.com/quests) | `event_challenge` | 2026-11-27 | 2026-12-07 |
+| **AWS** | [AWS Certification home](https://aws.amazon.com/certification/) | `discount` | 2026-11-21 | 2026-12-07 |
+| **AWS** | [AWS Educate](https://aws.amazon.com/education/awseducate/) | `event_challenge` | no change seen yet | 2026-12-07 |
+| **Google Cloud** | [Google Cloud certifications](https://cloud.google.com/learn/certification) | — | no change seen yet | 2026-12-07 |
+| **HashiCorp** | [HashiCorp certifications](https://developer.hashicorp.com/certifications) | — | no change seen yet | 2026-12-07 |
+| **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | no change seen yet | 2026-12-07 |
+| **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-12-07 |
+| **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-12-07 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-12-07 |
+| **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2026-12-07 |
+| **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2026-12-07 |
+| **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2026-12-07 |
 
 ---
 
@@ -426,4 +444,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-11-27 17:03 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-07 04:18 UTC`.*

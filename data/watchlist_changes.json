@@ -1,7 +1,114 @@
 {
-  "last_run": "2026-11-27T17:03:30.517829+00:00",
-  "latest": [],
+  "last_run": "2026-12-07T04:18:51.345253+00:00",
+  "latest": [
+    {
+      "id": "ms-skills-hub-blog",
+      "vendor": "Microsoft",
+      "name": "Microsoft Skills Hub blog",
+      "url": "https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [
+        "get an inside look at how the defend the tenant challenge gave security and it professionals a hands-on opportunity to assess risk, prioritize recommendations, and communicate security impact. cyb..."
+      ],
+      "removed": []
+    },
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": [
+          "through december 7"
+        ]
+      },
+      "added": [
+        "🚨 last chance! save up to 65% through december 7 | claim your savings →"
+      ],
+      "removed": []
+    },
+    {
+      "id": "cisco-rev-up",
+      "vendor": "Cisco",
+      "name": "Rev Up to Recert community",
+      "url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [
+        "all-new free sessions from the cisco learning network are headed your way!"
+      ],
+      "removed": []
+    }
+  ],
   "changes": [
+    {
+      "id": "ms-skills-hub-blog",
+      "vendor": "Microsoft",
+      "name": "Microsoft Skills Hub blog",
+      "url": "https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [
+        "get an inside look at how the defend the tenant challenge gave security and it professionals a hands-on opportunity to assess risk, prioritize recommendations, and communicate security impact. cyb..."
+      ],
+      "removed": []
+    },
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": [
+          "through december 7"
+        ]
+      },
+      "added": [
+        "🚨 last chance! save up to 65% through december 7 | claim your savings →"
+      ],
+      "removed": []
+    },
+    {
+      "id": "cisco-rev-up",
+      "vendor": "Cisco",
+      "name": "Rev Up to Recert community",
+      "url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
+      "detected_at": "2026-12-07T04:18:51.345253+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [
+        "all-new free sessions from the cisco learning network are headed your way!"
+      ],
+      "removed": []
+    },
     {
       "id": "salesforce-quests",
       "vendor": "Salesforce",

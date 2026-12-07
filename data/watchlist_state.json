@@ -5,7 +5,13 @@
       "of professionals received or expected a job promotion after earning a certification.",
       "renewable: renew eligible certifications annually at no cost by completing a short online assessment."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -17,17 +23,31 @@
       "view your challenge history",
       "we looked everywhere. but don't worry, you can review a history of your challenge activity in your user profile."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "ms-skills-hub-blog": {
-    "lines": [],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "lines": [
+      "get an inside look at how the defend the tenant challenge gave security and it professionals a hands-on opportunity to assess risk, prioritize recommendations, and communicate security impact. cyb..."
+    ],
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": null
+    "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
   },
   "oracle-certification": {
     "lines": [
@@ -35,7 +55,13 @@
       "explore free training and certifications",
       "new free foundations training"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -61,7 +87,17 @@
       "with support from the lift scholarship, taha will pursue his certified kubernetes security specialist (cks) certification and continue bridging academic research and production open source security in the cloud-native ecosystem.",
       "with support from the lift scholarship, yash will pursue his certified kubernetes administrator (cka) certification and continue building at the frontier of cloud-native infrastructure and ai."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "event_challenge",
+      "exam_codes": [
+        "CKA",
+        "CKS",
+        "LFCS"
+      ],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -75,19 +111,34 @@
       "scholarships",
       "sign up to get access to exclusive promotions, the latest trainings and news",
       "stay up to date with the newest courses, certifications, and promotions from the lf training team.",
-      "the 2027 lift scholarship applications will open in april."
+      "the 2027 lift scholarship applications will open in april.",
+      "🚨 last chance! save up to 65% through december 7 | claim your savings →"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "event_challenge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": [
+        "through december 7"
+      ]
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": null
+    "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
   },
   "cncf-scholarships": {
     "lines": [
       "scholarships",
       "the cloud native heroes challenge"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -102,7 +153,15 @@
       "what about those who were counting on free training opportunities?",
       "yes. as long as your exam code has not expired, you can schedule and take your exam. no new free exam seats will be issued once the program has concluded."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_voucher",
+      "exam_codes": [],
+      "discount_mentions": [
+        "free exam"
+      ],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -178,7 +237,17 @@
       "xojo pro license free while you are a student.",
       "you'll get free use of polypane's individual plan for 1 year."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "discount",
+      "exam_codes": [],
+      "discount_mentions": [
+        "70% off",
+        "discount",
+        "80% off"
+      ],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-18T06:02:22.849883+00:00"
@@ -187,21 +256,34 @@
     "lines": [
       "try github free"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "cisco-rev-up": {
     "lines": [
+      "all-new free sessions from the cisco learning network are headed your way!",
       "i completed the free rev up caiop (6 ce) on oct 5th. the last date to complete this is oct 8, 2026. yet, i still do not see this ce added to my c...",
       "i need 70 ce credits to re-certify - can anyone help with me some free trainings available .",
       "revup to recert - designing and implementing cisco service provider cloud network infrastructure - 40 free ce credits! revup to recert alert! ..."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": null
+    "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
   },
   "databricks-certification": {
     "lines": [
@@ -213,7 +295,13 @@
       "receive career promotions",
       "the lakehouse architecture is quickly becoming the new industry standard for data, analytics, and ai. get up to speed on lakehouse by taking this free on-demand training - then earn a badge you can share on your linkedin profile or resume."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -233,7 +321,16 @@
       "start your training for free.",
       "step 0: log in now. need a juniper account? create one here (select 'guest user access'). once logged in, you can register for free open learning training here on the juniper learning portal."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_voucher",
+      "exam_codes": [],
+      "discount_mentions": [
+        "exam voucher",
+        "discount"
+      ],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -245,7 +342,13 @@
       "choose a questquests challenge different skills. from beginners to experts, there's a quest for everyone.",
       "complete the challengeeach quest runs for a limited period of time and has specific tasks for learners to carry out."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "event_challenge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-27T02:39:24.215644+00:00"
@@ -261,7 +364,15 @@
       "sign up free. set a spend limit when you upgrade.",
       "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "discount",
+      "exam_codes": [],
+      "discount_mentions": [
+        "discount"
+      ],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-21T19:24:12.817370+00:00"
@@ -273,7 +384,13 @@
       "learners as young as 13 can register for aws educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time.",
       "simple, barrier-free access"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "event_challenge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -285,14 +402,26 @@
       "start free",
       "try it free"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "hashicorp-certifications": {
     "lines": [],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -306,7 +435,15 @@
       "from cybersecurity fundamentals to advanced technical training, build practical skills through free self-paced courses designed for every stage of your learning journey.",
       "valid fortinet training includes the above mentioned nse free training and all other courses, fast tracks, webinars or other educational sessions."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": [
+        "through free self"
+      ]
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -316,7 +453,15 @@
       "palo alto networks offers a comprehensive library of free learning modules. these bite-size, interactive, multimedia-rich modules allow you to learn at your own pace and reinforce your understanding through knowledge assessments.",
       "try for free"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": [
+        "through knowledge assessments"
+      ]
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -326,7 +471,13 @@
       "validate your expertise. tackle your biggest technology challenges.",
       "your skills hold value when you keep your credentials current. renew your certifications to keep your expertise relevant and give employers confidence that you're equipped to handle real-world technology challenges."
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -336,9 +487,61 @@
       "expedition. free, on-demand.",
       "start for free"
     ],
-    "checked_at": "2026-11-27T17:03:30.517829+00:00",
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-21T19:24:12.817370+00:00"
+  },
+  "ms-learn-training": {
+    "lines": [],
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_result": "read",
+    "baseline_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_changed_at": null
+  },
+  "aws-training-events": {
+    "lines": [],
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_result": "read",
+    "baseline_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_changed_at": null
+  },
+  "netacad-catalog": {
+    "lines": [
+      "bridging worlds: sharon's journey promoting indigenous voices in technology",
+      "build ai skills for professional settings. this free three-course collection covers generative ai, prompting, ai evaluation, data analysis, project planning, and responsible ai use.",
+      "comparing cisco packet tracer and cisco modeling labs free",
+      "learn to use ai without coding. get free courses that teach you practical skills to automate tasks, work faster, and advance your career.",
+      "price:free.",
+      "sustainability is a critical topic in tech. learn about foundational concepts like circular economy and smart grids from this free online resource."
+    ],
+    "campaign_signals": {
+      "offer_kind": "free_training_badge",
+      "exam_codes": [],
+      "discount_mentions": [],
+      "deadline_hints": []
+    },
+    "checked_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_result": "read",
+    "baseline_at": "2026-12-07T04:18:51.345253+00:00",
+    "last_changed_at": null
   }
 }
