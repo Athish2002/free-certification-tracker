@@ -11,7 +11,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -29,7 +29,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -44,7 +44,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
@@ -61,7 +61,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -97,7 +97,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -111,21 +111,18 @@
       "scholarships",
       "sign up to get access to exclusive promotions, the latest trainings and news",
       "stay up to date with the newest courses, certifications, and promotions from the lf training team.",
-      "the 2027 lift scholarship applications will open in april.",
-      "🚨 last chance! save up to 65% through december 7 | claim your savings →"
+      "the 2027 lift scholarship applications will open in april."
     ],
     "campaign_signals": {
       "offer_kind": "event_challenge",
       "exam_codes": [],
       "discount_mentions": [],
-      "deadline_hints": [
-        "through december 7"
-      ]
+      "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
+    "last_changed_at": "2026-12-08T02:07:48.536719+00:00"
   },
   "cncf-scholarships": {
     "lines": [
@@ -138,7 +135,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -161,7 +158,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -247,7 +244,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-18T06:02:22.849883+00:00"
@@ -262,7 +259,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -280,7 +277,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
@@ -301,7 +298,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -330,7 +327,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -348,7 +345,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-27T02:39:24.215644+00:00"
@@ -369,7 +366,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-07T08:23:20.756852+00:00"
@@ -387,7 +384,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -405,7 +402,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -418,7 +415,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -440,7 +437,7 @@
         "through free self"
       ]
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -458,7 +455,7 @@
         "through knowledge assessments"
       ]
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -474,7 +471,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -490,7 +487,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-21T19:24:12.817370+00:00"
@@ -503,7 +500,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -516,7 +513,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -536,7 +533,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-07T08:23:20.756852+00:00",
+    "checked_at": "2026-12-08T02:07:48.536719+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
