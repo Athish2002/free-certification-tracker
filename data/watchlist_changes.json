@@ -1,24 +1,6 @@
 {
-  "last_run": "2026-12-08T23:38:03.279129+00:00",
-  "latest": [
-    {
-      "id": "fortinet-training",
-      "vendor": "Fortinet",
-      "name": "Fortinet training for professionals",
-      "url": "https://www.fortinet.com/training/cybersecurity-professionals",
-      "detected_at": "2026-12-08T23:38:03.279129+00:00",
-      "campaign_signals": {
-        "offer_kind": "free_training_badge",
-        "exam_codes": [],
-        "discount_mentions": [],
-        "deadline_hints": []
-      },
-      "added": [
-        "what is ai security?what is cloud security?get free cybersecurity training &...cybersecurity certification"
-      ],
-      "removed": []
-    }
-  ],
+  "last_run": "2026-12-09T11:33:14.977779+00:00",
+  "latest": [],
   "changes": [
     {
       "id": "fortinet-training",
