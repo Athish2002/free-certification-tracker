@@ -1,10 +1,10 @@
 {
-  "run_at_utc": "2026-12-11T06:00:35.355286+00:00",
+  "run_at_utc": "2026-12-12T05:58:55.444864+00:00",
   "offers_total": 42,
   "status_counts": {
     "Registrations Closed": 3,
-    "Review Needed": 10,
-    "Expired": 20,
+    "Review Needed": 9,
+    "Expired": 21,
     "Active": 9
   },
   "quote_checks": {
