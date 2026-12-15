@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-14T03:53:36.444803+00:00",
+  "run_at_utc": "2026-12-15T10:11:24.963276+00:00",
   "offers_total": 42,
   "status_counts": {
     "Registrations Closed": 3,
@@ -12,7 +12,7 @@
     "not_found": 1,
     "unreadable": 1
   },
-  "watchlist_changes": 0,
+  "watchlist_changes": 3,
   "skip_inspection": false,
   "skip_leads": false
 }

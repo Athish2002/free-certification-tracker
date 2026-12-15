@@ -1,8 +1,50 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-12T05:58:58.180742+00:00",
-  "last_sync": "2026-12-12T05:58:58.180742+00:00",
+  "last_updated": "2026-12-15T10:11:27.647808+00:00",
+  "last_sync": "2026-12-15T10:11:27.647808+00:00",
   "news": [
+    {
+      "id": "red-hat-public-health-authority-frankf",
+      "company": "Red Hat",
+      "source": "Red Hat Press Releases",
+      "source_domain": "redhat.com",
+      "category": "Linux & Enterprise",
+      "title": "Public Health Authority Frankfurt am Main Establishes Sovereign, Cloud-Native Blueprint for Public Administration with Red Hat and VSHN",
+      "summary": "Red Hat, the world's leading provider of open source solutions, today announced that the Public Health Authority Frankfurt am Main (Gesundheitsamt Frankfurt am Main) is using Red Hat OpenShift, the industry's leading hybrid cloud applicatio...",
+      "published_date": "2026-12-14",
+      "date": "2026-12-14",
+      "url": "https://www.redhat.com/en/about/press-releases/public-health-authority-frankfurt-am-main-establishes-sovereign-cloud-native-blueprint-public-administration-red-hat-and-vshn",
+      "impact_badge": "Linux & Enterprise",
+      "content_fingerprint": "e9bbae9dafa70ef11db2edd7a46f6f81acf66408cdda7ffbd4528c39139c2abe"
+    },
+    {
+      "id": "cisco-secure-every-connection-withou",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Secure Every Connection Without Slowing Education",
+      "summary": "See how Cisco Access Manager helps lean education IT teams simplify network access, protect sensitive systems, and keep students and staff connected.",
+      "published_date": "2026-12-14",
+      "date": "2026-12-14",
+      "url": "https://blogs.cisco.com/security/secure-every-connection-without-slowing-education",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "7319646d4eadafc7b9f48e01ef98fc8d8d691e3c82c4f8d774644be7c12c39cc"
+    },
+    {
+      "id": "google-cloud-under-the-hood-of-dataflow-str",
+      "company": "Google Cloud",
+      "source": "Google Cloud Blog",
+      "source_domain": "cloud.google.com",
+      "category": "Infrastructure & Silicon",
+      "title": "Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state commits",
+      "summary": "Over the past year, we rebuilt two core pieces of the Dataflow streaming shuffle: how Streaming Engine backend workers deliver messages to each other over remote procedure calls (RPCs), and how they commit state. Both changes are on by defa...",
+      "published_date": "2026-12-14",
+      "date": "2026-12-14",
+      "url": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/",
+      "impact_badge": "Cloud Platform",
+      "content_fingerprint": "21ceed3a7a4a323c145faff960ec0d3ec141369662f9672908a41b645d96c091"
+    },
     {
       "id": "red-hat-red-hat-collaborates-with-pure",
       "company": "Red Hat",
@@ -1360,48 +1402,6 @@
       "url": "https://cloud.google.com/blog/products/media-entertainment/how-mito-orchestrated-5000-plus-ai-assets-for-a-world-cup-tv-spot/",
       "impact_badge": "Cloud Platform",
       "content_fingerprint": "fc81600d139e35c4eb896c1edfd4b2729d3acb062d74458c237a780e23feaa85"
-    },
-    {
-      "id": "github-inside-github-s-new-git-storag",
-      "company": "GitHub",
-      "source": "GitHub Engineering Blog",
-      "source_domain": "github.blog",
-      "category": "Tech Development",
-      "title": "Inside GitHub's new Git storage architecture",
-      "summary": "GitHub's new Git storage architecture is built so thousands of agents can push to a single repository at once. Here's how it works. The post Inside GitHub&#8217;s new Git storage architecture appeared first on The GitHub Blog.",
-      "published_date": "2026-11-05",
-      "date": "2026-11-05",
-      "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
-      "impact_badge": "Developer Tooling",
-      "content_fingerprint": "31a77f02fdf49f1b78ba575d7b32ad9eb14d7bbaa3ad7cbdfc87f2b70bdaa242"
-    },
-    {
-      "id": "google-cloud-gemini-omni-1-2-flash-fast-c",
-      "company": "Google Cloud",
-      "source": "Google Cloud Blog",
-      "source_domain": "cloud.google.com",
-      "category": "Infrastructure & Silicon",
-      "title": "Gemini Omni 1.2 Flash: Fast, cost-effective, and reliable video generation and editing now generally available",
-      "summary": "Today, Gemini Omni 1.2 Flash is generally available on Google Cloud. Built for the everyday videos businesses make in volume - like product videos, virtual try-ons, and ads - this model is fast, cost-effective, and follows your image, video...",
-      "published_date": "2026-11-05",
-      "date": "2026-11-05",
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-omni-1-2-flash-generally-available/",
-      "impact_badge": "Cloud Platform",
-      "content_fingerprint": "c01d2fdabaee6d1f19e55dd885c1c01f29146bd581fd8344d4c01888bfbb0cd3"
-    },
-    {
-      "id": "amazon-web-services-how-orderserv-achieved-up-to-6",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "How OrderServ achieved up to 64% cost savings with multi-tenant ECS",
-      "summary": "See how Cognizant and AWS Professional Services transformed the OrderServ food-ordering platform into a multi-tenant SaaS offering on shared Amazon ECS, cutting compute costs up to 64%, reducing scaling time from minutes to seconds, and low...",
-      "published_date": "2026-11-06",
-      "date": "2026-11-06",
-      "url": "https://aws.amazon.com/blogs/architecture/how-orderserv-achieved-up-to-64-cost-savings-with-multi-tenant-ecs/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "827c5e96a75f86fcd47fb94ed08a7bbd4bc5be99a9bde7050ae1a4a3552099cd"
     }
   ],
   "total_items": 100

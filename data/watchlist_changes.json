@@ -1,7 +1,122 @@
 {
-  "last_run": "2026-12-14T03:51:17.392574+00:00",
-  "latest": [],
+  "last_run": "2026-12-15T10:08:59.542810+00:00",
+  "latest": [
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "discount",
+        "exam_codes": [],
+        "discount_mentions": [
+          "40% off"
+        ],
+        "deadline_hints": [
+          "through december 18"
+        ]
+      },
+      "added": [
+        "⛸️ glide into year-end savings! 40% off sitewide through december 18 | save now →"
+      ],
+      "removed": []
+    },
+    {
+      "id": "cisco-rev-up",
+      "vendor": "Cisco",
+      "name": "Rev Up to Recert community",
+      "url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "i completed the free rev up caiop (6 ce) on oct 5th. the last date to complete this is oct 8, 2026. yet, i still do not see this ce added to my c..."
+      ]
+    },
+    {
+      "id": "aws-certification",
+      "vendor": "AWS",
+      "name": "AWS Certification home",
+      "url": "https://aws.amazon.com/certification/",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "create free account",
+        "sign up free. set a spend limit when you upgrade.",
+        "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
+      ]
+    }
+  ],
   "changes": [
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "discount",
+        "exam_codes": [],
+        "discount_mentions": [
+          "40% off"
+        ],
+        "deadline_hints": [
+          "through december 18"
+        ]
+      },
+      "added": [
+        "⛸️ glide into year-end savings! 40% off sitewide through december 18 | save now →"
+      ],
+      "removed": []
+    },
+    {
+      "id": "cisco-rev-up",
+      "vendor": "Cisco",
+      "name": "Rev Up to Recert community",
+      "url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "i completed the free rev up caiop (6 ce) on oct 5th. the last date to complete this is oct 8, 2026. yet, i still do not see this ce added to my c..."
+      ]
+    },
+    {
+      "id": "aws-certification",
+      "vendor": "AWS",
+      "name": "AWS Certification home",
+      "url": "https://aws.amazon.com/certification/",
+      "detected_at": "2026-12-15T10:08:59.542810+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "create free account",
+        "sign up free. set a spend limit when you upgrade.",
+        "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
+      ]
+    },
     {
       "id": "aws-certification",
       "vendor": "AWS",
