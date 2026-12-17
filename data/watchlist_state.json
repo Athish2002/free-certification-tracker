@@ -11,7 +11,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -29,7 +29,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -44,7 +44,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
@@ -61,7 +61,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -97,7 +97,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -124,7 +124,7 @@
         "through december 18"
       ]
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-15T10:08:59.542810+00:00"
@@ -140,7 +140,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -163,14 +163,13 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "github-student-pack": {
     "lines": [
-      "\"free access to universal analytics and performance reports for one year.",
       "$50 in mongodb atlas credits, plus access to mongodb compass and mongodb university including free certification valued at $150.",
       "1 free forever scrapy cloud unit - unlimited team members, projects or requests. unlimited crawl time and 120 day data retention.",
       "1 free year on our starter plan to verified students. includes unlimited seats, unlimited feature flags, and unlimited usage.",
@@ -199,6 +198,7 @@
       "free access to all videos and lessons for 12 months.",
       "free access to appwrite's education plan (2 projects with equivalent resource limits as appwrite pro, worth $40/month) for six months.",
       "free access to codecov on public and private repositories.",
+      "free access to universal analytics and performance reports for one year.",
       "free account upgrades with increased database storage, real time data, location data services credits, and premium features for 2 years.",
       "free app license, including minor updates.",
       "free arduino cloud for 6 months and discounts on selected hardware.",
@@ -249,10 +249,10 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": "2026-11-18T06:02:22.849883+00:00"
+    "last_changed_at": "2026-12-17T17:59:23.660390+00:00"
   },
   "github-universe": {
     "lines": [
@@ -264,7 +264,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -279,7 +279,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-16T21:10:05.318083+00:00"
@@ -300,7 +300,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -329,7 +329,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -347,7 +347,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-27T02:39:24.215644+00:00"
@@ -357,11 +357,8 @@
       "access free, live, and on-demand training on our dedicated twitch channel. join aws experts for live shows, chat with the community, or explore on-demand training.",
       "are you supporting a team taking aws certification exams? make it easier with exam vouchers. purchase online anytime, and then use a self-service portal to efficiently distribute, track, and manage standard exam vouchers.",
       "buy exam vouchers",
-      "create free account",
       "exam vouchers",
-      "schedule and take exams from your aws certification account. you can also access your aws certified benefits, such as your digital badge and 50% discount voucher for a future exam.",
-      "sign up free. set a spend limit when you upgrade.",
-      "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
+      "schedule and take exams from your aws certification account. you can also access your aws certified benefits, such as your digital badge and 50% discount voucher for a future exam."
     ],
     "campaign_signals": {
       "offer_kind": "discount",
@@ -371,10 +368,10 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": "2026-12-16T21:10:05.318083+00:00"
+    "last_changed_at": "2026-12-17T17:59:23.660390+00:00"
   },
   "aws-educate": {
     "lines": [
@@ -389,7 +386,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -407,7 +404,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -420,7 +417,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -443,7 +440,7 @@
         "through free self"
       ]
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-08T23:38:03.279129+00:00"
@@ -461,7 +458,7 @@
         "through knowledge assessments"
       ]
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -477,7 +474,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -493,7 +490,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-21T19:24:12.817370+00:00"
@@ -506,7 +503,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -519,7 +516,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -539,7 +536,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-17T05:59:30.964578+00:00",
+    "checked_at": "2026-12-17T17:59:23.660390+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
