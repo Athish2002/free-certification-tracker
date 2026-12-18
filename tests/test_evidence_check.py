@@ -85,3 +85,29 @@ def test_shadow_dom_text_js_extracts_open_shadow_roots():
 
     assert "Light DOM paragraph" in text
     assert "Shadow DOM quoted pricing sentence inside web component." in text
+
+
+def test_extract_quote_context_captures_heading_hash_and_scope():
+    """extract_quote_context extracts nearest heading, deterministic SHA-256, and respects optional scope_heading."""
+    from src.evidence_check import extract_quote_context
+
+    page = (
+        "Navigation Menu\n\n"
+        "Enterprise Pricing\n"
+        "Standard exams cost $200 USD.\n\n"
+        "Student Program\n"
+        "Students receive a free certification exam after completing the path.\n"
+    )
+    quote = "Students receive a free certification exam after completing the path."
+    ctx = extract_quote_context(quote, page)
+    assert ctx is not None
+    assert ctx["matched_heading"] == "Student Program"
+    assert len(ctx["block_sha256"]) == 64
+
+    # Same input yields same hash
+    ctx2 = extract_quote_context(quote, page)
+    assert ctx2["block_sha256"] == ctx["block_sha256"]
+
+    # Matching scope_heading succeeds; mismatched scope_heading returns None
+    assert extract_quote_context(quote, page, scope_heading="Student Program") is not None
+    assert extract_quote_context(quote, page, scope_heading="Enterprise Pricing") is None

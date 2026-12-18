@@ -976,6 +976,7 @@ async def run_inspection_async(
                                 interactive_elements=interactive_ctas,
                                 credential_tier=offer.get("credential_tier"),
                                 policy_type=policy_type,
+                                expected_quote=ev_quote,
                             )
                             auth_result = audit_offer_authenticity(
                                 offer=offer, body_text=rendered_text, redirect_chain=redirect_chain

@@ -17,6 +17,7 @@ What a result means:
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 import unicodedata
@@ -77,6 +78,56 @@ def quote_on_page(quote: str, page_text: str, page_title: str = "") -> bool:
     if not needle:
         return False
     return needle in normalize_text(page_title) or needle in normalize_text(page_text)
+
+
+def extract_quote_context(
+    quote: str,
+    page_text: str,
+    page_title: str = "",
+    scope_heading: str | None = None,
+) -> dict[str, Any] | None:
+    """
+    Locates the paragraph/block containing `quote` and its nearest preceding heading (<= 80 chars).
+    Returns {"matched_heading": str | None, "block_sha256": str, "snippet": str}, or None if absent
+    (or if `scope_heading` is provided and does not match the matched heading).
+    """
+    needle = normalize_text(quote)
+    if not needle:
+        return None
+    raw_lines = [line.strip() for line in (page_text or "").splitlines() if line.strip()]
+    matched_idx = -1
+    for i, line in enumerate(raw_lines):
+        if needle in normalize_text(line):
+            matched_idx = i
+            break
+    if matched_idx < 0:
+        # Fallback for quotes split across adjacent lines or appearing only in page title
+        norm_full = normalize_text(page_text)
+        if needle in norm_full or needle in normalize_text(page_title):
+            digest = hashlib.sha256(needle.encode("utf-8")).hexdigest()
+            return {"matched_heading": page_title.strip()[:80] or None, "block_sha256": digest, "snippet": quote.strip()[:200]}
+        return None
+
+    matched_line = raw_lines[matched_idx]
+    heading: str | None = None
+    for j in range(matched_idx - 1, max(-1, matched_idx - 5), -1):
+        cand = raw_lines[j].strip()
+        if 3 <= len(cand) <= 80 and not cand.endswith((".", "!", "?", ";")):
+            heading = cand
+            break
+
+    if scope_heading:
+        want = normalize_text(scope_heading)
+        if not heading or want not in normalize_text(heading):
+            return None
+
+    block_norm = normalize_text(matched_line)
+    digest = hashlib.sha256(block_norm.encode("utf-8")).hexdigest()
+    return {
+        "matched_heading": heading,
+        "block_sha256": digest,
+        "snippet": matched_line[:240],
+    }
 
 
 def classify_page(
@@ -237,7 +288,18 @@ def run_quote_checks(
             continue
         text, title = cache[key]
         result = classify_page(policy["evidence_quote"], text, title)
-        offer["evidence_check"] = update_record(offer.get("evidence_check"), result)
+        record = update_record(offer.get("evidence_check"), result)
+        if result == FOUND and text is not None:
+            ctx = extract_quote_context(
+                policy["evidence_quote"],
+                text,
+                title,
+                scope_heading=policy.get("evidence_heading"),
+            )
+            if ctx is not None:
+                record["matched_heading"] = ctx["matched_heading"]
+                record["block_sha256"] = ctx["block_sha256"]
+        offer["evidence_check"] = record
         counts[result] += 1
         logger.info("Quote check %s: %s", offer.get("id"), result)
     return counts

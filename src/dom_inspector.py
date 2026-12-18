@@ -879,6 +879,7 @@ def inspect_rendered_dom(
     interactive_elements: list[str] | None = None,
     credential_tier: str | None = None,
     policy_type: str | None = None,
+    expected_quote: str = "",
 ) -> dict[str, Any]:
     """
     Analyzes dynamically rendered DOM text, page title, and URL navigation
@@ -920,17 +921,32 @@ def inspect_rendered_dom(
         result["category"] = "empty_dom"
         return result
 
-    # 0. Maintenance & Downtime Detection Invariant (Evaluated first to take precedence)
-    for pat in MAINTENANCE_PATTERNS:
-        if pat in combined_content:
-            result["status"] = "Review Needed"
-            result["reason"] = f"Maintenance Invariant: Portal currently down for maintenance ('{pat}')"
-            result["is_maintenance"] = True
-            result["maintenance_detected"] = True
-            result["zero_dollar_confirmed"] = False
-            result["matched_phrase"] = pat
-            result["category"] = "maintenance"
-            return result
+    # 0. Maintenance & Downtime Detection Invariant (Evaluated first unless live expected_quote block is open)
+    live_quote_open = False
+    if expected_quote and expected_quote.strip():
+        from src.evidence_check import extract_quote_context
+
+        qctx = extract_quote_context(expected_quote, rendered_text, rendered_title)
+        if qctx is not None:
+            snip_low = qctx["snippet"].lower()
+            closure_in_block = any(
+                p in snip_low
+                for p in (MAINTENANCE_PATTERNS + CAPACITY_PATTERNS + COUPON_EXPIRED_PATTERNS + REGISTRATION_CLOSED_PATTERNS)
+            )
+            if not closure_in_block:
+                live_quote_open = True
+
+    if not live_quote_open:
+        for pat in MAINTENANCE_PATTERNS:
+            if pat in combined_content:
+                result["status"] = "Review Needed"
+                result["reason"] = f"Maintenance Invariant: Portal currently down for maintenance ('{pat}')"
+                result["is_maintenance"] = True
+                result["maintenance_detected"] = True
+                result["zero_dollar_confirmed"] = False
+                result["matched_phrase"] = pat
+                result["category"] = "maintenance"
+                return result
 
     # 1. Soft 404 / Redundant Link / Dead-end Detection
     for pat in DEAD_END_PATTERNS:

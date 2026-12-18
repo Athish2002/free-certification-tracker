@@ -319,7 +319,7 @@
     "verdict_notes": "Fortinet offers free self-paced cybersecurity training. Proctored exam vouchers require partner or academic enrollment.",
     "enforce_status": "Review Needed",
     "zero_dollar_confirmed": false,
-    "canonical_direct_url": "https://training.fortinet.com/",
+    "canonical_direct_url": "https://www.fortinet.com/training/cybersecurity-professionals",
     "valid_through_utc": "2026-12-31T23:59:59Z",
     "review_due_utc": "2026-12-26T00:00:00Z",
     "reviewed_on": "2026-11-26",
@@ -363,7 +363,8 @@
     "evidence_url": "https://skills.ole.redhat.com/en",
     "evidence_quote": "Take a free skills assessment to see where you should start training",
     "source_name": "Red Hat Developer Program",
-    "source_url": "https://skills.ole.redhat.com/en"
+    "source_url": "https://skills.ole.redhat.com/en",
+    "canonical_direct_url": "https://skills.ole.redhat.com/en"
   },
   "paloalto-pccet-cybersecurity": {
     "provider": "Palo Alto Networks",

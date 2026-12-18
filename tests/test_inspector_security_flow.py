@@ -696,3 +696,33 @@ def test_policy_engine_avoids_expired_churn_and_recovers_readable_quote():
                 POLICY_REGISTRY.pop(k, None)
             else:
                 POLICY_REGISTRY[k] = v
+
+
+def test_maintenance_banner_ignored_when_live_evidence_quote_open():
+    """A page-wide scheduled maintenance banner must not retire an offer whose exact quote is open, while closure in the block still demotes."""
+    from src.dom_inspector import inspect_rendered_dom
+
+    quote = "No purchase necessary. Void where prohibited."
+    page_with_banner = (
+        "Notice: Scheduled maintenance this Saturday from 02:00 to 04:00 UTC.\n\n"
+        "Trailhead Quests\n"
+        f"{quote} Free hands-on learning and certification quests are open for learners.\n"
+    )
+    res_open = inspect_rendered_dom(
+        rendered_text=page_with_banner,
+        rendered_title="Trailhead Quests",
+        expected_quote=quote,
+    )
+    assert res_open["is_maintenance"] is False
+    assert res_open["maintenance_detected"] is False
+
+    page_closed_in_block = (
+        "Trailhead Quests\n"
+        f"This promotion has ended. {quote}\n"
+    )
+    res_closed = inspect_rendered_dom(
+        rendered_text=page_closed_in_block,
+        rendered_title="Trailhead Quests",
+        expected_quote=quote,
+    )
+    assert res_closed["status"] in ("Registrations Closed", "Expired")
