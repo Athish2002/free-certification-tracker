@@ -608,3 +608,38 @@ class TestBackwardCompatibilityFacades:
         assert "summary" in result
         assert "offers" in result
         assert set(result.keys()) == {"summary", "results", "offers"}
+
+
+def test_failed_blog_discovery_preserves_pending_candidates(tmp_path, monkeypatch):
+    """When all vendor blog feeds fail or return non-XML, pending candidates.json leads are preserved."""
+    import json
+    from unittest.mock import MagicMock
+
+    import src.main as main_mod
+
+    cand_file = tmp_path / "candidates.json"
+    pending_lead = {
+        "id": "blog-aws-pending1",
+        "title": "AWS Free Exam Voucher Pending Lead",
+        "url": "https://aws.amazon.com/blogs/training-and-certification/pending/",
+        "platform": "Amazon Web Services",
+        "is_authentic_vendor": True,
+    }
+    cand_file.write_text(json.dumps({"total_candidates": 1, "leads": [pending_lead]}), encoding="utf-8")
+
+    monkeypatch.setattr(main_mod, "CANDIDATES_FILE", cand_file)
+    monkeypatch.setattr(main_mod, "DATA_FILE", tmp_path / "offers.json")
+    monkeypatch.setattr(main_mod, "ingest_and_vet_candidates", lambda *a, **kw: (0, 0))
+    monkeypatch.setattr(main_mod, "build_all", lambda *a, **kw: True)
+    monkeypatch.setattr("src.news_collector.update_news_feed", lambda *a, **kw: [])
+
+    mock_client = MagicMock()
+    mock_resp = MagicMock(status_code=200, text="<!doctype html><html><body>Not RSS</body></html>", headers={"content-type": "text/html"})
+    mock_client.__enter__.return_value = mock_client
+    mock_client.get.return_value = mock_resp
+    monkeypatch.setattr("src.collector.httpx.Client", lambda **kw: mock_client)
+
+    main_mod.run_pipeline(skip_inspection=True, skip_leads=False)
+    saved = json.loads(cand_file.read_text(encoding="utf-8"))
+    assert saved["total_candidates"] == 1
+    assert saved["leads"][0]["id"] == "blog-aws-pending1"

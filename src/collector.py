@@ -49,7 +49,7 @@ VENDOR_BLOG_TARGETS: list[dict[str, str]] = [
     },
     {
         "name": "Google Cloud Blog Training",
-        "feed_url": "https://cloud.google.com/blog/topics/training-certifications/rss/",
+        "feed_url": "https://cloudblog.withgoogle.com/rss/",
         "platform": "Google Cloud",
         "allowed_domain": "cloud.google.com",
     },
@@ -62,6 +62,21 @@ VENDOR_BLOG_TARGETS: list[dict[str, str]] = [
 ]
 
 
+def _looks_like_xml(body: str | bytes, content_type: str = "") -> bool:
+    """Returns False for obvious HTML or binary/icon payloads returned by broken RSS endpoints."""
+    ct = (content_type or "").lower()
+    if any(bad in ct for bad in ("text/html", "image/", "application/json", "application/octet-stream")):
+        return False
+    prefix = (body.lstrip()[:32].lower() if isinstance(body, str) else body.lstrip()[:32].lower())
+    if isinstance(prefix, bytes):
+        if not prefix.startswith(b"<") or prefix.startswith((b"<!doctype html", b"<html")):
+            return False
+    else:
+        if not prefix.startswith("<") or prefix.startswith(("<!doctype html", "<html")):
+            return False
+    return True
+
+
 class VendorBlogCollector:
     """
     Polls official vendor blogs and RSS/Atom feeds for authoritative
@@ -71,8 +86,9 @@ class VendorBlogCollector:
     def __init__(self, targets: list[dict[str, str]] | None = None):
         self.targets = targets or VENDOR_BLOG_TARGETS
 
-    def fetch_vendor_blog_leads(self) -> list[dict[str, Any]]:
+    def fetch_vendor_blog_leads_with_status(self) -> tuple[list[dict[str, Any]], bool]:
         leads: list[dict[str, Any]] = []
+        any_xml_feed_ok = False
         with httpx.Client(headers=BROWSER_HEADERS, timeout=12.0, follow_redirects=True) as client:
             for target in self.targets:
                 url = target["feed_url"]
@@ -83,7 +99,12 @@ class VendorBlogCollector:
                     if resp.status_code != 200:
                         logger.warning("Vendor blog feed %s returned HTTP %s", url, resp.status_code)
                         continue
+                    ct = resp.headers.get("content-type", "") if getattr(resp, "headers", None) else ""
+                    if not _looks_like_xml(resp.text, ct):
+                        logger.warning("Vendor blog feed %s returned non-XML payload (%s); skipping.", url, ct or "unknown")
+                        continue
                     root = ET.fromstring(resp.text)
+                    any_xml_feed_ok = True
                     items = root.findall(".//item")
                     if not items:
                         items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
@@ -132,7 +153,15 @@ class VendorBlogCollector:
                             )
                 except Exception as e:
                     logger.warning("Error fetching vendor blog %s: %s", target["name"], e)
+        return leads, any_xml_feed_ok
+
+    def fetch_vendor_blog_leads(self) -> list[dict[str, Any]]:
+        leads, _ok = self.fetch_vendor_blog_leads_with_status()
         return leads
+
+
+def fetch_vendor_blog_leads_with_status() -> tuple[list[dict[str, Any]], bool]:
+    return VendorBlogCollector().fetch_vendor_blog_leads_with_status()
 
 
 def fetch_vendor_blog_leads() -> list[dict[str, Any]]:

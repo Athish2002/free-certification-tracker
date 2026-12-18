@@ -253,21 +253,41 @@ def run_pipeline(
     # 1. Fetch official vendor training/certification announcements (no Reddit/forum scraping)
     if not skip_leads and not dry_run:
         logger.info("Scanning official vendor training and certification blogs for new offers...")
-        from src.collector import fetch_vendor_blog_leads
+        from src.collector import fetch_vendor_blog_leads_with_status
 
         leads: list[dict[str, Any]] = []
+        any_feed_ok = False
         try:
-            leads = fetch_vendor_blog_leads()
+            leads, any_feed_ok = fetch_vendor_blog_leads_with_status()
         except Exception as blog_err:
             logger.warning(f"Vendor blog leads fetching failed: {blog_err}")
 
-        logger.info(f"Saving {len(leads)} official vendor candidate leads to {CANDIDATES_FILE.name}...")
-        CANDIDATES_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with open(CANDIDATES_FILE, "w", encoding="utf-8") as f:
-            json.dump(
-                {"total_candidates": len(leads), "leads": leads, "last_fetched": datetime.now(UTC).isoformat()},
-                f,
-                indent=2,
+        if not any_feed_ok and CANDIDATES_FILE.exists():
+            logger.warning(
+                "No official vendor blog feed returned valid XML; preserving existing %s for retry.",
+                CANDIDATES_FILE.name,
+            )
+        else:
+            existing_leads: list[dict[str, Any]] = []
+            if CANDIDATES_FILE.exists():
+                try:
+                    prev = json.loads(CANDIDATES_FILE.read_text(encoding="utf-8"))
+                    if isinstance(prev, dict) and isinstance(prev.get("leads"), list):
+                        existing_leads = [x for x in prev["leads"] if isinstance(x, dict) and x.get("id")]
+                except (OSError, ValueError):
+                    existing_leads = []
+            seen_ids = {x["id"] for x in existing_leads}
+            merged_leads = list(existing_leads)
+            for lead in leads:
+                if lead.get("id") not in seen_ids:
+                    merged_leads.append(lead)
+                    seen_ids.add(lead.get("id"))
+            logger.info(f"Saving {len(merged_leads)} official vendor candidate leads to {CANDIDATES_FILE.name}...")
+            CANDIDATES_FILE.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(
+                CANDIDATES_FILE,
+                {"total_candidates": len(merged_leads), "leads": merged_leads, "last_fetched": datetime.now(UTC).isoformat()},
+                schema_path=None,
             )
 
     # 2. Autonomous Candidate Vetting Loop

@@ -379,3 +379,29 @@ class TestAtomicSchemaWriteProtection:
 
         # Assert initial clean state file was NOT overwritten or corrupted
         assert target_path.read_text(encoding="utf-8") == '{"initial": "clean_state"}'
+
+    def test_non_xml_html_or_icon_response_returns_empty_without_parse_error(self, monkeypatch, caplog):
+        """HTML pages or favicon binaries redirected from dead RSS feeds return [] without XML parse warnings."""
+        mock_resp = MagicMock(
+            status_code=200,
+            content=b"\x00\x00\x01\x00favicon",
+            headers={"content-type": "image/vnd.microsoft.icon"},
+        )
+        mock_client = MagicMock()
+        mock_client.__enter__.return_value = mock_client
+        mock_client.get.return_value = mock_resp
+        monkeypatch.setattr("src.news_collector.httpx.Client", lambda **kw: mock_client)
+
+        feed = {
+            "company": "Microsoft",
+            "source": "Azure Blog",
+            "category": "Cloud & AI",
+            "feed_url": "https://devblogs.microsoft.com/feed/",
+            "allowed_domain": "microsoft.com",
+            "source_domain": "microsoft.com",
+            "impact_badge": "Cloud & AI Architecture",
+        }
+        with caplog.at_level("WARNING"):
+            entries = fetch_feed_entries(feed)
+        assert entries == []
+        assert "not well-formed" not in caplog.text.lower()

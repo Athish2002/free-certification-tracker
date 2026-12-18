@@ -66,9 +66,9 @@ VERIFIED_FEEDS = [
     {
         "company": "Microsoft",
         "vendor": "Microsoft Azure",
-        "source": "Azure Blog",
+        "source": "Microsoft DevBlogs",
         "category": "Cloud & AI",
-        "feed_url": "https://azurecomcdn.azureedge.net/en-us/blog/feed/",
+        "feed_url": "https://devblogs.microsoft.com/feed/",
         "allowed_domain": "microsoft.com",
         "source_domain": "microsoft.com",
         "impact_badge": "Cloud & AI Architecture",
@@ -216,6 +216,13 @@ def fetch_feed_entries(feed_info: dict[str, Any], max_items: int = 3) -> list[di
             resp = client.get(feed_info["feed_url"])
             if resp.status_code != 200:
                 logger.warning(f"Feed {feed_info['source']} returned HTTP {resp.status_code}")
+                return []
+
+            from src.collector import _looks_like_xml
+
+            ct = resp.headers.get("content-type", "") if getattr(resp, "headers", None) else ""
+            if not _looks_like_xml(resp.content, ct):
+                logger.warning(f"Feed {feed_info['source']} returned non-XML content ({ct or 'unknown'}); skipping.")
                 return []
 
             root = ET.fromstring(resp.content)
