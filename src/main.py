@@ -337,6 +337,13 @@ def run_pipeline(
                         corrections_applied += 1  # persist the updated evidence_check records
                 except Exception as quote_err:
                     logger.warning(f"Quote checks failed: {quote_err}")
+                try:
+                    from src.catalog_check import run_catalog_checks
+
+                    catalog_counts = run_catalog_checks(initial_offers)
+                    logger.info(f"Catalog checks: {catalog_counts}")
+                except Exception as cat_err:
+                    logger.warning(f"Catalog checks failed: {cat_err}")
             offers_payload = copy.deepcopy(initial_offers)
             executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
             try:

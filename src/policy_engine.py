@@ -687,6 +687,13 @@ def enrich_with_policy_notes(
                     offer["status"] = "Review Needed"
                     offer["inspection_notes"] = gone_note
                     corrections_applied += 1
+            elif enforced_status == "Active" and isinstance(offer.get("catalog_check"), dict) and offer["catalog_check"].get("status") == "retired_in_catalog":
+                cat_src = offer["catalog_check"].get("catalog_source") or "public vendor catalog"
+                retired_cat_note = f"Catalog Retirement Notice: credential marked retired in {cat_src}; degraded to Review Needed."
+                if current_status != "Review Needed" or current_notes != retired_cat_note:
+                    offer["status"] = "Review Needed"
+                    offer["inspection_notes"] = retired_cat_note
+                    corrections_applied += 1
             elif enforced_status == "Active" and _quote_unreadable(ec):
                 ev_u = str(reg_entry.get("evidence_url") or "the vendor page")
                 if ec_unreadable_cnt >= RETIRE_UNREADABLE_AFTER_FAILURES:

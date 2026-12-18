@@ -111,3 +111,96 @@ def test_extract_quote_context_captures_heading_hash_and_scope():
     # Matching scope_heading succeeds; mismatched scope_heading returns None
     assert extract_quote_context(quote, page, scope_heading="Student Program") is not None
     assert extract_quote_context(quote, page, scope_heading="Enterprise Pricing") is None
+
+
+def test_catalog_check_corroborates_active_and_retired_without_demoting_unreachable():
+    """Public catalog check marks listed_active / retired_in_catalog; unreachable/unlisted never demote Active offers."""
+    from unittest.mock import MagicMock
+
+    from src.catalog_check import (
+        LISTED_ACTIVE,
+        RETIRED_IN_CATALOG,
+        UNLISTED,
+        UNREACHABLE,
+        run_catalog_checks,
+    )
+    from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
+
+    ms_payload = {
+        "certifications": [
+            {"uid": "certification.azure-fundamentals", "title": "Microsoft Certified: Azure Fundamentals", "retired": False},
+            {"uid": "certification.old-exam", "title": "Legacy Retired Azure Exam", "retired": True},
+        ],
+        "appliedSkills": [],
+    }
+    credly_payload = {
+        "data": [
+            {"id": "b1", "name": "AWS Educate Introduction to Cloud 101", "state": "active"},
+        ]
+    }
+
+    def fake_get(url):
+        resp = MagicMock(status_code=200)
+        if "learn.microsoft.com" in url:
+            resp.json.return_value = ms_payload
+        elif "credly.com" in url:
+            resp.json.return_value = credly_payload
+        else:
+            resp.status_code = 503
+        return resp
+
+    fake_client = MagicMock()
+    fake_client.get.side_effect = fake_get
+
+    offers = [
+        {"id": "ms-az-900", "platform": "Microsoft Azure", "title": "Microsoft Certified: Azure Fundamentals", "certification_name": "Microsoft Certified: Azure Fundamentals", "status": "Active"},
+        {"id": "ms-legacy", "platform": "Microsoft Azure", "title": "Legacy Retired Azure Exam", "certification_name": "Legacy Retired Azure Exam", "status": "Active"},
+        {"id": "aws-educate-test", "platform": "Amazon Web Services", "title": "AWS Educate Introduction to Cloud 101", "certification_name": "AWS Educate Introduction to Cloud 101", "status": "Active"},
+        {"id": "ms-unlisted", "platform": "Microsoft Azure", "title": "Completely Unlisted Lab", "certification_name": "Completely Unlisted Lab", "status": "Active"},
+    ]
+    counts = run_catalog_checks(offers, client=fake_client)
+    by_id = {o["id"]: o for o in offers}
+    assert by_id["ms-az-900"]["catalog_check"]["status"] == LISTED_ACTIVE
+    assert by_id["ms-legacy"]["catalog_check"]["status"] == RETIRED_IN_CATALOG
+    assert by_id["aws-educate-test"]["catalog_check"]["status"] == LISTED_ACTIVE
+    assert by_id["ms-unlisted"]["catalog_check"]["status"] == UNLISTED
+    assert counts[LISTED_ACTIVE] == 2
+    assert counts[RETIRED_IN_CATALOG] == 1
+
+    # Policy engine demotes Active -> Review Needed ONLY on retired_in_catalog
+    backup = {k: POLICY_REGISTRY.get(k) for k in ("ms-legacy", "ms-unlisted")}
+    try:
+        for oid in ("ms-legacy", "ms-unlisted"):
+            POLICY_REGISTRY[oid] = {
+                "provider": "Microsoft Azure",
+                "exam_name": oid,
+                "policy_type": "verified_100pct_free",
+                "real_exam_cost_usd": 0.0,
+                "verified_discount_pct": 100,
+                "enforce_status": "Active",
+                "zero_dollar_confirmed": True,
+                "reviewed_on": "2026-12-18",
+                "reviewed_by": "agent:Test",
+                "review_due_utc": "2027-01-17T00:00:00Z",
+                "evidence_url": "https://learn.microsoft.com/en-us/credentials/",
+                "evidence_quote": "Microsoft Certified credential.",
+            }
+        enriched, _ = enrich_with_policy_notes([by_id["ms-legacy"], by_id["ms-unlisted"]], strict_enforcement=True)
+        e_map = {o["id"]: o for o in enriched}
+        assert e_map["ms-legacy"]["status"] == "Review Needed"
+        assert "Catalog Retirement Notice:" in e_map["ms-legacy"]["inspection_notes"]
+        assert e_map["ms-unlisted"]["status"] == "Active"
+    finally:
+        for k, v in backup.items():
+            if v is None:
+                POLICY_REGISTRY.pop(k, None)
+            else:
+                POLICY_REGISTRY[k] = v
+
+    # HTTP 503 marks unreachable without demoting
+    err_client = MagicMock()
+    err_client.get.return_value = MagicMock(status_code=503)
+    err_offers = [{"id": "ms-err", "platform": "Microsoft Azure", "title": "Microsoft Certified: Azure Fundamentals", "certification_name": "Microsoft Certified: Azure Fundamentals", "status": "Active"}]
+    err_counts = run_catalog_checks(err_offers, client=err_client)
+    assert err_offers[0]["catalog_check"]["status"] == UNREACHABLE
+    assert err_counts[UNREACHABLE] == 1

@@ -154,9 +154,15 @@ def _source_cell(o: dict[str, Any]) -> str:
             "found": f"; sentence still on the page at the automated check of {str(ec.get('checked_at', ''))[:10]}",
             "not_found": f"; sentence NOT found at the automated check of {str(ec.get('checked_at', ''))[:10]}",
         }.get(ec.get("result"), "")
+        cc = o.get("catalog_check") if isinstance(o.get("catalog_check"), dict) else {}
+        cat_line = ""
+        if cc.get("status") == "listed_active":
+            cat_line = f"<br><sub>Public catalog: listed active in {_escape_md(cc.get('catalog_source', 'vendor catalog'))}</sub>"
+        elif cc.get("status") == "retired_in_catalog":
+            cat_line = f"<br><sub>Public catalog: marked retired in {_escape_md(cc.get('catalog_source', 'vendor catalog'))}</sub>"
         return (
             f'[Vendor terms]({evidence_url}): "{_escape_md(quote)}"'
-            f"<br><sub>Read by {_escape_md(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>"
+            f"<br><sub>Read by {_escape_md(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>{cat_line}"
         )
     name = _escape_md(tv.get("source_name") or tv.get("truth_source_name") or f"{o.get('platform')} Policy")
     url = tv.get("source_url") or tv.get("truth_source_url") or o.get("direct_verified_url") or o.get("url")

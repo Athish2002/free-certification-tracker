@@ -303,6 +303,13 @@
             "boolean",
             "null"
           ]
+        },
+        "catalog_check": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Result of corroborating credential existence/retirement against a public vendor JSON catalog."
         }
       }
     }

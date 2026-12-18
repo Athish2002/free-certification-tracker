@@ -66,6 +66,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "policy_note",
         "inspection_notes",
         "evidence_check",
+        "catalog_check",
         "verification_date",
         "last_zero_dollar_confirmed_date",
         "is_historical_archive",

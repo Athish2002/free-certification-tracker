@@ -242,6 +242,7 @@ class Offer(BaseModel):
     last_verified: str | None = None
     badge_eligible: bool | None = None
     verification_state: str | None = None
+    catalog_check: dict[str, Any] | None = None
 
     @field_validator("authenticity_details", mode="before")
     @classmethod

@@ -274,12 +274,20 @@ function sanitizeUrl(url) {
             checkText = `Sentence not found on last check (${escapeHtml(String(ec.checked_at || "").slice(0, 10))})`;
             checkColor = "var(--attention-fg)";
         }
+        const cc = o.catalog_check || {};
+        let catHtml = "";
+        if (cc.status === "listed_active") {
+            catHtml = `<div class="evidence-meta" style="color:var(--fg-muted);">Public catalog: listed active in ${escapeHtml(cc.catalog_source || "vendor catalog")}</div>`;
+        } else if (cc.status === "retired_in_catalog") {
+            catHtml = `<div class="evidence-meta" style="color:var(--attention-fg);">Public catalog: marked retired in ${escapeHtml(cc.catalog_source || "vendor catalog")}</div>`;
+        }
         return `
         <div data-evidence="quote" class="evidence-box">
             <div class="evidence-label">What the vendor page says</div>
             <blockquote class="evidence-quote">${escapeHtml(ev.evidence_quote)}</blockquote>
             <div class="evidence-meta">Read <span class="tabular-nums">${escapeHtml(ev.reviewed_on || "")}</span> by ${escapeHtml(ev.reviewed_by || "unknown")} · <a href="${sanitizeUrl(ev.evidence_url)}" target="_blank" rel="noopener">open source page</a></div>
             <div class="evidence-meta tabular-nums" style="color:${checkColor};">${checkText}</div>
+            ${catHtml}
         </div>`;
     }
 
