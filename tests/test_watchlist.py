@@ -153,3 +153,33 @@ def test_extract_campaign_signals_detects_exam_codes_and_data_days_voucher():
         }
     )
     assert "DP-600" in body and "free_voucher" in body
+
+
+def test_copay_exam_voucher_classified_as_discount_not_free():
+    """Co-pay vouchers (e.g. 50% off) must classify as discount, never free_voucher (AGENTS.md Rule 5)."""
+    from src.watchlist import extract_campaign_signals
+
+    sig_discount = extract_campaign_signals("Get an AZ-900 exam voucher at 50% off this month.")
+    assert sig_discount["offer_kind"] == "discount"
+    assert "AZ-900" in sig_discount["exam_codes"]
+
+    sig_bare_voucher = extract_campaign_signals("Receive an exam voucher with $50 co-pay after completing labs.")
+    assert sig_bare_voucher["offer_kind"] == "discount"
+
+    sig_free = extract_campaign_signals("Claim a 100% free exam voucher for DP-700.")
+    assert sig_free["offer_kind"] == "free_voucher"
+
+
+def test_relevant_lines_ignores_quote_punctuation_diff_and_cloud_trial_banners():
+    """Quote-only punctuation diffs normalize identically; generic cloud-trial credit banners are filtered out."""
+    lines_a = relevant_lines('"free access to universal analytics and performance reports for one year.')
+    lines_b = relevant_lines("free access to universal analytics and performance reports for one year.")
+    assert lines_a == lines_b
+
+    noisy = (
+        "Create free account\n"
+        "Sign up free. Set a spend limit when you upgrade.\n"
+        "Get up to $200 in free credits. Connect your coding agent in one prompt.\n"
+        "Register for a free certification exam voucher today.\n"
+    )
+    assert relevant_lines(noisy) == ["register for a free certification exam voucher today."]

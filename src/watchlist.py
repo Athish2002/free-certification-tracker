@@ -55,10 +55,19 @@ EXAM_CODE_RE = re.compile(
     re.IGNORECASE,
 )
 _FREE_VOUCHER_RE = re.compile(
-    r"\b(?:100%\s*free|100%\s*off|free\s+(?:certification\s+)?exam|exam\s+voucher|complimentary\s+exam|fee\s+waived)\b",
+    r"\b(?:100%\s*(?:free|off|discount|exam\s+voucher)|free\s+(?:certification\s+|proctored\s+)?exam(?:\s+voucher)?|(?:free|no[- ]cost|complimentary)\s+exam\s+voucher|complimentary\s+exam|fee\s+waived)\b",
     re.IGNORECASE,
 )
 _DISCOUNT_RE = re.compile(r"\b(?:\d+\s?%\s?off|discount|half[- ]price|co-?pay)\b", re.IGNORECASE)
+_PARTIAL_PCT_RE = re.compile(r"\b(?:[1-9]\d?)\s?%\s?off\b|\bco-?pay\b|\bhalf[- ]price\b", re.IGNORECASE)
+_CLOUD_TRIAL_NOISE_RE = re.compile(
+    r"\b(?:create free account|sign up free|free credits|free cloud tier|spend limit)\b",
+    re.IGNORECASE,
+)
+_CREDENTIAL_CONTEXT_RE = re.compile(
+    r"\b(?:certif|exam|voucher|badge|course|training|scholarship|skill|accredit|quest|recert)",
+    re.IGNORECASE,
+)
 _EVENT_CHALLENGE_RE = re.compile(
     r"\b(?:virtual\s+training\s+day|data\s+days|skills\s+challenge|cloud\s+skills|race\s+to\s+certification|sweepstakes|scholarship)\b",
     re.IGNORECASE,
@@ -87,7 +96,9 @@ def extract_campaign_signals(text: str, title: str = "", url: str = "") -> dict[
             if tok and tok not in discount_mentions:
                 discount_mentions.append(tok)
 
-    if _FREE_VOUCHER_RE.search(combined):
+    if _PARTIAL_PCT_RE.search(combined) and not re.search(r"\b100%\s*(?:free|off)\b", combined, re.IGNORECASE):
+        offer_kind = "discount"
+    elif _FREE_VOUCHER_RE.search(combined):
         offer_kind = "free_voucher"
     elif _DISCOUNT_RE.search(combined):
         offer_kind = "discount"
@@ -116,9 +127,12 @@ def relevant_lines(page_text: str) -> list[str]:
     """Normalized, de-duplicated, sorted lines of a page that mention offer wording."""
     seen: set[str] = set()
     for raw in (page_text or "").splitlines():
-        line = normalize_text(raw)
-        if 8 <= len(line) <= MAX_LINE_CHARS and OFFER_WORDING.search(line):
-            seen.add(line)
+        line = normalize_text(raw).strip("\"'`•-* ").strip()
+        if not (8 <= len(line) <= MAX_LINE_CHARS) or not OFFER_WORDING.search(line):
+            continue
+        if _CLOUD_TRIAL_NOISE_RE.search(line) and not _CREDENTIAL_CONTEXT_RE.search(line):
+            continue
+        seen.add(line)
     return sorted(seen)[:MAX_LINES_PER_PAGE]
 
 
