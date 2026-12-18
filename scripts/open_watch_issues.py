@@ -21,6 +21,41 @@ sys.path.insert(0, str(ROOT))
 from src.watchlist import CHANGES_FILE, issue_body  # noqa: E402
 
 LABEL = "watchlist"
+REVIEW_DUE_TITLE = "[REVIEW DUE] Curated offer policies expiring within 5 days"
+TELEMETRY_FILE = ROOT / "data" / "run_telemetry.json"
+
+
+def format_review_due_body(expiring: list[dict]) -> str:
+    lines = [
+        "The following `Active` offers have `review_due_utc` expiring within **5 days**.",
+        "Re-read each vendor page live and update `data/curated_policies.json` (`reviewed_on`, `reviewed_by`, `evidence_quote`, `review_due_utc`) to prevent automatic downgrade to `Review Needed`.",
+        "",
+    ]
+    for item in expiring:
+        due = str(item.get("review_due_utc") or "")[:10]
+        lines.append(
+            f"- **{item.get('id')}** ({item.get('title')}): due `{due}` ({item.get('days_remaining')}d left) — {item.get('evidence_url')}"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _upsert_issue(title: str, body: str, dry_run: bool) -> int:
+    if dry_run:
+        print(f"--- would open/update: {title}\n{body}\n")
+        return 0
+    found = _gh(["issue", "list", "--state", "open", "--search", f'"{title}" in:title', "--json", "number"])
+    numbers = [i["number"] for i in json.loads(found.stdout or "[]")] if found.returncode == 0 else []
+    if numbers:
+        res = _gh(["issue", "comment", str(numbers[0]), "--body-file", "-"], body)
+    else:
+        res = _gh(["issue", "create", "--title", title, "--label", LABEL, "--body-file", "-"], body)
+        if res.returncode != 0 and "label" in (res.stderr or "").lower():
+            res = _gh(["issue", "create", "--title", title, "--body-file", "-"], body)
+    if res.returncode != 0:
+        print(f"FAILED for {title}: {(res.stderr or '').strip()[:300]}")
+        return 1
+    print(f"OK {title}: {(res.stdout or '').strip()}")
+    return 0
 
 
 def issue_title(change: dict) -> str:
@@ -39,29 +74,19 @@ def main() -> int:
         latest = []
     if not latest:
         print("No watchlist changes in the latest run.")
-        return 0
 
     failures = 0
     for change in latest:
         title = issue_title(change)
         body = issue_body(change)
-        if dry_run:
-            print(f"--- would open: {title}\n{body}\n")
-            continue
-        found = _gh(["issue", "list", "--state", "open", "--search", f'"{title}" in:title', "--json", "number"])
-        numbers = [i["number"] for i in json.loads(found.stdout or "[]")] if found.returncode == 0 else []
-        if numbers:
-            res = _gh(["issue", "comment", str(numbers[0]), "--body-file", "-"], body)
-        else:
-            res = _gh(["issue", "create", "--title", title, "--label", LABEL, "--body-file", "-"], body)
-            if res.returncode != 0 and "label" in (res.stderr or "").lower():
-                # The label does not exist yet in this repository: open the issue without it.
-                res = _gh(["issue", "create", "--title", title, "--body-file", "-"], body)
-        if res.returncode != 0:
-            failures += 1
-            print(f"FAILED for {change.get('id')}: {(res.stderr or '').strip()[:300]}")
-        else:
-            print(f"OK {change.get('id')}: {(res.stdout or '').strip()}")
+        failures += _upsert_issue(title, body, dry_run)
+
+    try:
+        expiring = json.loads(TELEMETRY_FILE.read_text(encoding="utf-8")).get("expiring_reviews", [])
+    except (OSError, ValueError):
+        expiring = []
+    if expiring:
+        failures += _upsert_issue(REVIEW_DUE_TITLE, format_review_due_body(expiring), dry_run)
     return 1 if failures else 0
 
 

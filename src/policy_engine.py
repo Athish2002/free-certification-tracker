@@ -182,6 +182,31 @@ def review_overdue_since(policy_entry: dict[str, Any] | None, now: datetime | No
     return review_due_str if current > due_dt else None
 
 
+def review_due_soon(
+    policy_entry: dict[str, Any] | None, warn_days: int = 5, now: datetime | None = None
+) -> int | None:
+    """
+    Returns whole days remaining (>= 0) when a hand-maintained policy's review_due_utc is within
+    `warn_days` days of expiring and not yet overdue; otherwise None.
+    """
+    if not policy_entry:
+        return None
+    review_due_str = policy_entry.get("review_due_utc")
+    if not review_due_str or not isinstance(review_due_str, str):
+        return None
+    try:
+        due_dt = datetime.fromisoformat(review_due_str.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if due_dt.tzinfo is None:
+        due_dt = due_dt.replace(tzinfo=UTC)
+    current = now or datetime.now(UTC)
+    if current > due_dt:
+        return None
+    delta_days = (due_dt - current).days
+    return delta_days if 0 <= delta_days <= warn_days else None
+
+
 EVIDENCE_FIELDS: tuple[str, ...] = ("reviewed_by", "reviewed_on", "evidence_url", "evidence_quote")
 
 

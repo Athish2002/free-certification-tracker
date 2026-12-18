@@ -417,12 +417,31 @@ def run_pipeline(
             for off in snap_offers:
                 st = str(off.get("status", "Unknown"))
                 status_counts[st] = status_counts.get(st, 0) + 1
+            from src.policy_engine import CURATED_POLICY_OVERRIDES, review_due_soon
+
+            expiring_reviews: list[dict[str, Any]] = []
+            for off in snap_offers:
+                if str(off.get("status", "")) != "Active":
+                    continue
+                pol = CURATED_POLICY_OVERRIDES.get(off.get("id", ""))
+                days_left = review_due_soon(pol, warn_days=5)
+                if days_left is not None and pol:
+                    expiring_reviews.append(
+                        {
+                            "id": off.get("id"),
+                            "title": off.get("title"),
+                            "review_due_utc": pol.get("review_due_utc"),
+                            "days_remaining": days_left,
+                            "evidence_url": pol.get("evidence_url") or off.get("url"),
+                        }
+                    )
             telemetry = {
                 "run_at_utc": datetime.now(UTC).isoformat(),
                 "offers_total": len(snap_offers),
                 "status_counts": status_counts,
                 "quote_checks": quote_counts,
                 "watchlist_changes": len(watch_changes),
+                "expiring_reviews": expiring_reviews,
                 "skip_inspection": skip_inspection,
                 "skip_leads": skip_leads,
             }
