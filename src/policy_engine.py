@@ -728,11 +728,18 @@ def enrich_with_policy_notes(
                 # Unidirectional safety: do NOT resurrect live Broken Link / Server Error / Closed / Expired
                 # failures back to Active, and only lift a policy-hold Review Needed back to Active.
                 quote_recovered = isinstance(ec, dict) and ec.get("result") == "found"
-                liftable_prefixes = policy_hold_prefixes + (("Quoted Page Unreadable:",) if quote_recovered else ())
+                cc = offer.get("catalog_check")
+                catalog_recovered = isinstance(cc, dict) and cc.get("status") == "listed_active"
+                liftable_prefixes = (
+                    policy_hold_prefixes
+                    + (("Quoted Page Unreadable:",) if quote_recovered else ())
+                    + (("Catalog Retirement Notice:",) if catalog_recovered else ())
+                )
                 can_lift_hold = (
                     current_status == "Review Needed"
                     and not current_notes.startswith(("DOM Render Invariant:", "Retired ("))
                     and (quote_recovered or not current_notes.startswith("Quoted Page Unreadable:"))
+                    and (catalog_recovered or not current_notes.startswith("Catalog Retirement Notice:"))
                     and (not current_notes or current_notes.startswith(liftable_prefixes))
                 )
                 if can_lift_hold:

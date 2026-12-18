@@ -96,7 +96,12 @@ def extract_campaign_signals(text: str, title: str = "", url: str = "") -> dict[
             if tok and tok not in discount_mentions:
                 discount_mentions.append(tok)
 
-    if _PARTIAL_PCT_RE.search(combined) and not re.search(r"\b100%\s*(?:free|off)\b", combined, re.IGNORECASE):
+    _free_exam_explicit = re.search(
+        r"\b100%\s*(?:free|off)\s+(?:certification\s+|proctored\s+)?exam(?:\s+voucher)?\b",
+        combined,
+        re.IGNORECASE,
+    )
+    if _PARTIAL_PCT_RE.search(combined) and not _free_exam_explicit:
         offer_kind = "discount"
     elif _FREE_VOUCHER_RE.search(combined):
         offer_kind = "free_voucher"

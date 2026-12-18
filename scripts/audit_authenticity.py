@@ -16,17 +16,16 @@ def audit_offers():
     print(f"\n--- ACTIVE OFFERS ({len(active)}) ---")
     for o in active:
         tier = o.get("credential_tier", "unknown")
-        val = o.get("value_usd", 0)
         auth = o.get("authenticity_score", 0)
         tv = o.get("policy_note", {})
         policy = tv.get("policy_type", "none")
         print(f"• [{o['platform']}] {o['title']}")
-        print(f"  ID: {o['id']} | Tier: {tier} | Value: ${val} | Auth Score: {auth}%")
+        print(f"  ID: {o['id']} | Tier: {tier} | Auth Score: {auth}%")
         print(f"  Policy: {policy} | URL: {o.get('url')}")
 
     print(f"\n--- REVIEW NEEDED ({len(review)}) ---")
     for o in review:
-        print(f"• [{o['platform']}] {o['title']} ({o['id']}) -> {o.get('notes')}")
+        print(f"• [{o['platform']}] {o['title']} ({o['id']}) -> {o.get('inspection_notes', '')}")
 
     print(f"\n--- CLOSED / TRIAGE ({len(closed)}) ---")
     for o in closed:

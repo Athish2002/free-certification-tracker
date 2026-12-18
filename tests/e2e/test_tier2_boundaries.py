@@ -326,10 +326,13 @@ def test_b08_build_all_idempotency_and_filesystem_boundary_invariants(tmp_path: 
     with pytest.raises(json.JSONDecodeError):
         json.loads(bad_file.read_text(encoding="utf-8"))
 
-    # 3. Idempotent consecutive calls
-    src.builder.build_all()
-    src.builder.build_all()
-    assert True
+    # 3. Idempotent consecutive calls (isolated to tmp_path so data/summary.json stays clean)
+    r_path = tmp_path / "README.md"
+    h_path = tmp_path / "index.html"
+    s_path = tmp_path / "summary.json"
+    src.builder.build_all(readme_path=r_path, html_path=h_path, summary_path=s_path)
+    src.builder.build_all(readme_path=r_path, html_path=h_path, summary_path=s_path)
+    assert r_path.exists() and h_path.exists() and s_path.exists()
 
     # 4. Backward-compatible exports
     assert hasattr(src.builder, "build_all")

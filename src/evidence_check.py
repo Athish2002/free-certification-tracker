@@ -104,8 +104,15 @@ def extract_quote_context(
         # Fallback for quotes split across adjacent lines or appearing only in page title
         norm_full = normalize_text(page_text)
         if needle in norm_full or needle in normalize_text(page_title):
+            if scope_heading and normalize_text(scope_heading) not in normalize_text(page_title):
+                return None
             digest = hashlib.sha256(needle.encode("utf-8")).hexdigest()
-            return {"matched_heading": page_title.strip()[:80] or None, "block_sha256": digest, "snippet": quote.strip()[:200]}
+            return {
+                "matched_heading": page_title.strip()[:80] or None,
+                "block_sha256": digest,
+                "snippet": quote.strip()[:200],
+                "matched_block": quote.strip(),
+            }
         return None
 
     matched_line = raw_lines[matched_idx]
@@ -127,6 +134,7 @@ def extract_quote_context(
         "matched_heading": heading,
         "block_sha256": digest,
         "snippet": matched_line[:240],
+        "matched_block": matched_line,
     }
 
 
@@ -288,7 +296,7 @@ def run_quote_checks(
             continue
         text, title = cache[key]
         result = classify_page(policy["evidence_quote"], text, title)
-        record = update_record(offer.get("evidence_check"), result)
+        ctx = None
         if result == FOUND and text is not None:
             ctx = extract_quote_context(
                 policy["evidence_quote"],
@@ -296,9 +304,12 @@ def run_quote_checks(
                 title,
                 scope_heading=policy.get("evidence_heading"),
             )
-            if ctx is not None:
-                record["matched_heading"] = ctx["matched_heading"]
-                record["block_sha256"] = ctx["block_sha256"]
+            if ctx is None and policy.get("evidence_heading"):
+                result = NOT_FOUND
+        record = update_record(offer.get("evidence_check"), result)
+        if ctx is not None:
+            record["matched_heading"] = ctx["matched_heading"]
+            record["block_sha256"] = ctx["block_sha256"]
         offer["evidence_check"] = record
         counts[result] += 1
         logger.info("Quote check %s: %s", offer.get("id"), result)

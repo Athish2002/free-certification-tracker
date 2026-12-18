@@ -166,6 +166,9 @@ def test_copay_exam_voucher_classified_as_discount_not_free():
     sig_bare_voucher = extract_campaign_signals("Receive an exam voucher with $50 co-pay after completing labs.")
     assert sig_bare_voucher["offer_kind"] == "discount"
 
+    sig_mixed = extract_campaign_signals("Training is 100% free. The exam voucher has a co-pay of $50.")
+    assert sig_mixed["offer_kind"] == "discount"
+
     sig_free = extract_campaign_signals("Claim a 100% free exam voucher for DP-700.")
     assert sig_free["offer_kind"] == "free_voucher"
 

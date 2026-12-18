@@ -6,7 +6,8 @@
 
 - `src/models.py`: Pydantic V2 schemas for offers, visual proof metadata, candidate leads, and the offers database container.
 - `src/policy_engine.py`: Loads hand-maintained rules from `data/curated_policies.json`, enforces review expiry (<= 30 days) and required evidence fields (`reviewed_by`, `reviewed_on`, `evidence_url`, `evidence_quote`), detects closed windows and co-pays, and checks collection invariants.
-- `src/evidence_check.py`: Headless Chromium quote checker (including open Shadow DOM text) verifying whether recorded vendor quotes remain present on `evidence_url` (`MISSES_BEFORE_DEMOTION = 4`; HTTP errors and unhydrated pages marked `unreadable`).
+- `src/evidence_check.py`: Headless Chromium quote checker (including open Shadow DOM text, section heading extraction, and paragraph SHA-256 hashing) verifying whether recorded vendor quotes remain present on `evidence_url` (`MISSES_BEFORE_DEMOTION = 2`; HTTP errors and unhydrated pages marked `unreadable`).
+- `src/catalog_check.py`: Unauthenticated public vendor JSON catalog corroboration (Microsoft Learn Catalog API and Credly public org catalogs) checking credential existence and retirement status only (never pricing).
 - `src/dom_inspector.py`: Single-context Playwright inspection engine, cookie overlay dismissal, Pillow anti-blank screenshot checks (`is_blank_or_invalid_png`), and weekly capture age caching (`docs/screenshots/<id>.png`).
 - `src/inspector.py`: Concurrent Playwright runner enforcing unidirectional state transitions (live checks can confirm active offers or demote on closure/404/quote loss, never auto-promote non-active records), 2-strike transient error hysteresis, and in-memory DOM text sharing with `evidence_check`.
 - `src/collector.py`: Candidate lead collection from curated vendor RSS/Atom feeds and domain-allow-listed candidate triage (vetted leads always enter as `Review Needed`).

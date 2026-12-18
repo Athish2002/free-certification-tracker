@@ -2,6 +2,23 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2026-12-18: False maintenance retirement, co-pay voucher mislabeling, broken feeds, and scoped quote checks
+
+**What was wrong.**
+1. `salesforce-trailhead-quests` was retired to `Expired` (`Retired (Unreadable/Failed x6): Maintenance Invariant ... ('scheduled maintenance')`) even though the page returned HTTP `200` and its verbatim `evidence_quote` was still found on `2026-12-18`.
+2. `redhat-skills-assessment-rhel` and `fortinet-cybersecurity-fundamentals` tracked marketing/login URLs (`consecutive_failures: 17`) while their `evidence_url` quotes passed.
+3. `src/watchlist.py` classified bare `"exam voucher"` mentions (including co-pay discounts like `"50% off"`) as `free_voucher`, and opened `[WATCH]` issues on quote-only punctuation diffs and generic cloud-trial credit banners.
+4. `src/main.py` overwrote `data/candidates.json` with `[]` when vendor blog feeds failed, discarding pending leads awaiting retry.
+5. `README.md` / `src/builders/readme_builder.py` stated automated checks never auto-promote degraded offers, omitting the `Quoted Page Unreadable:` recovery branch in `src/policy_engine.py`, and `PROJECT.md` still listed `MISSES_BEFORE_DEMOTION = 4`.
+6. Two unreferenced orphan screenshots (`aws-50-discount-voucher.png`, `microsoft-azure-free-microsoft-exam-voucher-wave.png`) remained in `docs/screenshots/`, and Microsoft/Google Cloud RSS feed URLs returned `favicon.ico` / HTML.
+
+**What changed.**
+- Fixed candidate preservation and non-XML guards in `src/collector.py`, `src/main.py`, and `src/news_collector.py`, replacing the dead Azure `favicon.ico` feed with `https://devblogs.microsoft.com/feed/` and Google Cloud's HTML URL with `https://cloudblog.withgoogle.com/rss/`.
+- Fixed co-pay voucher classification and quote/cloud-trial noise filtering in `src/watchlist.py`.
+- Added section heading extraction and paragraph SHA-256 hashing (`extract_quote_context`) in `src/evidence_check.py`, prevented page-wide maintenance banners from retiring offers whose exact quote block is live and open (`src/dom_inspector.py`), aligned `redhat`/`fortinet` URLs to their readable `evidence_url`, and restored `salesforce-trailhead-quests` to `Review Needed`.
+- Added 5-day pre-expiry `[REVIEW DUE]` alerts (`review_due_soon` in `src/policy_engine.py`, `expiring_reviews` in `data/run_telemetry.json`, `scripts/open_watch_issues.py`), re-checked all 9 `Active` vendor pages live on `2026-12-18` (9/9 `found`, next review due `2027-01-17`), and added public vendor catalog corroboration (`src/catalog_check.py`: Microsoft Learn Catalog API and Credly org catalogs).
+- Removed the 2 orphan PNGs, isolated `tests/e2e/test_tier2_boundaries.py` `build_all()` calls to `tmp_path`, updated `readme_builder.py`, `PROJECT.md`, and `scripts/audit_authenticity.py`.
+
 ## 2026-11-27: Degrade-and-retire lifecycle and cleanup of NetAcad / broken Databricks entries
 
 **What was wrong.**

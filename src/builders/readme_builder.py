@@ -741,7 +741,7 @@ def generate_readme(
         "3. **Page checks and screenshots**: headless Chromium renders each page, screens it for closure and maintenance wording, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."
     )
     lines.append(
-        "4. **Status changes**: automated checks never auto-promote a degraded or closed offer back to Active. Only a maintainer re-reading the vendor's terms and updating `data/curated_policies.json` can restore an entry to Active; degraded or broken entries unreviewed past 7 days retire to Expired."
+        "4. **Status changes**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Broken or overdue entries unreviewed past 7 days retire to Expired."
     )
     lines.append(
         "5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains."

@@ -928,9 +928,9 @@ def inspect_rendered_dom(
 
         qctx = extract_quote_context(expected_quote, rendered_text, rendered_title)
         if qctx is not None:
-            snip_low = qctx["snippet"].lower()
+            block_low = (qctx.get("matched_block") or qctx["snippet"]).lower()
             closure_in_block = any(
-                p in snip_low
+                p in block_low
                 for p in (MAINTENANCE_PATTERNS + CAPACITY_PATTERNS + COUPON_EXPIRED_PATTERNS + REGISTRATION_CLOSED_PATTERNS)
             )
             if not closure_in_block:

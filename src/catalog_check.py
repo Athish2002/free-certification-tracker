@@ -85,8 +85,17 @@ def _load_ms_items(client: httpx.Client, cache: dict[str, list[tuple[str, bool]]
                     parsed: list[tuple[str, bool]] = []
                     for key in ("certifications", "appliedSkills"):
                         for row in payload.get(key, []) if isinstance(payload, dict) else []:
-                            if isinstance(row, dict) and row.get("title"):
-                                parsed.append((str(row["title"]), bool(row.get("retired", False))))
+                            if not isinstance(row, dict) or not row.get("title"):
+                                continue
+                            subtitle_low = str(row.get("subtitle") or "").lower()
+                            if "retired" in row:
+                                is_retired = bool(row["retired"])
+                            elif "retired" in subtitle_low or "retiring" in subtitle_low:
+                                is_retired = True
+                            else:
+                                # Unknown retirement state: do not assert active corroboration
+                                continue
+                            parsed.append((str(row["title"]), is_retired))
                     cache[url] = parsed
             except Exception as err:
                 logger.warning("Microsoft Learn catalog check failed for %s: %s", url, err)
