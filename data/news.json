@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-19T05:23:00.584576+00:00",
-  "last_sync": "2026-12-19T05:23:00.584576+00:00",
+  "last_updated": "2026-12-19T17:13:08.367453+00:00",
+  "last_sync": "2026-12-19T17:13:08.367453+00:00",
   "news": [
+    {
+      "id": "red-hat-red-hat-launches-no-cost-post",
+      "company": "Red Hat",
+      "source": "Red Hat Press Releases",
+      "source_domain": "redhat.com",
+      "category": "Linux & Enterprise",
+      "title": "Red Hat Launches No-Cost Post-Quantum Cryptography Readiness Review, Helping Organizations Assess Emerging Quantum Threats",
+      "summary": "Red Hat, the world's leading provider of open source solutions, today announced the global availability of the Post-Quantum Cryptography (PQC) Readiness Review from Red Hat Consulting. This no-cost, expert-led engagement is designed to help...",
+      "published_date": "2026-12-17",
+      "date": "2026-12-17",
+      "url": "https://www.redhat.com/en/about/press-releases/red-hat-launches-no-cost-post-quantum-cryptography-readiness-review-helping-organizations-assess-emerging-quantum-threats",
+      "impact_badge": "Linux & Enterprise",
+      "content_fingerprint": "813283f61929ea5189ee185a426bf5bc8869ba6879f11308364690894deda7cc"
+    },
     {
       "id": "google-cloud-how-10-cybersecurity-startups",
       "company": "Google Cloud",
@@ -1388,20 +1402,6 @@
       "url": "https://github.blog/open-source/git/git-security-vulnerabilities-announced-7/",
       "impact_badge": "Developer Tooling",
       "content_fingerprint": "87c899fbb3532b0363b3630005984d7da98b76aa54b0da43b046f6262eaa1c80"
-    },
-    {
-      "id": "cisco-safeguard-your-wan-from-quantu",
-      "company": "Cisco",
-      "source": "Cisco Blogs",
-      "source_domain": "blogs.cisco.com",
-      "category": "Tech Development",
-      "title": "Safeguard Your WAN from Quantum Threats, Part 2: The CNSA 2.0 Blueprint",
-      "summary": "The quantum threat is here. Discover how Cisco 8000 Series Secure Routers deliver the industry's first end-to-end CNSA 2.0 blueprint, securing your WAN with zero disruption to existing operations.",
-      "published_date": "2026-11-10",
-      "date": "2026-11-10",
-      "url": "https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint",
-      "impact_badge": "Enterprise Networking",
-      "content_fingerprint": "4c8db8b95dcc12710313f3c34f5a84a2b61c82488ac74512f0b9e30f70bcdd2a"
     }
   ],
   "total_items": 100
