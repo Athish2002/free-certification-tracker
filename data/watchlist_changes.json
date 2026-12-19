@@ -1,7 +1,42 @@
 {
-  "last_run": "2026-12-18T17:46:55.186688+00:00",
-  "latest": [],
+  "last_run": "2026-12-19T05:20:31.921978+00:00",
+  "latest": [
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-19T05:20:31.921978+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "⛸️ glide into year-end savings! 40% off sitewide through december 18 | save now →"
+      ]
+    }
+  ],
   "changes": [
+    {
+      "id": "lf-training-scholarships",
+      "vendor": "Linux Foundation",
+      "name": "Linux Foundation training scholarships",
+      "url": "https://training.linuxfoundation.org/about/scholarships/",
+      "detected_at": "2026-12-19T05:20:31.921978+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [],
+      "removed": [
+        "⛸️ glide into year-end savings! 40% off sitewide through december 18 | save now →"
+      ]
+    },
     {
       "id": "github-student-pack",
       "vendor": "GitHub",
