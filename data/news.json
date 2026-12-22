@@ -1,8 +1,50 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-21T21:10:56.707064+00:00",
-  "last_sync": "2026-12-21T21:10:56.707064+00:00",
+  "last_updated": "2026-12-22T19:31:19.485861+00:00",
+  "last_sync": "2026-12-22T19:31:19.485861+00:00",
   "news": [
+    {
+      "id": "red-hat-red-hat-brings-open-hybrid-clo",
+      "company": "Red Hat",
+      "source": "Red Hat Press Releases",
+      "source_domain": "redhat.com",
+      "category": "Linux & Enterprise",
+      "title": "Red Hat Brings Open Hybrid Cloud Technologies to HARBOR to Accelerate Development of Software as a Medical Device",
+      "summary": "Red Hat, the world's leading provider of open source solutions, today announced its participation in HARBOR (Health Asset Registry for Bioimaging, Orchestration Reuse), a national medical imaging platform led by Boston Children's Hospital a...",
+      "published_date": "2026-12-21",
+      "date": "2026-12-21",
+      "url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-open-hybrid-cloud-technologies-harbor-accelerate-development-software-medical-device",
+      "impact_badge": "Linux & Enterprise",
+      "content_fingerprint": "693cfb8f734693e9dadc79e1f37223eb46f8be0e020097b043e0f8b1954d42de"
+    },
+    {
+      "id": "cisco-cisco-secure-access-post-quant",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Cisco Secure Access Post-Quantum Cryptography (PQC) Readiness",
+      "summary": "Overview of the current PQC challenges and attack types. Explanation of the Cisco Secure Access capabilities to protect against PQC risks.",
+      "published_date": "2026-12-22",
+      "date": "2026-12-22",
+      "url": "https://blogs.cisco.com/security/cisco-secure-access-post-quantum-cryptography-readiness",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "f64c596556c1654529786915b057430722691f27426cecf60af8c76a0086c56b"
+    },
+    {
+      "id": "cisco-the-exploitation-gap-is-wideni",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "The Exploitation Gap Is Widening - What 2027 Likely Holds",
+      "summary": "Explore the 2027 threat landscape: CVEs are rising, and AI is accelerating attacks. Learn how to strengthen your defenses against modern, high-speed threats.",
+      "published_date": "2026-12-22",
+      "date": "2026-12-22",
+      "url": "https://blogs.cisco.com/security/the-exploitation-gap-is-widening",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "56cd6aaaa2666857803ac9390f68c759c6e16e0410b80f48a44fc18e1e7cab4d"
+    },
     {
       "id": "cisco-beyond-detection-prove-the-re",
       "company": "Cisco",
@@ -1360,48 +1402,6 @@
       "url": "https://www.hashicorp.com/blog/consul-210-advancing-secure-resilient-connectivity-for-modern-and-agentic-applica",
       "impact_badge": "Infrastructure as Code",
       "content_fingerprint": "ffcb1f5577fb3e92684b8a81d9ee83b92cea6ca70c081d619e21f5d660d56df9"
-    },
-    {
-      "id": "hashicorp-from-insight-to-action-improv",
-      "company": "HashiCorp",
-      "source": "HashiCorp Blog",
-      "source_domain": "hashicorp.com",
-      "category": "Infrastructure & DevOps",
-      "title": "From insight to action: improving infrastructure risk posture with Terraform and Concert",
-      "summary": "Learn how Terraform and IBM Concert connect trusted infrastructure context, policy-driven governance, and vulnerability management to improve risk posture across the infrastructure lifecycle.",
-      "published_date": "2026-11-10",
-      "date": "2026-11-10",
-      "url": "https://www.hashicorp.com/blog/from-insight-to-action-improving-infrastructure-risk-posture-with-terraform-and-c",
-      "impact_badge": "Infrastructure as Code",
-      "content_fingerprint": "4dce81f563f851fa247cd2ce2bcb2192a1aa13aab2ab163e556ad83bd96b0015"
-    },
-    {
-      "id": "cisco-rebuilding-pubhub-a-cautionar",
-      "company": "Cisco",
-      "source": "Cisco Blogs",
-      "source_domain": "blogs.cisco.com",
-      "category": "Tech Development",
-      "title": "Rebuilding PubHub: A Cautionary Tale of AI-Driven Requirements, Part 4",
-      "summary": "AI wrote my requirements instantly, then handed me a mountain to review. Here is the cost of 12 dense epics, and the lean fix that put people back in charge.",
-      "published_date": "2026-11-11",
-      "date": "2026-11-11",
-      "url": "https://blogs.cisco.com/cisco-devnet/ai-driven-requirements-rebuilding-pubhub-part-4",
-      "impact_badge": "Enterprise Networking",
-      "content_fingerprint": "1ceb23623d2b3490f3ea05394d8829a6a03aae158268128648ed74d70c52894d"
-    },
-    {
-      "id": "google-cloud-introducing-new-ai-functions-f",
-      "company": "Google Cloud",
-      "source": "Google Cloud Blog",
-      "source_domain": "cloud.google.com",
-      "category": "Infrastructure & Silicon",
-      "title": "Introducing new AI functions for AlloyDB: ai.classify and ai.extract",
-      "summary": "Transactional databases store vast amounts of unstructured text - clinical notes, customer reviews, support tickets, invoices, and property descriptions. Historically, working with this text meant building complex application code: You had ...",
-      "published_date": "2026-11-11",
-      "date": "2026-11-11",
-      "url": "https://cloud.google.com/blog/products/databases/ai-classify-and-ai-extract-functions-in-alloydb-ai/",
-      "impact_badge": "Cloud Platform",
-      "content_fingerprint": "fce41c7e98103f459ddd8d7583dc1a97bd5a7e00d420cbb1a1b7d6be5861f212"
     }
   ],
   "total_items": 100
