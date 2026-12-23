@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-22T19:31:19.485861+00:00",
-  "last_sync": "2026-12-22T19:31:19.485861+00:00",
+  "last_updated": "2026-12-23T06:11:36.001757+00:00",
+  "last_sync": "2026-12-23T06:11:36.001757+00:00",
   "news": [
+    {
+      "id": "amazon-web-services-how-qyrusai-lowered-mobile-tes",
+      "company": "Amazon Web Services",
+      "source": "AWS Architecture Blog",
+      "source_domain": "aws.amazon.com",
+      "category": "Infrastructure & Silicon",
+      "title": "How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore",
+      "summary": "QyrusAI built AI Session on Amazon Bedrock AgentCore and AWS Device Farm and estimates it lowers mobile testing costs by 79%, with reviewable evidence from real Android and iOS devices. See how QyrusAI turns a natural-language test objectiv...",
+      "published_date": "2026-12-22",
+      "date": "2026-12-22",
+      "url": "https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/",
+      "impact_badge": "Architecture RFC",
+      "content_fingerprint": "ff6325bef1ec3371d8259c54e274d386cbc67251c5ab88486fc23537d97fbf8f"
+    },
     {
       "id": "red-hat-red-hat-brings-open-hybrid-clo",
       "company": "Red Hat",
@@ -1388,20 +1402,6 @@
       "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
       "impact_badge": "Architecture RFC",
       "content_fingerprint": "16e064c9af670e7b11c03fca962d4cf4ba098d0ca378897732d457f99ed8f8a1"
-    },
-    {
-      "id": "hashicorp-consul-2-1-0-advancing-secure",
-      "company": "HashiCorp",
-      "source": "HashiCorp Blog",
-      "source_domain": "hashicorp.com",
-      "category": "Infrastructure & DevOps",
-      "title": "Consul 2.1.0: Advancing secure, resilient connectivity for modern and agentic applications",
-      "summary": "Consul 2.1.0 helps organizations simplify application access, strengthen networking resilience and security, modernize the underlying connectivity stack, and extend trusted connectivity to emerging AI workloads.",
-      "published_date": "2026-11-06",
-      "date": "2026-11-06",
-      "url": "https://www.hashicorp.com/blog/consul-210-advancing-secure-resilient-connectivity-for-modern-and-agentic-applica",
-      "impact_badge": "Infrastructure as Code",
-      "content_fingerprint": "ffcb1f5577fb3e92684b8a81d9ee83b92cea6ca70c081d619e21f5d660d56df9"
     }
   ],
   "total_items": 100
