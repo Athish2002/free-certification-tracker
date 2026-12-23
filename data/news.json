@@ -1,8 +1,36 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-23T06:11:36.001757+00:00",
-  "last_sync": "2026-12-23T06:11:36.001757+00:00",
+  "last_updated": "2026-12-23T19:06:32.818608+00:00",
+  "last_sync": "2026-12-23T19:06:32.818608+00:00",
   "news": [
+    {
+      "id": "cisco-day-3-introduction-to-vim-ed",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 3: Introduction to Vim: Edit Configs and Scripts Faster from the Command Line",
+      "summary": "Learn essential Vim modes and commands to edit configuration files and scripts quickly-even on remote Linux systems without a graphical editor.",
+      "published_date": "2026-12-23",
+      "date": "2026-12-23",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "44ee190e2e4cdc24ecc4ba9d417ad45c90b2a423da9b2bab59c88343531c7824"
+    },
+    {
+      "id": "cisco-project-quarry-expands-to-dete",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Project Quarry Expands to Detecting Memory Poisoning in AI Agents",
+      "summary": "An AI agent reads a document supplied by an outside party and, moments later, the agent asks to update a persistent memory setting that controls whether its actions need approval. Reading a document and updating memory are both routine part...",
+      "published_date": "2026-12-23",
+      "date": "2026-12-23",
+      "url": "https://blogs.cisco.com/ai/project-quarry-expands-to-detecting-memory-poisoning-in-ai-agents",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "403a0005ec3edb7cbbb997f3069e7fae25fe0fa457e49eb9c01d9704c0ccd9a3"
+    },
     {
       "id": "amazon-web-services-how-qyrusai-lowered-mobile-tes",
       "company": "Amazon Web Services",
@@ -1374,34 +1402,6 @@
       "url": "https://cloud.google.com/blog/products/chrome-enterprise/chrome-enterprise-brings-more-protections-to-healthcare-technologies/",
       "impact_badge": "Cloud Platform",
       "content_fingerprint": "16c290ad957c2d95cdf638795c3baa2678b3bf430127f1238b0d098e5aeaec45"
-    },
-    {
-      "id": "amazon-web-services-inside-an-enterprise-ai-agent",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "Inside an enterprise AI agent: A governed, observable loop architecture",
-      "summary": "This post lays out a five-layer reference architecture for governed, observable enterprise AI agents on AWS: an API gateway, a five-phase agent runtime, a knowledge and state tier, platform services, and a cross-cutting trust and control fr...",
-      "published_date": "2026-11-12",
-      "date": "2026-11-12",
-      "url": "https://aws.amazon.com/blogs/architecture/inside-an-enterprise-ai-agent-a-governed-observable-loop-architecture/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "c50e85b9310121eaefb32068c00e10670efb506ab579db8f456223d483c1aa02"
-    },
-    {
-      "id": "amazon-web-services-how-zillow-runs-100-million-da",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "How Zillow runs 100 million daily notifications on AWS Step Functions",
-      "summary": "Zillow sends more than 100 million personalized notifications a day, each as a short-lived AWS Step Functions Express workflow. See how the Comms Experience team replaced more than 10 campaign generators with one configuration-driven orches...",
-      "published_date": "2026-11-11",
-      "date": "2026-11-11",
-      "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "16e064c9af670e7b11c03fca962d4cf4ba098d0ca378897732d457f99ed8f8a1"
     }
   ],
   "total_items": 100
