@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-24T06:17:05.391233+00:00",
-  "last_sync": "2026-12-24T06:17:05.391233+00:00",
+  "last_updated": "2026-12-24T18:52:37.147324+00:00",
+  "last_sync": "2026-12-24T18:52:37.147324+00:00",
   "news": [
+    {
+      "id": "cisco-day-4-configure-your-first-ac",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 4: Configure Your First ACL: A Hands-On Start to Network Security",
+      "summary": "Learn how access control lists filter network traffic, explore standard and extended ACLs, and configure your first ACL with a hands-on CCNA tutorial. ⁠...",
+      "published_date": "2026-12-24",
+      "date": "2026-12-24",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "ba752aa04e766663d712ccd42ab2c68e9da5a6f132a1dca3a6bcb8681e0833b2"
+    },
     {
       "id": "cisco-notestradamus-notes-to-predic",
       "company": "Cisco",
@@ -1388,20 +1402,6 @@
       "url": "https://aws.amazon.com/blogs/architecture/scale-distributed-ai-workloads-with-ray-and-anyscale-on-amazon-ec2/",
       "impact_badge": "Architecture RFC",
       "content_fingerprint": "c0372119e085f71a566e42605f9ead80830ff37af1daa9e67586b34cf2cf3ad5"
-    },
-    {
-      "id": "amazon-web-services-modular-regression-testing-fra",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "Modular regression testing framework built on AWS for large-scale systems",
-      "summary": "Regression testing must catch behavior changes before they reach production, yet synthetic tests miss real-world edge cases. This post walks through a modular framework, built on AWS, that replays a sample of production traffic against new ...",
-      "published_date": "2026-11-12",
-      "date": "2026-11-12",
-      "url": "https://aws.amazon.com/blogs/architecture/modular-regression-testing-framework-built-on-aws-for-large-scale-systems/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "7f8aebecb67519dddec79a6a9811e03a6eafeb7dc28ead8d0174179b25c63d8a"
     }
   ],
   "total_items": 100

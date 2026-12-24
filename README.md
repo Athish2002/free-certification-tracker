@@ -29,7 +29,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-12-24 06:14 UTC` (11:44 IST • 01:14 EST • 07:14 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-24 18:50 UTC` (00:20 IST • 13:50 EST • 19:50 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -135,6 +135,7 @@
 
 | Published | Vendor | Category | Tag | Headline & Feed Summary | Source |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| `2026-12-24` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 4: Configure Your First ACL: A Hands-On Start to Network Security](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4)**<br>Learn how access control lists filter network traffic, explore standard and extended ACLs, and configure your first ACL with a hands-on CCNA tutorial. ⁠... | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4)<br>`blogs.cisco.com` |
 | `2026-12-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[NoteStradamus: Notes to Predict Closed LLM Behavior](https://blogs.cisco.com/ai/notestradamus-notes-to-predict-closed-llm-behavior)**<br>Why interpretability matters Before relying on an LLM's answer, it helps to know whether the input is the kind that model tends to get wrong. Interpretability is how we get that knowledge: it turns a model from something we can only score i... | [Cisco Blogs](https://blogs.cisco.com/ai/notestradamus-notes-to-predict-closed-llm-behavior)<br>`blogs.cisco.com` |
 | `2026-12-23` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[Building partition-aware infrastructure as code for the AWS European Sovereign Cloud](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)**<br>Build one CDK or Terraform codebase and one pipeline that deploy the same workload to AWS Regions and to the AWS European Sovereign Cloud. This post covers four principles for partition-aware infrastructure as code and introduces esc-prefli... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)<br>`aws.amazon.com` |
 | `2026-12-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 3: Introduction to Vim: Edit Configs and Scripts Faster from the Command Line](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3)**<br>Learn essential Vim modes and commands to edit configuration files and scripts quickly-even on remote Linux systems without a graphical editor. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3)<br>`blogs.cisco.com` |
@@ -144,7 +145,6 @@
 | `2026-12-22` | **Cisco** | Tech Development | `Enterprise Networking` | **[Cisco Secure Access Post-Quantum Cryptography (PQC) Readiness](https://blogs.cisco.com/security/cisco-secure-access-post-quantum-cryptography-readiness)**<br>Overview of the current PQC challenges and attack types. Explanation of the Cisco Secure Access capabilities to protect against PQC risks. | [Cisco Blogs](https://blogs.cisco.com/security/cisco-secure-access-post-quantum-cryptography-readiness)<br>`blogs.cisco.com` |
 | `2026-12-22` | **Cisco** | Tech Development | `Enterprise Networking` | **[The Exploitation Gap Is Widening - What 2027 Likely Holds](https://blogs.cisco.com/security/the-exploitation-gap-is-widening)**<br>Explore the 2027 threat landscape: CVEs are rising, and AI is accelerating attacks. Learn how to strengthen your defenses against modern, high-speed threats. | [Cisco Blogs](https://blogs.cisco.com/security/the-exploitation-gap-is-widening)<br>`blogs.cisco.com` |
 | `2026-12-21` | **Cisco** | Tech Development | `Enterprise Networking` | **[Beyond Detection: Prove the Recovery](https://blogs.cisco.com/security/beyond-detection-prove-the-recovery)**<br>Most SASE platforms can show that performance is degrading. The harder questions are why, what should change, and whether the business workflow recovered. | [Cisco Blogs](https://blogs.cisco.com/security/beyond-detection-prove-the-recovery)<br>`blogs.cisco.com` |
-| `2026-12-21` | **Cisco** | Tech Development | `Enterprise Networking` | **[Two Pressures on SASE Edge Trust - AI-Speed Exploits and the Post-Quantum Shift](https://blogs.cisco.com/security/ai-speed-exploits-and-the-post-quantum-shift)**<br>Two pressures on SASE trust: faster vulnerability detection and exploitation via frontier AI models and post-quantum cryptography. | [Cisco Blogs](https://blogs.cisco.com/security/ai-speed-exploits-and-the-post-quantum-shift)<br>`blogs.cisco.com` |
 
 Browse all **100** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/).
 
@@ -444,4 +444,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-24 06:14 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-24 18:50 UTC`.*
