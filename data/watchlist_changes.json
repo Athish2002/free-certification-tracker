@@ -1,27 +1,46 @@
 {
-  "last_run": "2026-12-23T19:04:08.236091+00:00",
+  "last_run": "2026-12-24T06:14:43.053931+00:00",
   "latest": [
     {
       "id": "aws-certification",
       "vendor": "AWS",
       "name": "AWS Certification home",
       "url": "https://aws.amazon.com/certification/",
-      "detected_at": "2026-12-23T19:04:08.236091+00:00",
+      "detected_at": "2026-12-24T06:14:43.053931+00:00",
       "campaign_signals": {
         "offer_kind": "free_training_badge",
         "exam_codes": [],
         "discount_mentions": [],
         "deadline_hints": []
       },
-      "added": [],
-      "removed": [
+      "added": [
         "create free account",
         "sign up free. set a spend limit when you upgrade.",
         "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
-      ]
+      ],
+      "removed": []
     }
   ],
   "changes": [
+    {
+      "id": "aws-certification",
+      "vendor": "AWS",
+      "name": "AWS Certification home",
+      "url": "https://aws.amazon.com/certification/",
+      "detected_at": "2026-12-24T06:14:43.053931+00:00",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": []
+      },
+      "added": [
+        "create free account",
+        "sign up free. set a spend limit when you upgrade.",
+        "sign up with github, google, amazon, or apple. get up to $200 in free credits. connect your coding agent to aws in one prompt."
+      ],
+      "removed": []
+    },
     {
       "id": "aws-certification",
       "vendor": "AWS",
