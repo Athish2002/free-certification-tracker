@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-24T18:52:37.147324+00:00",
-  "last_sync": "2026-12-24T18:52:37.147324+00:00",
+  "last_updated": "2026-12-25T18:50:17.088010+00:00",
+  "last_sync": "2026-12-25T18:50:17.088010+00:00",
   "news": [
+    {
+      "id": "cisco-day-5-git-for-network-enginee",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 5: Git for Network Engineers: Track and Share Your Configs and Scripts",
+      "summary": "Learn Git basics for network engineers: track configuration changes, manage scripts, and collaborate using version control.",
+      "published_date": "2026-12-25",
+      "date": "2026-12-25",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "453509fb9b6cee12ac39c53cfd4000d8b8c48988b7dba007ca7fd9d7352dce0c"
+    },
     {
       "id": "cisco-day-4-configure-your-first-ac",
       "company": "Cisco",
@@ -1388,20 +1402,6 @@
       "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
       "impact_badge": "Developer Tooling",
       "content_fingerprint": "e9714ca2ec709e86791be2a5d4c255ee60aebf11772dec57ebe24691d0398f93"
-    },
-    {
-      "id": "amazon-web-services-scale-distributed-ai-workloads",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "Scale distributed AI workloads with Ray and Anyscale on Amazon EC2",
-      "summary": "Building multimodal AI/ML pipelines on Amazon EC2 means scaling distributed compute, controlling costs across stages, and keeping up with new models and hardware. This post shows how the Ray-powered Anyscale application on AWS helps you dep...",
-      "published_date": "2026-11-12",
-      "date": "2026-11-12",
-      "url": "https://aws.amazon.com/blogs/architecture/scale-distributed-ai-workloads-with-ray-and-anyscale-on-amazon-ec2/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "c0372119e085f71a566e42605f9ead80830ff37af1daa9e67586b34cf2cf3ad5"
     }
   ],
   "total_items": 100
