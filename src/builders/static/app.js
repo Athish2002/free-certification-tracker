@@ -317,8 +317,10 @@ function sanitizeUrl(url) {
             : "";
         const targetUrl = sanitizeUrl(o.direct_verified_url || o.verified_vendor_url || o.url);
 
+        const selectedCls = selectedInspectorId === o.id ? " is-selected" : "";
+
         return `
-        <article class="primer-card" id="card-${escapeHtml(o.id)}">
+        <article class="primer-card${selectedCls}" id="card-${escapeHtml(o.id)}" data-offer-id="${escapeJs(o.id)}" onclick="selectOfferForInspector('${escapeJs(o.id)}')">
             <div>
                 <div class="card-top">
                     <div class="vendor-meta">
@@ -428,8 +430,9 @@ function sanitizeUrl(url) {
             const tierLabel =
                 tierType === "wave" ? "Exam Offer" : tierType === "discount" ? "Discount / Student" : "Course / Badge";
             const targetUrl = sanitizeUrl(o.direct_verified_url || o.verified_vendor_url || o.url);
+            const selectedCls = selectedInspectorId === o.id ? " is-selected" : "";
             return `
-            <div class="table-row">
+            <div class="table-row${selectedCls}" data-offer-id="${escapeJs(o.id)}" onclick="selectOfferForInspector('${escapeJs(o.id)}')">
                 <div class="vendor-meta">
                     ${getPlatformBadgeHtml(o.platform)}
                     <div>
@@ -446,13 +449,13 @@ function sanitizeUrl(url) {
                     <div style="font-size:11px;color:var(--fg-muted);margin-top:3px;">${escapeHtml(o.copay_terms || "—")}</div>
                 </div>
                 <div class="card-actions-left" style="justify-content:flex-end;">
-                    <button type="button" class="btn btn-subtle" data-details-id="${escapeJs(o.id)}" onclick="openProofModal('${escapeJs(o.id)}')">Details</button>
+                    <button type="button" class="btn btn-subtle" data-details-id="${escapeJs(o.id)}" onclick="event.stopPropagation(); openProofModal('${escapeJs(o.id)}')">Details</button>
                     ${
                         o.has_proof
-                            ? `<button type="button" class="btn" data-proof-id="${escapeJs(o.id)}" onclick="openProofModal('${escapeJs(o.id)}')">Screenshot</button>`
+                            ? `<button type="button" class="btn" data-proof-id="${escapeJs(o.id)}" onclick="event.stopPropagation(); openProofModal('${escapeJs(o.id)}')">Screenshot</button>`
                             : '<span style="font-size:11px;color:var(--fg-subtle);">No screenshot</span>'
                     }
-                    <a href="${targetUrl}" target="_blank" rel="noopener" class="btn btn-primary">Open</a>
+                    <a href="${targetUrl}" target="_blank" rel="noopener" class="btn btn-primary" onclick="event.stopPropagation()">Open</a>
                 </div>
             </div>`;
         };
@@ -474,12 +477,112 @@ function sanitizeUrl(url) {
         tbody.innerHTML = html;
     }
 
+    let selectedInspectorId = null;
+
+    window.selectOfferForInspector = function selectOfferForInspector(offerId) {
+        const offer = offersData.find((o) => o.id === offerId);
+        if (!offer) return;
+        selectedInspectorId = offer.id;
+
+        document.querySelectorAll(".primer-card.is-selected, .table-row.is-selected").forEach((el) => {
+            el.classList.remove("is-selected");
+        });
+        document.querySelectorAll(`[data-offer-id="${CSS.escape(offer.id)}"]`).forEach((el) => {
+            el.classList.add("is-selected");
+        });
+
+        const titleEl = document.getElementById("inspTitle");
+        const badgeEl = document.getElementById("inspBadge");
+        const alertEl = document.getElementById("inspAlert");
+        const quoteEl = document.getElementById("inspQuote");
+        const quoteMetaEl = document.getElementById("inspQuoteMeta");
+        const balanceEl = document.getElementById("inspBalance");
+        const eligEl = document.getElementById("inspEligibility");
+        const catEl = document.getElementById("inspCatalog");
+        const capEl = document.getElementById("inspCapturedAt");
+        const imgEl = document.getElementById("inspImage");
+        const fbEl = document.getElementById("inspFallback");
+        const directLink = document.getElementById("inspDirectLink");
+        const sourceLink = document.getElementById("inspSourceLink");
+
+        if (titleEl) titleEl.textContent = offer.certification_name || offer.title || "Offer";
+        if (badgeEl) {
+            badgeEl.textContent = offer.status || "Review Needed";
+            badgeEl.className = offer.status === "Active" ? "badge badge-active" : "badge badge-warn";
+        }
+
+        const ec = offer.evidence_check || {};
+        if (alertEl) {
+            if (offer.status === "Active") {
+                if (ec.result === "found") {
+                    alertEl.textContent = `Sentence found on vendor page (${String(ec.checked_at || "").slice(0, 10)})`;
+                } else if (ec.result === "not_found") {
+                    alertEl.textContent = `Sentence not found on last check (${String(ec.checked_at || "").slice(0, 10)})`;
+                } else {
+                    alertEl.textContent = "Not yet re-checked automatically";
+                }
+            } else {
+                alertEl.textContent = `Status ${offer.status}: ${offer.inspection_notes || "Excluded from Active listing."}`;
+            }
+        }
+
+        const pol = getPolicy(offer) || {};
+        if (quoteEl) {
+            quoteEl.textContent = pol.evidence_quote ? `"${pol.evidence_quote}"` : "No verbatim vendor sentence recorded.";
+        }
+        if (quoteMetaEl) {
+            quoteMetaEl.textContent = pol.reviewed_on
+                ? `Read ${pol.reviewed_on} by ${pol.reviewed_by || "unknown"}`
+                : "Pending manual review";
+        }
+        if (balanceEl) balanceEl.textContent = offer.copay_terms || "See vendor page";
+        if (eligEl) eligEl.textContent = offer.eligibility || "See vendor terms";
+
+        const cc = offer.catalog_check || {};
+        if (catEl) {
+            if (cc.status === "listed_active") {
+                catEl.textContent = `Listed active in ${cc.catalog_source || "public vendor catalog"}`;
+            } else if (cc.status === "retired_in_catalog") {
+                catEl.textContent = `Marked retired in ${cc.catalog_source || "public vendor catalog"}`;
+            } else {
+                catEl.textContent = "Not matched to a public catalog API";
+            }
+        }
+
+        const shotPath = (offer.visual_proof && offer.visual_proof.screenshot_path) || offer.screenshot_path || "";
+        const capAt = (offer.visual_proof && offer.visual_proof.captured_at) || "";
+        if (capEl) capEl.textContent = capAt ? String(capAt).slice(0, 10) : "";
+        if (imgEl && fbEl) {
+            if (shotPath) {
+                imgEl.src = shotPath.replace(/^docs\//, "");
+                imgEl.classList.remove("hidden");
+                fbEl.classList.add("hidden");
+            } else {
+                imgEl.src = "";
+                imgEl.classList.add("hidden");
+                fbEl.classList.remove("hidden");
+            }
+        }
+
+        const targetUrl = sanitizeUrl(offer.direct_verified_url || offer.verified_vendor_url || offer.url);
+        if (directLink) directLink.href = targetUrl;
+        if (sourceLink) sourceLink.href = sanitizeUrl(pol.evidence_url || pol.source_url || targetUrl);
+    };
+
+    window.openSelectedProofModal = function openSelectedProofModal() {
+        if (selectedInspectorId) openProofModal(selectedInspectorId);
+    };
+
     function renderCards() {
         const filtered = getFilteredOffers();
         const countEl = document.getElementById("resultsCount");
         if (countEl) countEl.textContent = `Showing ${filtered.length} of ${offersData.length} offers`;
         if (currentLayout === "list") renderTableView(filtered);
         else renderGridView(filtered);
+        if (filtered.length > 0) {
+            const keep = filtered.some((o) => o.id === selectedInspectorId);
+            selectOfferForInspector(keep ? selectedInspectorId : filtered[0].id);
+        }
     }
     window.renderCards = renderCards;
 

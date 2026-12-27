@@ -113,9 +113,63 @@
                 </div>
             </div>
 
-            <div id="offersGrid" class="offers-grid"></div>
-            <div id="offersTableContainer" class="table-wrap hidden">
-                <div id="offersTableBody"></div>
+            <div class="split-workspace">
+                <div class="catalog-pane">
+                    <div id="offersGrid" class="offers-grid"></div>
+                    <div id="offersTableContainer" class="table-wrap hidden">
+                        <div id="offersTableBody"></div>
+                    </div>
+                </div>
+
+                <aside id="evidenceInspector" class="inspector-drawer" aria-label="Evidence inspector drawer">
+                    <div class="inspector-header">
+                        <div style="min-width:0;">
+                            <div class="inspector-eyebrow">EVIDENCE INSPECTOR</div>
+                            <h2 id="inspTitle" class="inspector-title">Select an offer to inspect</h2>
+                        </div>
+                        <span id="inspBadge" class="badge">Status</span>
+                    </div>
+
+                    <div id="inspAlert" class="inspector-alert">Click any offer card or table row to inspect its verbatim vendor quote and automated check status.</div>
+
+                    <div class="inspector-section">
+                        <div class="inspector-label">Quoted Vendor Terms (Verbatim)</div>
+                        <blockquote id="inspQuote" class="evidence-quote">No offer selected.</blockquote>
+                        <div id="inspQuoteMeta" class="evidence-meta"></div>
+                    </div>
+
+                    <dl class="inspector-meta-grid">
+                        <div>
+                            <dt>Expected Checkout</dt>
+                            <dd id="inspBalance">—</dd>
+                        </div>
+                        <div>
+                            <dt>Eligibility</dt>
+                            <dd id="inspEligibility">—</dd>
+                        </div>
+                        <div class="inspector-meta-full">
+                            <dt>Catalog Corroboration</dt>
+                            <dd id="inspCatalog">—</dd>
+                        </div>
+                    </dl>
+
+                    <div class="inspector-section">
+                        <div class="inspector-label-row">
+                            <span class="inspector-label" style="margin:0;">Captured Vendor Page Snapshot</span>
+                            <span id="inspCapturedAt" class="evidence-meta tabular-nums" style="margin:0;"></span>
+                        </div>
+                        <div class="inspector-shot-wrap">
+                            <img id="inspImage" src="" alt="Captured screenshot of selected vendor offer page" class="hidden">
+                            <div id="inspFallback" class="inspector-shot-fallback">No screenshot captured for this offer.</div>
+                        </div>
+                    </div>
+
+                    <div class="inspector-actions">
+                        <a id="inspDirectLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open Vendor Page</a>
+                        <a id="inspSourceLink" href="#" target="_blank" rel="noopener" class="btn">Quoted Source</a>
+                        <button type="button" id="inspExpandBtn" class="btn" onclick="openSelectedProofModal()">Full Details</button>
+                    </div>
+                </aside>
             </div>
         </section>
 
