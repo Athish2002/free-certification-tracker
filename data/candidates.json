@@ -1,5 +1,33 @@
 {
-  "total_candidates": 0,
-  "leads": [],
-  "last_fetched": "2026-12-25T18:47:17.263434+00:00"
+  "total_candidates": 1,
+  "leads": [
+    {
+      "id": "blog-google-cloud-549aea4d",
+      "title": "What’s new in AI infrastructure and orchestration in December",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
+      "platform": "Google Cloud",
+      "source": "Google Cloud Blog Training",
+      "is_authentic_vendor": true,
+      "match_confidence": "High",
+      "authenticity_tier": "Vendor Official Blog",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": [
+          "through a single portable API",
+          "through packaging a coding agent in",
+          "through keeping GKE workloads schedu"
+        ]
+      },
+      "discovered_at": "2026-12-27T07:50:55.995742+00:00",
+      "vetting_status": "Rejected: IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
+      "rejection_reason": "IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
+      "vetted_at": "2026-12-27T07:50:56.114706+00:00"
+    }
+  ],
+  "last_fetched": "2026-12-27T07:50:56.111703+00:00",
+  "last_vetted": "2026-12-27T07:50:56.114758+00:00",
+  "vetted_promoted_count": 0,
+  "vetted_rejected_count": 1
 }

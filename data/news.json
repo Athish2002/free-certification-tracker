@@ -1,8 +1,50 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-25T18:50:17.088010+00:00",
-  "last_sync": "2026-12-25T18:50:17.088010+00:00",
+  "last_updated": "2026-12-27T07:53:59.803127+00:00",
+  "last_sync": "2026-12-27T07:53:59.803127+00:00",
   "news": [
+    {
+      "id": "microsoft-do-inconsistent-docs-hurt-ai-c",
+      "company": "Microsoft",
+      "source": "Microsoft DevBlogs",
+      "source_domain": "microsoft.com",
+      "category": "Cloud & AI",
+      "title": "Do inconsistent docs hurt AI coding agents?",
+      "summary": "Somewhere in your docs, two pages disagree. Coding agents often notice, follow the wrong page anyway, and pay for it in extra tokens or a broken build. The post Do inconsistent docs hurt AI coding agents? appeared first on Microsoft for Dev...",
+      "published_date": "2026-11-25",
+      "date": "2026-11-25",
+      "url": "https://devblogs.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
+      "impact_badge": "Cloud & AI Architecture",
+      "content_fingerprint": "80f7244042027b18f6807e2f1ad2cd2b720ac6727fb60711a462563c8b4705ce"
+    },
+    {
+      "id": "microsoft-azure-functions-hosted-skills",
+      "company": "Microsoft",
+      "source": "Microsoft DevBlogs",
+      "source_domain": "microsoft.com",
+      "category": "Cloud & AI",
+      "title": "Azure Functions Hosted Skills, Meet The Squish",
+      "summary": "Use Azure Functions Hosted Skills to combine LLM intent routing with deterministic, event-driven business logic. The post Azure Functions Hosted Skills, Meet The Squish appeared first on Microsoft for Developers.",
+      "published_date": "2026-12-21",
+      "date": "2026-12-21",
+      "url": "https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/",
+      "impact_badge": "Cloud & AI Architecture",
+      "content_fingerprint": "d86f62ba9148216f7037c13a9f9db5fabe3c60e034dccf59d227c76275eb0e88"
+    },
+    {
+      "id": "cisco-day-6-prompt-engineering-basi",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI",
+      "summary": "Learn prompt engineering basics and discover how to use AI responsibly to build a personalized certification study plan.",
+      "published_date": "2026-12-26",
+      "date": "2026-12-26",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "9d649140bf6322587368ada8615406539510433244e5724d60d6b2ce0584cbd2"
+    },
     {
       "id": "cisco-day-5-git-for-network-enginee",
       "company": "Cisco",
@@ -1360,48 +1402,6 @@
       "url": "https://blogs.cisco.com/learning/skills-to-jobs",
       "impact_badge": "Enterprise Networking",
       "content_fingerprint": "7023a792a5452252d69c605d03de443992087ca541583683e2c9f656d2199eff"
-    },
-    {
-      "id": "cisco-the-digital-networks-act-buil",
-      "company": "Cisco",
-      "source": "Cisco Blogs",
-      "source_domain": "blogs.cisco.com",
-      "category": "Tech Development",
-      "title": "The Digital Networks Act: Building the connectivity infrastructure Europe needs for AI",
-      "summary": "Three priorities for the Digital Networks Act to support Europe's AI ambitions: reducing regulatory burdens, scaling AI-ready infrastructure and modernising connectivity.",
-      "published_date": "2026-11-13",
-      "date": "2026-11-13",
-      "url": "https://blogs.cisco.com/gov/digital-networks-act-connectivity-infrastructure-europe-ai",
-      "impact_badge": "Enterprise Networking",
-      "content_fingerprint": "f42f1a05cac5b052a43892099bd77a178e3e9844fd1cf116b918d022c93e3678"
-    },
-    {
-      "id": "github-build-once-run-on-any-agent",
-      "company": "GitHub",
-      "source": "GitHub Engineering Blog",
-      "source_domain": "github.blog",
-      "category": "Tech Development",
-      "title": "Build once, run on any agent: A practical guide to agent skills",
-      "summary": "Agent skills capture repeatable engineering work in files teams can review and reuse, while tools, project context, and permissions remain specific to the host that runs them. The post Build once, run on any agent: A practical guide to agen...",
-      "published_date": "2026-11-12",
-      "date": "2026-11-12",
-      "url": "https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
-      "impact_badge": "Developer Tooling",
-      "content_fingerprint": "342289a78768e49f53bfd4223d5ad397ca096ae7e4bc58bab13093446bbfc801"
-    },
-    {
-      "id": "github-github-availability-report-oc",
-      "company": "GitHub",
-      "source": "GitHub Engineering Blog",
-      "source_domain": "github.blog",
-      "category": "Tech Development",
-      "title": "GitHub availability report: October 2026",
-      "summary": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: October 2026 appeared first on The GitHub Blog.",
-      "published_date": "2026-11-13",
-      "date": "2026-11-13",
-      "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
-      "impact_badge": "Developer Tooling",
-      "content_fingerprint": "e9714ca2ec709e86791be2a5d4c255ee60aebf11772dec57ebe24691d0398f93"
     }
   ],
   "total_items": 100

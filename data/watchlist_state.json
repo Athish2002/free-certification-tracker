@@ -11,7 +11,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -29,7 +29,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -44,7 +44,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-07T04:18:51.345253+00:00"
@@ -61,7 +61,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -97,7 +97,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -119,7 +119,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-19T05:20:31.921978+00:00"
@@ -135,7 +135,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -158,7 +158,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -244,7 +244,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-17T17:59:23.660390+00:00"
@@ -259,7 +259,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -274,7 +274,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-16T21:10:05.318083+00:00"
@@ -295,7 +295,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -316,25 +316,24 @@
       "step 0: log in now. need a juniper account? create one here (select 'guest user access'). once logged in, you can register for free open learning training here on the juniper learning portal."
     ],
     "campaign_signals": {
-      "offer_kind": "free_voucher",
+      "offer_kind": "discount",
       "exam_codes": [],
       "discount_mentions": [
-        "exam voucher",
         "discount"
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "salesforce-quests": {
     "lines": [
-      "* general sweepstakes terms for trailblazer quests",
       "become a trailblazer.unlock free hands-on learning, our global community, original series, and support.join for free",
       "choose a questquests challenge different skills. from beginners to experts, there's a quest for everyone.",
-      "complete the challengeeach quest runs for a limited period of time and has specific tasks for learners to carry out."
+      "complete the challengeeach quest runs for a limited period of time and has specific tasks for learners to carry out.",
+      "general sweepstakes terms for trailblazer quests"
     ],
     "campaign_signals": {
       "offer_kind": "event_challenge",
@@ -342,10 +341,10 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": "2026-11-27T02:39:24.215644+00:00"
+    "last_changed_at": "2026-12-27T07:51:39.126468+00:00"
   },
   "aws-certification": {
     "lines": [
@@ -363,7 +362,7 @@
       ],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-24T18:50:12.941062+00:00"
@@ -381,14 +380,14 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
   },
   "gcp-certification": {
     "lines": [
-      "80% of google cloud learners say that having a certification contributes to faster promotion.*",
+      "80% of google cloud learners say that having a certification contributes to faster promotion.",
       "google cloud certifications can help you land in-demand jobs, get promoted faster, and contribute to your professional success.",
       "start free",
       "try it free"
@@ -399,10 +398,10 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
-    "last_changed_at": null
+    "last_changed_at": "2026-12-27T07:51:39.126468+00:00"
   },
   "hashicorp-certifications": {
     "lines": [],
@@ -412,7 +411,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -435,7 +434,7 @@
         "through free self"
       ]
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-12-08T23:38:03.279129+00:00"
@@ -453,7 +452,7 @@
         "through knowledge assessments"
       ]
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -469,7 +468,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": null
@@ -485,8 +484,8 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
-    "last_result": "read",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
+    "last_result": "unreadable",
     "baseline_at": "2026-11-17T02:49:37.882748+00:00",
     "last_changed_at": "2026-11-21T19:24:12.817370+00:00"
   },
@@ -498,7 +497,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -511,7 +510,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
@@ -531,7 +530,7 @@
       "discount_mentions": [],
       "deadline_hints": []
     },
-    "checked_at": "2026-12-25T18:47:48.291623+00:00",
+    "checked_at": "2026-12-27T07:51:39.126468+00:00",
     "last_result": "read",
     "baseline_at": "2026-12-07T04:18:51.345253+00:00",
     "last_changed_at": null
