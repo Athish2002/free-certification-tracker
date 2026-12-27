@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-27T07:53:59.803127+00:00",
-  "last_sync": "2026-12-27T07:53:59.803127+00:00",
+  "last_updated": "2026-12-27T18:10:46.614020+00:00",
+  "last_sync": "2026-12-27T18:10:46.614020+00:00",
   "news": [
+    {
+      "id": "cisco-day-7-advanced-gpt-prompts-fo",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 7: Advanced GPT Prompts for Network Engineers: From Zero-Shot to Few-Shot",
+      "summary": "Getting different answers from AI when you ask for a joke is fun... but when you're asking for help with network operations? Not so much. You can solve this by using the \"Few-Shot Prompt\" strategy of prompting.",
+      "published_date": "2026-12-27",
+      "date": "2026-12-27",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "50be45fdf16c39459007d982bbd9b7ded3a194016ef06611d4a908f0246d5df8"
+    },
     {
       "id": "microsoft-do-inconsistent-docs-hurt-ai-c",
       "company": "Microsoft",
@@ -1388,20 +1402,6 @@
       "url": "https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker/",
       "impact_badge": "Cloud Platform",
       "content_fingerprint": "1ddaa0c99542effe22214081322c10301c4acb2d0dee317f2c68a597792d1970"
-    },
-    {
-      "id": "cisco-skills-to-jobs-a-strategic-ca",
-      "company": "Cisco",
-      "source": "Cisco Blogs",
-      "source_domain": "blogs.cisco.com",
-      "category": "Tech Development",
-      "title": "Skills-to-Jobs: A Strategic Career Ecosystem to Close the Gap",
-      "summary": "Cisco Networking Academy showcases three career platforms that bridges the gap between talent and opportunity by connecting learners to careers.",
-      "published_date": "2026-11-12",
-      "date": "2026-11-12",
-      "url": "https://blogs.cisco.com/learning/skills-to-jobs",
-      "impact_badge": "Enterprise Networking",
-      "content_fingerprint": "7023a792a5452252d69c605d03de443992087ca541583683e2c9f656d2199eff"
     }
   ],
   "total_items": 100

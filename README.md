@@ -7,7 +7,7 @@
 ![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-42-blue.svg) 
 ![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-2%20Active-success.svg) 
 ![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-25%2F42%20Captured-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-16%2F42%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -24,12 +24,12 @@
 | **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
 | **Offers Tracked** | **42 Total** (9 Active, 20 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
 | **Needs Review** | **0** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **25/42 (60%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Screenshots Captured** | **16/42 (38%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Historical Archive** | **13 Campaigns** | Past campaigns written up by hand; no screenshots of the original pages exist |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-12-27 07:51 UTC` (13:21 IST • 02:51 EST • 08:51 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-27 18:08 UTC` (23:38 IST • 13:08 EST • 19:08 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -103,24 +103,24 @@
 | Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
 | :--- | :--- | :---: | :---: | :--- |
 | **ISC2** | Certified in Cybersecurity (CC) | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/isc2-one-million-cc.png) | Closure Invariant: Campaign concluded or registrations closed ('has concluded') |
-| **Oracle Cloud** | OCI Foundations & Associate Certifications | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-free-cert.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **Oracle Cloud** | OCI Foundations & Associate Certifications | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Cisco** | Cisco Continuing Education (Recertification) | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
-| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🔴 Expired | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027. |
 | **Salesforce** | Salesforce Certified Administrator / App Builder | 🔴 Expired | — | Retired (Unreadable/Failed x6): Maintenance Invariant: Portal currently down for maintenance ('scheduled maintenance') |
 | **Postman** | Postman API Fundamentals Student / Pro Expert | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
-| **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🔴 Expired | [📸 Screenshot](docs/screenshots/fortinet-cybersecurity-fundamentals.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **GitHub** | GitHub Foundations | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-student-foundations.png) | Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits. |
-| **Red Hat** | Red Hat Enterprise Linux & OpenShift Technical Accreditations | 🔴 Expired | [📸 Screenshot](docs/screenshots/redhat-skills-assessment-rhel.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **Red Hat** | Red Hat Enterprise Linux & OpenShift Technical Accreditations | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
-| **GitLab** | GitLab Certified Associate | 🔴 Expired | [📸 Screenshot](docs/screenshots/gitlab-certified-associate.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
-| **Splunk** | Splunk Core Observability & Defense Fundamentals | 🔴 Expired | [📸 Screenshot](docs/screenshots/splunk-certified-defense-analyst.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
-| **IBM** | IBM Enterprise Cybersecurity Practitioner | 🔴 Expired | [📸 Screenshot](docs/screenshots/ibm-skillsbuild-cybersecurity.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **GitLab** | GitLab Certified Associate | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **Splunk** | Splunk Core Observability & Defense Fundamentals | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **IBM** | IBM Enterprise Cybersecurity Practitioner | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
 | **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
-| **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/cisco-netacad-cyberops.png) | Retired (Unreviewed 30d > 7d since 2026-11-27): Moved from Review Needed to Expired archive until manually re-read. |
+| **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🔴 Expired | — | Retired (Unreviewed 30d > 7d since 2026-11-27): Moved from Review Needed to Expired archive until manually re-read. |
 | **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
-| **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🔴 Expired | [📸 Screenshot](docs/screenshots/aws-cloud-quest-practitioner.png) | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
+| **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
 
 </details>
@@ -135,6 +135,7 @@
 
 | Published | Vendor | Category | Tag | Headline & Feed Summary | Source |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| `2026-12-27` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 7: Advanced GPT Prompts for Network Engineers: From Zero-Shot to Few-Shot](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7)**<br>Getting different answers from AI when you ask for a joke is fun... but when you're asking for help with network operations? Not so much. You can solve this by using the "Few-Shot Prompt" strategy of prompting. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7)<br>`blogs.cisco.com` |
 | `2026-11-25` | **Microsoft** | Cloud & AI | `Cloud & AI Architecture` | **[Do inconsistent docs hurt AI coding agents?](https://devblogs.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)**<br>Somewhere in your docs, two pages disagree. Coding agents often notice, follow the wrong page anyway, and pay for it in extra tokens or a broken build. The post Do inconsistent docs hurt AI coding agents? appeared first on Microsoft for Dev... | [Microsoft DevBlogs](https://devblogs.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)<br>`microsoft.com` |
 | `2026-12-21` | **Microsoft** | Cloud & AI | `Cloud & AI Architecture` | **[Azure Functions Hosted Skills, Meet The Squish](https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/)**<br>Use Azure Functions Hosted Skills to combine LLM intent routing with deterministic, event-driven business logic. The post Azure Functions Hosted Skills, Meet The Squish appeared first on Microsoft for Developers. | [Microsoft DevBlogs](https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/)<br>`microsoft.com` |
 | `2026-12-26` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6)**<br>Learn prompt engineering basics and discover how to use AI responsibly to build a personalized certification study plan. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6)<br>`blogs.cisco.com` |
@@ -144,7 +145,6 @@
 | `2026-12-23` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[Building partition-aware infrastructure as code for the AWS European Sovereign Cloud](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)**<br>Build one CDK or Terraform codebase and one pipeline that deploy the same workload to AWS Regions and to the AWS European Sovereign Cloud. This post covers four principles for partition-aware infrastructure as code and introduces esc-prefli... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)<br>`aws.amazon.com` |
 | `2026-12-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 3: Introduction to Vim: Edit Configs and Scripts Faster from the Command Line](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3)**<br>Learn essential Vim modes and commands to edit configuration files and scripts quickly-even on remote Linux systems without a graphical editor. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3)<br>`blogs.cisco.com` |
 | `2026-12-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[Project Quarry Expands to Detecting Memory Poisoning in AI Agents](https://blogs.cisco.com/ai/project-quarry-expands-to-detecting-memory-poisoning-in-ai-agents)**<br>An AI agent reads a document supplied by an outside party and, moments later, the agent asks to update a persistent memory setting that controls whether its actions need approval. Reading a document and updating memory are both routine part... | [Cisco Blogs](https://blogs.cisco.com/ai/project-quarry-expands-to-detecting-memory-poisoning-in-ai-agents)<br>`blogs.cisco.com` |
-| `2026-12-22` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/)**<br>QyrusAI built AI Session on Amazon Bedrock AgentCore and AWS Device Farm and estimates it lowers mobile testing costs by 79%, with reviewable evidence from real Android and iOS devices. See how QyrusAI turns a natural-language test objectiv... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore/)<br>`aws.amazon.com` |
 
 Browse all **100** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/).
 
@@ -344,7 +344,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | :--- | :--- | :--- | :---: | :---: |
 | **Microsoft** | [Microsoft Learn credentials hub](https://learn.microsoft.com/en-us/credentials/) | — | no change seen yet | 2026-12-27 |
 | **Microsoft** | [Microsoft Learn challenges](https://learn.microsoft.com/en-us/training/challenges) | — | no change seen yet | 2026-12-27 |
-| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | — | 2026-12-07 | 2026-12-27 |
+| **Microsoft** | [Microsoft Skills Hub blog](https://techcommunity.microsoft.com/category/skills-hub/blog/skills-hub-blog) | — | 2026-12-07 | could not be read |
 | **Oracle** | [Oracle certification page](https://www.oracle.com/education/certification/) | — | no change seen yet | 2026-12-27 |
 | **Linux Foundation** | [LiFT scholarships](https://www.linuxfoundation.org/about/lift-scholarships) | `event_challenge` • CKA, CKS, LFCS | no change seen yet | 2026-12-27 |
 | **Linux Foundation** | [Linux Foundation training scholarships](https://training.linuxfoundation.org/about/scholarships/) | `event_challenge` | 2026-12-19 | 2026-12-27 |
@@ -363,7 +363,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | 2026-12-08 | 2026-12-27 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-12-27 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-12-27 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | could not be read |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-12-27 |
 | **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2026-12-27 |
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2026-12-27 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2026-12-27 |
@@ -444,4 +444,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-27 07:51 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-27 18:08 UTC`.*

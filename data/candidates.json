@@ -23,11 +23,11 @@
       "discovered_at": "2026-12-27T07:50:55.995742+00:00",
       "vetting_status": "Rejected: IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
       "rejection_reason": "IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
-      "vetted_at": "2026-12-27T07:50:56.114706+00:00"
+      "vetted_at": "2026-12-27T18:07:29.312804+00:00"
     }
   ],
-  "last_fetched": "2026-12-27T07:50:56.111703+00:00",
-  "last_vetted": "2026-12-27T07:50:56.114758+00:00",
+  "last_fetched": "2026-12-27T18:07:29.308989+00:00",
+  "last_vetted": "2026-12-27T18:07:29.312868+00:00",
   "vetted_promoted_count": 0,
   "vetted_rejected_count": 1
 }
