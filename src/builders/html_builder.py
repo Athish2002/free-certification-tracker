@@ -60,9 +60,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "checkout_field",
         "claim_steps",
         "redemption_guide",
-        "authenticity_score",
         "screenshot_path",
-        "visual_proof",
         "policy_note",
         "inspection_notes",
         "evidence_check",
@@ -74,9 +72,11 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
     m = {k: o[k] for k in keys if k in o and o[k] is not None}
     if "policy_note" not in m and o.get("truth_verification") is not None:
         m["policy_note"] = o["truth_verification"]
-    if "visual_proof" in m and isinstance(m["visual_proof"], dict):
-        vp_keys = ("screenshot_path", "status", "captured_at", "captured_url", "zero_dollar_confirmed")
-        m["visual_proof"] = {k: m["visual_proof"][k] for k in vp_keys if k in m["visual_proof"]}
+    if "visual_proof" in o and isinstance(o["visual_proof"], dict):
+        m["visual_proof"] = {
+            "screenshot_path": o["visual_proof"].get("screenshot_path"),
+            "captured_at": o["visual_proof"].get("captured_at"),
+        }
     m["category_tier"] = classify_offer_tier(o)
     m["has_proof"] = has_real_proof(o)
     copay = copay_terms(o)

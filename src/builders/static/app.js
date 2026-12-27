@@ -660,11 +660,20 @@ function sanitizeUrl(url) {
 
         if (alertEl) {
             if (offer.status === "Active") {
-                alertEl.className = "modal-alert badge-active";
-                alertEl.textContent = "Status Active: Vendor page returned HTTP 200 and recorded source quote matched.";
+                alertEl.className = "modal-alert";
+                const ec = offer.evidence_check || {};
+                let checkText = "Not yet re-checked automatically";
+                if (ec.result === "found") {
+                    checkText = `Sentence found on vendor page (${escapeHtml(String(ec.checked_at || "").slice(0, 10))})`;
+                } else if (ec.result === "not_found") {
+                    checkText = `Sentence not found on last check (${escapeHtml(String(ec.checked_at || "").slice(0, 10))})`;
+                } else if (ec.result) {
+                    checkText = `Automated check result: ${escapeHtml(String(ec.result))}`;
+                }
+                alertEl.textContent = checkText;
             } else {
                 alertEl.className = "modal-alert badge-warn";
-                alertEl.textContent = `Status ${offer.status}: ${offer.inspection_notes || "Not shown as Active."}`;
+                alertEl.textContent = `Status ${escapeHtml(offer.status)}: ${escapeHtml(offer.inspection_notes || "Not shown as Active.")}`;
             }
         }
         if (badgeEl) badgeEl.textContent = offer.status;
@@ -673,15 +682,28 @@ function sanitizeUrl(url) {
         const pol = getPolicy(offer);
         if (pol && policyCard) {
             policyCard.classList.remove("hidden");
-            if (policyTypeEl) policyTypeEl.textContent = String(pol.policy_type || "policy").replace(/_/g, " ").toUpperCase();
+            if (policyTypeEl) {
+                const pt = String(pol.policy_type || "policy").replace(/_/g, " ").toLowerCase();
+                policyTypeEl.textContent = pt;
+            }
             if (sourceNameEl) sourceNameEl.textContent = pol.source_name || pol.truth_source_name || offer.platform;
             if (sourceLink) sourceLink.href = sanitizeUrl(pol.source_url || pol.truth_source_url || offer.url);
             if (policyNotesEl) policyNotesEl.textContent = pol.verdict_notes || "";
             if (quoteEl) quoteEl.textContent = pol.evidence_quote ? `"${pol.evidence_quote}"` : "No verbatim sentence recorded.";
             if (quoteMetaEl) {
-                quoteMetaEl.textContent = pol.reviewed_on
+                const readLine = pol.reviewed_on
                     ? `Read ${pol.reviewed_on} by ${pol.reviewed_by || "unknown"}`
                     : "Pending manual review";
+                const ec = offer.evidence_check || {};
+                let checkLine = "";
+                if (ec.result === "found") {
+                    checkLine = `Sentence found on vendor page (${escapeHtml(String(ec.checked_at || "").slice(0, 10))})`;
+                } else if (ec.result === "not_found") {
+                    checkLine = `Sentence not found on last check (${escapeHtml(String(ec.checked_at || "").slice(0, 10))})`;
+                } else if (ec.result) {
+                    checkLine = `Automated check result: ${escapeHtml(String(ec.result))}`;
+                }
+                quoteMetaEl.textContent = pol.reviewed_on ? `${readLine} · ${checkLine}` : `${readLine} · ${checkLine}`;
             }
         } else if (policyCard) {
             policyCard.classList.add("hidden");
