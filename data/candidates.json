@@ -1,5 +1,5 @@
 {
-  "total_candidates": 1,
+  "total_candidates": 2,
   "leads": [
     {
       "id": "blog-google-cloud-549aea4d",
@@ -23,11 +23,35 @@
       "discovered_at": "2026-12-27T07:50:55.995742+00:00",
       "vetting_status": "Rejected: IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
       "rejection_reason": "IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('What’s new in AI infrastructure and orchestration in Decembe')",
-      "vetted_at": "2026-12-28T06:46:13.158817+00:00"
+      "vetted_at": "2026-12-28T22:34:04.274493+00:00"
+    },
+    {
+      "id": "blog-google-cloud-6f8b7fb6",
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
+      "platform": "Google Cloud",
+      "source": "Google Cloud Blog Training",
+      "is_authentic_vendor": true,
+      "match_confidence": "High",
+      "authenticity_tier": "Vendor Official Blog",
+      "campaign_signals": {
+        "offer_kind": "free_training_badge",
+        "exam_codes": [],
+        "discount_mentions": [],
+        "deadline_hints": [
+          "through Gemini Discovery Labs and Cu",
+          "through dedicated showcase booths an",
+          "through the Digital Workspace Soluti"
+        ]
+      },
+      "discovered_at": "2026-12-28T22:34:03.988595+00:00",
+      "vetting_status": "Rejected: IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('Celebrating our Google Intelligent Endpoints Champions and P')",
+      "rejection_reason": "IRRELEVANT_TOPIC: Title does not mention certifications, exams, vouchers, or skill credentials ('Celebrating our Google Intelligent Endpoints Champions and P')",
+      "vetted_at": "2026-12-28T22:34:04.274589+00:00"
     }
   ],
-  "last_fetched": "2026-12-28T06:46:13.156194+00:00",
-  "last_vetted": "2026-12-28T06:46:13.158864+00:00",
+  "last_fetched": "2026-12-28T22:34:04.272071+00:00",
+  "last_vetted": "2026-12-28T22:34:04.274617+00:00",
   "vetted_promoted_count": 0,
-  "vetted_rejected_count": 1
+  "vetted_rejected_count": 2
 }

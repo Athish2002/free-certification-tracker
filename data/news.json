@@ -1,8 +1,36 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-27T18:10:46.614020+00:00",
-  "last_sync": "2026-12-27T18:10:46.614020+00:00",
+  "last_updated": "2026-12-28T22:37:21.097697+00:00",
+  "last_sync": "2026-12-28T22:37:21.097697+00:00",
   "news": [
+    {
+      "id": "cisco-day-8-how-ssh-password-cracki",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 8: How SSH Password Cracking Works and How to Defend Against It",
+      "summary": "See how SSH password attacks work in a safe lab and learn practical defenses, from strong credentials and SSH keys to login limits and monitoring.",
+      "published_date": "2026-12-28",
+      "date": "2026-12-28",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-8",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "2df5bc39bd9d00d4fa5d88f7eef4f17212a5001fdaffecbe106178f801143535"
+    },
+    {
+      "id": "google-cloud-celebrating-our-google-intelli",
+      "company": "Google Cloud",
+      "source": "Google Cloud Blog",
+      "source_domain": "cloud.google.com",
+      "category": "Infrastructure & Silicon",
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "summary": "Organizations around the world are redefining modern work, security, and productivity with Google Intelligent Endpoints. From safeguarding sensitive data in heavily regulated industries to mobilizing frontline workforces at scale, our enter...",
+      "published_date": "2026-12-28",
+      "date": "2026-12-28",
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
+      "impact_badge": "Cloud Platform",
+      "content_fingerprint": "22e900b818b41a062aa2e983362bdacfac41271113516172bfe407c789ebe594"
+    },
     {
       "id": "cisco-day-7-advanced-gpt-prompts-fo",
       "company": "Cisco",
@@ -1374,34 +1402,6 @@
       "url": "https://aws.amazon.com/blogs/architecture/how-thermo-fisher-scientific-built-ai-powered-patient-matching-on-aws/",
       "impact_badge": "Architecture RFC",
       "content_fingerprint": "5495201f8df0d8b1f2fd1ee6c1787be5452f489cd98d48dfb877868b6b80da2f"
-    },
-    {
-      "id": "cisco-byoh-bring-your-own-harness-w",
-      "company": "Cisco",
-      "source": "Cisco Blogs",
-      "source_domain": "blogs.cisco.com",
-      "category": "Tech Development",
-      "title": "BYOH: Bring Your Own Harness with Cisco IQ, for partners",
-      "summary": "With bringing your own harness (BYOH) trusted context has become part of the security perimeter. Here's how Cisco IQ fits in.",
-      "published_date": "2026-11-13",
-      "date": "2026-11-13",
-      "url": "https://blogs.cisco.com/customerexperience/byoh-bring-your-own-harness-with-cisco-iq-for-partners",
-      "impact_badge": "Enterprise Networking",
-      "content_fingerprint": "5a561d990da4fe16900f1b707bacb9297d77c232ddb36714dc9f0fe4c18849b2"
-    },
-    {
-      "id": "google-cloud-new-ai-agent-observability-and",
-      "company": "Google Cloud",
-      "source": "Google Cloud Blog",
-      "source_domain": "cloud.google.com",
-      "category": "Infrastructure & Silicon",
-      "title": "New AI agent observability and governance across BigQuery and Looker",
-      "summary": "As enterprises move AI agents from experimental prototypes into production, data and platform teams are discovering that deploying an agent is only half the battle - you also need to see how it reasons, which data it touches, and what it co...",
-      "published_date": "2026-11-13",
-      "date": "2026-11-13",
-      "url": "https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker/",
-      "impact_badge": "Cloud Platform",
-      "content_fingerprint": "1ddaa0c99542effe22214081322c10301c4acb2d0dee317f2c68a597792d1970"
     }
   ],
   "total_items": 100
