@@ -29,7 +29,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
-| **Last Automated Inspection** | `2026-12-29 07:16 UTC` (12:46 IST • 02:16 EST • 08:16 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-29 20:02 UTC` (01:32 IST • 15:02 EST • 21:02 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -135,6 +135,7 @@
 
 | Published | Vendor | Category | Tag | Headline & Feed Summary | Source |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| `2026-12-29` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9)**<br>Learn how eBPF lets you trace system calls and filter network traffic inside the Linux kernel with this hands-on Cisco U. tutorial. ⁠... | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9)<br>`blogs.cisco.com` |
 | `2026-12-28` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 8: How SSH Password Cracking Works and How to Defend Against It](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-8)**<br>See how SSH password attacks work in a safe lab and learn practical defenses, from strong credentials and SSH keys to login limits and monitoring. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-8)<br>`blogs.cisco.com` |
 | `2026-12-28` | **Google Cloud** | Infrastructure & Silicon | `Cloud Platform` | **[Celebrating our Google Intelligent Endpoints Champions and Partners](https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/)**<br>Organizations around the world are redefining modern work, security, and productivity with Google Intelligent Endpoints. From safeguarding sensitive data in heavily regulated industries to mobilizing frontline workforces at scale, our enter... | [Google Cloud Blog](https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/)<br>`cloud.google.com` |
 | `2026-12-27` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 7: Advanced GPT Prompts for Network Engineers: From Zero-Shot to Few-Shot](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7)**<br>Getting different answers from AI when you ask for a joke is fun... but when you're asking for help with network operations? Not so much. You can solve this by using the "Few-Shot Prompt" strategy of prompting. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7)<br>`blogs.cisco.com` |
@@ -144,7 +145,6 @@
 | `2026-12-25` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 5: Git for Network Engineers: Track and Share Your Configs and Scripts](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5)**<br>Learn Git basics for network engineers: track configuration changes, manage scripts, and collaborate using version control. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5)<br>`blogs.cisco.com` |
 | `2026-12-24` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 4: Configure Your First ACL: A Hands-On Start to Network Security](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4)**<br>Learn how access control lists filter network traffic, explore standard and extended ACLs, and configure your first ACL with a hands-on CCNA tutorial. ⁠... | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4)<br>`blogs.cisco.com` |
 | `2026-12-23` | **Cisco** | Tech Development | `Enterprise Networking` | **[NoteStradamus: Notes to Predict Closed LLM Behavior](https://blogs.cisco.com/ai/notestradamus-notes-to-predict-closed-llm-behavior)**<br>Why interpretability matters Before relying on an LLM's answer, it helps to know whether the input is the kind that model tends to get wrong. Interpretability is how we get that knowledge: it turns a model from something we can only score i... | [Cisco Blogs](https://blogs.cisco.com/ai/notestradamus-notes-to-predict-closed-llm-behavior)<br>`blogs.cisco.com` |
-| `2026-12-23` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[Building partition-aware infrastructure as code for the AWS European Sovereign Cloud](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)**<br>Build one CDK or Terraform codebase and one pipeline that deploy the same workload to AWS Regions and to the AWS European Sovereign Cloud. This post covers four principles for partition-aware infrastructure as code and introduces esc-prefli... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/)<br>`aws.amazon.com` |
 
 Browse all **100** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/).
 
@@ -363,7 +363,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | 2026-12-08 | 2026-12-29 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-12-29 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-12-29 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-12-29 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | could not be read |
 | **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2026-12-29 |
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2026-12-29 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2026-12-29 |
@@ -444,4 +444,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-29 07:16 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-29 20:02 UTC`.*

@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-28T22:37:21.097697+00:00",
-  "last_sync": "2026-12-28T22:37:21.097697+00:00",
+  "last_updated": "2026-12-29T20:05:13.451537+00:00",
+  "last_sync": "2026-12-29T20:05:13.451537+00:00",
   "news": [
+    {
+      "id": "cisco-day-9-trace-and-filter-traffi",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
+      "summary": "Learn how eBPF lets you trace system calls and filter network traffic inside the Linux kernel with this hands-on Cisco U. tutorial. ⁠...",
+      "published_date": "2026-12-29",
+      "date": "2026-12-29",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "dc9de3e910b831249b73504b26b3aa0e4ff5da48d60ab0c37456fd69918e5499"
+    },
     {
       "id": "cisco-day-8-how-ssh-password-cracki",
       "company": "Cisco",
@@ -1388,20 +1402,6 @@
       "url": "https://cloud.google.com/blog/topics/hpc/whats-new-in-hpc-and-ai-at-sc26/",
       "impact_badge": "Cloud Platform",
       "content_fingerprint": "81b890b4e9e4f3371383eebc2be4147bb2fcb51b468cfca8f17a15cbadcf5f35"
-    },
-    {
-      "id": "amazon-web-services-how-thermo-fisher-scientific-b",
-      "company": "Amazon Web Services",
-      "source": "AWS Architecture Blog",
-      "source_domain": "aws.amazon.com",
-      "category": "Infrastructure & Silicon",
-      "title": "How Thermo Fisher Scientific built AI-powered patient matching on AWS",
-      "summary": "Learn how Thermo Fisher Scientific built an AI-powered patient-matching platform on AWS, modernizing its clinical trial recruitment data foundation and using AWS Countdown Premium to de-risk the production launch.",
-      "published_date": "2026-11-13",
-      "date": "2026-11-13",
-      "url": "https://aws.amazon.com/blogs/architecture/how-thermo-fisher-scientific-built-ai-powered-patient-matching-on-aws/",
-      "impact_badge": "Architecture RFC",
-      "content_fingerprint": "5495201f8df0d8b1f2fd1ee6c1787be5452f489cd98d48dfb877868b6b80da2f"
     }
   ],
   "total_items": 100
