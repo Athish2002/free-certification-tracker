@@ -1,0 +1,59 @@
+name: Freebies Scan
+
+on:
+  schedule:
+    # Every day at 05:37 UTC, between the two certification runs
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with tracker.yml so the two never commit at the same time
+concurrency:
+  group: "certpulse-tracker"
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Scan vendor pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/scan_freebies.py --issue
+
+      - name: Rebuild and test
+        run: |
+          python -m src.builders
+          python -m pytest tests -n auto --dist loadscope -q
+
+      - name: Sync with main before committing
+        run: git pull --rebase --autostash origin main
+
+      # The site itself is deployed by the next tracker.yml run
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore(data): daily freebies scan [skip ci]"
+          file_pattern: "README.md data/freebies_checks.json data/freebies_scan.json data/summary.json data/.build_fingerprint docs/index.html"
+          commit_user_name: "CertPulse Bot"
+          commit_user_email: "actions@github.com"
+          commit_author: "CertPulse Bot <actions@github.com>"

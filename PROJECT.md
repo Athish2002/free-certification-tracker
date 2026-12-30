@@ -13,12 +13,14 @@
 - `src/collector.py`: Candidate lead collection from curated vendor RSS/Atom feeds and domain-allow-listed candidate triage (vetted leads always enter as `Review Needed`).
 - `src/authenticity.py`: HTTPS enforcement, vendor domain allow-listing, shortener/redirect checks.
 - `src/watchlist.py`: Watches high-interest vendor pages for visible wording changes across runs (`data/watchlist.json`, `data/watchlist_state.json`, `data/watchlist_changes.json`).
+- `src/freebies.py` + `scripts/scan_freebies.py`: Non-certification freebies (`data/freebies.json`, hand-maintained) and their separate daily scan (`.github/workflows/freebies-scan.yml`), which checks the quotes and reports new offer wording.
 - `src/news_collector.py`: Vendor engineering blog & feed ingestion (`data/news.json`).
 - `src/builders/`:
-  - `html_builder.py` + `templates/index.html.j2` + `static/styles.css` + `static/app.js`: Jinja2 static dashboard compiler with zero external CSS CDNs.
+  - `html_builder.py` + `templates/index.html.j2` + `static/styles.css` + `static/app.js`: Jinja2 static dashboard compiler (zero external CSS CDNs) with a split catalog + persistent Evidence Inspector drawer.
   - `readme_builder.py`: Generates `README.md` with timezone timestamps, quoted sources, and top 10 latest engineering news items.
   - `theme_engine.py` & `client_bundle.py`: GitHub Dark/Light design tokens and frontend asset loaders.
-- `src/main.py`: CLI orchestrator running candidate triage, single-pass Playwright inspection, quote verification, policy enforcement, watchlist checks, `data/run_telemetry.json`, news sync, and `build_all`.
+- `scripts/open_watch_issues.py`: Opens or updates `[WATCH]` issues for watchlist page diffs and 5-day pre-expiry `[REVIEW DUE]` alerts for Active offers.
+- `src/main.py`: CLI orchestrator running candidate triage, single-pass Playwright inspection, quote verification, public catalog corroboration, policy enforcement, watchlist checks, `data/run_telemetry.json`, news sync, and `build_all`.
 
 ## Data Files
 

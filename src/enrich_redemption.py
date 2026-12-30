@@ -1,10 +1,11 @@
 """
-Utility script to enrich data/offers.json with hand-written redemption guidance:
-the vendor portal, where a voucher is entered, and generic step-by-step instructions.
+Writes the hand-written redemption steps for open offers into data/offers.json.
 
-No voucher codes are stored. Real codes are issued to individual candidates by the vendor;
-this project never has them. The "cart_balance_verified" strings are hand-written expectations,
-not the result of a test checkout.
+Each step states only what the vendor page said when it was read on 2026-12-30. Offers that are not
+open have no entry here: their steps are not published. No voucher codes are stored, and the
+"cart_balance_verified" strings are expectations, not the result of a test checkout.
+
+Run by hand after editing: python -m src.enrich_redemption
 """
 
 import json
@@ -12,412 +13,142 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "offers.json"
 
+_FREE = "$0.00 expected (per hand-maintained policy note; not test-purchased)"
+
 REDEMPTION_MAP = {
-    "isc2-one-million-cc": {
-        "redemption_portal": "https://home.pearsonvue.com/isc2",
-        "portal_name": "Pearson VUE (ISC2 Candidate Portal)",
-        "checkout_field": "Payment and Billing Step -> 'Add Voucher or Promo Code' modal",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Log into your ISC2 Candidate profile and complete the free CC self-paced course.",
-            "Retrieve your unique 100% discount promo voucher code from the candidate dashboard.",
-            "Navigate to Pearson VUE (home.pearsonvue.com/isc2) and select the Certified in Cybersecurity exam.",
-            "On the Payment Step, click 'Add Voucher or Promo Code', paste the voucher, and verify balance drops from $199 to $0.00.",
-        ],
-    },
-    "oracle-oci-free-cert": {
-        "redemption_portal": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate-2023/127177",
-        "portal_name": "Oracle University MyLearn Portal",
-        "checkout_field": "Oracle University MyLearn -> 'Schedule Free Exam' button",
-        "application_flow_type": "Automated Account Link Waiver",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Sign in to Oracle MyLearn with a free Oracle Single Sign-On (SSO) account.",
-            "Complete the designated OCI Foundations or Associate learning path training modules.",
-            "Click Schedule Certification Exam directly within the course navigation bar.",
-            "Confirm your exam appointment via the integrated proctoring engine with $0.00 cart balance.",
-        ],
-    },
-    "cisco-rev-up-recert": {
-        "redemption_portal": "https://ce.cisco.com/",
-        "portal_name": "Cisco Continuing Education Portal",
-        "checkout_field": "CE Portal Dashboard -> 'Submit Items' -> Claim CE Credits",
-        "application_flow_type": "Continuing Education Claim",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Complete the active Rev Up to Recert learning challenge on Cisco U (u.cisco.com).",
-            "Receive confirmation email validating eligible 15-30 Continuing Education credits.",
-            "Log into the Cisco CE portal (ce.cisco.com) and click Submit Items to record completed modules.",
-            "Credits automatically recertify your active CCNA/CCNP credentials for 3 years without examination fees ($0.00).",
-        ],
-    },
-    "ms-applied-skills": {
-        "redemption_portal": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
-        "portal_name": "Microsoft Learn Credentials Portal",
-        "checkout_field": "Microsoft Learn Credential Page -> 'Take Assessment Lab' launch container",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Navigate to Microsoft Applied Skills credential catalog on Microsoft Learn.",
-            "Sign in with your personal Microsoft account (MSA).",
-            "Click Take assessment lab on the verified scenario of your choice.",
-            "The browser-based interactive cloud lab launches instantly with zero credit card entry and zero checkout fee ($0.00).",
-        ],
-    },
     "gcp-cloud-skills-boost": {
-        "redemption_portal": "https://go.cloudskillsboost.google/arcade",
-        "portal_name": "Google Cloud Skills Boost Portal",
-        "checkout_field": "Account Settings -> 'Subscriptions' / Quest Checkout -> 'Apply Credits'",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "redemption_portal": "https://www.skills.google/paths",
+        "portal_name": "Google Skills",
+        "checkout_field": "No voucher: join with the no-cost subscription",
+        "application_flow_type": "Direct Assessment Launch",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Join Google Cloud Innovators community (free membership) at cloud.google.com/innovators.",
-            "Activate your complimentary 35 monthly learning credits benefit via Cloud Skills Boost.",
-            "Enroll in any Skill Badge or certification quest learning path.",
-            "Apply credits at checkout to drop lab balance to $0.00 and earn verifiable digital badges.",
-        ],
-    },
-    "linux-foundation-lift": {
-        "redemption_portal": "https://training.linuxfoundation.org/",
-        "portal_name": "Linux Foundation Training and Certification",
-        "checkout_field": "Cart Summary -> 'Coupon Code' field on billing review",
-        "application_flow_type": "Scholarship Award Token",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Submit application during the active Linux Foundation LiFT scholarship window.",
-            "Upon award notification, retrieve your personalized 100% scholarship code from the award dispatch.",
-            "Add CKA, CKAD, or LFCS exam registration to your cart at training.linuxfoundation.org.",
-            "Enter your scholarship code in the Coupon Code input and verify total balance adjusts from $395 to $0.00.",
+            "Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program).",
+            "Join through the no-cost subscription, which gives 35 credits a month for hands-on learning.",
+            "Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.",
         ],
     },
     "snowflake-hands-on-essentials": {
         "redemption_portal": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
-        "portal_name": "Snowflake University Learning Portal",
-        "checkout_field": "Course Catalog -> 'Enroll for Free' button",
+        "portal_name": "Snowflake University",
+        "checkout_field": "No voucher: the courses are free",
         "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Register for a free Snowflake University account at learn.snowflake.com.",
-            "Select Hands-On Essentials (Data Warehousing, Data Applications, or Data Engineering).",
-            "Complete the guided labs inside a free 30-day Snowflake trial instance.",
-            "Submit validation queries; passing grade instantly issues verifiable Credly badge at $0.00.",
+            "Open the Hands-On Essentials track and pick a workshop.",
+            "Do the lab work and submit proof of it. It is graded automatically.",
+            "If you pass, you get a badge. Many of the badges are free, not all: check before you start.",
         ],
     },
     "mongodb-developer-cert": {
-        "redemption_portal": "https://learn.mongodb.com/pages/certification",
-        "portal_name": "MongoDB University Certification Center",
-        "checkout_field": "Registration Checkout -> 'Have a coupon or voucher?' input",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "redemption_portal": "https://learn.mongodb.com/pages/certification-program",
+        "portal_name": "MongoDB University",
+        "checkout_field": "Not stated on the vendor page",
+        "application_flow_type": "Training Milestone Token",
+        "cart_balance_verified": "$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners",
         "instructions": [
-            "Complete the developer curriculum path on MongoDB University.",
-            "Claim your 100% student voucher via GitHub Student Developer Pack or academic partner link.",
-            "Proceed to schedule Associate Developer exam registration.",
-            "Paste voucher into 'Have a coupon or voucher?' field to drop $150 registration fee to $0.00.",
-        ],
-    },
-    "salesforce-trailhead-quests": {
-        "redemption_portal": "https://www.webassessor.com/salesforce",
-        "portal_name": "Kryterion Webassessor (Salesforce)",
-        "checkout_field": "Payment Step -> 'Coupon/Voucher Code' text box",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Complete the eligible monthly Trailhead Quest badges before the calendar deadline.",
-            "Winners receive an official Salesforce certification voucher code via registered email.",
-            "Log in to Webassessor (webassessor.com/salesforce) and select your Administrator or Developer exam.",
-            "Paste the code into 'Coupon/Voucher Code' and apply; balance drops from $200/$400 to $0.00.",
-        ],
-    },
-    "postman-api-expert": {
-        "redemption_portal": "https://academy.postman.com/path/postman-api-fundamentals-student-expert",
-        "portal_name": "Postman Academy Assessment Center",
-        "checkout_field": "Academy Final Assessment -> 'Submit Collection' automated test runner",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Fork the official Postman API Fundamentals training collection to your workspace.",
-            "Complete the interactive API request testing challenges.",
-            "Submit your public workspace URL to the validation form.",
-            "Automated test suite verifies passes and issues official Badgr/Credly credential at $0.00.",
+            "Students and educators: join the MongoDB student or educator program from the certification page.",
+            "Complete a Learning Path through that program to get the free exam.",
+            "Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.",
         ],
     },
     "juniper-open-learning": {
-        "redemption_portal": "https://home.pearsonvue.com/junipernetworks",
-        "portal_name": "Pearson VUE (Juniper Networks)",
-        "checkout_field": "Checkout Screen -> 'Add Voucher or Promo Code' modal",
+        "redemption_portal": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
+        "portal_name": "HPE Networking Open Learning",
+        "checkout_field": "Exam voucher, issued after the Voucher Assessment Test",
         "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "cart_balance_verified": "About $50 Co-Pay (75% discount voucher; not free)",
         "instructions": [
-            "Enroll in the Juniper Open Learning track for JNCIA-Junos, JNCIA-Cloud, or JNCIA-SEC.",
-            "Complete the modular webcast training series and score 70%+ on the voucher assessment test.",
-            "Juniper emails your official Pearson VUE discounted/100% voucher code.",
-            "Apply code at Pearson VUE checkout to reduce the $200 exam fee to $0.00.",
+            "Log in to the learning portal, or create an account with 'Guest user access'.",
+            "Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test.",
+            "Use the 75% discount voucher on the live exam. You still pay about $50.",
+            "Take the exam within the 30-day window, before the voucher expires.",
         ],
     },
     "qualys-certified-specialist": {
-        "redemption_portal": "https://www.qualys.com/training/",
-        "portal_name": "Qualys Training Academy Portal",
-        "checkout_field": "Qualys Training Portal -> 'Launch Certification Exam' button",
+        "redemption_portal": "https://www.qualys.com/training",
+        "portal_name": "Qualys Certification and Training Center",
+        "checkout_field": "No voucher: the training is free",
         "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Create a free Qualys Training account at qualys.com/training.",
-            "Complete any self-paced training module (Vulnerability Management, Cloud Security, Policy Compliance).",
-            "Click Take Exam in the exam tab of your student dashboard.",
-            "Complete proctored multiple-choice assessment online with immediate certificate generation ($0.00).",
+            "Create an account on the Qualys training page, or log in.",
+            "Take a self-paced or instructor-led course from the certified courses list.",
+            "The page says you can get certified through this training. It does not describe the assessment.",
         ],
     },
     "databricks-genai-fundamentals": {
         "redemption_portal": "https://www.databricks.com/learn/training/certification",
-        "portal_name": "Databricks Academy Certification Portal",
-        "checkout_field": "Course Checkout -> 'Promo Code' input or Instant Free Launch",
-        "application_flow_type": "Training Milestone Token",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Sign in to Databricks Academy with company or personal credentials.",
-            "Enroll in the Generative AI Fundamentals curriculum.",
-            "Pass the knowledge accreditation assessment.",
-            "Verifiable digital credential badge automatically unlocked on Credly at $0.00.",
-        ],
-    },
-    "fortinet-cybersecurity-fundamentals": {
-        "redemption_portal": "https://training.fortinet.com/",
-        "portal_name": "Fortinet Training Institute",
-        "checkout_field": "Fortinet Training Institute -> 'Enroll' -> Free Curriculum Access",
+        "portal_name": "Databricks Certification and Badging",
+        "checkout_field": "No voucher: badges are free",
         "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Create a free account on the Fortinet Training Institute (training.fortinet.com).",
-            "Enroll in the Fortinet Certified Fundamentals (FCF) cybersecurity track.",
-            "Complete the self-paced courses: Introduction to the Threat Landscape and Getting Started in Cybersecurity.",
-            "Passing the embedded final quiz automatically grants the FCF certification badge ($0.00).",
-        ],
-    },
-    "github-student-foundations": {
-        "redemption_portal": "https://home.pearsonvue.com/github",
-        "portal_name": "Pearson VUE (GitHub Certification)",
-        "checkout_field": "Payment Step -> 'Add Voucher or Promo Code' text input",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Verify active student status through GitHub Education at education.github.com/pack.",
-            "Navigate to the certification benefit tab and claim your single-use Pearson VUE exam waiver.",
-            "Schedule your GitHub Foundations or GitHub Actions certification on Pearson VUE.",
-            "Paste the single-use token into the voucher input; cart total updates from $99 to $0.00.",
-        ],
-    },
-    "aws-educate-badges": {
-        "redemption_portal": "https://aws.amazon.com/education/awseducate/",
-        "portal_name": "AWS Educate and Emerging Talent Portal",
-        "checkout_field": "Student Pathway -> 'Earn Badge' final assessment",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Sign up for AWS Educate with any valid personal email (no university address required).",
-            "Choose any pathway: Cloud Computing 101, Machine Learning Foundations, Serverless, or Security.",
-            "Complete the hands-on lab sandboxes provided directly inside the AWS browser console.",
-            "Achieve 70%+ on final assessment to earn verified Credly badges at $0.00 cost.",
-        ],
-    },
-    "redhat-skills-assessment-rhel": {
-        "redemption_portal": "https://developers.redhat.com/",
-        "portal_name": "Red Hat Developer Learning Portal",
-        "checkout_field": "Red Hat Developer Dashboard -> 'Start Skills Assessment' button",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Sign in with a free Red Hat Developer account at developers.redhat.com.",
-            "Navigate to the Skills Assessment catalog for Red Hat Enterprise Linux (RHEL) or OpenShift.",
-            "Launch the scenario-based practical knowledge assessment.",
-            "Receive official proficiency evaluation report and digital skills record at $0.00.",
-        ],
-    },
-    "hashicorp-terraform-associate-community": {
-        "redemption_portal": "https://www.webassessor.com/hashicorp",
-        "portal_name": "Kryterion Webassessor (HashiCorp)",
-        "checkout_field": "Checkout Page -> 'Coupon/Voucher Code' field",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Register and attend official HashiCorp Community Days / Developer webinar sessions.",
-            "Claim attendee voucher code distributed during promotional windows.",
-            "Log into HashiCorp Webassessor portal and select Terraform Associate.",
-            "Enter voucher code in the payment screen to drop fee from $70.50 to $0.00.",
-        ],
-    },
-    "paloalto-pccet-cybersecurity": {
-        "redemption_portal": "https://beacon.paloaltonetworks.com/",
-        "portal_name": "Palo Alto Networks Beacon Academy",
-        "checkout_field": "Beacon Learning Dashboard -> 'Take Accreditation Exam' link",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Register on Palo Alto Networks Beacon platform (beacon.paloaltonetworks.com).",
-            "Complete the digital learning modules for Cybersecurity Fundamentals / Cloud Security.",
-            "Click Accreditation Exam at the end of the module.",
-            "Complete the unproctored online exam to receive official digital badge at $0.00.",
-        ],
-    },
-    "gitlab-certified-associate": {
-        "redemption_portal": "https://university.gitlab.com/",
-        "portal_name": "GitLab University Certification Center",
-        "checkout_field": "Course Checkout -> 'Have a discount code?' field",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Create an account on GitLab University (university.gitlab.com).",
-            "Enroll in GitLab Certified Associate or Git Associate certification courses.",
-            "Apply community campaign promo codes during quarterly learning events.",
-            "Verify cart balance drops to $0.00 and launch practical lab assessment.",
-        ],
-    },
-    "splunk-certified-defense-analyst": {
-        "redemption_portal": "https://lantern.splunk.com/",
-        "portal_name": "Splunk Lantern and Education Portal",
-        "checkout_field": "Lantern Training Portal -> 'Start Guided Scenario' button",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Access Splunk Lantern and Splunk Education with a free Splunk ID.",
-            "Enroll in the Cybersecurity Defense, Observability, or SIEM fundamentals tracks.",
-            "Complete interactive search and reporting exercises.",
-            "Passing score mints official Splunk digital credential at $0.00.",
-        ],
-    },
-    "ibm-skillsbuild-cybersecurity": {
-        "redemption_portal": "https://skillsbuild.org/adult-learners/explore-learning/cybersecurity",
-        "portal_name": "IBM SkillsBuild Enterprise Portal",
-        "checkout_field": "Student Learning Dashboard -> 'Complete Credential Track' button",
-        "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Enroll in IBM SkillsBuild (skillsbuild.org) as an adult learner or student.",
-            "Complete the Cybersecurity Fundamentals or Artificial Intelligence Practitioner learning path.",
-            "Complete the capstone assessment modules.",
-            "Verifiable Credly badge issued with full enterprise accreditation at $0.00.",
-        ],
-    },
-    "cncf-dan-kohn-scholarship": {
-        "redemption_portal": "https://training.linuxfoundation.org/",
-        "portal_name": "Linux Foundation Training (CNCF Partner)",
-        "checkout_field": "Shopping Cart -> 'Coupon Code' field",
-        "application_flow_type": "Scholarship Award Token",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Apply for Dan Kohn Diversity Scholarship via CNCF portal before event deadlines.",
-            "Approved recipients receive an official 100% voucher code for CKA/CKAD/KCNA.",
-            "Go to training.linuxfoundation.org, select the target exam, and enter cart checkout.",
-            "Paste scholarship code in Coupon Code box; price drops from $395 to $0.00.",
+            "Open the Accreditations list and choose Generative AI Fundamentals.",
+            "Take the free on-demand training, then the unproctored assessment to earn the badge.",
+            "This is a badge. Databricks certifications are separate proctored exams that cost $200.",
         ],
     },
     "databricks-lakehouse-fundamentals": {
         "redemption_portal": "https://www.databricks.com/learn/training/certification",
-        "portal_name": "Databricks Academy Portal",
-        "checkout_field": "Databricks Academy Catalog -> 'Enroll' -> Free Knowledge Accreditation",
+        "portal_name": "Databricks Certification and Badging",
+        "checkout_field": "No voucher: badges are free",
         "application_flow_type": "Direct Assessment Launch",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Log into Databricks Academy (academy.databricks.com).",
-            "Select Lakehouse Fundamentals Accreditation or Generative AI Fundamentals.",
-            "Complete the comprehensive multimedia course.",
-            "Take the 20-question accreditation assessment; 80%+ score immediately issues verifiable Credly badge ($0.00).",
+            "Open the Accreditations list and choose Databricks Fundamentals.",
+            "Take the free on-demand training, then the unproctored assessment to earn the badge.",
+            "This is a badge. Databricks certifications are separate proctored exams that cost $200.",
         ],
     },
-    "oracle-oci-generative-ai-cert": {
-        "redemption_portal": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-generative-ai-certified-professional-2024/134444",
-        "portal_name": "Oracle University MyLearn Portal",
-        "checkout_field": "Oracle MyLearn Course Page -> 'Schedule Free Exam' button",
-        "application_flow_type": "Automated Account Link Waiver",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+    "aws-educate-badges": {
+        "redemption_portal": "https://aws.amazon.com/education/awseducate/",
+        "portal_name": "AWS Educate",
+        "checkout_field": "No voucher: the training is free",
+        "application_flow_type": "Direct Assessment Launch",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Sign into Oracle University MyLearn with your Oracle SSO profile.",
-            "Complete the OCI Generative AI Professional learning path.",
-            "Click the integrated exam scheduling button during promotional cycle waves.",
-            "The exam booking registers through Oracle proctoring provider at $0.00 total fee.",
+            "Register with an email address. No credit card is needed.",
+            "Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs.",
+            "AWS certification exams are separate and are not part of this offer.",
         ],
     },
-    "cisco-netacad-cyberops": {
-        "redemption_portal": "https://www.netacad.com/courses/introduction-to-cybersecurity",
-        "portal_name": "Cisco Skills for All / NetAcad",
-        "checkout_field": "NetAcad Course Completion -> 'Request Exam Discount' voucher form",
-        "application_flow_type": "Training Milestone Token",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
+    "linux-foundation-intro-linux": {
+        "redemption_portal": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+        "portal_name": "Linux Foundation Training",
+        "checkout_field": "No voucher: the course is free",
+        "application_flow_type": "Direct Assessment Launch",
+        "cart_balance_verified": _FREE,
         "instructions": [
-            "Enroll in the Cisco NetAcad CyberOps Associate training path.",
-            "Score 70%+ on first attempt of final course exam.",
-            "Receive qualifying voucher request link from course instructor / dashboard.",
-            "Redeem voucher at Pearson VUE for discount / waiver on official 200-201 CBROPS exam.",
-        ],
-    },
-    "github-foundations-cert-wave": {
-        "redemption_portal": "https://home.pearsonvue.com/github",
-        "portal_name": "Pearson VUE (GitHub Certification)",
-        "checkout_field": "Pearson VUE Payment -> 'Add Voucher or Promo Code' input",
-        "application_flow_type": "Checkout Promo Code",
-        "cart_balance_verified": "$0.00 expected (per hand-maintained policy note; not test-purchased)",
-        "instructions": [
-            "Participate in official Microsoft Learn Cloud Skills Challenge or GitHub Days event.",
-            "Complete all collection modules before the challenge deadline.",
-            "Voucher code delivered to registered event email within 7-10 business days.",
-            "Book GitHub Foundations on Pearson VUE and apply promo code to zero out $99 fee ($0.00).",
+            "Log in to the Linux Foundation portal before enrolling.",
+            "Open the Introduction to Linux course page and choose Enroll Today.",
+            "The page calls the course free. It does not say whether a certificate is.",
         ],
     },
 }
 
 
-def enrich_offers():
-    with open(DATA_FILE, encoding="utf-8") as f:
-        data = json.load(f)
-
-    for o in data["offers"]:
-        oid = o["id"]
-        if oid in REDEMPTION_MAP:
-            meta = REDEMPTION_MAP[oid]
-            o.pop("voucher_code", None)
-            o["redemption_portal"] = meta["redemption_portal"]
-            o["checkout_field"] = meta["checkout_field"]
-            o["application_flow_type"] = meta["application_flow_type"]
-            o["cart_balance_verified"] = meta["cart_balance_verified"]
-            o["redemption_guide"] = {
-                "portal_name": meta["portal_name"],
-                "portal_url": meta["redemption_portal"],
-                "field_location": meta["checkout_field"],
-                "flow_type": meta["application_flow_type"],
-                "verified_cart_balance": meta["cart_balance_verified"],
-                "instructions": meta["instructions"],
-            }
-        else:
-            o.pop("voucher_code", None)
-            is_hist = o.get("is_historical_archive", False)
-            platform = o.get("platform", "Official Vendor")
-            o["redemption_portal"] = o.get("url")
-            o["checkout_field"] = "Official Exam Booking Screen -> Promo / Voucher Code box"
-            o["application_flow_type"] = "Event Voucher Code" if is_hist else "Automated Account Link Waiver"
-            o["cart_balance_verified"] = (
-                "$0.00 (Historical Zero-Dollar Promotion)"
-                if is_hist
-                else "$0.00 expected (per hand-maintained policy note; not test-purchased)"
-            )
-            o["redemption_guide"] = {
-                "portal_name": f"{platform} Official Portal",
-                "portal_url": o.get("url"),
-                "field_location": "Official Exam Booking Screen -> Promo / Voucher Code box",
-                "flow_type": o["application_flow_type"],
-                "verified_cart_balance": o["cart_balance_verified"],
-                "instructions": [
-                    f"Navigate to {platform} official certification portal.",
-                    "Complete the associated event, challenge, or learning milestone.",
-                    "Apply the promotional voucher code or SSO entitlement on the checkout review page.",
-                    "Verify the balance drops to $0.00 before finalizing your examination registration.",
-                ],
-            }
-
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
-    print(f"Successfully enriched {len(data['offers'])} offers in {DATA_FILE}")
+def enrich_offers() -> None:
+    data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    updated = 0
+    for offer in data["offers"]:
+        meta = REDEMPTION_MAP.get(offer["id"])
+        if not meta:
+            continue
+        for field in ("redemption_portal", "checkout_field", "application_flow_type", "cart_balance_verified"):
+            offer[field] = meta[field]
+        offer["claim_steps"] = " ".join(meta["instructions"])
+        offer["redemption_guide"] = {
+            "portal_name": meta["portal_name"],
+            "portal_url": meta["redemption_portal"],
+            "field_location": meta["checkout_field"],
+            "flow_type": meta["application_flow_type"],
+            "verified_cart_balance": meta["cart_balance_verified"],
+            "instructions": meta["instructions"],
+        }
+        updated += 1
+    DATA_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
+    print(f"Updated the redemption steps of {updated} offers in {DATA_FILE}")
 
 
 if __name__ == "__main__":

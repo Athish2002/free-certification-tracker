@@ -19,6 +19,7 @@ from src.builders.readme_builder import (
     format_4_timezones,
     has_real_proof,
 )
+from src.freebies import group_open, load_freebies
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -68,6 +69,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "verification_date",
         "last_zero_dollar_confirmed_date",
         "is_historical_archive",
+        "archive_url",
     )
     m = {k: o[k] for k in keys if k in o and o[k] is not None}
     if "policy_note" not in m and o.get("truth_verification") is not None:
@@ -77,6 +79,13 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
             "screenshot_path": o["visual_proof"].get("screenshot_path"),
             "captured_at": o["visual_proof"].get("captured_at"),
         }
+    if not is_active_offer(o):
+        # Steps, prices and eligibility were written for an open offer; publishing them now would mislead.
+        for field in (
+            "claim_steps", "redemption_guide", "cart_balance_verified", "checkout_field",
+            "application_flow_type", "eligibility", "value_usd", "recurrence_pattern",
+        ):
+            m.pop(field, None)
     m["category_tier"] = classify_offer_tier(o)
     m["has_proof"] = has_real_proof(o)
     copay = copay_terms(o)
@@ -158,6 +167,9 @@ def generate_web_dashboard(
     discount_count = sum(1 for o in active_offers if o["category_tier"] == "discount")
     badge_count = sum(1 for o in active_offers if o["category_tier"] == "badge")
 
+    freebies = load_freebies()
+    freebies_recheck = [f for f in freebies if f["recheck_reason"]]
+
     news_categories = sorted({str(n.get("category")) for n in minified_news if n.get("category")})
     tz_info = generate_timezone_data(resolved_sync)
 
@@ -183,6 +195,9 @@ def generate_web_dashboard(
         badge_count=badge_count,
         news_count=len(minified_news),
         news_categories=news_categories,
+        freebie_groups=group_open(freebies),
+        freebies_open_count=len(freebies) - len(freebies_recheck),
+        freebies_recheck=freebies_recheck,
         last_checked_utc=tz_info["utc"],
         last_checked_ist=tz_info["ist"],
     )

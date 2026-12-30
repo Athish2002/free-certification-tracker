@@ -67,7 +67,7 @@ def _looks_like_xml(body: str | bytes, content_type: str = "") -> bool:
     ct = (content_type or "").lower()
     if any(bad in ct for bad in ("text/html", "image/", "application/json", "application/octet-stream")):
         return False
-    prefix = (body.lstrip()[:32].lower() if isinstance(body, str) else body.lstrip()[:32].lower())
+    prefix = body.lstrip()[:32].lower()
     if isinstance(prefix, bytes):
         if not prefix.startswith(b"<") or prefix.startswith((b"<!doctype html", b"<html")):
             return False

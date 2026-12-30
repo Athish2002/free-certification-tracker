@@ -20,24 +20,25 @@ jobs:
   test:
     name: Test Matrix (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         python-version: ${{ github.event_name == 'push' && fromJSON('["3.12", "3.13"]') || fromJSON('["3.12"]') }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
@@ -47,7 +48,7 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest pytest-xdist pytest-asyncio
+          pip install -r requirements.txt pytest-xdist pytest-asyncio
           python -m playwright install --with-deps chromium
 
       - name: Validate JSON Schema Compliance
@@ -76,24 +77,25 @@ jobs:
     name: Live Pipeline Execution & Data Update
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     outputs:
       changes_detected: ${{ steps.auto-commit.outputs.changes_detected }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
@@ -103,7 +105,7 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest pytest-xdist pytest-asyncio
+          pip install -r requirements.txt pytest-xdist pytest-asyncio
           python -m playwright install --with-deps chromium
 
       - name: Run CertPulse Pipeline
@@ -142,7 +144,7 @@ jobs:
 
       - name: Commit and Push Changes If Updated
         id: auto-commit
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore(data): auto-update courses, vouchers, and news feed [skip ci]"
           file_pattern: "README.md data/*.json docs/index.html docs/screenshots/*.png"
@@ -152,7 +154,7 @@ jobs:
 
       - name: Upload GitHub Pages Artifact
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.auto-commit.outputs.changes_detected == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "docs/"
 
@@ -161,17 +163,18 @@ jobs:
     needs: update-and-deploy
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       issues: write
     steps:
       - name: Checkout Repository (after the data commit)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -186,6 +189,7 @@ jobs:
     needs: update-and-deploy
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.update-and-deploy.outputs.changes_detected == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -195,4 +199,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

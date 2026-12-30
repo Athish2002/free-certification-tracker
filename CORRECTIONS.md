@@ -2,6 +2,31 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2026-12-30: Open offers marked Expired, unsupported titles and steps, and past campaigns with no source
+
+**What was wrong.**
+1. **"Expired" often meant "nobody re-read it".** Offers left unreviewed for 7 days, or whose page could not be read in 6 checks, were moved to Expired. On 2026-12-30 there were 12 of them, and for 9 the quoted sentence was still on the vendor's page. Nothing showed that those offers had ended.
+2. **Titles claimed things the vendor page did not say.** Examples: "AWS Educate & Emerging Talent - Free Credentials & Practice Vouchers" (the page text mentions neither badges nor vouchers) and "Juniper Open Learning - JNCIA Associate Certification Vouchers" (a 75% discount that leaves about $50 to pay). Titles of closed offers still said "100% Free".
+3. **Claiming steps for open offers were not taken from the vendor pages.** They gave pass marks, question counts, badge issuers and prices with no source, such as "80%+ score immediately issues verifiable Credly badge" and "drop $150 registration fee to $0.00".
+4. **Closed offers still showed how to claim them.** ISC2 showed "$0.00 expected" and told readers to paste a voucher, months after enrollment closed.
+5. **Past campaigns had no support.** All 13 were described as free exam vouchers or similar, with recurrence patterns such as "Annual". The archive links were checked: several led to general pages such as splunk.com, one could not be loaded, and none of the text that could be read stated the free offer.
+6. **The dashboard filed a free Linux course under "Time-Limited Free Exam Offers"**, because the page used its own rule instead of the one the README uses.
+
+**What changed.**
+- Being unread or unreadable never makes an offer Expired. It is shown as "Needs re-check" with the date the terms were last read. Expired is kept for a closure or retirement notice, a passed end date, or a page missing in 4 checks in a row. The 12 offers were moved back.
+- All 42 titles were rewritten to drop claims the source does not make. The steps for the 9 Active offers were rewritten from the vendor pages loaded on 2026-12-30.
+- Offers that are not Active no longer publish steps, prices or eligibility.
+- Past campaigns are labelled "unconfirmed" and no longer show a recurrence pattern, a price or "100% Free". Three keep a link to an archived page, with a note saying what that page does and does not show.
+- The README says who the open exam offers are for. On this date: none free to anyone, one for students and educators, one discount with a co-pay.
+
+These pages were read by an AI agent (Claude Opus 5.6), not by a person.
+
+## 2026-12-30: "Page checked" showed the date the terms were read, not the date of the page check
+
+**What was wrong.** The README status cell said "Page checked: 2026-12-18" and the dashboard badge said "Checked 2026-12-18", with a tooltip calling it the date of the last automated load. The value is `reviewed_on`: the date an AI agent recorded reading the terms. The automated check had run on a later date.
+
+**What changed.** The README now says "Terms read:" and the badge says "Terms read", with a matching tooltip (`src/builders/readme_builder.py`, `src/builders/static/app.js`). The automated check date is still shown beside the quote.
+
 ## 2026-12-18: False maintenance retirement, co-pay voucher mislabeling, broken feeds, and scoped quote checks
 
 **What was wrong.**

@@ -71,7 +71,6 @@ from src.constants import (
     DEGRADE_AFTER_CONSECUTIVE_FAILURES,
     MIN_READABLE_CHARS,
     RETIRE_BROKEN_AFTER_FAILURES,
-    RETIRE_UNREADABLE_AFTER_FAILURES,
     SOFT_404_PATTERNS,
     STALENESS_THRESHOLD_DAYS,
 )
@@ -147,8 +146,8 @@ def apply_degrade_and_retire(
     - Hard closure notices demote on Strike 1.
     - Transient / unreadable renders use 2-strike grace before degrading Active -> Review Needed.
     - Consecutive failure counters remain intact across degraded runs (never reset while failing)
-      and retire to Expired after RETIRE_BROKEN_AFTER_FAILURES (Broken Link) or
-      RETIRE_UNREADABLE_AFTER_FAILURES (unreadable / Server Error; excludes WAF 401/403/429 blocks).
+      and retire to Expired after RETIRE_BROKEN_AFTER_FAILURES (Broken Link only). A page that
+      cannot be read, or that nobody has re-read, says nothing about the offer: it never becomes Expired.
     - Triage statuses never auto-promote to Active.
     Returns (final_status, final_reason, final_zero_dollar_confirmed).
     """
@@ -207,9 +206,6 @@ def apply_degrade_and_retire(
             offer["consecutive_failures"] = failures
             offer["consecutive_transient_failures"] = failures
             offer.pop("in_grace_period", None)
-            if failures >= RETIRE_UNREADABLE_AFTER_FAILURES:
-                _clear_failed_visual_proof(offer, shot_path, unlink_file=True)
-                return "Expired", f"Retired (Unreadable/Failed x{failures}): {reason_str}".strip(), False
             if old_status == "Server Error" and new_status == "Server Error":
                 _clear_failed_visual_proof(offer, shot_path, unlink_file=False)
             return old_status if old_status == "Review Needed" else new_status, reason_str or str(

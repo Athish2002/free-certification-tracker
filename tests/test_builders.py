@@ -407,3 +407,21 @@ def test_readme_says_so_when_nothing_is_active():
     md = generate_readme({"offers": []}, {"news": []})
     assert md.count("Nothing is listed here right now") == 3
     assert "Tier 1A" not in md
+
+
+def test_closed_offers_publish_no_steps_or_prices():
+    """An offer that is not Active must not show how to claim it, what it costs, or who can get it."""
+    from src.builders.html_builder import minify_offer_for_client
+
+    offer = {
+        "id": "x",
+        "title": "X",
+        "status": "Registrations Closed",
+        "claim_steps": "Paste the voucher.",
+        "redemption_guide": {"instructions": ["Paste the voucher."]},
+        "cart_balance_verified": "$0.00 expected",
+        "eligibility": "Everyone",
+    }
+    assert "$0.00" not in str(minify_offer_for_client(offer))
+    assert not {"claim_steps", "redemption_guide", "eligibility"} & set(minify_offer_for_client(offer))
+    assert minify_offer_for_client({**offer, "status": "Active"})["claim_steps"] == "Paste the voucher."

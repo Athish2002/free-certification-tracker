@@ -111,27 +111,7 @@ function sanitizeUrl(url) {
 
     function getOfferTier(offer) {
         if (offer.is_historical_archive) return "wave";
-        const pol = getPolicy(offer);
-        if (pol) {
-            if (
-                pol.policy_type === "partial_discount_copay" ||
-                pol.policy_type === "student_verified_only" ||
-                pol.policy_type === "promotional_sweepstakes"
-            ) {
-                return "discount";
-            }
-            if (
-                pol.policy_type === "verified_100pct_free" ||
-                pol.policy_type === "annual_window_closed" ||
-                pol.policy_type === "event_tied_scholarship"
-            ) {
-                return "wave";
-            }
-            if (pol.policy_type === "free_unproctored_badge") return "badge";
-        }
-        return offer.credential_tier === "proctored_exam" || offer.credential_tier === "primary"
-            ? "wave"
-            : "badge";
+        return offer.category_tier || "badge";
     }
 
     function getPlatformBadgeHtml(platform) {
@@ -250,6 +230,18 @@ function sanitizeUrl(url) {
             });
     }
 
+    function statusLabel(status) {
+        return !status || status === "Review Needed" ? "Needs re-check" : status;
+    }
+
+    function tierLabel(o) {
+        if (o.is_historical_archive) return "Past campaign, unconfirmed";
+        const tier = getOfferTier(o);
+        if (tier === "discount") return "Discount or student offer";
+        if (tier === "wave") return "Exam offer";
+        return "Course or badge";
+    }
+
     function renderStatusBadge(status) {
         if (status === "Active") {
             return '<span class="badge badge-active">Active</span>';
@@ -257,12 +249,18 @@ function sanitizeUrl(url) {
         if (status === "Broken Link" || status === "Server Error") {
             return `<span class="badge badge-danger">${escapeHtml(status)}</span>`;
         }
-        return `<span class="badge badge-warn">${escapeHtml(status || "Review Needed")}</span>`;
+        return `<span class="badge badge-warn">${escapeHtml(statusLabel(status))}</span>`;
     }
 
     function renderEvidenceBlock(o) {
         const ev = getPolicy(o) || {};
         const ec = o.evidence_check || {};
+        if (o.is_historical_archive) {
+            const link = o.archive_url
+                ? ` <a href="${sanitizeUrl(o.archive_url)}" target="_blank" rel="noopener">Archived page</a>`
+                : "";
+            return `<div data-evidence="none" class="evidence-box">${escapeHtml(o.inspection_notes || "Nothing confirmed.")}${link}</div>`;
+        }
         if (!ev.evidence_quote || !ev.evidence_url) {
             return '<div data-evidence="none" class="evidence-box"><span style="color:var(--fg-muted);">No quoted source recorded. Open the vendor page to check current terms.</span></div>';
         }
@@ -292,13 +290,7 @@ function sanitizeUrl(url) {
     }
 
     function renderCardHtml(o) {
-        const tierType = getOfferTier(o);
-        let tierChip = '<span class="badge">Always-Free Course or Badge</span>';
-        if (tierType === "wave") {
-            tierChip = '<span class="badge badge-accent">Time-Limited Free Exam Offer</span>';
-        } else if (tierType === "discount") {
-            tierChip = '<span class="badge badge-warn">Discounts and Student-Only Offer</span>';
-        }
+        const tierChip = `<span class="badge badge-accent">${tierLabel(o)}</span>`;
 
         const pol = getPolicy(o) || {};
         let policyChip = "";
@@ -306,14 +298,12 @@ function sanitizeUrl(url) {
             policyChip = `<span class="badge badge-warn">${escapeHtml(o.copay_terms || "Partial discount (co-pay)")}</span>`;
         } else if (pol.policy_type === "student_verified_only") {
             policyChip = '<span class="badge badge-accent">Student / Educator Verification</span>';
-        } else if (pol.policy_type === "annual_window_closed") {
-            policyChip = '<span class="badge badge-warn">Annual Window Closed</span>';
-        } else if (pol.policy_type === "verified_100pct_free") {
+        } else if (pol.policy_type === "verified_100pct_free" && o.status === "Active") {
             policyChip = '<span class="badge badge-active">Policy note: free</span>';
         }
 
         const checkedBadge = o.last_zero_dollar_confirmed_date
-            ? `<span class="badge tabular-nums" title="Date the automated inspector last loaded this page without finding closure wording">Checked ${escapeHtml(o.last_zero_dollar_confirmed_date)}</span>`
+            ? `<span class="badge tabular-nums" title="Date the vendor terms were last recorded as read. The automated check date is shown under the quote.">Terms read ${escapeHtml(o.last_zero_dollar_confirmed_date)}</span>`
             : "";
         const targetUrl = sanitizeUrl(o.direct_verified_url || o.verified_vendor_url || o.url);
 
@@ -337,7 +327,7 @@ function sanitizeUrl(url) {
                 </div>
                 <h3 class="card-title">${escapeHtml(o.title)}</h3>
                 ${renderEvidenceBlock(o)}
-                <p class="card-elig">${escapeHtml(o.eligibility || "Open to learners globally.")}</p>
+                ${o.eligibility ? `<p class="card-elig">${escapeHtml(o.eligibility)}</p>` : ""}
             </div>
             <div class="card-footer">
                 <div class="card-actions-left">
@@ -347,7 +337,7 @@ function sanitizeUrl(url) {
                             ? `<button type="button" class="btn" data-proof-id="${escapeJs(o.id)}" onclick="openProofModal('${escapeJs(o.id)}')">Screenshot</button>`
                             : '<span style="font-size:11px;color:var(--fg-subtle);">No screenshot</span>'
                     }
-                    <button type="button" class="btn" onclick="openRedemptionFor('${escapeJs(o.id)}')">Where to apply</button>
+                    ${o.status === "Active" ? `<button type="button" class="btn" onclick="openRedemptionFor('${escapeJs(o.id)}')">Where to apply</button>` : ""}
                     <button type="button" class="btn btn-icon" onclick="toggleOfferChecked('${escapeJs(o.id)}')" title="Save to study list">${isOfferTracked(o.id) ? "Saved" : "Save"}</button>
                 </div>
                 <a href="${targetUrl}" target="_blank" rel="noopener" class="btn btn-primary">Open vendor page</a>
@@ -363,7 +353,7 @@ function sanitizeUrl(url) {
             grid.innerHTML = `
             <div class="empty-state">
                 <div style="font-weight:700;color:var(--fg-default);margin-bottom:6px;">No offers match the current filter</div>
-                <p style="margin:0 0 12px;">Switch status to "Closed / Needs Review" or reset filters to see other tracked programs.</p>
+                <p style="margin:0 0 12px;">Switch status to "Needs re-check / Closed" or reset filters to see other tracked programs.</p>
                 <button type="button" class="btn" onclick="resetFilters()">Reset filters</button>
             </div>`;
             return;
@@ -378,8 +368,8 @@ function sanitizeUrl(url) {
             html += `
             <div class="section-header">
                 <div>
-                    <h2>Time-Limited Free Exam Offers</h2>
-                    <p>Free or waived proctored exam windows with a quoted source sentence.</p>
+                    <h2>Exam Offers</h2>
+                    <p>Offers for proctored exams. Only those marked Active are confirmed as open.</p>
                 </div>
                 <span class="section-count tabular-nums">${waves.length}</span>
             </div>
@@ -403,7 +393,7 @@ function sanitizeUrl(url) {
             <details class="badges-details" open>
                 <summary>
                     <div>
-                        <h2 style="margin:0;font-size:14px;font-weight:700;">Always-Free Courses and Badges</h2>
+                        <h2 style="margin:0;font-size:14px;font-weight:700;">Courses and Badges</h2>
                         <p style="margin:2px 0 0;font-size:12px;color:var(--fg-muted);">Ongoing unproctored courses, labs, and digital badges (not proctored exam vouchers).</p>
                     </div>
                     <span class="section-count tabular-nums">${badges.length}</span>
@@ -426,9 +416,6 @@ function sanitizeUrl(url) {
         }
 
         const renderRow = (o) => {
-            const tierType = getOfferTier(o);
-            const tierLabel =
-                tierType === "wave" ? "Exam Offer" : tierType === "discount" ? "Discount / Student" : "Course / Badge";
             const targetUrl = sanitizeUrl(o.direct_verified_url || o.verified_vendor_url || o.url);
             const selectedCls = selectedInspectorId === o.id ? " is-selected" : "";
             return `
@@ -437,7 +424,7 @@ function sanitizeUrl(url) {
                     ${getPlatformBadgeHtml(o.platform)}
                     <div>
                         <div class="vendor-name">${escapeHtml(o.platform)}</div>
-                        <span class="badge" style="margin-top:3px;">${tierLabel}</span>
+                        <span class="badge" style="margin-top:3px;">${tierLabel(o)}</span>
                     </div>
                 </div>
                 <div>
@@ -466,13 +453,13 @@ function sanitizeUrl(url) {
 
         let html = "";
         if (waves.length) {
-            html += `<div class="table-group-header">Time-Limited Free Exam Offers (${waves.length})</div>` + waves.map(renderRow).join("");
+            html += `<div class="table-group-header">Exam Offers (${waves.length})</div>` + waves.map(renderRow).join("");
         }
         if (discounts.length) {
             html += `<div class="table-group-header">Discounts and Student-Only Offers (${discounts.length})</div>` + discounts.map(renderRow).join("");
         }
         if (badges.length) {
-            html += `<div class="table-group-header">Always-Free Courses and Badges (${badges.length})</div>` + badges.map(renderRow).join("");
+            html += `<div class="table-group-header">Courses and Badges (${badges.length})</div>` + badges.map(renderRow).join("");
         }
         tbody.innerHTML = html;
     }
@@ -507,7 +494,7 @@ function sanitizeUrl(url) {
 
         if (titleEl) titleEl.textContent = offer.certification_name || offer.title || "Offer";
         if (badgeEl) {
-            badgeEl.textContent = offer.status || "Review Needed";
+            badgeEl.textContent = statusLabel(offer.status);
             badgeEl.className = offer.status === "Active" ? "badge badge-active" : "badge badge-warn";
         }
 
@@ -522,7 +509,7 @@ function sanitizeUrl(url) {
                     alertEl.textContent = "Not yet re-checked automatically";
                 }
             } else {
-                alertEl.textContent = `Status ${offer.status}: ${offer.inspection_notes || "Excluded from Active listing."}`;
+                alertEl.textContent = `${statusLabel(offer.status)}: ${offer.inspection_notes || "Excluded from Active listing."}`;
             }
         }
 
@@ -634,6 +621,7 @@ function sanitizeUrl(url) {
         currentTab = tab;
         const map = {
             vouchers: ["vouchersSection", "tabBtnVouchers"],
+            freebies: ["freebiesSection", "tabBtnFreebies"],
             news: ["newsSection", "tabBtnNews"],
             redemption: ["redemptionSection", "tabBtnRedemption"],
         };
@@ -658,7 +646,7 @@ function sanitizeUrl(url) {
     function renderRedemptionMatrix() {
         const grid = document.getElementById("redemptionStepsGrid");
         if (!grid) return;
-        const activeList = offersData.filter((o) => !o.is_historical_archive);
+        const activeList = offersData.filter((o) => o.status === "Active");
         grid.innerHTML = activeList
             .map((o) => {
                 const rg = o.redemption_guide || {};
@@ -743,16 +731,8 @@ function sanitizeUrl(url) {
         const quoteMetaEl = document.getElementById("proofModalEvidenceMeta");
 
         if (titleEl) titleEl.textContent = `${offer.platform} — ${offer.title}`;
-        const tierType = getOfferTier(offer);
-        if (tierEl) {
-            tierEl.textContent =
-                tierType === "wave"
-                    ? "Time-Limited Free Exam Offer"
-                    : tierType === "discount"
-                      ? "Discounts and Student-Only Offer"
-                      : "Always-Free Course or Badge";
-        }
-        if (eligEl) eligEl.textContent = offer.eligibility || "Open to learners globally.";
+        if (tierEl) tierEl.textContent = tierLabel(offer);
+        if (eligEl) eligEl.textContent = offer.eligibility || "See vendor page";
 
         if (capturedEl) {
             if (!offer.has_proof) capturedEl.textContent = "No screenshot captured";
@@ -776,11 +756,11 @@ function sanitizeUrl(url) {
                 alertEl.textContent = checkText;
             } else {
                 alertEl.className = "modal-alert badge-warn";
-                alertEl.textContent = `Status ${escapeHtml(offer.status)}: ${escapeHtml(offer.inspection_notes || "Not shown as Active.")}`;
+                alertEl.textContent = `${statusLabel(offer.status)}: ${offer.inspection_notes || "Not shown as Active."}`;
             }
         }
-        if (badgeEl) badgeEl.textContent = offer.status;
-        if (termsEl) termsEl.textContent = offer.cart_balance_verified || "See vendor page for checkout terms";
+        if (badgeEl) badgeEl.textContent = statusLabel(offer.status);
+        if (termsEl) termsEl.textContent = offer.cart_balance_verified || "Not shown: this offer is not confirmed as open";
 
         const pol = getPolicy(offer);
         if (pol && policyCard) {
@@ -900,7 +880,7 @@ function sanitizeUrl(url) {
         try {
             const params = new URLSearchParams(window.location.search);
             const tabParam = params.get("tab");
-            if (tabParam === "news" || tabParam === "redemption" || tabParam === "vouchers") {
+            if (tabParam === "freebies" || tabParam === "news" || tabParam === "redemption" || tabParam === "vouchers") {
                 window.switchTab(tabParam);
             }
             const viewParam = params.get("view");
@@ -920,6 +900,7 @@ function sanitizeUrl(url) {
         if (e.key === "1") window.switchTab("vouchers");
         else if (e.key === "2") window.switchTab("news");
         else if (e.key === "3") window.switchTab("redemption");
+        else if (e.key === "4") window.switchTab("freebies");
         else if (e.key === "t" || e.key === "T") window.toggleTheme();
         else if (e.key === "v" || e.key === "V") {
             window.setViewMode(currentLayout === "list" ? "grid" : "list");

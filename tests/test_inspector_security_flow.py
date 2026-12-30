@@ -418,8 +418,8 @@ def test_spinner_dom_with_free_title_marks_unreadable_and_degrades_in_2_strikes(
     assert st2 == "Review Needed" and "unreadable" in reason2.lower()
     assert offer["consecutive_failures"] == 2
 
-    # Strikes 3..5 stay Review Needed, Strike 6 retires to Expired and deletes stale PNG
-    for _ in range(3):
+    # An unreadable page says nothing about the offer: it stays Review Needed however long it lasts
+    for _ in range(8):
         st_n, _, _ = apply_degrade_and_retire(
             offer,
             new_status="Review Needed",
@@ -430,17 +430,7 @@ def test_spinner_dom_with_free_title_marks_unreadable_and_degrades_in_2_strikes(
         )
         offer["status"] = st_n
         assert st_n == "Review Needed"
-
-    st6, reason6, _ = apply_degrade_and_retire(
-        offer,
-        new_status="Review Needed",
-        reason=spinner_eval["reason"],
-        zero_dollar_confirmed=False,
-        is_unreadable=True,
-        screenshots_dir=tmp_path,
-    )
-    assert st6 == "Expired" and "Retired (Unreadable/Failed x6)" in reason6
-    assert not stale_shot.exists()
+    assert stale_shot.exists()
 
 
 def test_broken_link_retires_after_4_failures_and_clears_visual_proof(tmp_path):
@@ -537,8 +527,8 @@ def test_evidence_check_2_misses_and_2_unreadable_degrade():
     assert rec["consecutive_misses"] == 2 and quote_missing(rec) is True
 
 
-def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
-    """Offers unreviewed >7d in Review Needed/Broken Link retire to Expired; broken links stay failed in visual_proof."""
+def test_policy_engine_unreviewed_offer_never_becomes_expired():
+    """An offer nobody has re-read stays Review Needed; a retired one is Expired and keeps no screenshot."""
     from datetime import timedelta
 
     from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
@@ -603,8 +593,7 @@ def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
         ]
         enriched, _ = enrich_with_policy_notes(offers, strict_enforcement=True)
         by_id = {o["id"]: o for o in enriched}
-        assert by_id[old_oid]["status"] == "Expired"
-        assert "Unreviewed 10d > 7d" in by_id[old_oid]["inspection_notes"]
+        assert by_id[old_oid]["status"] == "Review Needed"
         assert by_id[recent_oid]["status"] == "Review Needed"
         assert by_id[broken_oid]["status"] == "Expired"
         assert by_id[broken_oid]["visual_proof"]["status"] == "missing"
@@ -617,15 +606,14 @@ def test_policy_engine_7_day_unreviewed_retirement_and_broken_proof_guard():
                 POLICY_REGISTRY[k] = v
 
 
-def test_policy_engine_avoids_expired_churn_and_recovers_readable_quote():
-    """Already-retired Review Needed entries do not flip-flop Expired->Review Needed->Expired; recovered quote holds lift to Active."""
+def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
+    """Offers expired only for being unread go back to Review Needed; closures the inspector saw stay closed."""
     from datetime import timedelta
 
     from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
 
     today = datetime.now(UTC).date()
     old_date = (today - timedelta(days=12)).isoformat()
-    recent_date = (today - timedelta(days=2)).isoformat()
     future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
 
     churn_oid = "test-retired-churn"
@@ -682,14 +670,17 @@ def test_policy_engine_avoids_expired_churn_and_recovers_readable_quote():
         ]
         enriched, summary = enrich_with_policy_notes(offers, strict_enforcement=True)
         by_id = {o["id"]: o for o in enriched}
-        assert by_id[churn_oid]["status"] == "Expired"
-        assert summary["corrections_applied"] == 1  # only the recovered active offer lifted
+        assert by_id[churn_oid]["status"] == "Review Needed"
+        assert summary["corrections_applied"] == 2
         assert by_id[rec_oid]["status"] == "Active"
 
-        # Freshly reviewed (>7d rule no longer triggers) should restore Expired -> Review Needed
-        POLICY_REGISTRY[churn_oid]["reviewed_on"] = recent_date
-        enriched2, _ = enrich_with_policy_notes([offers[0]], strict_enforcement=True)
-        assert enriched2[0]["status"] == "Review Needed"
+        for status, notes in (
+            ("Registrations Closed", "Closure Invariant: registrations closed"),
+            ("Expired", "Retired (Broken Link x4): HTTP 404"),
+        ):
+            closed = {**offers[0], "status": status, "inspection_notes": notes}
+            result, _ = enrich_with_policy_notes([closed], strict_enforcement=True)
+            assert result[0]["status"] == status
     finally:
         for k, v in backup.items():
             if v is None:

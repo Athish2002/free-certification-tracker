@@ -20,15 +20,15 @@
 | Metric | Value | What it means |
 | :--- | :--- | :--- |
 | **Active Offers** | **9** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
-| **Proctored Exam Offers** | **2 Active** (21 Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |
+| **Proctored Exam Offers** | **2 Active** (21 Tracked) | Free to anyone: 0. Students and educators only: 1. Discount with a co-pay: 1 |
 | **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
-| **Offers Tracked** | **42 Total** (9 Active, 20 Triage, 13 Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
-| **Needs Review** | **0** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
+| **Offers Tracked** | **42 Total** (9 Active, 20 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
+| **Needs Re-Check** | **12** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
 | **Screenshots Captured** | **16/42 (38%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
-| **Historical Archive** | **13 Campaigns** | Past campaigns written up by hand; no screenshots of the original pages exist |
+| **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
-| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |
+| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
 | **Last Automated Inspection** | `2026-12-30 06:39 UTC` (12:09 IST • 01:39 EST • 07:39 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
@@ -50,8 +50,8 @@
 
 | Provider | Discount / Voucher Program | Category | Terms & Prereqs | Cost to You | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **MongoDB** | MongoDB Associate Developer / DBA | AI & Data | Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise) | See vendor terms | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | [Vendor terms](https://learn.mongodb.com/pages/certification-program): "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub><br><sub>Public catalog: listed active in Credly Organization Catalog (mongodb)</sub> | [**Vendor Page**](https://learn.mongodb.com/pages/certification-program) |
-| **Juniper Networks** | JNCIA-Junos / JNCIA-SEC Associate | Networking | Global (Participants of Open Learning webinars) | 75% off; you pay about $50 | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
+| **MongoDB** | MongoDB certification exam | AI & Data | Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise) | See vendor terms | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | [Vendor terms](https://learn.mongodb.com/pages/certification-program): "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub><br><sub>Public catalog: listed active in Credly Organization Catalog (mongodb)</sub> | [**Vendor Page**](https://learn.mongodb.com/pages/certification-program) |
+| **Juniper Networks** | Juniper associate-level exams (JNCIA) | Networking | Anyone who passes the Voucher Assessment Test with 70% or higher | 75% off; you pay about $50 | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
 
 ---
 
@@ -60,36 +60,98 @@
 
 | Provider | Credential & Assessment | Category | Tier | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Google Cloud** | Google Cloud Skill Badges & Arcade Milestones | Cloud & AI | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.skills.google/paths) |
-| **Snowflake** | Snowflake Data Warehousing & Data Applications Badges | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
-| **Qualys** | Vulnerability Management & CSAM Specialist | Security | `Associate` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
-| **Databricks** | Generative AI Fundamentals | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Amazon Web Services** | AWS Educate Graduate & Practitioner Badges | Cloud Computing | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
-| **Databricks** | Databricks Lakehouse Fundamentals Accreditation | AI & Data | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Linux Foundation** | Introduction to Linux (LFS101x) Free Audit & Completion Certificate | DevOps & Cloud Native | `Foundational` | 🟢 Active<br><sub>Page checked: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
+| **Google Cloud** | Google Skills labs (GEAR program) | Cloud & AI | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.skills.google/paths) |
+| **Snowflake** | Snowflake Hands-On Essentials badges | AI & Data | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
+| **Qualys** | Qualys certified courses | Security | `Associate` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
+| **Databricks** | Generative AI Fundamentals badge | AI & Data | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Amazon Web Services** | AWS Educate courses and labs | Cloud Computing | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free"<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
+| **Databricks** | Databricks Fundamentals badge | AI & Data | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Linux Foundation** | Introduction to Linux (LFS101) | DevOps & Cloud Native | `Foundational` | 🟢 Active<br><sub>Terms read: 2026-12-18</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Read by agent:Gemini (page read by an AI agent, not re-read by a person) on 2026-12-18; sentence still on the page at the automated check of 2026-12-30</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
+
+---
+
+## Freebies: Credits, Student Plans and Free Tiers (33)
+> Free things from vendors that are not certifications. Read the limits first: some need an application, and some can charge you once the free part runs out.
+
+### Startup credits
+You apply and the vendor decides. The amounts are maximums unless the row says otherwise.
+
+| Provider | Offer | What you get | Who can get it | Vendor's words | Limits |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Cloudflare** | [Cloudflare for Startups, Tier 3](https://www.cloudflare.com/startups/) | $10,000 in credits | Bootstrapped or self-funded for-profit startups that raised under $1M, founded within 10 years, with a live website and a business email on that domain. | "Get started with $10k in credits to build and launch your product, no minimum funding required."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Credits are valid for one year or until fully consumed, whichever comes first."<br>"Workers AI: Not covered by credits from December 1, 2026."<br>"R2 Object Storage: Covered up to a $2,500 cap for Tier 3, $5,000 for Tier 2, and $10,000 for Tier 1."<br>The page lists student projects, hobby projects, non-profits and agencies as not a fit. It also asks for funding within the last 12 months, and acceptance is at Cloudflare's sole discretion. |
+| **Amazon Web Services** | [AWS Activate Founders](https://aws.amazon.com/startups/credits/) | $1,000, up to $5,000 for selected participants | Self-funded startups, pre-Series B, founded in the last 10 years, with an AWS account on the paid plan. | "*Start with $1,000 USD in Activate Credits. Select participants may qualify for additional credits up to $5,000"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | The $200,000 tier on the same page needs an Organization ID from an accelerator, investor or other Activate Provider. |
+| **Google Cloud** | [Google for Startups Cloud Program](https://cloud.google.com/startup) | Up to $350,000 over two years (AI startups; less for others) | Startups with pre-seed to Series A funding, founded within the last 3-5 years. | "Up to $350,000 in Cloud credits over two years.¹"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Other startups: Year 1: 100% up to $100,000 USD in Google Cloud credits; Year 2: 20% up to an additional $100,000 USD in Google Cloud credits."<br>Acceptance is at Google Cloud's sole discretion. In year 2 the credits cover 20% of use, so you pay the rest. |
+| **Microsoft** | [Microsoft for Startups](https://www.microsoft.com/en-us/startups) | Up to $150,000 in Azure credits | Startups. The page read does not state the full eligibility rules. | "Access up to $150K USD in Startup credits to build, test, and scale on Azure with AI‑ready cloud infrastructure."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | $150,000 is the maximum. The page read does not say what a new startup gets at the start. |
+| **PostHog** | [PostHog for Startups](https://posthog.com/startups) | $50,000 in credits for 12 months | Startups under 2 years old with under $5M in funding and a company email domain. | "$50,000 in PostHog credits for 12 months"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "The exceptions are AI tools such as PostHog Desktop, the PostHog Slack app, Replay Vision, PostHog AI, and Inbox, which credits can't be used for." |
+| **Datadog** | [Datadog for Startups](https://www.datadoghq.com/partner/datadog-for-startups/) | Up to $100,000 in credits for one year | Startups at Series A or earlier, new to Datadog, and referred by a Datadog partner. | "A year of Datadog (up to $100k in credits)"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Series A or earlier"<br>"Referred by one of our partners"<br>"New to Datadog"<br>You need a partner referral. |
+| **Notion** | [Notion for Startups](https://www.notion.com/startups) | 1, 3 or 6 months of the Business plan with Notion AI | Notion customers who do not pay yet, with under 100 employees. | "Get up to 6 months free on the Business plan with Notion AI included."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "For non-paying Notion customers with under 100 employees and are affiliated with one of our select startup partners."<br>"For non-paying Notion customers with under 100 employees, a valid business website, and a company domain email address."<br>6 months needs a partner affiliation. Without one, a startup with a website and company email gets 3 months. |
+| **NVIDIA** | [NVIDIA Inception](https://www.nvidia.com/en-us/startups/) | Free membership: training, preferred pricing, partner offers | AI startups. | "Inception is a free program that guides AI startups through the NVIDIA platform and ecosystem."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | This is a membership, not a fixed credit. The page read states no credit amount. |
+
+### Student and educator plans
+You must prove your student or educator status to the vendor.
+
+| Provider | Offer | What you get | Who can get it | Vendor's words | Limits |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **GitHub** | [GitHub Student Developer Pack](https://education.github.com/pack) | GitHub Pro, $100 Azure credit, $50 MongoDB Atlas credit, one free MongoDB certification and many partner offers | Verified students. | "$50 in MongoDB Atlas Credits, plus access to MongoDB Compass and MongoDB University including free certification valued at $150."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; page not readable at the automated check of 2026-12-30</sub> | "Free GitHub Pro while you are a student."<br>Each partner sets its own limits and end dates. |
+| **Microsoft** | [Azure for Students](https://azure.microsoft.com/en-us/free/students) | $100 credit for 12 months | Full-time university students. | "Access to full catalog of services up to free amounts and $100 credit"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Available only to full-time university students*"<br>"No credit card required" |
+| **Cloudflare** | [Cloudflare for Students](https://www.cloudflare.com/students/) | Workers Paid plan fee ($5/month) waived for 12 months | Students in the United States, 18 or older, with a verified .edu billing email. | "Students in the US with a valid .edu email address receive one year of Cloudflare Workers upfront cost waived, the serverless platform for building, deploying, and scaling applications."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "The current offering is available only to students in the United States over the age of 18 who have a verified .edu billing email address."<br>Needs a payment method on file, and use above the included amounts is charged. |
+| **JetBrains** | [JetBrains Student Pack](https://www.jetbrains.com/academy/student-pack/) | IDEs at no cost while you study | Full-time students in a program lasting one year or more, verified by university email, ISIC/ITIC card or GitHub Student Developer Pack. | "Access tools at no cost for the duration of your studies"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Full-time student in a program lasting one year or more." |
+| **Figma** | [Figma for Education](https://www.figma.com/education/) | Figma and FigJam free | Verified students and educators. | "Figma & FigJam are 100% free for students, educators and schools. No freemium or hidden upgrades, ever."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Verified students and educators get free access to Figma." |
+| **Notion** | [Notion Education Plan](https://www.notion.com/help/notion-for-education) | Education Plan free for a one-member workspace | Students and teachers with an email from an accredited college or university. | "Individual students and teachers at accredited colleges and universities can upgrade to the Education Plan for free at any time."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "To stay on the plan, verify your student status once a year with your school email." |
+| **Sentry** | [Sentry for Education](https://sentry.io/for/education/) | Education plan free for 1 year | Students, teachers and university researchers. | "If you're a student, teacher, or work in research at a university, you can use Sentry for free."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "When you receive your GitHub Student Developer Pack you become eligible for a free Sentry education account." |
+| **Canva** | [Canva Education](https://www.canva.com/education/) | Canva Education free | K-12 (primary and secondary) teachers, their students, and qualified schools. | "It’s our commitment that Canva Education will remain 100% free for K-12 (primary and secondary) educators, their students, as well as qualified school districts and institutions."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | The quoted commitment covers K-12, not university students. |
+
+### Credits for new accounts
+One-time credits that run out. Check what happens to your account afterwards.
+
+| Provider | Offer | What you get | Who can get it | Vendor's words | Limits |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Amazon Web Services** | [AWS Free Tier credits](https://aws.amazon.com/free/) | $100 at sign-up, up to $100 more earned | New AWS customers. | "When you create a new AWS Free Tier account, you get $100 in credits immediately."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "The account closes on its own 6 months after you open it or when your credits run out, whichever comes first."<br>"You won’t be charged unless you convert to a Paid plan." |
+| **Microsoft** | [Azure free account](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account) | $200 credit for 30 days | New Azure customers. | "Access to full catalog of services up to free amounts and $200 credit"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Available only to new Azure customers"<br>"to use on Azure services within 30 days"<br>Sign-up asks for a card and a phone number. |
+| **Google Cloud** | [Google Cloud free trial](https://cloud.google.com/free) | $300 credit | New Google Cloud customers. | "New customers get $300 in free credit to try Google Cloud products and build a proof of concept."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "You won’t be charged until you upgrade to a paid account."<br>The page read does not state how long the credit lasts. |
+| **Oracle Cloud** | [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/) | $300 credit for 30 days, then Always Free services | New accounts in select countries. | "You’ll have 30 days to use it to test your applications on all OCI services, in addition to Always Free Services in your Free Tier account."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Start with a US$300 cloud credit.*"<br>"If you do nothing after 30 days, you’ll continue to get Always Free Services in your Free Tier account."<br>"The US$300 cloud credit is available in select countries and valid for up to 30 days."<br>Oracle asks for card details at sign-up. |
+
+### Always-free tiers
+Free up to a usage limit, with no end date stated on the vendor page.
+
+| Provider | Offer | What you get | Who can get it | Vendor's words | Limits |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Google Cloud** | [Google Cloud Free Tier](https://cloud.google.com/free) | 20+ products free up to monthly limits | Eligible customers. | "There is no charge to use these products up to their specified free usage limit."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "The free usage limit does not expire, but is subject to change." |
+| **Cloudflare** | [Workers Free plan](https://developers.cloudflare.com/workers/platform/pricing/) | 100,000 requests a day | No eligibility limit is stated on the page read. | "The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | CPU time is limited to 10 milliseconds per invocation. |
+| **Neon** | [Neon Free plan](https://neon.com/pricing) | Postgres: 1 GB storage and 100 CU-hours a month per project | No eligibility limit is stated on the page read. | "Build and learn free with no time limits and no credit card required."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | — |
+| **Supabase** | [Supabase Free plan](https://supabase.com/pricing) | 2 active projects, 500 MB database | No eligibility limit is stated on the page read. | "Start building for free, collaborate with your team, then scale to millions of users"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Free projects are paused after 1 week of inactivity."<br>"Limit of 2 active projects." |
+| **Netlify** | [Netlify Free plan](https://www.netlify.com/pricing/) | 300 usage credits a month | No eligibility limit is stated on the page read. | "Build and deploy free forever."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "300 credit limit" |
+| **IBM** | [IBM Cloud Lite plans](https://www.ibm.com/products/cloud/free) | 40+ products | No eligibility limit is stated on the page read. | "Create your account at no charge. Try over 40 always-free products with no time limit."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | The account is pay-as-you-go, so use beyond the free amounts is charged. |
+| **MongoDB** | [MongoDB Atlas Free cluster](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/) | Small development database, one per project | No eligibility limit is stated on the page read. | "Free clusters never expire, and provide access to a subset of Atlas features and functionality."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "You can deploy only one Free cluster per Atlas project." |
+| **Google** | [Google Colab](https://research.google.com/colaboratory/faq.html) | Hosted notebooks, with GPU and TPU access when available | No eligibility limit is stated on the page read. | "Colab is free of charge to use."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "In the version of Colab that is free of charge, access to expensive resources like GPUs is heavily restricted."<br>"In the version of Colab that is free of charge notebooks can run for at most 12 hours, depending on availability and your usage patterns." |
+| **GitHub** | [GitHub Copilot Free](https://github.com/features/copilot/plans) | 2,000 completions a month | No eligibility limit is stated on the page read. | "2,000 completions per month"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "No credit card required."<br>"Verified students have access to the GitHub Copilot Student plan." |
+| **GitHub** | [GitHub Actions for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard hosted runners free | Owners of public repositories. | "The following usage remains free independently and does not reduce the included compute usage:"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Standard GitHub-hosted runners in public repositories."<br>"Larger runners are billed for public repositories." |
+| **Vercel** | [Vercel Hobby plan](https://vercel.com/docs/plans/hobby) | 100 GB data transfer and 1M function calls a month | No eligibility limit is stated on the page read. | "The Hobby plan is free and includes a generous set of features on a per month basis:"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "In most cases, if you exceed your usage limits on the Hobby plan, you will have to wait until 30 days have passed before you can use the feature again." |
+| **Tailscale** | [Tailscale Personal plan](https://tailscale.com/pricing) | Up to 6 users, unlimited user devices | Individuals. | "Access nearly all of Tailscale's offerings and products for free, indefinitely."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | "Up to 6 users" |
+| **Let's Encrypt** | [TLS certificates](https://letsencrypt.org/about/) | Certificates for your own domains | Anyone who owns a domain name. | "Anyone who owns a domain name can use Let’s Encrypt to obtain a trusted certificate at zero cost."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2026-12-30; quote found at the automated check of 2026-12-30</sub> | — |
 
 ---
 
 <details>
-<summary><b>📜 Historical Voucher Archive & Recurrence Patterns (13 Campaigns)</b> — <i>Click to expand</i></summary>
+<summary><b>Past Campaigns, Unconfirmed (13)</b> — <i>Click to expand</i></summary>
 
-> Past campaigns, listed to show when vendors have tended to run them. These entries were written by hand and are not independently verified: no screenshot or archive of the original campaign pages is kept here.
+> Past campaigns written up by hand from earlier work. Where an archived vendor page was found, it is linked and the note says what it shows. None of those pages states that an exam was free, so do not plan around these entries or expect them to repeat.
 
-| Provider | Certification & Exam Code | Type | Exam List Price | Promo Period | Recurrence Pattern | Notes |
-| :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Microsoft Azure** | **Azure AI Engineer / Fabric Analytics / DevOps Engineer**<br>`AI-102, DP-600, AZ-400, AZ-204, SC-200` | `100% Free Exam Voucher` | $165 | May 21, 2024 - June 24, 2024 | Annual (Every May alongside Microsoft Build Conference) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240523000000/https://www.microsoft.com/en-us/cloudskillschallenge/build/registration/2024) |
-| **Microsoft Azure** | **Azure Solutions Architect / Security Operations Analyst / Power Platform**<br>`AZ-104, AZ-305, SC-200, PL-300, MS-102` | `100% Free Exam Voucher` | $165 | Nov 15, 2023 - Jan 15, 2024 | Annual (Every Nov/Dec alongside Microsoft Ignite) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20231115000000/https://www.microsoft.com/en-us/cloudskillschallenge/ignite/registration/2023) |
-| **Oracle Cloud** | **OCI Generative AI / Cloud Architect Associate / DevOps**<br>`1Z0-1127-24, 1Z0-1085-24, 1Z0-1072-24, 1Z0-1110-24` | `100% Free Exam Attempts (Up to 2)` | $245 | July 1, 2024 - Oct 31, 2024 | Annual (Summer promotional cycle across Q3 every year) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240701000000/https://education.oracle.com/) |
-| **Cisco** | **Cisco Certified Network Associate / Professional Recertification**<br>`DEVNAE (200-901 / CCNA Recertification)` | `100% Free CE Credits (16 CE)` | $300 | July 15, 2024 - Aug 31, 2024 | Quarterly (Cisco Learning Network Rev Up sprints every 3-4 months) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240801000000/https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community) |
-| **Amazon Web Services** | **AWS Certified AI Practitioner**<br>`AIF-C01` | `Early Adopter Discount & Beta Retake Voucher` | $100 | Aug 13, 2024 - Oct 31, 2024 | Event-driven (New AWS certification launch beta periods) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240901000000/https://aws.amazon.com/certification/certified-ai-practitioner/) |
-| **Google Cloud** | **Google Cloud Certified Associate Cloud Engineer**<br>`ACE` | `100% Free Exam Voucher + Skills Boost Labs` | $125 | April 15, 2024 - June 30, 2024 | Semi-Annual (Google Cloud Next & Autumn Innovators Challenges) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240501000000/https://cloud.google.com/innovators) |
-| **Databricks** | **Generative AI Fundamentals Accredited Badge**<br>`DATABRICKS-GENAI` | `100% Free Official Credential` | $75 | Jan 1, 2024 - Sept 30, 2024 | Annual (Refreshed annually for new LLM releases) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240601000000/https://www.databricks.com/learn/training/certification) |
-| **GitHub** | **GitHub Foundations / Actions / Advanced Security**<br>`GH-FND, GH-ACT, GH-SEC` | `100% Free Voucher for Virtual Attendees` | $99 | Oct 29, 2024 - Nov 15, 2024 | Annual (GitHub Universe conference every October/November) | Concluded promo cycle (Preserved for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20241029000000/https://githubuniverse.com/) |
-| **HashiCorp** | **HashiCorp Certified: Terraform Associate**<br>`003` | `100% Free Exam Voucher` | $70 | Q4 2026 Wave | Biannual HashiDays / Community Challenge | Policy note: HashiCorp standard exam fee is $70.50 USD. HashiCorp does not offer evergreen open free vouchers; free seats occur strictly during HashiConf or partner training webinars. Community wave concluded. No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240101000000/https://www.hashicorp.com/certification/terraform-associate) |
-| **Red Hat** | **Red Hat Certified System Administrator (RHCSA)**<br>`EX200` | `100% Free Exam Voucher` | $400 | May 2024 | Annual Red Hat Summit Promo | Concluded promotion wave (Archived for historical recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240506000000/https://www.redhat.com/en/summit) |
-| **HashiCorp** | **HashiCorp Certified: Terraform Associate**<br>`002/003` | `100% Free Exam Voucher` | $70 | October 2023 | Annual HashiConf Wave | Concluded promotional wave (Archived for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20231001000000/https://www.hashicorp.com/certification/terraform-associate) |
-| **Palo Alto Networks** | **Palo Alto Networks Certified Network Security Administrator (PCNSA)**<br>`PCNSA` | `100% Free Exam Voucher` | $175 | Dec 2023 | Annual Ignite User Conference | Concluded conference wave (Archived for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20231201000000/https://www.paloaltonetworks.com/ignite) |
-| **Splunk** | **Splunk Core Certified User**<br>`SPLK-1001` | `100% Free Exam Voucher` | $130 | June 2024 | Annual .conf Wave | Concluded .conf promotion wave (Archived for recurrence tracking) No screenshot of the original campaign page exists. • [Archive](https://web.archive.org/web/20240601000000/https://www.splunk.com/) |
+| Provider | Campaign | Reported Period | What Could Be Confirmed |
+| :--- | :--- | :---: | :--- |
+| **Microsoft Azure** | Microsoft Build 2024: Cloud Skills Challenge | May 21, 2024 - June 24, 2024 | An archived copy shows the challenge page. The text read from it on 2026-12-30 mentions Exam DP-600 but no free voucher. [Archived page](https://web.archive.org/web/20240519101734/https://www.microsoft.com/en-us/cloudskillschallenge/build/registration/2024) |
+| **Microsoft Azure** | Microsoft Ignite 2023: Cloud Skills Challenge | Nov 15, 2023 - Jan 15, 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Oracle Cloud** | Oracle University: Race to Certification 2024 | July 1, 2024 - Oct 31, 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Cisco** | Cisco Rev Up to Recert, 2024 | July 15, 2024 - Aug 31, 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Amazon Web Services** | AWS Certified AI Practitioner: Beta Exam, 2024 | Aug 13, 2024 - Oct 31, 2024 | An archived copy shows that registration for the beta exam was open. The text read from it on 2026-12-30 does not mention a retake or promotion voucher. [Archived page](https://web.archive.org/web/20240902111131/https://aws.amazon.com/certification/certified-ai-practitioner/) |
+| **Google Cloud** | Google Cloud: Cloud Engineer Certification Sprint, 2024 | April 15, 2024 - June 30, 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Databricks** | Databricks Generative AI Fundamentals, 2024 | Jan 1, 2024 - Sept 30, 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **GitHub** | GitHub Universe 2024: Certification Exams | Oct 29, 2024 - Nov 15, 2024 | An archived copy shows on-site GitHub certification exams at the event. The text read from it on 2026-12-30 does not say they were free. [Archived page](https://web.archive.org/web/20241029141538/https://githubuniverse.com/) |
+| **HashiCorp** | HashiCorp Terraform Associate: Community Vouchers | Q4 2026 Wave | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Red Hat** | Red Hat Summit 2024: RHCSA Exam Promotion | May 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **HashiCorp** | HashiCorp Cloud Engineer Challenge, 2023 | October 2023 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Palo Alto Networks** | Palo Alto Networks Ignite 2023: PCNSA Exams | Dec 2023 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
+| **Splunk** | Splunk .conf24: Certification Exams | June 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
 
 </details>
 
@@ -98,29 +160,29 @@
 <details>
 <summary><b>Needs Re-Check, Closed or Expired (20)</b> — <i>Click to expand</i></summary>
 
-> Offers that are closed, expired, or could not be confirmed: the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
+> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
 
 | Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
 | :--- | :--- | :---: | :---: | :--- |
+| **Oracle Cloud** | OCI Foundations & Associate Certifications | 🟡 Needs re-check | — | Policy note: The Oracle certification portal notes free training and certifications across OCI and AI, but exam free attempt windows are seasonal. Verified URL and quote present; review required before marking active. Terms last read 2026-11-26. |
+| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Needs re-check | — | Policy note: Cisco Rev Up to Recert community runs periodic sprints for Continuing Education credits. Active sprints announced on forum. Terms last read 2026-11-16. |
+| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Needs re-check | — | Policy note: AI Challenge sweepstakes page ended March 2, 2026. Canonical overview page at learn.microsoft.com/en-us/credentials/applied-skills/ loaded HTTP 200 on 2026-11-26 without stating fee terms. Terms last read 2026-11-26. |
+| **Salesforce** | Salesforce Certified Administrator / App Builder | 🟡 Needs re-check | — | Policy note: Trailhead quests offer sweepstakes drawings for certification vouchers. Not a guaranteed free voucher. Terms last read 2026-11-26. |
+| **Postman** | Postman API Fundamentals Student / Pro Expert | 🟡 Needs re-check | — | Policy note: Postman updated the Student Expert course structure in late 2026. Needs review to confirm current badge workflow. Terms last read 2026-11-16. |
+| **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🟡 Needs re-check | — | Policy note: Fortinet offers free self-paced cybersecurity training. Proctored exam vouchers require partner or academic enrollment. Terms last read 2026-11-26. |
+| **Red Hat** | Red Hat skills assessments (not a certification) | 🟡 Needs re-check | — | Policy note: Red Hat skills assessments are free diagnostics; proctored RHCSA certification exams remain paid. Terms last read 2026-11-26. |
+| **GitLab** | GitLab Certified Associate | 🟡 Needs re-check | — | Policy note: GitLab education services provide free access to fundamentals and DevSecOps training. Proctored certification badges require paid assessment. Terms last read 2026-11-26. |
+| **Splunk** | Splunk Lantern learning material (not a certification) | 🟡 Needs re-check | — | Policy note: Splunk Lantern provides free guidance and learning materials. Defense Analyst certification exam is proctored via Pearson VUE ($130). Terms last read 2026-11-26. |
+| **IBM** | IBM SkillsBuild courses | 🟡 Needs re-check | — | Policy note: IBM SkillsBuild offers 100% free courses and digital credentials on Credly. Specific enterprise cybersecurity path requires learner login. Terms last read 2026-11-26. |
+| **Cisco** | Introduction to Cybersecurity course | 🟡 Needs re-check | — | Policy note: Degraded to Review Needed: tracked course URL https://www.netacad.com/courses/introduction-to-cybersecurity repeatedly rendered only a loading spinner shell (<200 readable chars) during automated inspection while previous evidence pointed to the generic NetAcad homepage. Terms last read 2026-11-27. |
+| **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🟡 Needs re-check | — | Policy note: Old Skill Builder URL redirected to search not-found; AWS moved Cloud Quest overview to /training/digital/immersive-learning/. Free accounts now get limited access rather than guaranteed full badge completion. Terms last read 2026-11-26. |
 | **ISC2** | Certified in Cybersecurity (CC) | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/isc2-one-million-cc.png) | Closure Invariant: Campaign concluded or registrations closed ('has concluded') |
-| **Oracle Cloud** | OCI Foundations & Associate Certifications | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
-| **Cisco** | Cisco Continuing Education (Recertification) | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
-| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027. |
-| **Salesforce** | Salesforce Certified Administrator / App Builder | 🔴 Expired | — | Retired (Unreadable/Failed x6): Maintenance Invariant: Portal currently down for maintenance ('scheduled maintenance') |
-| **Postman** | Postman API Fundamentals Student / Pro Expert | 🔴 Expired | — | Retired (Unreviewed 11d > 7d since 2026-11-16): Moved from Review Needed to Expired archive until manually re-read. |
-| **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **GitHub** | GitHub Foundations | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-student-foundations.png) | Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits. |
-| **Red Hat** | Red Hat Enterprise Linux & OpenShift Technical Accreditations | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
-| **GitLab** | GitLab Certified Associate | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
-| **Splunk** | Splunk Core Observability & Defense Fundamentals | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
-| **IBM** | IBM Enterprise Cybersecurity Practitioner | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
 | **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
-| **Cisco** | Cisco Junior Cybersecurity Analyst Certification | 🔴 Expired | — | Retired (Unreviewed 30d > 7d since 2026-11-27): Moved from Review Needed to Expired archive until manually re-read. |
 | **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
-| **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🔴 Expired | — | Retired (Unreviewed 31d > 7d since 2026-11-26): Moved from Review Needed to Expired archive until manually re-read. |
 | **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
 
 </details>
@@ -157,59 +219,59 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 
 > These steps are written by hand from the vendor pages and are not tested end to end. Vendors change their flows; follow what the vendor page says if it differs.
 
-#### Google Cloud Skills Boost & Innovators Free Badges
+#### Google Skills: 35 Free Lab Credits a Month
 - **Provider:** Google Cloud
-- **Eligibility:** Global (Google Account)
-- **Steps to Claim:** Join Google Cloud Innovators to receive free monthly credits for Cloud Skills Boost, complete quest labs, and earn shareable skill credentials.
+- **Eligibility:** Anyone who joins through the no-cost subscription
+- **Steps to Claim:** Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program). Join through the no-cost subscription, which gives 35 credits a month for hands-on learning. Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.
 - **Official Link:** [https://www.skills.google/paths](https://www.skills.google/paths)
 
-#### Snowflake Hands-on Essentials Free Digital Badges
+#### Snowflake Hands-On Essentials: Free Courses, Many Free Badges
 - **Provider:** Snowflake
 - **Eligibility:** Global (Free registration)
-- **Steps to Claim:** Enroll in the free Snowflake Hands-on Essentials track on Snowflake University. Complete interactive SQL lab exercises to earn verified Accredible badges.
+- **Steps to Claim:** Open the Hands-On Essentials track and pick a workshop. Do the lab work and submit proof of it. It is graded automatically. If you pass, you get a badge. Many of the badges are free, not all: check before you start.
 - **Official Link:** [https://learn.snowflake.com/en/pages/hands-on-essentials-track/](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
 
-#### MongoDB University Free Courses & Associate Exam Drives
+#### MongoDB Certification Exam: Free for Students and Educators, 50% Off for Others
 - **Provider:** MongoDB
 - **Eligibility:** Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise)
-- **Steps to Claim:** Complete free developer learning paths on MongoDB University. Students can claim 100% free certification exam vouchers through the GitHub Student Developer Pack.
+- **Steps to Claim:** Students and educators: join the MongoDB student or educator program from the certification page. Complete a Learning Path through that program to get the free exam. Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.
 - **Official Link:** [https://learn.mongodb.com/pages/certification-program](https://learn.mongodb.com/pages/certification-program)
 
-#### Juniper Open Learning - JNCIA Associate Certification Vouchers
+#### Juniper Open Learning: 75% Off an Associate Exam (About $50 to Pay)
 - **Provider:** Juniper Networks
 - **Cost to You:** 75% off; you pay about $50
-- **Eligibility:** Global (Participants of Open Learning webinars)
-- **Steps to Claim:** Enrol in a free Juniper Open Learning track and score 70%+ on the Voucher Assessment Test to receive a 75% discount voucher. About $50 remains payable at Pearson VUE checkout.
+- **Eligibility:** Anyone who passes the Voucher Assessment Test with 70% or higher
+- **Steps to Claim:** Log in to the learning portal, or create an account with 'Guest user access'. Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test. Use the 75% discount voucher on the live exam. You still pay about $50. Take the exam within the 30-day window, before the voucher expires.
 - **Official Link:** [https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478)
 
-#### Qualys Certified Specialist - Free Vulnerability & Compliance Certs
+#### Qualys: Free Certified Training Courses
 - **Provider:** Qualys
 - **Eligibility:** Global (Free registration)
-- **Steps to Claim:** Create an account on the Qualys Training portal, complete the self-paced video labs, and take the online proctored exam to earn certification.
+- **Steps to Claim:** Create an account on the Qualys training page, or log in. Take a self-paced or instructor-led course from the certified courses list. The page says you can get certified through this training. It does not describe the assessment.
 - **Official Link:** [https://www.qualys.com/training/](https://www.qualys.com/training/)
 
-#### Databricks Generative AI Fundamentals Accreditation
+#### Databricks Generative AI Fundamentals: Free Training and Badge
 - **Provider:** Databricks
 - **Eligibility:** Global (Free for all)
-- **Steps to Claim:** Watch the free 4-module video course on Databricks Academy and pass the 20-question knowledge exam to receive your official Databricks badge.
+- **Steps to Claim:** Open the Accreditations list and choose Generative AI Fundamentals. Take the free on-demand training, then the unproctored assessment to earn the badge. This is a badge. Databricks certifications are separate proctored exams that cost $200.
 - **Official Link:** [https://www.databricks.com/learn/training/certification](https://www.databricks.com/learn/training/certification)
 
-#### AWS Educate & Emerging Talent - Free Credentials & Practice Vouchers
+#### AWS Educate: Free Cloud Training and Labs
 - **Provider:** Amazon Web Services
-- **Eligibility:** Global (No credit card required)
-- **Steps to Claim:** Sign up for AWS Educate without an AWS account or credit card. Complete hands-on cloud labs to earn industry-recognized digital credentials.
+- **Eligibility:** Anyone aged 13 or over, with an email address
+- **Steps to Claim:** Register with an email address. No credit card is needed. Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs. AWS certification exams are separate and are not part of this offer.
 - **Official Link:** [https://aws.amazon.com/education/awseducate/](https://aws.amazon.com/education/awseducate/)
 
-#### Databricks Academy: Lakehouse Fundamentals & Generative AI Accreditation
+#### Databricks Fundamentals: Free Training and Badge
 - **Provider:** Databricks
 - **Eligibility:** Global (Free Databricks Academy account)
-- **Steps to Claim:** Sign up on Databricks Academy, enroll in the free Lakehouse Fundamentals pathway, complete the interactive curriculum, and pass the accreditation test to earn the official Databricks badge.
+- **Steps to Claim:** Open the Accreditations list and choose Databricks Fundamentals. Take the free on-demand training, then the unproctored assessment to earn the badge. This is a badge. Databricks certifications are separate proctored exams that cost $200.
 - **Official Link:** [https://www.databricks.com/learn/training/certification](https://www.databricks.com/learn/training/certification)
 
-#### Linux Foundation: Introduction to Linux (LFS101x) Verified Track
+#### Linux Foundation: Introduction to Linux, Free Course
 - **Provider:** Linux Foundation
-- **Eligibility:** Global Open Enrollment
-- **Steps to Claim:** Enroll in LFS101x directly on Linux Foundation Training portal. Progress through system administration, CLI, and networking modules for verified course completion.
+- **Eligibility:** Anyone with a Linux Foundation portal login
+- **Steps to Claim:** Log in to the Linux Foundation portal before enrolling. Open the Introduction to Linux course page and choose Enroll Today. The page calls the course free. It does not say whether a certificate is.
 - **Official Link:** [https://training.linuxfoundation.org/training/introduction-to-linux/](https://training.linuxfoundation.org/training/introduction-to-linux/)
 
 </details>
@@ -221,117 +283,109 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 
 | Provider | Certification | Official Redemption Portal | Checkout Field / Location | Application Flow | Expected Cost (not test-purchased) |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| **Google Cloud** | Google Cloud Skill Badges & Arcade Milestones | [Google Cloud Skills Boost Portal](https://www.cloudskillsboost.google/quests) | `Account Settings -> 'Subscriptions' / Quest Checkout -> 'Apply Credits'` | `Checkout Promo Code` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Snowflake** | Snowflake Data Warehousing & Data Applications Badges | [Snowflake University Learning Portal](https://learn.snowflake.com/en/tracks/hands-on-essentials/) | `Course Catalog -> 'Enroll for Free' button` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **MongoDB** | MongoDB Associate Developer / DBA | [MongoDB University Certification Center](https://learn.mongodb.com/pages/certification) | `Registration Checkout -> 'Have a coupon or voucher?' input` | `Checkout Promo Code` | **$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners** |
-| **Juniper Networks** | JNCIA-Junos / JNCIA-SEC Associate | [Pearson VUE (Juniper Networks)](https://home.pearsonvue.com/junipernetworks) | `Checkout Screen -> 'Add Voucher or Promo Code' modal` | `Checkout Promo Code` | **About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)** |
-| **Qualys** | Vulnerability Management & CSAM Specialist | [Qualys Training Academy Portal](https://www.qualys.com/training/) | `Qualys Training Portal -> 'Launch Certification Exam' button` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Databricks** | Generative AI Fundamentals | [Databricks Academy Certification Portal](https://www.databricks.com/learn/certification/generative-ai-fundamentals) | `Course Checkout -> 'Promo Code' input or Instant Free Launch` | `Training Milestone Token` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Amazon Web Services** | AWS Educate Graduate & Practitioner Badges | [AWS Educate and Emerging Talent Portal](https://aws.amazon.com/education/awseducate/) | `Student Pathway -> 'Earn Badge' final assessment` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Databricks** | Databricks Lakehouse Fundamentals Accreditation | [Databricks Academy Portal](https://www.databricks.com/learn/certification/lakehouse-fundamentals) | `Databricks Academy Catalog -> 'Enroll' -> Free Knowledge Accreditation` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Linux Foundation** | Introduction to Linux (LFS101x) Free Audit & Completion Certificate | [Linux Foundation Training & Certification](https://training.linuxfoundation.org/training/introduction-to-linux/) | `Linux Foundation -> Courses -> Introduction to Linux -> Enroll Free` | `Automated Account Link Waiver` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Google Cloud** | Google Skills labs (GEAR program) | [Google Skills](https://www.skills.google/paths) | `No voucher: join with the no-cost subscription` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Snowflake** | Snowflake Hands-On Essentials badges | [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) | `No voucher: the courses are free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **MongoDB** | MongoDB certification exam | [MongoDB University](https://learn.mongodb.com/pages/certification-program) | `Not stated on the vendor page` | `Training Milestone Token` | **$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners** |
+| **Juniper Networks** | Juniper associate-level exams (JNCIA) | [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | `Exam voucher, issued after the Voucher Assessment Test` | `Checkout Promo Code` | **About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)** |
+| **Qualys** | Qualys certified courses | [Qualys Certification and Training Center](https://www.qualys.com/training) | `No voucher: the training is free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Databricks** | Generative AI Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Amazon Web Services** | AWS Educate courses and labs | [AWS Educate](https://aws.amazon.com/education/awseducate/) | `No voucher: the training is free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Databricks** | Databricks Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Linux Foundation** | Introduction to Linux (LFS101) | [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/) | `No voucher: the course is free` | `Direct Assessment Launch` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 
 <details>
 <summary><b>🔍 Step-by-Step Checkout Guides (All 9 Active Offers)</b> — <i>Click to expand</i></summary>
 
-#### Google Cloud Skills Boost & Innovators Free Badges
-- **Official Redemption Portal:** [Google Cloud Skills Boost Portal](https://www.cloudskillsboost.google/quests)
-- **Checkout Field Location:** `Account Settings -> 'Subscriptions' / Quest Checkout -> 'Apply Credits'`
-- **Application Flow Type:** `Checkout Promo Code`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Join Google Cloud Innovators community (free membership) at cloud.google.com/innovators.
-  1. Activate your complimentary 35 monthly learning credits benefit via Cloud Skills Boost.
-  1. Enroll in any Skill Badge or certification quest learning path.
-  1. Apply credits at checkout to drop lab balance to $0.00 and earn verifiable digital badges.
-
-#### Snowflake Hands-on Essentials Free Digital Badges
-- **Official Redemption Portal:** [Snowflake University Learning Portal](https://learn.snowflake.com/en/tracks/hands-on-essentials/)
-- **Checkout Field Location:** `Course Catalog -> 'Enroll for Free' button`
+#### Google Skills: 35 Free Lab Credits a Month
+- **Official Redemption Portal:** [Google Skills](https://www.skills.google/paths)
+- **Checkout Field Location:** `No voucher: join with the no-cost subscription`
 - **Application Flow Type:** `Direct Assessment Launch`
 - **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
 - **Checkout Steps:**
-  1. Register for a free Snowflake University account at learn.snowflake.com.
-  1. Select Hands-On Essentials (Data Warehousing, Data Applications, or Data Engineering).
-  1. Complete the guided labs inside a free 30-day Snowflake trial instance.
-  1. Submit validation queries; passing grade instantly issues verifiable Credly badge at $0.00.
+  1. Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program).
+  1. Join through the no-cost subscription, which gives 35 credits a month for hands-on learning.
+  1. Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.
 
-#### MongoDB University Free Courses & Associate Exam Drives
-- **Official Redemption Portal:** [MongoDB University Certification Center](https://learn.mongodb.com/pages/certification)
-- **Checkout Field Location:** `Registration Checkout -> 'Have a coupon or voucher?' input`
-- **Application Flow Type:** `Checkout Promo Code`
+#### Snowflake Hands-On Essentials: Free Courses, Many Free Badges
+- **Official Redemption Portal:** [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
+- **Checkout Field Location:** `No voucher: the courses are free`
+- **Application Flow Type:** `Direct Assessment Launch`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Hands-On Essentials track and pick a workshop.
+  1. Do the lab work and submit proof of it. It is graded automatically.
+  1. If you pass, you get a badge. Many of the badges are free, not all: check before you start.
+
+#### MongoDB Certification Exam: Free for Students and Educators, 50% Off for Others
+- **Official Redemption Portal:** [MongoDB University](https://learn.mongodb.com/pages/certification-program)
+- **Checkout Field Location:** `Not stated on the vendor page`
+- **Application Flow Type:** `Training Milestone Token`
 - **Expected Cost (not test-purchased):** **$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners**
 - **Checkout Steps:**
-  1. Complete the developer curriculum path on MongoDB University.
-  1. Claim your 100% student voucher via GitHub Student Developer Pack or academic partner link.
-  1. Proceed to schedule Associate Developer exam registration.
-  1. Paste voucher into 'Have a coupon or voucher?' field to drop $150 registration fee to $0.00.
+  1. Students and educators: join the MongoDB student or educator program from the certification page.
+  1. Complete a Learning Path through that program to get the free exam.
+  1. Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.
 
-#### Juniper Open Learning - JNCIA Associate Certification Vouchers
-- **Official Redemption Portal:** [Pearson VUE (Juniper Networks)](https://home.pearsonvue.com/junipernetworks)
-- **Checkout Field Location:** `Checkout Screen -> 'Add Voucher or Promo Code' modal`
+#### Juniper Open Learning: 75% Off an Associate Exam (About $50 to Pay)
+- **Official Redemption Portal:** [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478)
+- **Checkout Field Location:** `Exam voucher, issued after the Voucher Assessment Test`
 - **Application Flow Type:** `Checkout Promo Code`
 - **Expected Cost (not test-purchased):** **About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)**
 - **Checkout Steps:**
-  1. Enroll in the Juniper Open Learning track for JNCIA-Junos, JNCIA-Cloud, or JNCIA-SEC.
-  1. Complete the training and score 70%+ on the Voucher Assessment Test.
-  1. Juniper emails a Pearson VUE discount voucher code (75% off).
-  1. Apply the code at Pearson VUE checkout; about $50 remains payable. This is not a free exam.
+  1. Log in to the learning portal, or create an account with 'Guest user access'.
+  1. Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test.
+  1. Use the 75% discount voucher on the live exam. You still pay about $50.
+  1. Take the exam within the 30-day window, before the voucher expires.
 
-#### Qualys Certified Specialist - Free Vulnerability & Compliance Certs
-- **Official Redemption Portal:** [Qualys Training Academy Portal](https://www.qualys.com/training/)
-- **Checkout Field Location:** `Qualys Training Portal -> 'Launch Certification Exam' button`
+#### Qualys: Free Certified Training Courses
+- **Official Redemption Portal:** [Qualys Certification and Training Center](https://www.qualys.com/training)
+- **Checkout Field Location:** `No voucher: the training is free`
 - **Application Flow Type:** `Direct Assessment Launch`
 - **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
 - **Checkout Steps:**
-  1. Create a free Qualys Training account at qualys.com/training.
-  1. Complete any self-paced training module (Vulnerability Management, Cloud Security, Policy Compliance).
-  1. Click Take Exam in the exam tab of your student dashboard.
-  1. Complete proctored multiple-choice assessment online with immediate certificate generation ($0.00).
+  1. Create an account on the Qualys training page, or log in.
+  1. Take a self-paced or instructor-led course from the certified courses list.
+  1. The page says you can get certified through this training. It does not describe the assessment.
 
-#### Databricks Generative AI Fundamentals Accreditation
-- **Official Redemption Portal:** [Databricks Academy Certification Portal](https://www.databricks.com/learn/certification/generative-ai-fundamentals)
-- **Checkout Field Location:** `Course Checkout -> 'Promo Code' input or Instant Free Launch`
-- **Application Flow Type:** `Training Milestone Token`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Sign in to Databricks Academy with company or personal credentials.
-  1. Enroll in the Generative AI Fundamentals curriculum.
-  1. Pass the knowledge accreditation assessment.
-  1. Verifiable digital credential badge automatically unlocked on Credly at $0.00.
-
-#### AWS Educate & Emerging Talent - Free Credentials & Practice Vouchers
-- **Official Redemption Portal:** [AWS Educate and Emerging Talent Portal](https://aws.amazon.com/education/awseducate/)
-- **Checkout Field Location:** `Student Pathway -> 'Earn Badge' final assessment`
+#### Databricks Generative AI Fundamentals: Free Training and Badge
+- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
+- **Checkout Field Location:** `No voucher: badges are free`
 - **Application Flow Type:** `Direct Assessment Launch`
 - **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
 - **Checkout Steps:**
-  1. Sign up for AWS Educate with any valid personal email (no university address required).
-  1. Choose any pathway: Cloud Computing 101, Machine Learning Foundations, Serverless, or Security.
-  1. Complete the hands-on lab sandboxes provided directly inside the AWS browser console.
-  1. Achieve 70%+ on final assessment to earn verified Credly badges at $0.00 cost.
+  1. Open the Accreditations list and choose Generative AI Fundamentals.
+  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
+  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
 
-#### Databricks Academy: Lakehouse Fundamentals & Generative AI Accreditation
-- **Official Redemption Portal:** [Databricks Academy Portal](https://www.databricks.com/learn/certification/lakehouse-fundamentals)
-- **Checkout Field Location:** `Databricks Academy Catalog -> 'Enroll' -> Free Knowledge Accreditation`
+#### AWS Educate: Free Cloud Training and Labs
+- **Official Redemption Portal:** [AWS Educate](https://aws.amazon.com/education/awseducate/)
+- **Checkout Field Location:** `No voucher: the training is free`
 - **Application Flow Type:** `Direct Assessment Launch`
 - **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
 - **Checkout Steps:**
-  1. Sign in to Databricks Academy with company or personal credentials.
-  1. Select Lakehouse Fundamentals Accreditation or Generative AI Fundamentals.
-  1. Complete the comprehensive multimedia course.
-  1. Take the 20-question accreditation assessment; 80%+ score immediately issues verifiable Credly badge ($0.00).
+  1. Register with an email address. No credit card is needed.
+  1. Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs.
+  1. AWS certification exams are separate and are not part of this offer.
 
-#### Linux Foundation: Introduction to Linux (LFS101x) Verified Track
-- **Official Redemption Portal:** [Linux Foundation Training & Certification](https://training.linuxfoundation.org/training/introduction-to-linux/)
-- **Checkout Field Location:** `Linux Foundation -> Courses -> Introduction to Linux -> Enroll Free`
-- **Application Flow Type:** `Automated Account Link Waiver`
+#### Databricks Fundamentals: Free Training and Badge
+- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
+- **Checkout Field Location:** `No voucher: badges are free`
+- **Application Flow Type:** `Direct Assessment Launch`
 - **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
 - **Checkout Steps:**
-  1. Create a free Linux Foundation Single Sign-On account.
-  1. Open the LFS101x course overview page.
-  1. Click Enroll for Free to access the full curriculum and labs.
-  1. Complete all quizzes and exams to earn the certificate.
+  1. Open the Accreditations list and choose Databricks Fundamentals.
+  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
+  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
+
+#### Linux Foundation: Introduction to Linux, Free Course
+- **Official Redemption Portal:** [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/)
+- **Checkout Field Location:** `No voucher: the course is free`
+- **Application Flow Type:** `Direct Assessment Launch`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Log in to the Linux Foundation portal before enrolling.
+  1. Open the Introduction to Linux course page and choose Enroll Today.
+  1. The page calls the course free. It does not say whether a certificate is.
 
 </details>
 
@@ -377,9 +431,9 @@ What the automation does:
 1. **Official domains only**: tracked links must be HTTPS and on an allow-list of vendor domains. Link shorteners and third-party coupon sites are rejected.
 2. **Reachability and closure notices, twice a day**: a headless browser loads each page and looks for error pages, soft-404s and wording such as 'registration closed'. It also looks for words like 'free' or 'badge' on the page. That is a keyword check, not a confirmation of price: measured on 2026-11-16 against 28 pages read one by one, it called 19 offers Active and the reader could confirm the terms for 9 of them. It cannot make an offer Active on its own.
 3. **Screenshots**: where a capture succeeded, a screenshot of the page as loaded is stored in `docs/screenshots/`. Offers without one show a dash.
-4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer degrades to Review Needed; broken links (4+ checks), sustained unreadable pages (6+ checks), or entries left unreviewed past 7 days retire to Expired.
+4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer moves to Needs re-check and stays there until someone reads the terms again. Expired is used only when there is a reason to think the offer ended: a closure or retirement notice, a passed end date, or a page that was missing in 4 checks in a row.
 5. **Watched program pages**: a fixed list of vendor pages is compared with the previous run, and an issue is opened when the wording about offers changes. This finds pages worth reading; it does not find or confirm offers.
-6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Review Needed, not Active.
+6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Needs re-check, not Active.
 
 What it does not do:
 
@@ -419,10 +473,10 @@ flowchart TD
 
 1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.
 2. **Exams and badges kept apart**: proctored exam offers are listed separately from unproctored skill badges and learning paths.
-3. **Page checks and screenshots**: headless Chromium renders each page, screens it for closure and maintenance wording, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds.
-4. **Status changes**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Broken or overdue entries unreviewed past 7 days retire to Expired.
+3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds.
+4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired.
 5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains.
-6. **Single source**: `README.md` and `docs/index.html` are both generated from `data/offers.json` and `data/news.json`.
+6. **Single source**: `README.md` and `docs/index.html` (split catalog + persistent Evidence Inspector dashboard) are both generated from `data/offers.json` and `data/news.json`.
 
 ---
 

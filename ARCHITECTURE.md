@@ -1,6 +1,6 @@
 # CertPulse Architecture
 
-CertPulse is an open-source intelligence pipeline that tracks verified free and discounted enterprise certification offers. It runs on a scheduled GitHub Actions workflow and publishes a synchronized Markdown reference (`README.md`) and static web dashboard (`docs/index.html`) hosted on GitHub Pages.
+CertPulse is an open-source tracking pipeline for free and discounted enterprise certification offers backed by quoted vendor terms. It runs on a scheduled GitHub Actions workflow and publishes a synchronized Markdown reference (`README.md`) and static web dashboard (`docs/index.html`) hosted on GitHub Pages.
 
 ---
 
@@ -9,11 +9,13 @@ CertPulse is an open-source intelligence pipeline that tracks verified free and 
 ```mermaid
 graph TD
     Vendors["Vendor Portals (AWS, GCP, Cisco, Oracle, etc.)"] -->|Playwright Headless Browser| Inspector["DOM Inspector (src/dom_inspector.py)"]
-    Vendors -->|Quote Substring Check| EvidenceCheck["Evidence Verifier (src/evidence_check.py)"]
+    Vendors -->|Section-Scoped Quote Check| EvidenceCheck["Evidence Checker (src/evidence_check.py)"]
+    Catalogs["Public Catalog APIs (MS Learn, Credly)"] -->|Existence & Retirement| CatalogCheck["Catalog Checker (src/catalog_check.py)"]
     
-    Curated["Human Policy Terms (data/curated_policies.json)"] --> PolicyEngine["Policy Engine (src/policy_engine.py)"]
+    Curated["Hand-Maintained Policy Terms (data/curated_policies.json)"] --> PolicyEngine["Policy Engine (src/policy_engine.py)"]
     Inspector --> PolicyEngine
     EvidenceCheck --> PolicyEngine
+    CatalogCheck --> PolicyEngine
     
     PolicyEngine -->|Strict Invariants & State Transitions| CanonicalData["Canonical Dataset (data/offers.json)"]
     CanonicalData --> Summary["Summary Statistics (data/summary.json)"]
@@ -29,19 +31,19 @@ graph TD
 
 ## 2. Data Flow & Source of Truth
 
-1. **Human Policy Source (`data/curated_policies.json`)**:
-   Contains human-reviewed terms, exact evidence quotes, and review expiry dates. Under repository rules, an offer cannot be marked `Active` without an unexpired, quoted entry in this file.
+1. **Hand-Maintained Policy Source (`data/curated_policies.json`)**:
+   Contains reviewed terms, exact verbatim quotes, and review expiry dates. Under repository rules, an offer cannot be marked `Active` without an unexpired, quoted entry in this file.
 
-2. **Automated Inspection (`src/dom_inspector.py` & `src/evidence_check.py`)**:
-   Runs twice daily in GitHub Actions. Evaluates reachability (HTTP 200), verifies that the exact evidence quote appears on the live page, and captures full-page viewport screenshots (`docs/screenshots/`).
+2. **Automated Inspection (`src/dom_inspector.py`, `src/evidence_check.py`, `src/catalog_check.py`)**:
+   Runs twice daily in GitHub Actions. Evaluates reachability (HTTP 200), checks whether the exact recorded quote still appears on the live page (with section heading & paragraph SHA-256 context), corroborates credential existence/retirement against public vendor catalog JSON APIs (Microsoft Learn and Credly), and captures viewport screenshots (`docs/screenshots/`).
 
-3. **Policy Engine (`src/policy_engine.py`)**:
-   Enforces invariant rules, checks review expiration dates (30-day window), and manages the 5-state lifecycle:
+3. **Policy Engine & Alerts (`src/policy_engine.py`, `scripts/open_watch_issues.py`)**:
+   Enforces invariant rules, checks review expiration dates (30-day window with 5-day pre-expiry `[REVIEW DUE]` GitHub issue alerts), and manages the 5-state lifecycle:
    - `Active`
-   - `Review Needed`
+   - `Review Needed` (shown as "Needs re-check"): nobody has confirmed the terms recently, or the page cannot be read. It never turns into `Expired` on its own.
    - `Registrations Closed`
-   - `Expired`
+   - `Expired`: a closure or retirement notice, a passed end date, or a page missing in 4 checks in a row.
    - `Historical Archive`
 
 4. **Static Generation (`src/builders/`)**:
-   Compiles `data/offers.json` into `README.md` and `docs/index.html`. No human edits are made directly to the generated outputs.
+   Compiles `data/offers.json` into `README.md` and `docs/index.html` (a zero-CDN static dashboard featuring a split catalog + persistent Evidence Inspector drawer with GitHub Dark/Light themes). No hand edits are made directly to generated outputs.

@@ -20,7 +20,6 @@ from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from src.constants import RETIRE_UNREADABLE_AFTER_FAILURES, RETIRE_UNREVIEWED_AFTER_DAYS
 from src.evidence_check import (
     quote_missing as _quote_missing,
     quote_missing_note as _quote_missing_note,
@@ -587,24 +586,14 @@ def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _unreviewed_age_days(
-    offer: dict[str, Any], policy_entry: dict[str, Any], today_date: Any
-) -> tuple[str | None, int]:
+def _is_live_closure(status: Any, notes: str) -> bool:
     """
-    Returns (anchor_iso, age_days) from the most recent manual review date (`reviewed_on`) or
-    last active confirmation (`last_zero_dollar_confirmed_date`). Returns (None, 0) if absent.
+    True when the inspector itself saw the offer end (closure notice, passed date, page gone).
+    Older runs also wrote "Expired" for pages that were only unread or unreadable; those are not closures.
     """
-    candidates = []
-    for raw in (policy_entry.get("reviewed_on"), offer.get("last_zero_dollar_confirmed_date")):
-        if isinstance(raw, str) and len(raw.strip()) >= 10:
-            try:
-                candidates.append(datetime.strptime(raw.strip()[:10], "%Y-%m-%d").date())
-            except ValueError:
-                pass
-    if not candidates:
-        return None, 0
-    anchor = max(candidates)
-    return anchor.isoformat(), (today_date - anchor).days
+    return status in ("Expired", "Registrations Closed", "Broken Link") and not notes.startswith(
+        ("Policy note:", "Retired (Unreviewed", "Retired (Unreadable", "Retired (Quoted Page Unreadable")
+    )
 
 
 def enrich_with_policy_notes(
@@ -618,7 +607,6 @@ def enrich_with_policy_notes(
     corrections_applied = 0
     policy_counts: dict[str, int] = {}
     policy_hold_prefixes = ("No Recorded Check:", "Policy Review Overdue:", "Quote Missing:", "Quoted Source Gone:", "Policy note:")
-    today_date = datetime.now(UTC).date()
     screenshots_dir = CURATED_POLICIES_PATH.parent.parent / "docs" / "screenshots"
 
     for raw_offer in offers:
@@ -644,18 +632,8 @@ def enrich_with_policy_notes(
             orig_status = current_status
             current_notes = str(offer.get("inspection_notes") or "")
             ec = offer.get("evidence_check")
-            ec_unreadable_cnt = int(ec.get("consecutive_unreadable") or 0) if isinstance(ec, dict) else 0
-            is_hist = bool(offer.get("is_historical_archive") or reg_entry.get("is_historical_archive"))
-            anchor_str, age_days = _unreviewed_age_days(offer, reg_entry, today_date)
-            already_retired_unreviewed = (
-                not is_hist
-                and current_status == "Expired"
-                and enforced_status in ("Review Needed", "Broken Link", "Server Error")
-                and anchor_str is not None
-                and age_days > RETIRE_UNREVIEWED_AFTER_DAYS
-            )
             was_broken_or_unreadable = orig_status in ("Broken Link", "Server Error") or (
-                current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired (Broken", "Retired (Unreadable", "Retired (Quoted Page Unreadable"))
+                current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired (Broken"))
                 or (offer.get("authenticity_details") or {}).get("offer_authenticity_class") == "unreadable_or_empty"
             )
             if overdue_since and enforced_status == "Active":
@@ -695,27 +673,16 @@ def enrich_with_policy_notes(
                     offer["inspection_notes"] = retired_cat_note
                     corrections_applied += 1
             elif enforced_status == "Active" and _quote_unreadable(ec):
-                ev_u = str(reg_entry.get("evidence_url") or "the vendor page")
-                if ec_unreadable_cnt >= RETIRE_UNREADABLE_AFTER_FAILURES:
-                    retired_note = (
-                        f"Retired (Quoted Page Unreadable x{ec_unreadable_cnt}): "
-                        f"{ev_u} stayed unreadable across consecutive runs."
-                    )
-                    if current_status != "Expired" or current_notes != retired_note:
-                        offer["status"] = "Expired"
-                        offer["inspection_notes"] = retired_note
-                        corrections_applied += 1
-                else:
-                    unreadable_note = _quote_unreadable_note(ev_u)
-                    if current_status != "Review Needed" or current_notes != unreadable_note:
-                        offer["status"] = "Review Needed"
-                        offer["inspection_notes"] = unreadable_note
-                        corrections_applied += 1
+                unreadable_note = _quote_unreadable_note(str(reg_entry.get("evidence_url") or "the vendor page"))
+                if current_status != "Review Needed" or current_notes != unreadable_note:
+                    offer["status"] = "Review Needed"
+                    offer["inspection_notes"] = unreadable_note
+                    corrections_applied += 1
             elif (
                 enforced_status
                 and enforced_status != "Active"
                 and current_status != enforced_status
-                and not already_retired_unreviewed
+                and not (enforced_status == "Review Needed" and _is_live_closure(current_status, current_notes))
             ):
                 logger.warning(
                     f"[POLICY ENFORCEMENT] Correcting '{offer.get('title')}' status: "
@@ -750,25 +717,6 @@ def enrich_with_policy_notes(
                     offer["inspection_notes"] = f"Policy note: {note['verdict_notes']}"
                     corrections_applied += 1
 
-            # 7-Day Unreviewed Retirement: retire non-historical Broken Link / Server Error entries,
-            # or Review Needed entries that are overdue or lack a future review_due_utc.
-            if not is_hist and (
-                offer.get("status") in ("Broken Link", "Server Error")
-                or (
-                    offer.get("status") == "Review Needed"
-                    and (overdue_since is not None or not reg_entry.get("review_due_utc"))
-                )
-            ):
-                if anchor_str is not None and age_days > RETIRE_UNREVIEWED_AFTER_DAYS:
-                    retired_msg = (
-                        f"Retired (Unreviewed {age_days}d > {RETIRE_UNREVIEWED_AFTER_DAYS}d since {anchor_str}): "
-                        f"Moved from {offer.get('status')} to Expired archive until manually re-read."
-                    )
-                    logger.warning("[RETIREMENT POLICY] '%s': %s", offer.get("title"), retired_msg)
-                    offer["status"] = "Expired"
-                    offer["inspection_notes"] = retired_msg
-                    corrections_applied += 1
-
             # An offer kept Active by a quoted source carries the date the vendor page was read.
             if (
                 offer.get("status") == "Active"
@@ -791,7 +739,7 @@ def enrich_with_policy_notes(
             final_notes_lower = str(offer.get("inspection_notes") or "").lower()
             retired_on_failure = offer.get("status") == "Expired" and (
                 was_broken_or_unreadable
-                or final_notes_lower.startswith(("retired (broken", "retired (unreadable", "retired (quoted page unreadable"))
+                or final_notes_lower.startswith("retired (broken")
                 or ("404" in final_notes_lower and "retired" in final_notes_lower)
             )
             is_dead_offer = offer.get("status") in ("Broken Link", "Server Error") or retired_on_failure

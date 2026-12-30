@@ -356,8 +356,10 @@ class TestVisualDeltaSkippingBoundaries:
         """Real screenshots pass is_blank_or_invalid_png; uniform blank PNGs and stale age boundaries behave cleanly."""
         import io
         from datetime import UTC, datetime, timedelta
+
         from PIL import Image
         from PIL.PngImagePlugin import PngInfo
+
         from src.dom_inspector import _CAPTURE_DATE_KEY, _capture_age_days, _store_with_capture_date
 
         raw_file = tmp_path / "raw_screenshot.png"

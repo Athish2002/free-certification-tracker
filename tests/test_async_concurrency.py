@@ -155,6 +155,7 @@ class TestAsyncConcurrencyEngine:
         mock_page.evaluate.return_value = "Registration open for free exam certification voucher. Balance: $0.00."
         # Provide valid non-blank PNG bytes >= 4096 bytes
         import io
+
         from PIL import Image, ImageDraw
 
         img = Image.new("RGB", (600, 400), color=(24, 30, 40))

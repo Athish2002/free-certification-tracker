@@ -17,11 +17,6 @@ from typing import Any
 
 from src.builder import build_all
 from src.collector import vet_candidates
-from src.constants import (
-    CAPACITY_PATTERNS,
-    COUPON_EXPIRED_PATTERNS,
-    REGISTRATION_CLOSED_PATTERNS,
-)
 from src.inspector import apply_degrade_and_retire, run_inspection
 from src.io_utils import atomic_write_json
 
@@ -440,6 +435,20 @@ def run_pipeline(
                             "review_due_utc": pol.get("review_due_utc"),
                             "days_remaining": days_left,
                             "evidence_url": pol.get("evidence_url") or off.get("url"),
+                        }
+                    )
+            from src.freebies import load_freebies
+
+            for freebie in load_freebies():
+                days_left = review_due_soon(freebie, warn_days=5)
+                if days_left is not None:
+                    expiring_reviews.append(
+                        {
+                            "id": freebie["id"],
+                            "title": freebie["title"],
+                            "review_due_utc": freebie["review_due_utc"],
+                            "days_remaining": days_left,
+                            "evidence_url": freebie["evidence_url"],
                         }
                     )
             telemetry = {

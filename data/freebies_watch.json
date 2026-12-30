@@ -1,0 +1,29 @@
+{
+  "description": "Pages the freebies scan reads for new offers. They have no entry in freebies.json because the terms could not be quoted. Being listed here does not mean an offer is open.",
+  "pages": [
+    {
+      "name": "Claude Startups (closed to applications when read on 2026-12-30)",
+      "url": "https://claude.com/programs/startups"
+    },
+    {
+      "name": "DigitalOcean Startups",
+      "url": "https://www.digitalocean.com/startups"
+    },
+    {
+      "name": "Hugging Face pricing",
+      "url": "https://huggingface.co/pricing"
+    },
+    {
+      "name": "Render pricing",
+      "url": "https://render.com/pricing"
+    },
+    {
+      "name": "MongoDB for Startups",
+      "url": "https://www.mongodb.com/solutions/startups"
+    },
+    {
+      "name": "Gemini API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}

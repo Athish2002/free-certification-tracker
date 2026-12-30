@@ -37,6 +37,7 @@
             </div>
             <nav class="nav-tabs" aria-label="Primary sections">
                 <button type="button" id="tabBtnVouchers" class="tab-btn active" onclick="switchTab('vouchers')">Vouchers (<span class="tabular-nums">{{ active_count }}</span>)</button>
+                <button type="button" id="tabBtnFreebies" class="tab-btn" onclick="switchTab('freebies')">Freebies (<span class="tabular-nums">{{ freebies_open_count }}</span>)</button>
                 <button type="button" id="tabBtnNews" class="tab-btn" onclick="switchTab('news')">Vendor Engineering News (<span class="tabular-nums">{{ news_count }}</span>)</button>
                 <button type="button" id="tabBtnRedemption" class="tab-btn" onclick="switchTab('redemption')">Where &amp; How Vouchers Are Applied</button>
             </nav>
@@ -57,7 +58,7 @@
                     <div class="stat-detail">Backed by live vendor quotes</div>
                 </div>
                 <div class="stat-tile">
-                    <div class="stat-label">Needs Review / Closed</div>
+                    <div class="stat-label">Needs Re-Check / Closed</div>
                     <div class="stat-value tabular-nums">{{ triage_count }}</div>
                     <div class="stat-detail">Excluded from Active listing</div>
                 </div>
@@ -77,9 +78,9 @@
                 <div class="toolbar-row">
                     <div class="pill-group" role="group" aria-label="Offer classification">
                         <button type="button" id="tierPillAll" class="pill-btn active" onclick="setTierFilter('all')">All Offers ({{ total_count }})</button>
-                        <button type="button" id="tierPillWave" class="pill-btn" onclick="setTierFilter('wave')">Time-Limited Free Exam Offers ({{ wave_count }})</button>
+                        <button type="button" id="tierPillWave" class="pill-btn" onclick="setTierFilter('wave')">Exam Offers ({{ wave_count }})</button>
                         <button type="button" id="tierPillDiscount" class="pill-btn" onclick="setTierFilter('discount')">Discounts and Student-Only Offers ({{ discount_count }})</button>
-                        <button type="button" id="tierPillBadge" class="pill-btn" onclick="setTierFilter('badge')">Always-Free Courses and Badges ({{ badge_count }})</button>
+                        <button type="button" id="tierPillBadge" class="pill-btn" onclick="setTierFilter('badge')">Courses and Badges ({{ badge_count }})</button>
                     </div>
                     <div class="view-toggle" role="group" aria-label="Layout toggle">
                         <button type="button" id="viewBtnGrid" class="view-btn active" onclick="setViewMode('grid')">Cards</button>
@@ -100,8 +101,8 @@
                         <input type="search" id="searchInput" class="input-field" placeholder="Search vendor, exam, code..." aria-label="Search certification offers">
                         <select id="statusFilter" class="select-field" aria-label="Filter by status" onchange="renderCards()">
                             <option value="active" selected>Active Only</option>
-                            <option value="closed">Closed / Needs Review</option>
-                            <option value="history">Historical Archive</option>
+                            <option value="closed">Needs re-check / Closed</option>
+                            <option value="history">Past campaigns (unconfirmed)</option>
                             <option value="all">All Tracked</option>
                         </select>
                         <select id="sortSelect" class="select-field" aria-label="Sort offers" onchange="renderCards()">
@@ -173,6 +174,56 @@
             </div>
         </section>
 
+        <section id="freebiesSection" class="hidden" aria-label="Freebies">
+            <div class="hero-banner">
+                <h2 class="hero-heading">Freebies: Credits, Student Plans and Free Tiers</h2>
+                <p class="hero-lead">Free things from vendors that are not certifications. Each entry quotes the vendor page. Read the limits first: some need an application, and some can charge you once the free part runs out.</p>
+            </div>
+            {% for group in freebie_groups %}
+            <div class="section-header">
+                <div>
+                    <h2>{{ group.label }}</h2>
+                    <p>{{ group.description }}</p>
+                </div>
+                <span class="section-count tabular-nums">{{ group.entries | length }}</span>
+            </div>
+            <div class="news-grid freebies-grid">
+                {% for f in group.entries %}
+                <article class="panel-card" id="freebie-{{ f.id }}">
+                    <div class="card-top"><span class="vendor-name">{{ f.provider }}</span></div>
+                    <h3 class="card-title">{{ f.title }}</h3>
+                    <p class="freebie-benefit">{{ f.benefit }}</p>
+                    <p class="card-elig"><strong>Who can get it:</strong> {{ f.who }}</p>
+                    {% if f.note %}<p class="card-elig"><strong>Before you apply:</strong> {{ f.note }}</p>{% endif %}
+                    <div class="evidence-box">
+                        <div class="evidence-label">What the vendor page says</div>
+                        <blockquote class="evidence-quote">{{ f.evidence_quote }}</blockquote>
+                        {% if f.limit_quotes %}
+                        <div class="evidence-label freebie-limits">Limits, in the vendor's words</div>
+                        {% for q in f.limit_quotes %}<blockquote class="evidence-quote">{{ q }}</blockquote>{% endfor %}
+                        {% endif %}
+                        <div class="evidence-meta">Read {{ f.reviewed_on }} by {{ f.reviewed_by }}</div>
+                        {% if f.evidence_check %}<div class="evidence-meta">Automated check {{ f.evidence_check.checked_at[:10] }}: {{ {"found": "first quote found on the page", "not_found": "first quote not found on the page"}.get(f.evidence_check.result, "page could not be read") }}</div>{% endif %}
+                    </div>
+                    <p class="freebie-link"><a href="{{ f.evidence_url }}" target="_blank" rel="noopener" class="btn btn-primary">Open vendor page</a></p>
+                </article>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            {% if freebies_recheck %}
+            <div class="section-header">
+                <div>
+                    <h2>Needs re-check</h2>
+                    <p>These may still be available. Nobody has confirmed the terms recently.</p>
+                </div>
+                <span class="section-count tabular-nums">{{ freebies_recheck | length }}</span>
+            </div>
+            <ul>
+                {% for f in freebies_recheck %}<li><a href="{{ f.evidence_url }}" target="_blank" rel="noopener">{{ f.provider }}: {{ f.title }}</a>. {{ f.recheck_reason }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+        </section>
+
         <section id="newsSection" class="hidden" aria-label="Vendor Engineering News">
             <div class="hero-banner">
                 <h2 class="hero-heading">Vendor Engineering News</h2>
@@ -195,7 +246,7 @@
         <section id="redemptionSection" class="hidden" aria-label="Where and How Vouchers Are Applied">
             <div class="hero-banner">
                 <h2 class="hero-heading">Where &amp; How Vouchers Are Applied</h2>
-                <p class="hero-lead">Hand-maintained vendor checkout notes and portal flows. Always confirm your final checkout cart balance directly with the vendor before submitting payment information.</p>
+                <p class="hero-lead">Steps for the offers that are Active, written by hand from the vendor pages and not tested end to end. Always confirm your final checkout cart balance directly with the vendor before submitting payment information.</p>
             </div>
             <div id="redemptionStepsGrid" class="guide-grid"></div>
         </section>

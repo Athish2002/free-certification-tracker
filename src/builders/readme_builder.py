@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from src.freebies import group_open, load_freebies
+
 DATA_FILE = Path(__file__).resolve().parent.parent.parent / "data" / "offers.json"
 NEWS_FILE = Path(__file__).resolve().parent.parent.parent / "data" / "news.json"
 README_FILE = Path(__file__).resolve().parent.parent.parent / "README.md"
@@ -26,7 +28,7 @@ STATUS_BADGES = {
     "Expired": "🔴 Expired",
     "Broken Link": "⚠️ Broken Link",
     "Server Error": "⚠️ Server Error",
-    "Review Needed": "🟡 Review Needed",
+    "Review Needed": "🟡 Needs re-check",
 }
 
 
@@ -128,13 +130,13 @@ def _proof_cell(o: dict[str, Any]) -> str:
 
 
 def _status_cell(o: dict[str, Any]) -> str:
-    """Status badge plus the date the page was last checked by the automated inspector."""
+    """Status badge plus the date the vendor terms were last recorded as read."""
     status_text = STATUS_BADGES.get(o.get("status", "Active"), "🟢 Active")
     checked = o.get("last_zero_dollar_confirmed_date")
     if checked:
-        status_text += f"<br><sub>Page checked: {checked}</sub>"
+        status_text += f"<br><sub>Terms read: {checked}</sub>"
     elif o.get("status") == "Active":
-        status_text += "<br><sub>Not yet page-checked</sub>"
+        status_text += "<br><sub>Terms not yet read</sub>"
     return status_text
 
 
@@ -210,6 +212,45 @@ def _watchlist_rows() -> list[str]:
     return rows
 
 
+def _freebie_lines() -> list[str]:
+    """README section for data/freebies.json: credits, student plans and free tiers that are not certifications."""
+    freebies = load_freebies()
+    if not freebies:
+        return []
+    recheck = [f for f in freebies if f["recheck_reason"]]
+    lines = [
+        "---",
+        "",
+        f"## Freebies: Credits, Student Plans and Free Tiers ({len(freebies) - len(recheck)})",
+        "> Free things from vendors that are not certifications. Read the limits first: some need an application, and some can charge you once the free part runs out.",
+        "",
+    ]
+    for group in group_open(freebies):
+        lines += [
+            f"### {group['label']}",
+            group["description"],
+            "",
+            "| Provider | Offer | What you get | Who can get it | Vendor's words | Limits |",
+            "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        ]
+        for f in group["entries"]:
+            limits = [f'"{q}"' for q in f.get("limit_quotes", [])] + ([f["note"]] if f.get("note") else [])
+            ec = f.get("evidence_check") or {}
+            check = {"found": "quote found", "not_found": "quote NOT found"}.get(ec.get("result"), "page not readable")
+            check = f"; {check} at the automated check of {ec['checked_at'][:10]}" if ec else ""
+            lines.append(
+                f"| **{_escape_md(f['provider'])}** | [{_escape_md(f['title'])}]({f['evidence_url']}) | {_escape_md(f['benefit'])} "
+                f"| {_escape_md(f['who'])} | \"{_escape_md(f['evidence_quote'])}\"<br><sub>Read by {_escape_md(f['reviewed_by'])} on {f['reviewed_on']}{check}</sub> "
+                f"| {_escape_md('<br>'.join(limits)) or '—'} |"
+            )
+        lines.append("")
+    if recheck:
+        lines += ["### Needs re-check", "These may still be available. Nobody has confirmed the terms recently.", ""]
+        lines += [f"- [{f['provider']}: {f['title']}]({f['evidence_url']}). {f['recheck_reason']}" for f in recheck]
+        lines.append("")
+    return lines
+
+
 def copay_terms(o: dict[str, Any]) -> str | None:
     """For partial discounts, returns e.g. '75% off; you pay about $50'. None for other offers."""
     tv = o.get("policy_note") or o.get("truth_verification")
@@ -221,6 +262,14 @@ def copay_terms(o: dict[str, Any]) -> str | None:
     pct = tv.get("verified_discount_pct")
     pct_text = f"{pct:g}% off; " if isinstance(pct, (int, float)) and 0 < pct < 100 else ""
     return f"{pct_text}you pay about ${cost:g}"
+
+
+def _proctored_breakdown(active: list[dict[str, Any]]) -> str:
+    """Says who the open exam offers are for, so the count is not read as 'free exams for anyone'."""
+    kinds = [(o.get("policy_note") or {}).get("policy_type") for o in active]
+    copay = kinds.count("partial_discount_copay")
+    student = kinds.count("student_verified_only")
+    return f"Free to anyone: {len(active) - copay - student}. Students and educators only: {student}. Discount with a co-pay: {copay}"
 
 
 def classify_offer_tier(o: dict[str, Any]) -> str:
@@ -286,7 +335,10 @@ def generate_readme(
     )
 
     active_offers = [o for o in offers if o.get("status") == "Active"]
-    closed_offers = [o for o in offers if o.get("status") != "Active" and not o.get("is_historical_archive")]
+    closed_offers = sorted(
+        (o for o in offers if o.get("status") != "Active" and not o.get("is_historical_archive")),
+        key=lambda o: o.get("status") != "Review Needed",
+    )
     historical_offers = [o for o in offers if o.get("is_historical_archive")]
 
     proctored_offers = [o for o in offers if o.get("credential_tier") in ("proctored_exam", "primary")]
@@ -366,29 +418,29 @@ def generate_readme(
         f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |"
     )
     lines.append(
-        f"| **Proctored Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | Offers for proctored exams (Pearson VUE, Kryterion, Webassessor and similar) |"
+        f"| **Proctored Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
     )
     lines.append(
         f"| **Free Skill Badges & Labs** | **{len(active_badges)} Active** ({len(badge_offers)} Tracked) | Unproctored courses, labs and digital badges |"
     )
     lines.append(
-        f"| **Offers Tracked** | **{len(offers)} Total** ({len(active_offers)} Active, {len(closed_offers)} Triage, {len(historical_offers)} Archived) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |"
+        f"| **Offers Tracked** | **{len(offers)} Total** ({len(active_offers)} Active, {len(closed_offers)} Needing Re-Check or Closed, {len(historical_offers)} Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |"
     )
     lines.append(
-        f"| **Needs Review** | **{len(review_offers)}** | Not shown as Active: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |"
+        f"| **Needs Re-Check** | **{len(review_offers)}** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |"
     )
     lines.append(
         f"| **Screenshots Captured** | **{verified_proofs_count}/{len(offers)} ({proof_pct}%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |"
     )
     lines.append(
-        f"| **Historical Archive** | **{len(historical_offers)} Campaigns** | Past campaigns written up by hand; no screenshots of the original pages exist |"
+        f"| **Past Campaigns** | **{len(historical_offers)} Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |"
     )
     lines.append(f"| **News Items** | **{len(news_items)}** | Posts pulled from official vendor blogs and feeds |")
     lines.append(
         "| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |"
     )
     lines.append(
-        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Review Needed, not Active |"
+        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |"
     )
     lines.append(
         f"| **Last Automated Inspection** | {tz_info['banner']} | Reachability and closure-notice check (UTC, IST, ET, CET) |"
@@ -479,34 +531,31 @@ def generate_readme(
         lines.extend(["", _EMPTY_SECTION_NOTE])
     lines.append("")
 
+    lines.extend(_freebie_lines())
+
     if historical_offers:
         lines.append("---")
         lines.append("")
         lines.append("<details>")
         lines.append(
-            f"<summary><b>📜 Historical Voucher Archive & Recurrence Patterns ({len(historical_offers)} Campaigns)</b> — <i>Click to expand</i></summary>"
+            f"<summary><b>Past Campaigns, Unconfirmed ({len(historical_offers)})</b> — <i>Click to expand</i></summary>"
         )
         lines.append("")
         lines.append(
-            "> Past campaigns, listed to show when vendors have tended to run them. These entries were written by hand and are not independently verified: no screenshot or archive of the original campaign pages is kept here."
+            "> Past campaigns written up by hand from earlier work. Where an archived vendor page was found, it is linked and the note says what it shows. None of those pages states that an exam was free, so do not plan around these entries or expect them to repeat."
         )
         lines.append("")
         lines.append(
-            "| Provider | Certification & Exam Code | Type | Exam List Price | Promo Period | Recurrence Pattern | Notes |"
+            "| Provider | Campaign | Reported Period | What Could Be Confirmed |"
         )
-        lines.append("| :--- | :--- | :--- | :---: | :---: | :--- | :--- |")
+        lines.append("| :--- | :--- | :---: | :--- |")
         for o in historical_offers:
             provider = _escape_md(o.get("platform"))
-            cert = _escape_md(o.get("certification_name") or o.get("title"))
-            exam = f"<br>`{o.get('exam_code')}`" if o.get("exam_code") else ""
-            otype = _escape_md(o.get("offer_type"))
-            val = f"${o.get('value_usd')}" if o.get("value_usd") else "—"
-            period = _escape_md(o.get("time_period", "Concluded"))
-            recur = _escape_md(o.get("recurrence_pattern", "Annual / Rolling"))
-            notes = _escape_md(o.get("inspection_notes", "Concluded"))
+            period = _escape_md(o.get("time_period") or "Not recorded")
+            notes = _escape_md(o.get("inspection_notes") or "Nothing confirmed")
             if o.get("archive_url"):
-                notes += f" • [Archive]({o['archive_url']})"
-            lines.append(f"| **{provider}** | **{cert}**{exam} | `{otype}` | {val} | {period} | {recur} | {notes} |")
+                notes += f" [Archived page]({o['archive_url']})"
+            lines.append(f"| **{provider}** | {_escape_md(o.get('title'))} | {period} | {notes} |")
         lines.append("")
         lines.append("</details>")
         lines.append("")
@@ -520,14 +569,17 @@ def generate_readme(
         )
         lines.append("")
         lines.append(
-            "> Offers that are closed, expired, or could not be confirmed: the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it."
+            "> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it."
         )
         lines.append("")
         lines.append("| Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |")
         lines.append("| :--- | :--- | :---: | :---: | :--- |")
         for o in closed_offers:
             status_badge = STATUS_BADGES.get(o.get("status"), o.get("status"))
-            reason = _escape_md(o.get("inspection_notes", "Concluded"))
+            reason = _escape_md(o.get("inspection_notes") or "No reason recorded")
+            read_on = (o.get("policy_note") or {}).get("reviewed_on")
+            if o.get("status") == "Review Needed" and read_on:
+                reason += f" Terms last read {read_on}."
             proof_link = _proof_cell(o)
             lines.append(
                 f"| **{_escape_md(o.get('platform'))}** | {_escape_md(o.get('certification_name') or o.get('title'))} | {status_badge} | {proof_link} | {reason} |"
@@ -684,13 +736,13 @@ def generate_readme(
         "3. **Screenshots**: where a capture succeeded, a screenshot of the page as loaded is stored in `docs/screenshots/`. Offers without one show a dash."
     )
     lines.append(
-        "4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer degrades to Review Needed; broken links (4+ checks), sustained unreadable pages (6+ checks), or entries left unreviewed past 7 days retire to Expired."
+        "4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer moves to Needs re-check and stays there until someone reads the terms again. Expired is used only when there is a reason to think the offer ended: a closure or retirement notice, a passed end date, or a page that was missing in 4 checks in a row."
     )
     lines.append(
         "5. **Watched program pages**: a fixed list of vendor pages is compared with the previous run, and an issue is opened when the wording about offers changes. This finds pages worth reading; it does not find or confirm offers."
     )
     lines.append(
-        "6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Review Needed, not Active."
+        "6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Needs re-check, not Active."
     )
     lines.append("")
     lines.append("What it does not do:")
@@ -738,16 +790,16 @@ def generate_readme(
         "2. **Exams and badges kept apart**: proctored exam offers are listed separately from unproctored skill badges and learning paths."
     )
     lines.append(
-        "3. **Page checks and screenshots**: headless Chromium renders each page, screens it for closure and maintenance wording, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."
+        "3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."
     )
     lines.append(
-        "4. **Status changes**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Broken or overdue entries unreviewed past 7 days retire to Expired."
+        "4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired."
     )
     lines.append(
         "5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains."
     )
     lines.append(
-        "6. **Single source**: `README.md` and `docs/index.html` are both generated from `data/offers.json` and `data/news.json`."
+        "6. **Single source**: `README.md` and `docs/index.html` (split catalog + persistent Evidence Inspector dashboard) are both generated from `data/offers.json` and `data/news.json`."
     )
     lines.append("")
     if (DOCS_DIR / "DEEP_DIVE_PAST_FAILURES_AND_ARCHITECTURE_RFC.md").is_file():

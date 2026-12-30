@@ -885,6 +885,34 @@ summary:focus-visible {
     padding: 14px 16px;
 }
 
+/* Freebies */
+.freebies-grid {
+    margin: 12px 0 20px;
+}
+
+.freebie-benefit {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg-default);
+}
+
+.freebie-limits {
+    margin-top: 10px;
+}
+
+.freebies-grid .evidence-box {
+    margin-top: 10px;
+}
+
+.freebies-grid .evidence-quote + .evidence-quote {
+    margin-top: 6px;
+}
+
+.freebie-link {
+    margin: 12px 0 0;
+}
+
 /* Accessible Dialog Modal */
 .modal-backdrop {
     position: fixed;

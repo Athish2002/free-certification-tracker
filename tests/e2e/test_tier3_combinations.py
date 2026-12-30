@@ -259,9 +259,16 @@ def test_c10_expiry_date_sentinel_with_html_matrix_and_timeline(sample_offers_li
 def test_c11_screenshot_freshness_cache_and_anti_blank(tmp_path: Path, mock_png_bytes):
     """C11: Valid recent PNGs reuse weekly cache; corrupted or blank files fail anti-blank check."""
     from datetime import UTC, datetime, timedelta
+
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
-    from src.dom_inspector import _CAPTURE_DATE_KEY, _capture_age_days, _store_with_capture_date, is_blank_or_invalid_png
+
+    from src.dom_inspector import (
+        _CAPTURE_DATE_KEY,
+        _capture_age_days,
+        _store_with_capture_date,
+        is_blank_or_invalid_png,
+    )
 
     raw_file = tmp_path / "raw_existing.png"
     raw_file.write_bytes(mock_png_bytes(size=(600, 600)))

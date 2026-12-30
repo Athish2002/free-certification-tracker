@@ -120,23 +120,23 @@ class TestSeparationOfWavesAndDiscounts:
         badges_pill = browser_page.query_selector("#tierPillBadge")
 
         assert all_pill is not None, "All Offers pill must exist"
-        assert wave_pill is not None, "Time-Limited Free Exam Offers pill must exist"
+        assert wave_pill is not None, "Exam Offers pill must exist"
         assert discount_pill is not None, "Discounts and Student-Only Offers pill must exist"
-        assert badges_pill is not None, "Always-Free Courses and Badges pill must exist"
+        assert badges_pill is not None, "Courses and Badges pill must exist"
 
-        assert "Time-Limited Free Exam Offers" in wave_pill.inner_text()
+        assert "Exam Offers" in wave_pill.inner_text()
         assert "Discounts and Student-Only Offers" in discount_pill.inner_text()
         assert "Active" not in discount_pill.inner_text()
-        assert "Always-Free Courses and Badges" in badges_pill.inner_text()
+        assert "Courses and Badges" in badges_pill.inner_text()
 
     def test_bento_grid_counters_reflect_segmented_counts(self, browser_page: Page):
-        """Summary tiles must display counts for Active Offers, Needs Review / Closed, and Screenshots Captured."""
+        """Summary tiles must display counts for Active Offers, Needs Re-Check / Closed, and Screenshots Captured."""
         cards = browser_page.query_selector_all(".primer-card")
         assert len(cards) >= 1, "Must have active offer cards"
 
         page_text = browser_page.inner_text("#vouchersSection")
         assert "Active Offers" in page_text
-        assert "Needs Review / Closed" in page_text
+        assert "Needs Re-Check / Closed" in page_text
         assert "Screenshots Captured" in page_text
 
     def test_all_view_renders_distinct_section_headers(self, browser_page: Page):
@@ -151,9 +151,9 @@ class TestSeparationOfWavesAndDiscounts:
         browser_page.wait_for_timeout(300)
 
         grid_text = browser_page.inner_text("#offersGrid")
-        assert "Time-Limited Free Exam Offers" in grid_text
+        assert "Exam Offers" in grid_text
         assert "Discounts and Student-Only Offers" in grid_text
-        assert "Always-Free Courses and Badges" in grid_text
+        assert "Courses and Badges" in grid_text
 
     def test_filter_by_exam_waves_shows_only_waves(self, browser_page: Page):
         """Clicking Exam Waves pill filters catalog strictly to seasonal/challenge wave opportunities."""
@@ -173,7 +173,7 @@ class TestSeparationOfWavesAndDiscounts:
         card_badges = [c.inner_text() for c in visible_cards]
         for badge_text in card_badges:
             assert (
-                "Time-Limited Free Exam Offer" in badge_text
+                "Exam offer" in badge_text
                 or "Wave" in badge_text
                 or "Challenge" in badge_text
                 or "Free Exam" in badge_text
@@ -198,17 +198,17 @@ class TestSeparationOfWavesAndDiscounts:
             )
 
     def test_filter_by_skill_badges_shows_only_badges(self, browser_page: Page):
-        """Clicking Always-Free Courses and Badges pill filters catalog to digital badges and courses."""
+        """Clicking Courses and Badges pill filters catalog to digital badges and courses."""
         _require_active_offers()
         browser_page.query_selector("#tierPillBadge").click()
         browser_page.wait_for_timeout(300)
 
         visible_cards = browser_page.query_selector_all("#offersGrid .primer-card")
-        assert len(visible_cards) > 0, "Must have visible cards for Always-Free Courses and Badges"
+        assert len(visible_cards) > 0, "Must have visible cards for Courses and Badges"
 
         card_badges = [c.inner_text() for c in visible_cards]
         for badge_text in card_badges:
-            assert "Always-Free Course or Badge" in badge_text or "Badge" in badge_text or "Lab" in badge_text
+            assert "Course or badge" in badge_text or "Badge" in badge_text or "Lab" in badge_text
 
 
 class TestProofButtonClickabilityAndModalContent:
@@ -293,9 +293,9 @@ class TestProofButtonClickabilityAndModalContent:
             assert any(
                 t in tier
                 for t in [
-                    "Time-Limited Free Exam Offer",
-                    "Discounts and Student-Only Offer",
-                    "Always-Free Course or Badge",
+                    "Exam offer",
+                    "Discount or student offer",
+                    "Course or badge",
                 ]
             ), f"Invalid tier label '{tier}'"
 

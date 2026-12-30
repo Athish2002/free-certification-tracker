@@ -28,7 +28,7 @@ TELEMETRY_FILE = ROOT / "data" / "run_telemetry.json"
 def format_review_due_body(expiring: list[dict]) -> str:
     lines = [
         "The following `Active` offers have `review_due_utc` expiring within **5 days**.",
-        "Re-read each vendor page live and update `data/curated_policies.json` (`reviewed_on`, `reviewed_by`, `evidence_quote`, `review_due_utc`) to prevent automatic downgrade to `Review Needed`.",
+        "Re-read each vendor page live and update `data/curated_policies.json` or `data/freebies.json` (`reviewed_on`, `reviewed_by`, `evidence_quote`, `review_due_utc`) to prevent automatic downgrade to `Review Needed`.",
         "",
     ]
     for item in expiring:

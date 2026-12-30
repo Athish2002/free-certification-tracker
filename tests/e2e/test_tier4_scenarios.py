@@ -272,8 +272,10 @@ async def test_scenario_05_high_concurrency_inspection_with_screenshot_cache(tmp
     3 stale (>7d) captures trigger recapture, and 2 tiny/corrupted files fail validation.
     """
     from datetime import UTC, datetime, timedelta
+
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
+
     from src.dom_inspector import (
         _CAPTURE_DATE_KEY,
         SCREENSHOT_MAX_AGE_DAYS,

@@ -49,6 +49,7 @@ from src.builders.theme_engine import (
     get_theme_by_id,
     get_theme_json,
 )
+from src.freebies import CHECKS_FILE, FREEBIES_FILE
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +61,7 @@ def compute_build_fingerprint(
     offers_path: Path | None = None,
     news_path: Path | None = None,
 ) -> str:
-    """Computes SHA-256 fingerprint over data/offers.json and data/news.json bytes."""
+    """Computes SHA-256 fingerprint over the offers, news and freebies data files."""
     o_file = Path(offers_path) if offers_path else DATA_FILE
     n_file = Path(news_path) if news_path else NEWS_FILE
     hasher = hashlib.sha256()
@@ -68,6 +69,9 @@ def compute_build_fingerprint(
         hasher.update(o_file.read_bytes())
     if n_file.exists():
         hasher.update(n_file.read_bytes())
+    for f_file in (FREEBIES_FILE, CHECKS_FILE):
+        if f_file.exists():
+            hasher.update(f_file.read_bytes())
     return hasher.hexdigest()
 
 

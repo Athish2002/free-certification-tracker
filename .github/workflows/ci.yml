@@ -1,0 +1,57 @@
+name: CI
+
+# Checks every pull request. Pushes to main are checked by tracker.yml, which also publishes.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            playwright-chromium-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt ruff
+          python -m playwright install --with-deps chromium
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Validate workflow
+        run: python scripts/validate_ci_workflow.py
+
+      - name: Build the site
+        run: python -m src.builders
+
+      - name: Tests
+        run: python -m pytest tests -n auto --dist loadscope -q
+
+      - name: End-to-end tests
+        run: python tests/e2e/runner.py

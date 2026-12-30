@@ -1,0 +1,545 @@
+{
+  "freebies": [
+    {
+      "id": "cloudflare-startups-10k",
+      "provider": "Cloudflare",
+      "title": "Cloudflare for Startups, Tier 3",
+      "kind": "startup_credits",
+      "benefit": "$10,000 in credits",
+      "who": "Bootstrapped or self-funded for-profit startups that raised under $1M, founded within 10 years, with a live website and a business email on that domain.",
+      "evidence_url": "https://www.cloudflare.com/startups/",
+      "evidence_quote": "Get started with $10k in credits to build and launch your product, no minimum funding required.",
+      "limit_quotes": [
+        "Credits are valid for one year or until fully consumed, whichever comes first.",
+        "Workers AI: Not covered by credits from December 1, 2026.",
+        "R2 Object Storage: Covered up to a $2,500 cap for Tier 3, $5,000 for Tier 2, and $10,000 for Tier 1."
+      ],
+      "note": "The page lists student projects, hobby projects, non-profits and agencies as not a fit. It also asks for funding within the last 12 months, and acceptance is at Cloudflare's sole discretion.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "aws-activate-founders",
+      "provider": "Amazon Web Services",
+      "title": "AWS Activate Founders",
+      "kind": "startup_credits",
+      "benefit": "$1,000, up to $5,000 for selected participants",
+      "who": "Self-funded startups, pre-Series B, founded in the last 10 years, with an AWS account on the paid plan.",
+      "evidence_url": "https://aws.amazon.com/startups/credits/",
+      "evidence_quote": "*Start with $1,000 USD in Activate Credits. Select participants may qualify for additional credits up to $5,000",
+      "limit_quotes": [],
+      "note": "The $200,000 tier on the same page needs an Organization ID from an accelerator, investor or other Activate Provider.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "google-cloud-startups",
+      "provider": "Google Cloud",
+      "title": "Google for Startups Cloud Program",
+      "kind": "startup_credits",
+      "benefit": "Up to $350,000 over two years (AI startups; less for others)",
+      "who": "Startups with pre-seed to Series A funding, founded within the last 3-5 years.",
+      "evidence_url": "https://cloud.google.com/startup",
+      "evidence_quote": "Up to $350,000 in Cloud credits over two years.¹",
+      "limit_quotes": [
+        "Other startups: Year 1: 100% up to $100,000 USD in Google Cloud credits; Year 2: 20% up to an additional $100,000 USD in Google Cloud credits."
+      ],
+      "note": "Acceptance is at Google Cloud's sole discretion. In year 2 the credits cover 20% of use, so you pay the rest.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "microsoft-startups",
+      "provider": "Microsoft",
+      "title": "Microsoft for Startups",
+      "kind": "startup_credits",
+      "benefit": "Up to $150,000 in Azure credits",
+      "who": "Startups. The page read does not state the full eligibility rules.",
+      "evidence_url": "https://www.microsoft.com/en-us/startups",
+      "evidence_quote": "Access up to $150K USD in Startup credits to build, test, and scale on Azure with AI‑ready cloud infrastructure.",
+      "limit_quotes": [],
+      "note": "$150,000 is the maximum. The page read does not say what a new startup gets at the start.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "github-student-pack",
+      "provider": "GitHub",
+      "title": "GitHub Student Developer Pack",
+      "kind": "student",
+      "benefit": "GitHub Pro, $100 Azure credit, $50 MongoDB Atlas credit, one free MongoDB certification and many partner offers",
+      "who": "Verified students.",
+      "evidence_url": "https://education.github.com/pack",
+      "evidence_quote": "$50 in MongoDB Atlas Credits, plus access to MongoDB Compass and MongoDB University including free certification valued at $150.",
+      "limit_quotes": [
+        "Free GitHub Pro while you are a student."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z",
+      "note": "Each partner sets its own limits and end dates."
+    },
+    {
+      "id": "azure-students",
+      "provider": "Microsoft",
+      "title": "Azure for Students",
+      "kind": "student",
+      "benefit": "$100 credit for 12 months",
+      "who": "Full-time university students.",
+      "evidence_url": "https://azure.microsoft.com/en-us/free/students",
+      "evidence_quote": "Access to full catalog of services up to free amounts and $100 credit",
+      "limit_quotes": [
+        "Available only to full-time university students*",
+        "No credit card required"
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "cloudflare-students",
+      "provider": "Cloudflare",
+      "title": "Cloudflare for Students",
+      "kind": "student",
+      "benefit": "Workers Paid plan fee ($5/month) waived for 12 months",
+      "who": "Students in the United States, 18 or older, with a verified .edu billing email.",
+      "evidence_url": "https://www.cloudflare.com/students/",
+      "evidence_quote": "Students in the US with a valid .edu email address receive one year of Cloudflare Workers upfront cost waived, the serverless platform for building, deploying, and scaling applications.",
+      "limit_quotes": [
+        "The current offering is available only to students in the United States over the age of 18 who have a verified .edu billing email address."
+      ],
+      "note": "Needs a payment method on file, and use above the included amounts is charged.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "jetbrains-students",
+      "provider": "JetBrains",
+      "title": "JetBrains Student Pack",
+      "kind": "student",
+      "benefit": "IDEs at no cost while you study",
+      "who": "Full-time students in a program lasting one year or more, verified by university email, ISIC/ITIC card or GitHub Student Developer Pack.",
+      "evidence_url": "https://www.jetbrains.com/academy/student-pack/",
+      "evidence_quote": "Access tools at no cost for the duration of your studies",
+      "limit_quotes": [
+        "Full-time student in a program lasting one year or more."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "figma-education",
+      "provider": "Figma",
+      "title": "Figma for Education",
+      "kind": "student",
+      "benefit": "Figma and FigJam free",
+      "who": "Verified students and educators.",
+      "evidence_url": "https://www.figma.com/education/",
+      "evidence_quote": "Figma & FigJam are 100% free for students, educators and schools. No freemium or hidden upgrades, ever.",
+      "limit_quotes": [
+        "Verified students and educators get free access to Figma."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "aws-free-tier",
+      "provider": "Amazon Web Services",
+      "title": "AWS Free Tier credits",
+      "kind": "new_account_credits",
+      "benefit": "$100 at sign-up, up to $100 more earned",
+      "who": "New AWS customers.",
+      "evidence_url": "https://aws.amazon.com/free/",
+      "evidence_quote": "When you create a new AWS Free Tier account, you get $100 in credits immediately.",
+      "limit_quotes": [
+        "The account closes on its own 6 months after you open it or when your credits run out, whichever comes first.",
+        "You won’t be charged unless you convert to a Paid plan."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "azure-free-account",
+      "provider": "Microsoft",
+      "title": "Azure free account",
+      "kind": "new_account_credits",
+      "benefit": "$200 credit for 30 days",
+      "who": "New Azure customers.",
+      "evidence_url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+      "evidence_quote": "Access to full catalog of services up to free amounts and $200 credit",
+      "limit_quotes": [
+        "Available only to new Azure customers",
+        "to use on Azure services within 30 days"
+      ],
+      "note": "Sign-up asks for a card and a phone number.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "google-cloud-trial",
+      "provider": "Google Cloud",
+      "title": "Google Cloud free trial",
+      "kind": "new_account_credits",
+      "benefit": "$300 credit",
+      "who": "New Google Cloud customers.",
+      "evidence_url": "https://cloud.google.com/free",
+      "evidence_quote": "New customers get $300 in free credit to try Google Cloud products and build a proof of concept.",
+      "limit_quotes": [
+        "You won’t be charged until you upgrade to a paid account."
+      ],
+      "note": "The page read does not state how long the credit lasts.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "oracle-cloud-free",
+      "provider": "Oracle Cloud",
+      "title": "Oracle Cloud Free Tier",
+      "kind": "new_account_credits",
+      "benefit": "$300 credit for 30 days, then Always Free services",
+      "who": "New accounts in select countries.",
+      "evidence_url": "https://www.oracle.com/cloud/free/",
+      "evidence_quote": "You’ll have 30 days to use it to test your applications on all OCI services, in addition to Always Free Services in your Free Tier account.",
+      "limit_quotes": [
+        "Start with a US$300 cloud credit.*",
+        "If you do nothing after 30 days, you’ll continue to get Always Free Services in your Free Tier account.",
+        "The US$300 cloud credit is available in select countries and valid for up to 30 days."
+      ],
+      "note": "Oracle asks for card details at sign-up.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "google-cloud-free-tier",
+      "provider": "Google Cloud",
+      "title": "Google Cloud Free Tier",
+      "kind": "free_tier",
+      "benefit": "20+ products free up to monthly limits",
+      "who": "Eligible customers.",
+      "evidence_url": "https://cloud.google.com/free",
+      "evidence_quote": "There is no charge to use these products up to their specified free usage limit.",
+      "limit_quotes": [
+        "The free usage limit does not expire, but is subject to change."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "cloudflare-workers-free",
+      "provider": "Cloudflare",
+      "title": "Workers Free plan",
+      "kind": "free_tier",
+      "benefit": "100,000 requests a day",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "evidence_quote": "The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive.",
+      "limit_quotes": [],
+      "note": "CPU time is limited to 10 milliseconds per invocation.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "neon-free",
+      "provider": "Neon",
+      "title": "Neon Free plan",
+      "kind": "free_tier",
+      "benefit": "Postgres: 1 GB storage and 100 CU-hours a month per project",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://neon.com/pricing",
+      "evidence_quote": "Build and learn free with no time limits and no credit card required.",
+      "limit_quotes": [],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "supabase-free",
+      "provider": "Supabase",
+      "title": "Supabase Free plan",
+      "kind": "free_tier",
+      "benefit": "2 active projects, 500 MB database",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://supabase.com/pricing",
+      "evidence_quote": "Start building for free, collaborate with your team, then scale to millions of users",
+      "limit_quotes": [
+        "Free projects are paused after 1 week of inactivity.",
+        "Limit of 2 active projects."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "netlify-free",
+      "provider": "Netlify",
+      "title": "Netlify Free plan",
+      "kind": "free_tier",
+      "benefit": "300 usage credits a month",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://www.netlify.com/pricing/",
+      "evidence_quote": "Build and deploy free forever.",
+      "limit_quotes": [
+        "300 credit limit"
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "posthog-startups",
+      "provider": "PostHog",
+      "title": "PostHog for Startups",
+      "kind": "startup_credits",
+      "benefit": "$50,000 in credits for 12 months",
+      "who": "Startups under 2 years old with under $5M in funding and a company email domain.",
+      "evidence_url": "https://posthog.com/startups",
+      "evidence_quote": "$50,000 in PostHog credits for 12 months",
+      "limit_quotes": [
+        "The exceptions are AI tools such as PostHog Desktop, the PostHog Slack app, Replay Vision, PostHog AI, and Inbox, which credits can't be used for."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "datadog-startups",
+      "provider": "Datadog",
+      "title": "Datadog for Startups",
+      "kind": "startup_credits",
+      "benefit": "Up to $100,000 in credits for one year",
+      "who": "Startups at Series A or earlier, new to Datadog, and referred by a Datadog partner.",
+      "evidence_url": "https://www.datadoghq.com/partner/datadog-for-startups/",
+      "evidence_quote": "A year of Datadog (up to $100k in credits)",
+      "limit_quotes": [
+        "Series A or earlier",
+        "Referred by one of our partners",
+        "New to Datadog"
+      ],
+      "note": "You need a partner referral.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "notion-startups",
+      "provider": "Notion",
+      "title": "Notion for Startups",
+      "kind": "startup_credits",
+      "benefit": "1, 3 or 6 months of the Business plan with Notion AI",
+      "who": "Notion customers who do not pay yet, with under 100 employees.",
+      "evidence_url": "https://www.notion.com/startups",
+      "evidence_quote": "Get up to 6 months free on the Business plan with Notion AI included.",
+      "limit_quotes": [
+        "For non-paying Notion customers with under 100 employees and are affiliated with one of our select startup partners.",
+        "For non-paying Notion customers with under 100 employees, a valid business website, and a company domain email address."
+      ],
+      "note": "6 months needs a partner affiliation. Without one, a startup with a website and company email gets 3 months.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "nvidia-inception",
+      "provider": "NVIDIA",
+      "title": "NVIDIA Inception",
+      "kind": "startup_credits",
+      "benefit": "Free membership: training, preferred pricing, partner offers",
+      "who": "AI startups.",
+      "evidence_url": "https://www.nvidia.com/en-us/startups/",
+      "evidence_quote": "Inception is a free program that guides AI startups through the NVIDIA platform and ecosystem.",
+      "limit_quotes": [],
+      "note": "This is a membership, not a fixed credit. The page read states no credit amount.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "notion-education",
+      "provider": "Notion",
+      "title": "Notion Education Plan",
+      "kind": "student",
+      "benefit": "Education Plan free for a one-member workspace",
+      "who": "Students and teachers with an email from an accredited college or university.",
+      "evidence_url": "https://www.notion.com/help/notion-for-education",
+      "evidence_quote": "Individual students and teachers at accredited colleges and universities can upgrade to the Education Plan for free at any time.",
+      "limit_quotes": [
+        "To stay on the plan, verify your student status once a year with your school email."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "sentry-education",
+      "provider": "Sentry",
+      "title": "Sentry for Education",
+      "kind": "student",
+      "benefit": "Education plan free for 1 year",
+      "who": "Students, teachers and university researchers.",
+      "evidence_url": "https://sentry.io/for/education/",
+      "evidence_quote": "If you're a student, teacher, or work in research at a university, you can use Sentry for free.",
+      "limit_quotes": [
+        "When you receive your GitHub Student Developer Pack you become eligible for a free Sentry education account."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "canva-education",
+      "provider": "Canva",
+      "title": "Canva Education",
+      "kind": "student",
+      "benefit": "Canva Education free",
+      "who": "K-12 (primary and secondary) teachers, their students, and qualified schools.",
+      "evidence_url": "https://www.canva.com/education/",
+      "evidence_quote": "It’s our commitment that Canva Education will remain 100% free for K-12 (primary and secondary) educators, their students, as well as qualified school districts and institutions.",
+      "limit_quotes": [],
+      "note": "The quoted commitment covers K-12, not university students.",
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "ibm-cloud-lite",
+      "provider": "IBM",
+      "title": "IBM Cloud Lite plans",
+      "kind": "free_tier",
+      "benefit": "40+ products",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://www.ibm.com/products/cloud/free",
+      "evidence_quote": "Create your account at no charge. Try over 40 always-free products with no time limit.",
+      "limit_quotes": [],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z",
+      "note": "The account is pay-as-you-go, so use beyond the free amounts is charged."
+    },
+    {
+      "id": "mongodb-atlas-m0",
+      "provider": "MongoDB",
+      "title": "MongoDB Atlas Free cluster",
+      "kind": "free_tier",
+      "benefit": "Small development database, one per project",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/",
+      "evidence_quote": "Free clusters never expire, and provide access to a subset of Atlas features and functionality.",
+      "limit_quotes": [
+        "You can deploy only one Free cluster per Atlas project."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "google-colab",
+      "provider": "Google",
+      "title": "Google Colab",
+      "kind": "free_tier",
+      "benefit": "Hosted notebooks, with GPU and TPU access when available",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://research.google.com/colaboratory/faq.html",
+      "evidence_quote": "Colab is free of charge to use.",
+      "limit_quotes": [
+        "In the version of Colab that is free of charge, access to expensive resources like GPUs is heavily restricted.",
+        "In the version of Colab that is free of charge notebooks can run for at most 12 hours, depending on availability and your usage patterns."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "github-copilot-free",
+      "provider": "GitHub",
+      "title": "GitHub Copilot Free",
+      "kind": "free_tier",
+      "benefit": "2,000 completions a month",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://github.com/features/copilot/plans",
+      "evidence_quote": "2,000 completions per month",
+      "limit_quotes": [
+        "No credit card required.",
+        "Verified students have access to the GitHub Copilot Student plan."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "github-actions-public",
+      "provider": "GitHub",
+      "title": "GitHub Actions for public repositories",
+      "kind": "free_tier",
+      "benefit": "Standard hosted runners free",
+      "who": "Owners of public repositories.",
+      "evidence_url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "evidence_quote": "The following usage remains free independently and does not reduce the included compute usage:",
+      "limit_quotes": [
+        "Standard GitHub-hosted runners in public repositories.",
+        "Larger runners are billed for public repositories."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "vercel-hobby",
+      "provider": "Vercel",
+      "title": "Vercel Hobby plan",
+      "kind": "free_tier",
+      "benefit": "100 GB data transfer and 1M function calls a month",
+      "who": "No eligibility limit is stated on the page read.",
+      "evidence_url": "https://vercel.com/docs/plans/hobby",
+      "evidence_quote": "The Hobby plan is free and includes a generous set of features on a per month basis:",
+      "limit_quotes": [
+        "In most cases, if you exceed your usage limits on the Hobby plan, you will have to wait until 30 days have passed before you can use the feature again."
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "tailscale-personal",
+      "provider": "Tailscale",
+      "title": "Tailscale Personal plan",
+      "kind": "free_tier",
+      "benefit": "Up to 6 users, unlimited user devices",
+      "who": "Individuals.",
+      "evidence_url": "https://tailscale.com/pricing",
+      "evidence_quote": "Access nearly all of Tailscale's offerings and products for free, indefinitely.",
+      "limit_quotes": [
+        "Up to 6 users"
+      ],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    },
+    {
+      "id": "lets-encrypt",
+      "provider": "Let's Encrypt",
+      "title": "TLS certificates",
+      "kind": "free_tier",
+      "benefit": "Certificates for your own domains",
+      "who": "Anyone who owns a domain name.",
+      "evidence_url": "https://letsencrypt.org/about/",
+      "evidence_quote": "Anyone who owns a domain name can use Let’s Encrypt to obtain a trusted certificate at zero cost.",
+      "limit_quotes": [],
+      "reviewed_on": "2026-12-30",
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+      "review_due_utc": "2027-01-29T00:00:00Z"
+    }
+  ]
+}
