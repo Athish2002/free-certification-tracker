@@ -29,7 +29,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
-| **Last Automated Inspection** | `2026-12-31 06:33 UTC` (12:03 IST • 01:33 EST • 07:33 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2026-12-31 19:56 UTC` (01:26 IST • 14:56 EST • 20:56 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -165,7 +165,7 @@ Free up to a usage limit, with no end date stated on the vendor page.
 | Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
 | :--- | :--- | :---: | :---: | :--- |
 | **Oracle Cloud** | OCI Foundations & Associate Certifications | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/oracle-oci-free-cert.png) | Policy note: The Oracle certification portal notes free training and certifications across OCI and AI, but exam free attempt windows are seasonal. Verified URL and quote present; review required before marking active. Terms last read 2026-11-26. |
-| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/cisco-rev-up-recert.png) | Policy note: Cisco Rev Up to Recert community runs periodic sprints for Continuing Education credits. Active sprints announced on forum. Terms last read 2026-11-16. |
+| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/cisco-rev-up-recert.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-16. |
 | **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
 | **Salesforce** | Salesforce Certified Administrator / App Builder | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/salesforce-trailhead-quests.png) | Policy note: Trailhead quests offer sweepstakes drawings for certification vouchers. Not a guaranteed free voucher. Terms last read 2026-11-26. |
 | **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/fortinet-cybersecurity-fundamentals.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
@@ -197,6 +197,7 @@ Free up to a usage limit, with no end date stated on the vendor page.
 
 | Published | Vendor | Category | Tag | Headline & Feed Summary | Source |
 | :--- | :--- | :--- | :---: | :--- | :--- |
+| `2026-12-31` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 11: Build an MCP Server to Manage Cisco Devices, a Hands-On AI Automation Project](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-11)**<br>Learn how to build a Model Context Protocol (MCP) server with Python to give AI assistants safe, controlled access to Cisco devices in this hands-on Cisco U. tutorial. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-11)<br>`blogs.cisco.com` |
 | `2026-12-30` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-10)**<br>Learn how to configure Cisco Identity Services Engine (ISE) posture checks to verify endpoint health and admit only compliant devices with this hands-on Cisco U. tutorial. ⁠... | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-10)<br>`blogs.cisco.com` |
 | `2026-12-30` | **Amazon Web Services** | Infrastructure & Silicon | `Architecture RFC` | **[Best practices for Well-Architected optimization with AWS Ops Agent - Part 3](https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/)**<br>In the final post of the series, put your Well-Architected optimization recommendations to work with AWS Ops Agent: ask the agent about them, apply fixes through change control, share optimization profiles with workload teams, report across... | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/)<br>`aws.amazon.com` |
 | `2026-12-29` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9)**<br>Learn how eBPF lets you trace system calls and filter network traffic inside the Linux kernel with this hands-on Cisco U. tutorial. ⁠... | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9)<br>`blogs.cisco.com` |
@@ -206,7 +207,6 @@ Free up to a usage limit, with no end date stated on the vendor page.
 | `2026-11-25` | **Microsoft** | Cloud & AI | `Cloud & AI Architecture` | **[Do inconsistent docs hurt AI coding agents?](https://devblogs.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)**<br>Somewhere in your docs, two pages disagree. Coding agents often notice, follow the wrong page anyway, and pay for it in extra tokens or a broken build. The post Do inconsistent docs hurt AI coding agents? appeared first on Microsoft for Dev... | [Microsoft DevBlogs](https://devblogs.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)<br>`microsoft.com` |
 | `2026-12-21` | **Microsoft** | Cloud & AI | `Cloud & AI Architecture` | **[Azure Functions Hosted Skills, Meet The Squish](https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/)**<br>Use Azure Functions Hosted Skills to combine LLM intent routing with deterministic, event-driven business logic. The post Azure Functions Hosted Skills, Meet The Squish appeared first on Microsoft for Developers. | [Microsoft DevBlogs](https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/)<br>`microsoft.com` |
 | `2026-12-26` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6)**<br>Learn prompt engineering basics and discover how to use AI responsibly to build a personalized certification study plan. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6)<br>`blogs.cisco.com` |
-| `2026-12-25` | **Cisco** | Tech Development | `Enterprise Networking` | **[Day 5: Git for Network Engineers: Track and Share Your Configs and Scripts](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5)**<br>Learn Git basics for network engineers: track configuration changes, manage scripts, and collaborate using version control. | [Cisco Blogs](https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5)<br>`blogs.cisco.com` |
 
 Browse all **100** dispatches with search & category filters on the [CertPulse Web Dashboard](https://athish2002.github.io/free-certification-tracker/).
 
@@ -417,7 +417,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | 2026-12-08 | 2026-12-31 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2026-12-31 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2026-12-31 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | could not be read |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2026-12-31 |
 | **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2026-12-31 |
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2026-12-31 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2026-12-31 |
@@ -498,4 +498,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-31 06:33 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2026-12-31 19:56 UTC`.*
