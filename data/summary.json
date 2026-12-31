@@ -3,8 +3,8 @@
   "review_needed": 10,
   "expired": 19,
   "total": 42,
-  "last_updated": "2026-12-30T21:28:24.496081+00:00",
-  "last_successful_run": "2026-12-30T21:31:06.942716+00:00",
+  "last_updated": "2026-12-31T06:33:09.412009+00:00",
+  "last_successful_run": "2026-12-31T06:35:49.331474+00:00",
   "signals_breakdown": {
     "dom_inspected": 29,
     "policy_notes_attached": 42,
