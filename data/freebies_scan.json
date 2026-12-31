@@ -1,40 +1,29 @@
 {
-  "last_run": "2026-12-30T17:20:08.640325+00:00",
-  "pages_read": 37,
-  "unreadable": [
-    {
-      "url": "https://education.github.com/pack",
-      "name": "GitHub: GitHub Student Developer Pack"
-    }
-  ],
+  "last_run": "2026-12-31T13:27:56.590499+00:00",
+  "pages_read": 38,
+  "unreadable": [],
   "changes": [
     {
-      "url": "https://www.ibm.com/products/cloud/free",
-      "name": "IBM: IBM Cloud Lite plans",
+      "url": "https://aws.amazon.com/free/",
+      "name": "Amazon Web Services: AWS Free Tier credits",
       "new_wording": [
-        "10% tcv credit",
-        "40+ always-free products",
-        "a confirmation message will display the charge on your screen after you input credit card information. the amount is determined by the merchant but is typically around usd 1.00.",
-        "access 40+ always-free products with a lite plan, including ibm watson® apis. they never expire and you can't be charged for them-ever.",
-        "free ibm cloud® account",
-        "how can i estimate my costs once the free tier expires?",
-        "ibm cloud account is a pay-as-you-go account, which includes access to 40+ products (including ibm watson® apis) with a free tier. no fees or upfront commitments, cancel anytime. only pay for what you use beyond the free tier",
-        "ibm cloud backup and recovery services - usd 5000 in credit",
-        "ibm cloud® bare metal servers for vpc - usd 1000 credit",
-        "lite plans will never incur charges; however, to consume non-lite plans on the free tier, an upgrade to a pay-as-you-go plan is required. when you consume beyond the free tier threshold for the service, you're billed monthly for your resource usage.",
-        "move vm workloads to cloud and obtain 10% credit to accelerate your migration to openshift over your total contract value (tcv).",
-        "usd 1,000 credit for 120 days for ibm cloud® bare metal servers for vpc, and other ibm cloud vpc surround products and services, including ibm cloud load balancers for vpc, ibm cloud block storage for vpc, ibm cloud file storage for vpc, and more.​",
-        "usd 200 cloud credit",
-        "usd 400 credit",
-        "what kind of support do i get with my free account?",
-        "what's included with my free account?",
-        "what's the difference between always-free and free trials?",
-        "where is my usd 200 credit?",
-        "why do i need a credit card to create a free account?",
-        "you get credit for your first usd 200 of apps and services on us. try any ibm cloud product with this credit, available for 30 days.",
-        "you'll get free technical support through stack overflow. you can open cases that are related to access management, accounts, and billing and usage.",
-        "your free ibm cloud account grants you access to over 40 products that have lite pricing plans. this means that the plan is always free. you'll never be charged, and the plan will never expire.",
-        "your free ibm cloud account is a pay-as-you-go account and includes access to 50+ products with a free tier. only pay for what you use beyond the free tier. no fees or upfront commitments, cancel anytime."
+        "no charges incurred unless you upgrade to a paid plan or activate paid-only services",
+        "pay beyond credit thresholds"
+      ]
+    },
+    {
+      "url": "https://posthog.com/startups",
+      "name": "PostHog: PostHog for Startups",
+      "new_wording": [
+        "$50,000 in posthog credit to"
+      ]
+    },
+    {
+      "url": "https://tailscale.com/pricing",
+      "name": "Tailscale: Tailscale Personal plan",
+      "new_wording": [
+        "free forever",
+        "no credit card required"
       ]
     }
   ],
@@ -172,6 +161,8 @@
       "gain instant access to the aws free tier.",
       "get started for free with up to $200 in credits",
       "get up to $200 in credits for new customers",
+      "no charges incurred unless you upgrade to a paid plan or activate paid-only services",
+      "pay beyond credit thresholds",
       "promotional credits",
       "receive up to $200 usd free credits",
       "scale workloads beyond credit",
@@ -561,6 +552,7 @@
       "$5,000 of depot credit",
       "$50,000 credit",
       "$50,000 credit + $12,000 in partner perks",
+      "$50,000 in posthog credit to",
       "$50,000 in posthog credit to build better products",
       "$50,000 in posthog credits for 12 months",
       "$50,000 of posthog",
@@ -751,9 +743,11 @@
       "50 tagged resources included; add more for $1/month each.",
       "does tailscale offer a free trial?",
       "for individuals who want to securely connect devices, servers, or software. access nearly all of tailscale's offerings and products for free, indefinitely.",
+      "free forever",
       "get started - it's free!",
       "has the maximum number of users changed for the free personal plan?",
       "i'm on a paid plan, but have been getting up to three free users through a previous plan. what happens to me?",
+      "no credit card required",
       "scale your needs beyond the 50 tagged resources given free each month.",
       "simplify procurement by purchasing tailscale through aws marketplace. enjoy flexible terms, consolidated billing, and utilize your existing aws spend commitments and credits. benefit from seamless aws integration, automated deployment, and centralized vendor management.",
       "what do i have access to with a free trial?"
