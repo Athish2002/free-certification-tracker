@@ -36,10 +36,10 @@
                 </div>
             </div>
             <nav class="nav-tabs" aria-label="Primary sections">
-                <button type="button" id="tabBtnVouchers" class="tab-btn active" onclick="switchTab('vouchers')">Vouchers (<span class="tabular-nums" data-active-count>{{ active_count }}</span>)</button>
+                <button type="button" id="tabBtnVouchers" class="tab-btn active" onclick="switchTab('vouchers')">Open Offers (<span class="tabular-nums" data-active-count>{{ active_count }}</span>)</button>
                 <button type="button" id="tabBtnFreebies" class="tab-btn" onclick="switchTab('freebies')">Freebies (<span class="tabular-nums">{{ freebies_open_count }}</span>)</button>
-                <button type="button" id="tabBtnNews" class="tab-btn" onclick="switchTab('news')">Vendor Engineering News (<span class="tabular-nums">{{ news_count }}</span>)</button>
-                <button type="button" id="tabBtnRedemption" class="tab-btn" onclick="switchTab('redemption')">Where &amp; How Vouchers Are Applied</button>
+                <button type="button" id="tabBtnRedemption" class="tab-btn" onclick="switchTab('redemption')">How to Claim</button>
+                <button type="button" id="tabBtnNews" class="tab-btn" onclick="switchTab('news')">News</button>
             </nav>
         </div>
     </header>
@@ -47,8 +47,8 @@
     <main class="container main-content">
         <section id="vouchersSection" aria-label="Tracked Certification Offers">
             <div class="hero-banner">
-                <h2 class="hero-heading">Quoted Vendor Terms Before Registration</h2>
-                <p class="hero-lead">Every Active offer links to a vendor-owned URL and quotes the sentence stating its price or fee waiver. Links are checked twice a day for reachability and closure notices without promoting unreviewed candidates; policy notes are maintained by hand.</p>
+                <h2 class="hero-heading">Free and discounted certification offers</h2>
+                <p class="hero-lead">Each open offer quotes the sentence on the vendor's own page that states the terms. Links are checked twice a day for reachability and closure notices; policy notes are maintained by hand. Read the vendor page before you register, because offers can end without notice. Closed and waiting offers are under the status filter.</p>
             </div>
 
             <div class="summary-strip">
@@ -77,7 +77,7 @@
             <div class="toolbar">
                 <div class="toolbar-row">
                     <div class="pill-group" role="group" aria-label="Offer classification">
-                        <button type="button" id="tierPillAll" class="pill-btn active" onclick="setTierFilter('all')">All Offers ({{ total_count }})</button>
+                        <button type="button" id="tierPillAll" class="pill-btn active" onclick="setTierFilter('all')">All Offers ({{ active_count }})</button>
                         <button type="button" id="tierPillWave" class="pill-btn" onclick="setTierFilter('wave')">Exam Offers ({{ wave_count }})</button>
                         <button type="button" id="tierPillDiscount" class="pill-btn" onclick="setTierFilter('discount')">Discounts and Student-Only Offers ({{ discount_count }})</button>
                         <button type="button" id="tierPillBadge" class="pill-btn" onclick="setTierFilter('badge')">Courses and Badges ({{ badge_count }})</button>

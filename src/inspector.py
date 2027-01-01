@@ -229,7 +229,7 @@ def apply_degrade_and_retire(
             offer.pop("in_grace_period", None)
             existing_note = str(offer.get("inspection_notes") or "")
             if existing_note.startswith(
-                ("No Recorded Check:", "Policy Review Overdue:", "Quoted Source Gone:", "Quoted Page Unreadable:")
+                ("No Recorded Check:", "Policy Review Overdue:", "Quoted Source Gone:", "Quoted Page Unreadable:", "Policy note:")
             ):
                 return old_status, existing_note, False
             pass_reason = (

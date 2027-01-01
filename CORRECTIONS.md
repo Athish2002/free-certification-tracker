@@ -2,6 +2,12 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2027-01-01: Waiting offers re-read, and several had wrong titles or steps
+
+**What was wrong.** Eleven offers were waiting for a re-read. Some made claims their vendor pages do not support. "GitLab Certified Associate" was described as a free certification, but GitLab's exam pages show a price. The Red Hat, Fortinet and Splunk entries promised badges or certificates that the pages do not mention. Several entries carried dollar values and exam codes with no source. Five free Oracle exams were not listed at all.
+
+**What changed.** An AI agent (Claude Opus 5.6) read the pages. Six of the eleven are now open, with titles that say what is free and what is not. Five more Oracle exams were added from Oracle's own exam cards. Cisco Rev Up to Recert is closed, because its latest round ended on December 10, 2026. Four stay under Needs re-check: Microsoft Applied Skills (no price stated on the pages read), Splunk (no free offer stated), Red Hat (a free self-check with no certificate) and Salesforce (a prize draw, not a free exam). The unsourced values and codes were removed from these entries.
+
 ## 2027-01-01: A free Oracle exam was missing, and the README said no exam was free to anyone
 
 **What was wrong.** Oracle's MyLearn page marks the OCI Architect Associate exam (1Z0-1072-26) as Free. The tracker did not list it, and the README counted no open exam as free to anyone. The maintainer spotted it. Oracle's page fills in more than 10 seconds after it loads, which is longer than the checks waited. It also reloads itself once, which the page check recorded as an empty page, and a keyword rule read its "Free" label as free training only.

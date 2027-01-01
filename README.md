@@ -1,13 +1,13 @@
 # CertPulse: Free Cloud & Tech Certification Tracker
 
-> A list of free and discounted certification exam offers, free skill badges, and continuing education credits from vendors such as AWS, Microsoft, Google Cloud, Cisco, ISC2, Oracle, Linux Foundation / CNCF, Snowflake, Databricks, Red Hat, GitLab, Splunk, IBM and GitHub. Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them.
+> A list of free and discounted certification exam offers, free skill badges, and continuing education credits from official vendors. Search and filter them on the [website](https://athish2002.github.io/free-certification-tracker/). Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) 
-![Active Offers](https://img.shields.io/badge/Active%20Offers-10-success.svg) 
-![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-43-blue.svg) 
-![Certification Exams](https://img.shields.io/badge/Certification%20Exams-3%20Active-success.svg) 
-![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-29%2F43%20Captured-blue.svg) 
+![Active Offers](https://img.shields.io/badge/Active%20Offers-21-success.svg) 
+![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-48-blue.svg) 
+![Certification Exams](https://img.shields.io/badge/Certification%20Exams-9%20Active-success.svg) 
+![Skill Badges](https://img.shields.io/badge/Skill%20Badges-12%20Active-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-24%2F48%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -15,32 +15,18 @@
 
 ---
 
-## Summary
-
-| Metric | Value | What it means |
-| :--- | :--- | :--- |
-| **Active Offers** | **10** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
-| **Certification Exam Offers** | **3 Active** (22 Tracked) | Free to anyone: 1. Students and educators only: 1. Discount with a co-pay: 1 |
-| **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
-| **Offers Tracked** | **43 Total** (10 Active, 20 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
-| **Needs Re-Check** | **11** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **29/43 (67%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
-| **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
-| **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
-| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
-| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
-| **Last Automated Inspection** | `2027-01-01 09:40 UTC` (15:10 IST • 04:40 EST • 10:40 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
-| **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
-| **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
-
----
-
-## Free Exam Offers (1 Active)
+## Free Exam Offers (7 Active)
 > Certification exams the vendor offers at no cost. These can end without notice, so each row shows what the vendor page says and when it was last read.
 
 | Provider | Certification & Program | Category | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/oracle-oci-architect-associate.png) | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234): "Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) - NEW 1h 30m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) |
+| **Oracle Cloud** | Oracle Cloud Infrastructure Foundations Associate (1Z0-1085-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate/163541): "Oracle Cloud Infrastructure Foundations Associate (1Z0-1085-26) 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate/163541) |
+| **Oracle Cloud** | Oracle Cloud Infrastructure AI Foundations Associate (1Z0-1122-26) | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate/163544): "Oracle Cloud Infrastructure AI Foundations Associate (1Z0-1122-26) - NEW 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate/163544) |
+| **Oracle Cloud** | Agentic AI Foundations Associate (1Z0-1157-26) | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239): "Agentic AI Foundations Associate (1Z0-1157-26) - NEW 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239) |
+| **Oracle Cloud** | Oracle AI Database Foundations Associate (1Z0-1195-26) | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-ai-database-foundations-associate/162213): "Oracle AI Database Foundations Associate (1Z0-1195-26) - NEW 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-ai-database-foundations-associate/162213) |
+| **Oracle Cloud** | Oracle Multicloud Foundations Associate (1Z0-1144-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-multicloud-foundations-associate/166469): "Oracle Multicloud Foundations Associate (1Z0-1144-26) 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-multicloud-foundations-associate/166469) |
+| **Oracle Cloud** | Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2) | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552): "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2) 1h 0m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552) |
 
 ---
 
@@ -54,7 +40,7 @@
 
 ---
 
-## Always-Free Courses and Badges (7 Active / 21 Tracked)
+## Always-Free Courses and Badges (12 Active / 21 Tracked)
 > Unproctored courses, labs and digital badges that vendors offer free as a matter of course. They are not exam vouchers and no price or saving is shown.
 
 | Provider | Credential & Assessment | Category | Status | Screenshot | Source of Terms | Link |
@@ -63,8 +49,13 @@
 | **Snowflake** | Snowflake Hands-On Essentials badges | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!" "Each workshop requires that you submit proof of lab work and the lab work is graded by a suite of code we call DORA!"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
 | **Qualys** | Qualys certified courses | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified." "Welcome to the Qualys Certification and Training Center where you can take free training courses"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
 | **Databricks** | Generative AI Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Get up to speed on generative AI with this free on-demand training."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Fortinet** | Fortinet self-paced courses (not a certification) | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/fortinet-cybersecurity-fundamentals.png) | [Vendor terms](https://www.fortinet.com/training/cybersecurity-professionals): "Develop practical cybersecurity skills with free self-paced training from the Fortinet Training Institute." "Available for purchase, labs help reinforce course concepts and build practical skills."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.fortinet.com/training/cybersecurity-professionals) |
 | **Amazon Web Services** | AWS Educate courses and labs | Cloud Computing | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free" "Learners as young as 13 can register for AWS Educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time." "No credit card needed"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
+| **GitLab** | GitLab University courses (not the certification exam) | Cloud & DevOps | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://about.gitlab.com/professional-services/education/): "Free access to a wide range of content covering everything from GitLab fundamentals to advanced DevSecOps practices, enabling users to learn at their own pace."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://about.gitlab.com/professional-services/education/) |
+| **IBM** | IBM SkillsBuild courses | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://skillsbuild.org/): "Whether you’re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://skillsbuild.org/) |
 | **Databricks** | Databricks Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Cisco** | Introduction to Cybersecurity course | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://www.netacad.com/courses/introduction-to-cybersecurity): "FREE 6 HOURS BEGINNER 7 LABS SELF-PACED"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub><br><sub>Public catalog: listed active in Credly Organization Catalog (cisco)</sub> | [**Vendor Page**](https://www.netacad.com/courses/introduction-to-cybersecurity) |
+| **AWS** | AWS Skill Builder free account | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/aws-cloud-quest-practitioner.png) | [Vendor terms](https://aws.amazon.com/training/digital/immersive-learning/): "Free account learners get limited access to most immersive learning experiences plus 900+ digital courses." "Subscribe to Skill Builder Individual or Team subscription to access all immersive learning experiences."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub><br><sub>Public catalog: listed active in Credly Organization Catalog (amazon-web-services)</sub> | [**Vendor Page**](https://aws.amazon.com/training/digital/immersive-learning/) |
 | **Linux Foundation** | Introduction to Linux (LFS101) | DevOps & Cloud Native | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
 
 ---
@@ -131,6 +122,285 @@ Free up to a usage limit, with no end date stated on the vendor page.
 
 ---
 
+## 💳 Where & How Vouchers Are Applied (Checkout Guide)
+> Where each offer is redeemed and what you should expect to pay. CertPulse does not hold or publish voucher codes: real codes are issued to you by the vendor. The expected cost is written by hand from the vendor's stated terms; no test purchase is made. The steps are written from the vendor pages and not tested end to end. If the checkout shows a different amount, trust the checkout.
+
+<details>
+<summary><b>📋 How to Claim, Step by Step (All 21 Active Offers)</b> — <i>Click to expand</i></summary>
+
+| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |
+| :--- | :--- | :--- | :--- | :---: |
+| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Oracle Cloud Infrastructure Foundations Associate (1Z0-1085-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate/163541) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Oracle Cloud Infrastructure AI Foundations Associate (1Z0-1122-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate/163544) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Agentic AI Foundations Associate (1Z0-1157-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Oracle AI Database Foundations Associate (1Z0-1195-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-ai-database-foundations-associate/162213) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Oracle Multicloud Foundations Associate (1Z0-1144-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-multicloud-foundations-associate/166469) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Oracle Cloud** | Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Google Cloud** | Google Skills labs (GEAR program) | [Google Skills](https://www.skills.google/paths) | `No voucher: join with the no-cost subscription` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Snowflake** | Snowflake Hands-On Essentials badges | [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) | `No voucher: the courses are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **MongoDB** | MongoDB certification exam | [MongoDB University](https://learn.mongodb.com/pages/certification-program) | `Not stated on the vendor page` | **$0.00 expected for students and educators; half price for everyone else (not test-purchased)** |
+| **Juniper Networks** | Juniper associate-level exams (JNCIA) | [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | `Exam voucher, issued after the Voucher Assessment Test` | **About $50 Co-Pay (75% discount voucher; not free)** |
+| **Qualys** | Qualys certified courses | [Qualys Certification and Training Center](https://www.qualys.com/training) | `No voucher: the training is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Databricks** | Generative AI Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Fortinet** | Fortinet self-paced courses (not a certification) | [Fortinet Training Institute](https://www.fortinet.com/training/cybersecurity-professionals) | `No voucher: the courses are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Amazon Web Services** | AWS Educate courses and labs | [AWS Educate](https://aws.amazon.com/education/awseducate/) | `No voucher: the training is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **GitLab** | GitLab University courses (not the certification exam) | [GitLab University](https://about.gitlab.com/professional-services/education/) | `No voucher: the self-paced courses are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **IBM** | IBM SkillsBuild courses | [IBM SkillsBuild](https://skillsbuild.org/) | `No voucher: the learning is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Databricks** | Databricks Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Cisco** | Introduction to Cybersecurity course | [Cisco Networking Academy](https://www.netacad.com/courses/introduction-to-cybersecurity) | `No voucher: the course is marked free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **AWS** | AWS Skill Builder free account | [AWS Skill Builder](https://aws.amazon.com/training/digital/immersive-learning/) | `No voucher: create a free account` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+| **Linux Foundation** | Introduction to Linux (LFS101) | [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/) | `No voucher: the course is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
+
+#### Oracle Cloud Infrastructure Architect Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an OCI Architect Associate and choose Enroll in this path.
+  1. Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### OCI Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate/163541)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an OCI Foundations Associate and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### OCI AI Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate/163544)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an OCI AI Foundations Associate and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### Oracle Agentic AI Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an Oracle Agentic AI Foundations Associate and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### Oracle AI Database Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-ai-database-foundations-associate/162213)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an Oracle AI Database Foundations Associate and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### Oracle Multicloud Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oracle-multicloud-foundations-associate/166469)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an Oracle Multicloud Foundations Associate and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### Oracle Fusion AI Agent Studio Foundations Associate: Free Exam
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Oracle AI Agent Studio for Fusion Applications Foundations Associate: Training and Certification and choose Enroll in this path.
+  1. Work through the course. Then register for the online certification exam at the end of the path, which takes 1h 0m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
+
+#### Google Skills: 35 Free Lab Credits a Month
+- **Eligibility:** Anyone who joins through the no-cost subscription
+- **Official Redemption Portal:** [Google Skills](https://www.skills.google/paths)
+- **Checkout Field Location:** `No voucher: join with the no-cost subscription`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program).
+  1. Join through the no-cost subscription, which gives 35 credits a month for hands-on learning.
+  1. Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.
+
+#### Snowflake Hands-On Essentials: Free Courses, Many Free Badges
+- **Eligibility:** No eligibility limit is stated on the page
+- **Official Redemption Portal:** [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
+- **Checkout Field Location:** `No voucher: the courses are free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Hands-On Essentials track and pick a workshop.
+  1. Do the lab work and submit proof of it. It is graded automatically.
+  1. If you pass, you get a badge. Many of the badges are free, not all: check before you start.
+
+#### MongoDB Certification Exam: Free for Students and Educators, 50% Off for Others
+- **Eligibility:** Students and educators get the exam free after a Learning Path. Everyone else gets 50% off
+- **Official Redemption Portal:** [MongoDB University](https://learn.mongodb.com/pages/certification-program)
+- **Checkout Field Location:** `Not stated on the vendor page`
+- **Expected Cost (not test-purchased):** **$0.00 expected for students and educators; half price for everyone else (not test-purchased)**
+- **Checkout Steps:**
+  1. Students and educators: join the MongoDB student or educator program from the certification page.
+  1. Complete a Learning Path through that program to get the free exam.
+  1. Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.
+
+#### Juniper Open Learning: 75% Off an Associate Exam (About $50 to Pay)
+- **Cost to You:** 75% off; you pay about $50
+- **Eligibility:** Anyone who passes the Voucher Assessment Test with 70% or higher
+- **Official Redemption Portal:** [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478)
+- **Checkout Field Location:** `Exam voucher, issued after the Voucher Assessment Test`
+- **Expected Cost (not test-purchased):** **About $50 Co-Pay (75% discount voucher; not free)**
+- **Checkout Steps:**
+  1. Log in to the learning portal, or create an account with 'Guest user access'.
+  1. Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test.
+  1. Use the 75% discount voucher on the live exam. You still pay about $50.
+  1. Take the exam within the 30-day window, before the voucher expires.
+
+#### Qualys: Free Certified Training Courses
+- **Eligibility:** Needs a Qualys training account. No other limit is stated on the page
+- **Official Redemption Portal:** [Qualys Certification and Training Center](https://www.qualys.com/training)
+- **Checkout Field Location:** `No voucher: the training is free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create an account on the Qualys training page, or log in.
+  1. Take a self-paced or instructor-led course from the certified courses list.
+  1. The page says you can get certified through this training. It does not describe the assessment.
+
+#### Databricks Generative AI Fundamentals: Free Training and Badge
+- **Eligibility:** No eligibility limit is stated on the page
+- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
+- **Checkout Field Location:** `No voucher: badges are free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Accreditations list and choose Generative AI Fundamentals.
+  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
+  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
+
+#### Fortinet: Free Self-Paced Cybersecurity Courses
+- **Eligibility:** Not stated on the page
+- **Official Redemption Portal:** [Fortinet Training Institute](https://www.fortinet.com/training/cybersecurity-professionals)
+- **Checkout Field Location:** `No voucher: the courses are free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Fortinet training page for cybersecurity professionals.
+  1. Choose a free self-paced course.
+  1. Skip the on-demand labs if you do not want to pay. They are sold separately.
+
+#### AWS Educate: Free Cloud Training and Labs
+- **Eligibility:** Anyone aged 13 or over, with an email address
+- **Official Redemption Portal:** [AWS Educate](https://aws.amazon.com/education/awseducate/)
+- **Checkout Field Location:** `No voucher: the training is free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Register with an email address. No credit card is needed.
+  1. Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs.
+  1. AWS certification exams are separate and are not part of this offer.
+
+#### GitLab University: Free Self-Paced Courses (Exams Are Paid)
+- **Eligibility:** Not stated on the page
+- **Official Redemption Portal:** [GitLab University](https://about.gitlab.com/professional-services/education/)
+- **Checkout Field Location:** `No voucher: the self-paced courses are free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open GitLab University and register for an account.
+  1. Choose a learning path such as GitLab Fundamentals.
+  1. Do not enrol in a certification exam unless you want to pay for it.
+
+#### IBM SkillsBuild: Free AI, Cybersecurity and Data Courses
+- **Eligibility:** Adult learners, university students and high school students
+- **Official Redemption Portal:** [IBM SkillsBuild](https://skillsbuild.org/)
+- **Checkout Field Location:** `No voucher: the learning is free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Sign up on IBM SkillsBuild.
+  1. Open the learning catalog and filter by topic, such as Cybersecurity.
+  1. Look for courses marked as earning a digital credential if you want one. Not every course gives one.
+
+#### Databricks Fundamentals: Free Training and Badge
+- **Eligibility:** No eligibility limit is stated on the page
+- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
+- **Checkout Field Location:** `No voucher: badges are free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Accreditations list and choose Databricks Fundamentals.
+  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
+  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
+
+#### Cisco Networking Academy: Introduction to Cybersecurity, Free Course
+- **Eligibility:** Not stated on the page. You need to sign up to save progress
+- **Official Redemption Portal:** [Cisco Networking Academy](https://www.netacad.com/courses/introduction-to-cybersecurity)
+- **Checkout Field Location:** `No voucher: the course is marked free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Open the Introduction to Cybersecurity page on Cisco Networking Academy.
+  1. Sign up or log in, then choose the self-paced version.
+  1. Work through the course. It is listed as 6 hours with 7 labs.
+
+#### AWS Skill Builder: Free Courses, Limited Access to Cloud Quest
+- **Eligibility:** Anyone with a free AWS Skill Builder account
+- **Official Redemption Portal:** [AWS Skill Builder](https://aws.amazon.com/training/digital/immersive-learning/)
+- **Checkout Field Location:** `No voucher: create a free account`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free AWS Skill Builder account.
+  1. Open the digital courses, or try AWS Cloud Quest with limited access.
+  1. Do not start a subscription unless you want to pay for full access.
+
+#### Linux Foundation: Introduction to Linux, Free Course
+- **Eligibility:** Anyone with a Linux Foundation portal login
+- **Official Redemption Portal:** [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/)
+- **Checkout Field Location:** `No voucher: the course is free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Log in to the Linux Foundation portal before enrolling.
+  1. Open the Introduction to Linux course page and choose Enroll Today.
+  1. The page calls the course free. It does not say whether a certificate is.
+
+</details>
+
+---
+
+<details>
+<summary><b>Needs Re-Check, Closed or Expired (14)</b> — <i>Click to expand</i></summary>
+
+> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
+
+| Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
+| :--- | :--- | :---: | :---: | :--- |
+| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Policy note: The Applied Skills page, its FAQ and its process overview were read on this date. None of them says what an assessment costs, so it is not listed as free. Terms last read 2027-01-01. |
+| **Salesforce** | Salesforce certification voucher (prize draw) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/salesforce-trailhead-quests.png) | Policy note: A prize draw, not a free exam. On this date the official rules of two quests (AI Foundations Certification, and Agentforce Service Agents) name a Salesforce Certification Voucher as the prize. Winners are drawn at random and both close on 2027-01-31. The rules limit entry to listed countries, India included, and to people aged 18 or over (20 in Japan). Terms last read 2027-01-01. |
+| **Red Hat** | Red Hat skills assessment (not a certification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/redhat-skills-assessment-rhel.png) | Policy note: A free self-check that recommends Red Hat training. The page does not mention a certificate or badge for it, so it is not listed as an open offer. Terms last read 2027-01-01. |
+| **Splunk** | Splunk Lantern learning material (not a certification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/splunk-certified-defense-analyst.png) | Policy note: Splunk Lantern is a guidance site, and its page states no free course or certificate. Splunk's own training pages block automated reading, so nobody has confirmed what is free. Terms last read 2027-01-01. |
+| **ISC2** | Certified in Cybersecurity (CC) | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/isc2-one-million-cc.png) | Policy note: ISC2 1MCC enrollment reached 1M capacity and closed new enrollments May 20, 2026. Pre-enrolled candidates have until December 31, 2026 to take their free Pearson VUE proctored exam. |
+| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Closed / Waitlist | — | Policy note: The latest round, SP Cloud, ended on December 10, 2026. Cisco has run several rounds, each with its own dates. No open round was found on the community page on this date. |
+| **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027. |
+| **Postman** | Postman API Fundamentals Student / Pro Expert | 🔴 Expired | [📸 Screenshot](docs/screenshots/postman-api-expert.png) | Calendar Invariant: Stated expiration date passed (2026-03-23) |
+| **GitHub** | GitHub Foundations | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-student-foundations.png) | Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits. |
+| **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
+| **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
+| **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
+| **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
+| **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
+
+</details>
+
+---
+
 <details>
 <summary><b>Past Campaigns, Unconfirmed (13)</b> — <i>Click to expand</i></summary>
 
@@ -151,38 +421,6 @@ Free up to a usage limit, with no end date stated on the vendor page.
 | **HashiCorp** | HashiCorp Cloud Engineer Challenge, 2023 | October 2023 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
 | **Palo Alto Networks** | Palo Alto Networks Ignite 2023: PCNSA Exams | Dec 2023 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
 | **Splunk** | Splunk .conf24: Certification Exams | June 2024 | No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed. |
-
-</details>
-
----
-
-<details>
-<summary><b>Needs Re-Check, Closed or Expired (20)</b> — <i>Click to expand</i></summary>
-
-> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
-
-| Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
-| :--- | :--- | :---: | :---: | :--- |
-| **Oracle Cloud** | OCI Foundations & Associate Certifications | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/oracle-oci-free-cert.png) | Policy note: The Oracle certification portal notes free training and certifications across OCI and AI, but exam free attempt windows are seasonal. Verified URL and quote present; review required before marking active. Terms last read 2026-11-26. |
-| **Cisco** | Cisco Continuing Education (Recertification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/cisco-rev-up-recert.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-16. |
-| **Microsoft Azure** | Microsoft Applied Skills (Azure, AI, Power Platform) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/ms-applied-skills.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **Salesforce** | Salesforce Certified Administrator / App Builder | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/salesforce-trailhead-quests.png) | Policy note: Trailhead quests offer sweepstakes drawings for certification vouchers. Not a guaranteed free voucher. Terms last read 2026-11-26. |
-| **Fortinet** | Fortinet Certified Fundamentals (FCF) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/fortinet-cybersecurity-fundamentals.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **Red Hat** | Red Hat skills assessments (not a certification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/redhat-skills-assessment-rhel.png) | Policy note: Red Hat skills assessments are free diagnostics; proctored RHCSA certification exams remain paid. Terms last read 2026-11-26. |
-| **GitLab** | GitLab Certified Associate | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/gitlab-certified-associate.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **Splunk** | Splunk Lantern learning material (not a certification) | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/splunk-certified-defense-analyst.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **IBM** | IBM SkillsBuild courses | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/ibm-skillsbuild-cybersecurity.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **Cisco** | Introduction to Cybersecurity course | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/cisco-netacad-cyberops.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-27. |
-| **AWS** | AWS Cloud Quest: Cloud Practitioner Badge | 🟡 Needs re-check | [📸 Screenshot](docs/screenshots/aws-cloud-quest-practitioner.png) | Page check passed; awaiting human quote review in curated_policies.json (Page check passed: HTTP 200, no closure notice found, screenshot captured) Terms last read 2026-11-26. |
-| **ISC2** | Certified in Cybersecurity (CC) | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/isc2-one-million-cc.png) | Policy note: ISC2 1MCC enrollment reached 1M capacity and closed new enrollments May 20, 2026. Pre-enrolled candidates have until December 31, 2026 to take their free Pearson VUE proctored exam. |
-| **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / LFCS | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/linux-foundation-lift.png) | Policy note: The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027. |
-| **Postman** | Postman API Fundamentals Student / Pro Expert | 🔴 Expired | [📸 Screenshot](docs/screenshots/postman-api-expert.png) | Calendar Invariant: Stated expiration date passed (2026-03-23) |
-| **GitHub** | GitHub Foundations | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-student-foundations.png) | Policy note: Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits. |
-| **Palo Alto Networks** | Palo Alto Networks Certified Cybersecurity Entry-Level Technician (PCCET) | 🔴 Expired | [📸 Screenshot](docs/screenshots/paloalto-pccet-cybersecurity.png) | Policy note: PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired. |
-| **Linux Foundation / CNCF** | Certified Kubernetes Administrator (CKA) / KCNA | 🟡 Closed / Waitlist | [📸 Screenshot](docs/screenshots/cncf-dan-kohn-scholarship.png) | Policy note: CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships. |
-| **Oracle Cloud** | Oracle Cloud Infrastructure 2024 Generative AI Professional | 🔴 Expired | [📸 Screenshot](docs/screenshots/oracle-oci-generative-ai-cert.png) | Policy note: The tracked Oracle MyLearn learning path is no longer available. |
-| **GitHub** | GitHub Foundations Certification | 🔴 Expired | [📸 Screenshot](docs/screenshots/github-foundations-cert-wave.png) | Policy note: The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active. |
-| **Databricks** | Databricks Generative AI Engineer Accreditation | 🔴 Expired | — | Policy note: Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered). |
 
 </details>
 
@@ -214,191 +452,8 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 ---
 
 <details>
-<summary><b>📋 How to Claim (All 10 Active Offers)</b> — <i>Click to expand</i></summary>
+<summary><b>Watched Program Pages (25)</b></summary>
 
-> These steps are written by hand from the vendor pages and are not tested end to end. Vendors change their flows; follow what the vendor page says if it differs.
-
-#### Oracle Cloud Infrastructure Architect Associate: Free Exam
-- **Provider:** Oracle Cloud
-- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
-- **Steps to Claim:** Create a free Oracle account, or sign in to Oracle MyLearn. Open the learning path Become an OCI Architect Associate and choose Enroll in this path. Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m. Check that the exam still says Free before you register. The page gives no end date.
-- **Official Link:** [https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234)
-
-#### Google Skills: 35 Free Lab Credits a Month
-- **Provider:** Google Cloud
-- **Eligibility:** Anyone who joins through the no-cost subscription
-- **Steps to Claim:** Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program). Join through the no-cost subscription, which gives 35 credits a month for hands-on learning. Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.
-- **Official Link:** [https://www.skills.google/paths](https://www.skills.google/paths)
-
-#### Snowflake Hands-On Essentials: Free Courses, Many Free Badges
-- **Provider:** Snowflake
-- **Eligibility:** No eligibility limit is stated on the page
-- **Steps to Claim:** Open the Hands-On Essentials track and pick a workshop. Do the lab work and submit proof of it. It is graded automatically. If you pass, you get a badge. Many of the badges are free, not all: check before you start.
-- **Official Link:** [https://learn.snowflake.com/en/pages/hands-on-essentials-track/](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
-
-#### MongoDB Certification Exam: Free for Students and Educators, 50% Off for Others
-- **Provider:** MongoDB
-- **Eligibility:** Students and educators get the exam free after a Learning Path. Everyone else gets 50% off
-- **Steps to Claim:** Students and educators: join the MongoDB student or educator program from the certification page. Complete a Learning Path through that program to get the free exam. Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.
-- **Official Link:** [https://learn.mongodb.com/pages/certification-program](https://learn.mongodb.com/pages/certification-program)
-
-#### Juniper Open Learning: 75% Off an Associate Exam (About $50 to Pay)
-- **Provider:** Juniper Networks
-- **Cost to You:** 75% off; you pay about $50
-- **Eligibility:** Anyone who passes the Voucher Assessment Test with 70% or higher
-- **Steps to Claim:** Log in to the learning portal, or create an account with 'Guest user access'. Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test. Use the 75% discount voucher on the live exam. You still pay about $50. Take the exam within the 30-day window, before the voucher expires.
-- **Official Link:** [https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478)
-
-#### Qualys: Free Certified Training Courses
-- **Provider:** Qualys
-- **Eligibility:** Needs a Qualys training account. No other limit is stated on the page
-- **Steps to Claim:** Create an account on the Qualys training page, or log in. Take a self-paced or instructor-led course from the certified courses list. The page says you can get certified through this training. It does not describe the assessment.
-- **Official Link:** [https://www.qualys.com/training/](https://www.qualys.com/training/)
-
-#### Databricks Generative AI Fundamentals: Free Training and Badge
-- **Provider:** Databricks
-- **Eligibility:** No eligibility limit is stated on the page
-- **Steps to Claim:** Open the Accreditations list and choose Generative AI Fundamentals. Take the free on-demand training, then the unproctored assessment to earn the badge. This is a badge. Databricks certifications are separate proctored exams that cost $200.
-- **Official Link:** [https://www.databricks.com/learn/training/certification](https://www.databricks.com/learn/training/certification)
-
-#### AWS Educate: Free Cloud Training and Labs
-- **Provider:** Amazon Web Services
-- **Eligibility:** Anyone aged 13 or over, with an email address
-- **Steps to Claim:** Register with an email address. No credit card is needed. Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs. AWS certification exams are separate and are not part of this offer.
-- **Official Link:** [https://aws.amazon.com/education/awseducate/](https://aws.amazon.com/education/awseducate/)
-
-#### Databricks Fundamentals: Free Training and Badge
-- **Provider:** Databricks
-- **Eligibility:** No eligibility limit is stated on the page
-- **Steps to Claim:** Open the Accreditations list and choose Databricks Fundamentals. Take the free on-demand training, then the unproctored assessment to earn the badge. This is a badge. Databricks certifications are separate proctored exams that cost $200.
-- **Official Link:** [https://www.databricks.com/learn/training/certification](https://www.databricks.com/learn/training/certification)
-
-#### Linux Foundation: Introduction to Linux, Free Course
-- **Provider:** Linux Foundation
-- **Eligibility:** Anyone with a Linux Foundation portal login
-- **Steps to Claim:** Log in to the Linux Foundation portal before enrolling. Open the Introduction to Linux course page and choose Enroll Today. The page calls the course free. It does not say whether a certificate is.
-- **Official Link:** [https://training.linuxfoundation.org/training/introduction-to-linux/](https://training.linuxfoundation.org/training/introduction-to-linux/)
-
-</details>
-
----
-
-## 💳 Where & How Vouchers Are Applied (Checkout Guide)
-> Where each offer is redeemed and what you should expect to pay. CertPulse does not hold or publish voucher codes: real codes are issued to you by the vendor. The expected cost is written by hand from the vendor's stated terms; no test purchase is made. If the checkout shows a different amount, trust the checkout.
-
-| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |
-| :--- | :--- | :--- | :--- | :---: |
-| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Google Cloud** | Google Skills labs (GEAR program) | [Google Skills](https://www.skills.google/paths) | `No voucher: join with the no-cost subscription` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Snowflake** | Snowflake Hands-On Essentials badges | [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) | `No voucher: the courses are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **MongoDB** | MongoDB certification exam | [MongoDB University](https://learn.mongodb.com/pages/certification-program) | `Not stated on the vendor page` | **$0.00 expected for students and educators; half price for everyone else (not test-purchased)** |
-| **Juniper Networks** | Juniper associate-level exams (JNCIA) | [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) | `Exam voucher, issued after the Voucher Assessment Test` | **About $50 Co-Pay (75% discount voucher; not free)** |
-| **Qualys** | Qualys certified courses | [Qualys Certification and Training Center](https://www.qualys.com/training) | `No voucher: the training is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Databricks** | Generative AI Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Amazon Web Services** | AWS Educate courses and labs | [AWS Educate](https://aws.amazon.com/education/awseducate/) | `No voucher: the training is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Databricks** | Databricks Fundamentals badge | [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification) | `No voucher: badges are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-| **Linux Foundation** | Introduction to Linux (LFS101) | [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/) | `No voucher: the course is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
-
-<details>
-<summary><b>🔍 Step-by-Step Checkout Guides (All 10 Active Offers)</b> — <i>Click to expand</i></summary>
-
-#### Oracle Cloud Infrastructure Architect Associate: Free Exam
-- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234)
-- **Checkout Field Location:** `No voucher: the exam is marked Free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Create a free Oracle account, or sign in to Oracle MyLearn.
-  1. Open the learning path Become an OCI Architect Associate and choose Enroll in this path.
-  1. Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m.
-  1. Check that the exam still says Free before you register. The page gives no end date.
-
-#### Google Skills: 35 Free Lab Credits a Month
-- **Official Redemption Portal:** [Google Skills](https://www.skills.google/paths)
-- **Checkout Field Location:** `No voucher: join with the no-cost subscription`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Open the Google Skills paths page and choose Join GEAR (the Gemini Agent Ready program).
-  1. Join through the no-cost subscription, which gives 35 credits a month for hands-on learning.
-  1. Spend the credits on labs. Work beyond 35 credits a month is not covered by this offer.
-
-#### Snowflake Hands-On Essentials: Free Courses, Many Free Badges
-- **Official Redemption Portal:** [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/)
-- **Checkout Field Location:** `No voucher: the courses are free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Open the Hands-On Essentials track and pick a workshop.
-  1. Do the lab work and submit proof of it. It is graded automatically.
-  1. If you pass, you get a badge. Many of the badges are free, not all: check before you start.
-
-#### MongoDB Certification Exam: Free for Students and Educators, 50% Off for Others
-- **Official Redemption Portal:** [MongoDB University](https://learn.mongodb.com/pages/certification-program)
-- **Checkout Field Location:** `Not stated on the vendor page`
-- **Expected Cost (not test-purchased):** **$0.00 expected for students and educators; half price for everyone else (not test-purchased)**
-- **Checkout Steps:**
-  1. Students and educators: join the MongoDB student or educator program from the certification page.
-  1. Complete a Learning Path through that program to get the free exam.
-  1. Everyone else: completing a Learning Path gives 50% off, so you still pay the other half.
-
-#### Juniper Open Learning: 75% Off an Associate Exam (About $50 to Pay)
-- **Official Redemption Portal:** [HPE Networking Open Learning](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478)
-- **Checkout Field Location:** `Exam voucher, issued after the Voucher Assessment Test`
-- **Expected Cost (not test-purchased):** **About $50 Co-Pay (75% discount voucher; not free)**
-- **Checkout Steps:**
-  1. Log in to the learning portal, or create an account with 'Guest user access'.
-  1. Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test.
-  1. Use the 75% discount voucher on the live exam. You still pay about $50.
-  1. Take the exam within the 30-day window, before the voucher expires.
-
-#### Qualys: Free Certified Training Courses
-- **Official Redemption Portal:** [Qualys Certification and Training Center](https://www.qualys.com/training)
-- **Checkout Field Location:** `No voucher: the training is free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Create an account on the Qualys training page, or log in.
-  1. Take a self-paced or instructor-led course from the certified courses list.
-  1. The page says you can get certified through this training. It does not describe the assessment.
-
-#### Databricks Generative AI Fundamentals: Free Training and Badge
-- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
-- **Checkout Field Location:** `No voucher: badges are free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Open the Accreditations list and choose Generative AI Fundamentals.
-  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
-  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
-
-#### AWS Educate: Free Cloud Training and Labs
-- **Official Redemption Portal:** [AWS Educate](https://aws.amazon.com/education/awseducate/)
-- **Checkout Field Location:** `No voucher: the training is free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Register with an email address. No credit card is needed.
-  1. Choose a course, such as Getting Started with Storage or Getting Started with Compute, and do the hands-on labs.
-  1. AWS certification exams are separate and are not part of this offer.
-
-#### Databricks Fundamentals: Free Training and Badge
-- **Official Redemption Portal:** [Databricks Certification and Badging](https://www.databricks.com/learn/training/certification)
-- **Checkout Field Location:** `No voucher: badges are free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Open the Accreditations list and choose Databricks Fundamentals.
-  1. Take the free on-demand training, then the unproctored assessment to earn the badge.
-  1. This is a badge. Databricks certifications are separate proctored exams that cost $200.
-
-#### Linux Foundation: Introduction to Linux, Free Course
-- **Official Redemption Portal:** [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/)
-- **Checkout Field Location:** `No voucher: the course is free`
-- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
-- **Checkout Steps:**
-  1. Log in to the Linux Foundation portal before enrolling.
-  1. Open the Introduction to Linux course page and choose Enroll Today.
-  1. The page calls the course free. It does not say whether a certificate is.
-
-</details>
-
----
-
-## Watched Program Pages
 > Free exam offers are usually announced on a handful of vendor pages, without notice. These pages are loaded twice a day and compared with the previous run. When the wording about offers on a page changes, an issue labelled `watchlist` is opened so that someone reads the page. A change is a reason to look, not a confirmed offer. To be told about changes, watch this repository's issues.
 
 | Vendor | Page | Detected Signals | Offer wording last changed | Last read |
@@ -429,6 +484,8 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2027-01-01 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2027-01-01 |
 
+</details>
+
 ---
 
 ## 🛡️ What Is and Is Not Checked
@@ -450,33 +507,29 @@ What it does not do:
 
 ---
 
-## Architecture: How This Repo Updates Itself
+<details>
+<summary><b>Numbers in detail</b></summary>
 
-```mermaid
-flowchart TD
-    subgraph Ingest [1. Ingestion Engine - Every 12h (Twice Daily)]
-        A[Official Vendor Feeds] --> C[GitHub Actions Runner]
-        B[Community Candidate Feeds] --> C
-    end
+| Metric | Value | What it means |
+| :--- | :--- | :--- |
+| **Active Offers** | **21** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
+| **Certification Exam Offers** | **9 Active** (27 Tracked) | Free to anyone: 7. Students and educators only: 1. Discount with a co-pay: 1 |
+| **Free Skill Badges & Labs** | **12 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
+| **Offers Tracked** | **48 Total** (21 Active, 14 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
+| **Needs Re-Check** | **4** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
+| **Screenshots Captured** | **24/48 (50%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
+| **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
+| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
+| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
+| **Last Automated Inspection** | `2027-01-01 09:40 UTC` (15:10 IST • 04:40 EST • 10:40 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
+| **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
-    subgraph Verify [2. Page Checks]
-        C --> D[Playwright Headless Chromium]
-        D --> E[DOM Liveness & Closed Notice Detector]
-        D --> F[Screenshot Capture<br>docs/screenshots/*.png]
-        E & F --> G[Domain Allow-List & Hand-Maintained Policy Notes]
-    end
+</details>
 
-    subgraph Store [3. Segmented Datastores]
-        G --> H[(data/offers.json)]
-        C --> I[(data/news.json)]
-    end
-
-    subgraph Publish [4. Publish]
-        H & I --> J[Static Site & README Builder]
-        J --> K[README.md]
-        J --> L[GitHub Pages Web Dashboard]
-    end
-```
+<details>
+<summary><b>How This Repo Updates Itself</b> (diagram in ARCHITECTURE.md)</summary>
 
 1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.
 2. **Exams and badges kept apart**: certification exam offers are listed separately from unproctored skill badges and learning paths.
@@ -484,6 +537,8 @@ flowchart TD
 4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired.
 5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains.
 6. **Single source**: `README.md` and `docs/index.html` (split catalog + persistent Evidence Inspector dashboard) are both generated from `data/offers.json` and `data/news.json`.
+
+</details>
 
 ---
 

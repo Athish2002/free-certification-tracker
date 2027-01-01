@@ -396,7 +396,7 @@ def generate_readme(
     lines.append("# CertPulse: Free Cloud & Tech Certification Tracker")
     lines.append("")
     lines.append(
-        "> A list of free and discounted certification exam offers, free skill badges, and continuing education credits from vendors such as AWS, Microsoft, Google Cloud, Cisco, ISC2, Oracle, Linux Foundation / CNCF, Snowflake, Databricks, Red Hat, GitLab, Splunk, IBM and GitHub. Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them."
+        "> A list of free and discounted certification exam offers, free skill badges, and continuing education credits from official vendors. Search and filter them on the [website](https://athish2002.github.io/free-certification-tracker/). Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them."
     )
     lines.append("")
     if (REPO_ROOT / "LICENSE").is_file():
@@ -418,48 +418,6 @@ def generate_readme(
         "![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) "
     )
     lines.append("![Support](https://img.shields.io/badge/Support-Best--Effort%20(No%20SLA)-orange.svg)")
-    lines.append("")
-    lines.append("---")
-    lines.append("")
-    lines.append("## Summary")
-    lines.append("")
-    lines.append("| Metric | Value | What it means |")
-    lines.append("| :--- | :--- | :--- |")
-    lines.append(
-        f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |"
-    )
-    lines.append(
-        f"| **Certification Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
-    )
-    lines.append(
-        f"| **Free Skill Badges & Labs** | **{len(active_badges)} Active** ({len(badge_offers)} Tracked) | Unproctored courses, labs and digital badges |"
-    )
-    lines.append(
-        f"| **Offers Tracked** | **{len(offers)} Total** ({len(active_offers)} Active, {len(closed_offers)} Needing Re-Check or Closed, {len(historical_offers)} Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |"
-    )
-    lines.append(
-        f"| **Needs Re-Check** | **{len(review_offers)}** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |"
-    )
-    lines.append(
-        f"| **Screenshots Captured** | **{verified_proofs_count}/{len(offers)} ({proof_pct}%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |"
-    )
-    lines.append(
-        f"| **Past Campaigns** | **{len(historical_offers)} Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |"
-    )
-    lines.append(f"| **News Items** | **{len(news_items)}** | Posts pulled from official vendor blogs and feeds |")
-    lines.append(
-        "| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |"
-    )
-    lines.append(
-        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |"
-    )
-    lines.append(
-        f"| **Last Automated Inspection** | {tz_info['banner']} | Reachability and closure-notice check (UTC, IST, ET, CET) |"
-    )
-    lines.append("| **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |")
-    lines.append(
-        "| **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |"
-    )
     lines.append("")
     lines.append("---")
     lines.append("")
@@ -541,32 +499,57 @@ def generate_readme(
 
     lines.extend(_freebie_lines())
 
-    if historical_offers:
-        lines.append("---")
-        lines.append("")
-        lines.append("<details>")
+    lines.append("---")
+    lines.append("")
+    lines.append("## 💳 Where & How Vouchers Are Applied (Checkout Guide)")
+    lines.append(
+        "> Where each offer is redeemed and what you should expect to pay. CertPulse does not hold or publish voucher codes: real codes are issued to you by the vendor. The expected cost is written by hand from the vendor's stated terms; no test purchase is made. The steps are written from the vendor pages and not tested end to end. If the checkout shows a different amount, trust the checkout."
+    )
+    lines.append("")
+    lines.append("<details>")
+    lines.append(
+        f"<summary><b>📋 How to Claim, Step by Step (All {len(active_offers)} Active Offers)</b> — <i>Click to expand</i></summary>"
+    )
+    lines.append("")
+    lines.append(
+        "| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |"
+    )
+    lines.append("| :--- | :--- | :--- | :--- | :---: |")
+    for o in active_offers:
+        provider = _escape_md(o.get("platform"))
+        cert = _escape_md(o.get("certification_name") or o.get("title"))
+        guide = o.get("redemption_guide") or {}
+        portal_name = _escape_md(guide.get("portal_name", o.get("platform")))
+        portal_url = guide.get("portal_url", o.get("direct_verified_url") or o.get("url"))
+        field_loc = _escape_md(guide.get("field_location", o.get("checkout_field", "Promo / Voucher Code input")))
+        bal = _escape_md(guide.get("verified_cart_balance") or o.get("cart_balance_verified") or "Unverified")
         lines.append(
-            f"<summary><b>Past Campaigns, Unconfirmed ({len(historical_offers)})</b> — <i>Click to expand</i></summary>"
+            f"| **{provider}** | {cert} | [{portal_name}]({portal_url}) | `{field_loc}` | **{bal}** |"
         )
-        lines.append("")
+    lines.append("")
+    for o in active_offers:
+        guide = o.get("redemption_guide") or {}
+        lines.append(f"#### {o.get('title')}")
+        copay = copay_terms(o)
+        if copay:
+            lines.append(f"- **Cost to You:** {copay}")
+        lines.append(f"- **Eligibility:** {o.get('eligibility')}")
         lines.append(
-            "> Past campaigns written up by hand from earlier work. Where an archived vendor page was found, it is linked and the note says what it shows. None of those pages states that an exam was free, so do not plan around these entries or expect them to repeat."
+            f"- **Official Redemption Portal:** [{guide.get('portal_name', o.get('platform'))}]({guide.get('portal_url', o.get('direct_verified_url') or o.get('url'))})"
         )
-        lines.append("")
+        lines.append(f"- **Checkout Field Location:** `{guide.get('field_location', o.get('checkout_field'))}`")
         lines.append(
-            "| Provider | Campaign | Reported Period | What Could Be Confirmed |"
+            f"- **Expected Cost (not test-purchased):** **{guide.get('verified_cart_balance') or o.get('cart_balance_verified') or 'Unverified'}**"
         )
-        lines.append("| :--- | :--- | :---: | :--- |")
-        for o in historical_offers:
-            provider = _escape_md(o.get("platform"))
-            period = _escape_md(o.get("time_period") or "Not recorded")
-            notes = _escape_md(o.get("inspection_notes") or "Nothing confirmed")
-            if o.get("archive_url"):
-                notes += f" [Archived page]({o['archive_url']})"
-            lines.append(f"| **{provider}** | {_escape_md(o.get('title'))} | {period} | {notes} |")
+        lines.append("- **Checkout Steps:**")
+        instructions = guide.get("instructions")
+        if not instructions or not isinstance(instructions, list):
+            instructions = [o.get("claim_steps", "Complete registration at official vendor portal.")]
+        for step in instructions:
+            lines.append(f"  1. {step}")
         lines.append("")
-        lines.append("</details>")
-        lines.append("")
+    lines.append("</details>")
+    lines.append("")
 
     if closed_offers:
         lines.append("---")
@@ -592,6 +575,33 @@ def generate_readme(
             lines.append(
                 f"| **{_escape_md(o.get('platform'))}** | {_escape_md(o.get('certification_name') or o.get('title'))} | {status_badge} | {proof_link} | {reason} |"
             )
+        lines.append("")
+        lines.append("</details>")
+        lines.append("")
+
+    if historical_offers:
+        lines.append("---")
+        lines.append("")
+        lines.append("<details>")
+        lines.append(
+            f"<summary><b>Past Campaigns, Unconfirmed ({len(historical_offers)})</b> — <i>Click to expand</i></summary>"
+        )
+        lines.append("")
+        lines.append(
+            "> Past campaigns written up by hand from earlier work. Where an archived vendor page was found, it is linked and the note says what it shows. None of those pages states that an exam was free, so do not plan around these entries or expect them to repeat."
+        )
+        lines.append("")
+        lines.append(
+            "| Provider | Campaign | Reported Period | What Could Be Confirmed |"
+        )
+        lines.append("| :--- | :--- | :---: | :--- |")
+        for o in historical_offers:
+            provider = _escape_md(o.get("platform"))
+            period = _escape_md(o.get("time_period") or "Not recorded")
+            notes = _escape_md(o.get("inspection_notes") or "Nothing confirmed")
+            if o.get("archive_url"):
+                notes += f" [Archived page]({o['archive_url']})"
+            lines.append(f"| **{provider}** | {_escape_md(o.get('title'))} | {period} | {notes} |")
         lines.append("")
         lines.append("</details>")
         lines.append("")
@@ -635,84 +645,13 @@ def generate_readme(
         lines.append("</details>")
         lines.append("")
 
-    lines.append("---")
-    lines.append("")
-    lines.append("<details>")
-    lines.append(
-        f"<summary><b>📋 How to Claim (All {len(active_offers)} Active Offers)</b> — <i>Click to expand</i></summary>"
-    )
-    lines.append("")
-    lines.append(
-        "> These steps are written by hand from the vendor pages and are not tested end to end. Vendors change their flows; follow what the vendor page says if it differs."
-    )
-    lines.append("")
-    for o in active_offers:
-        lines.append(f"#### {o.get('title')}")
-        lines.append(f"- **Provider:** {o.get('platform')}")
-        copay = copay_terms(o)
-        if copay:
-            lines.append(f"- **Cost to You:** {copay}")
-        lines.append(f"- **Eligibility:** {o.get('eligibility')}")
-        lines.append(f"- **Steps to Claim:** {o.get('claim_steps')}")
-        target_link = o.get("direct_verified_url") or o.get("url")
-        lines.append(f"- **Official Link:** [{target_link}]({target_link})")
-        lines.append("")
-    lines.append("</details>")
-    lines.append("")
-
-    lines.append("---")
-    lines.append("")
-    lines.append("## 💳 Where & How Vouchers Are Applied (Checkout Guide)")
-    lines.append(
-        "> Where each offer is redeemed and what you should expect to pay. CertPulse does not hold or publish voucher codes: real codes are issued to you by the vendor. The expected cost is written by hand from the vendor's stated terms; no test purchase is made. If the checkout shows a different amount, trust the checkout."
-    )
-    lines.append("")
-    lines.append(
-        "| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |"
-    )
-    lines.append("| :--- | :--- | :--- | :--- | :---: |")
-    for o in active_offers:
-        provider = _escape_md(o.get("platform"))
-        cert = _escape_md(o.get("certification_name") or o.get("title"))
-        guide = o.get("redemption_guide") or {}
-        portal_name = _escape_md(guide.get("portal_name", o.get("platform")))
-        portal_url = guide.get("portal_url", o.get("direct_verified_url") or o.get("url"))
-        field_loc = _escape_md(guide.get("field_location", o.get("checkout_field", "Promo / Voucher Code input")))
-        bal = _escape_md(guide.get("verified_cart_balance") or o.get("cart_balance_verified") or "Unverified")
-        lines.append(
-            f"| **{provider}** | {cert} | [{portal_name}]({portal_url}) | `{field_loc}` | **{bal}** |"
-        )
-    lines.append("")
-    lines.append("<details>")
-    lines.append(
-        f"<summary><b>🔍 Step-by-Step Checkout Guides (All {len(active_offers)} Active Offers)</b> — <i>Click to expand</i></summary>"
-    )
-    lines.append("")
-    for o in active_offers:
-        guide = o.get("redemption_guide") or {}
-        lines.append(f"#### {o.get('title')}")
-        lines.append(
-            f"- **Official Redemption Portal:** [{guide.get('portal_name', o.get('platform'))}]({guide.get('portal_url', o.get('direct_verified_url') or o.get('url'))})"
-        )
-        lines.append(f"- **Checkout Field Location:** `{guide.get('field_location', o.get('checkout_field'))}`")
-        lines.append(
-            f"- **Expected Cost (not test-purchased):** **{guide.get('verified_cart_balance') or o.get('cart_balance_verified') or 'Unverified'}**"
-        )
-        lines.append("- **Checkout Steps:**")
-        instructions = guide.get("instructions")
-        if not instructions or not isinstance(instructions, list):
-            instructions = [o.get("claim_steps", "Complete registration at official vendor portal.")]
-        for step in instructions:
-            lines.append(f"  1. {step}")
-        lines.append("")
-    lines.append("</details>")
-    lines.append("")
-
     watch_rows = _watchlist_rows()
     if watch_rows:
         lines.append("---")
         lines.append("")
-        lines.append("## Watched Program Pages")
+        lines.append("<details>")
+        lines.append(f"<summary><b>Watched Program Pages ({len(watch_rows)})</b></summary>")
+        lines.append("")
         lines.append(
             "> Free exam offers are usually announced on a handful of vendor pages, without notice. "
             "These pages are loaded twice a day and compared with the previous run. When the wording about "
@@ -724,6 +663,8 @@ def generate_readme(
         lines.append("| Vendor | Page | Detected Signals | Offer wording last changed | Last read |")
         lines.append("| :--- | :--- | :--- | :---: | :---: |")
         lines.extend(watch_rows)
+        lines.append("")
+        lines.append("</details>")
         lines.append("")
 
     lines.append("---")
@@ -763,33 +704,51 @@ def generate_readme(
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append("## Architecture: How This Repo Updates Itself")
+    lines.append("<details>")
+    lines.append("<summary><b>Numbers in detail</b></summary>")
     lines.append("")
-    lines.append("```mermaid")
-    lines.append("flowchart TD")
-    lines.append("    subgraph Ingest [1. Ingestion Engine - Every 12h (Twice Daily)]")
-    lines.append("        A[Official Vendor Feeds] --> C[GitHub Actions Runner]")
-    lines.append("        B[Community Candidate Feeds] --> C")
-    lines.append("    end")
+    lines.append("| Metric | Value | What it means |")
+    lines.append("| :--- | :--- | :--- |")
+    lines.append(
+        f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |"
+    )
+    lines.append(
+        f"| **Certification Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
+    )
+    lines.append(
+        f"| **Free Skill Badges & Labs** | **{len(active_badges)} Active** ({len(badge_offers)} Tracked) | Unproctored courses, labs and digital badges |"
+    )
+    lines.append(
+        f"| **Offers Tracked** | **{len(offers)} Total** ({len(active_offers)} Active, {len(closed_offers)} Needing Re-Check or Closed, {len(historical_offers)} Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |"
+    )
+    lines.append(
+        f"| **Needs Re-Check** | **{len(review_offers)}** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |"
+    )
+    lines.append(
+        f"| **Screenshots Captured** | **{verified_proofs_count}/{len(offers)} ({proof_pct}%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |"
+    )
+    lines.append(
+        f"| **Past Campaigns** | **{len(historical_offers)} Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |"
+    )
+    lines.append(f"| **News Items** | **{len(news_items)}** | Posts pulled from official vendor blogs and feeds |")
+    lines.append(
+        "| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |"
+    )
+    lines.append(
+        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |"
+    )
+    lines.append(
+        f"| **Last Automated Inspection** | {tz_info['banner']} | Reachability and closure-notice check (UTC, IST, ET, CET) |"
+    )
+    lines.append("| **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |")
+    lines.append(
+        "| **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |"
+    )
     lines.append("")
-    lines.append("    subgraph Verify [2. Page Checks]")
-    lines.append("        C --> D[Playwright Headless Chromium]")
-    lines.append("        D --> E[DOM Liveness & Closed Notice Detector]")
-    lines.append("        D --> F[Screenshot Capture<br>docs/screenshots/*.png]")
-    lines.append("        E & F --> G[Domain Allow-List & Hand-Maintained Policy Notes]")
-    lines.append("    end")
+    lines.append("</details>")
     lines.append("")
-    lines.append("    subgraph Store [3. Segmented Datastores]")
-    lines.append("        G --> H[(data/offers.json)]")
-    lines.append("        C --> I[(data/news.json)]")
-    lines.append("    end")
-    lines.append("")
-    lines.append("    subgraph Publish [4. Publish]")
-    lines.append("        H & I --> J[Static Site & README Builder]")
-    lines.append("        J --> K[README.md]")
-    lines.append("        J --> L[GitHub Pages Web Dashboard]")
-    lines.append("    end")
-    lines.append("```")
+    lines.append("<details>")
+    lines.append("<summary><b>How This Repo Updates Itself</b> (diagram in ARCHITECTURE.md)</summary>")
     lines.append("")
     lines.append("1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.")
     lines.append(
@@ -813,6 +772,8 @@ def generate_readme(
             "Background on the design: [architecture notes](docs/DEEP_DIVE_PAST_FAILURES_AND_ARCHITECTURE_RFC.md)."
         )
         lines.append("")
+    lines.append("</details>")
+    lines.append("")
     lines.append("---")
     lines.append("")
     lines.append("## 👤 Maintainer & Expectations")

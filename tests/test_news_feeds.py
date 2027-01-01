@@ -49,7 +49,7 @@ class TestDynamicTruthPolicyDerivation:
 
     def test_dynamic_registry_loads_all_39_offers(self, canonical_offers):
         """Dynamic registry builder must load and index every offer in data/offers.json."""
-        assert len(canonical_offers) == 43, f"Expected 43 canonical offers, found {len(canonical_offers)}"
+        assert len(canonical_offers) == 48, f"Expected 48 canonical offers, found {len(canonical_offers)}"
         registry = build_dynamic_policy_registry(OFFERS_FILE)
         assert len(registry) >= 42
         for offer in canonical_offers:

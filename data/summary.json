@@ -1,16 +1,16 @@
 {
-  "active": 10,
-  "review_needed": 11,
+  "active": 21,
+  "review_needed": 4,
   "expired": 19,
-  "total": 43,
+  "total": 48,
   "last_updated": "2027-01-01T09:40:13.014685+00:00",
-  "last_successful_run": "2027-01-01T13:58:10.808856+00:00",
+  "last_successful_run": "2027-01-01T16:39:11.454159+00:00",
   "signals_breakdown": {
-    "dom_inspected": 30,
-    "policy_notes_attached": 43,
-    "authentic_vendors": 43,
-    "zero_dollar_confirmed": 8,
-    "screenshots_captured": 29,
+    "dom_inspected": 35,
+    "policy_notes_attached": 48,
+    "authentic_vendors": 48,
+    "zero_dollar_confirmed": 19,
+    "screenshots_captured": 24,
     "historical_archives": 13
   }
 }
