@@ -2,234 +2,234 @@
   "checks": {
     "cloudflare-startups-10k": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "aws-activate-founders": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "google-cloud-startups": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "microsoft-startups": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "github-student-pack": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "azure-students": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "cloudflare-students": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "jetbrains-students": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "figma-education": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "aws-free-tier": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "azure-free-account": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "google-cloud-trial": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "oracle-cloud-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "google-cloud-free-tier": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "cloudflare-workers-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "neon-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "supabase-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "netlify-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "posthog-startups": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "datadog-startups": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "notion-startups": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "nvidia-inception": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "notion-education": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "sentry-education": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "canva-education": {
-      "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "result": "unreadable",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
-      "consecutive_unreadable": 0,
+      "consecutive_unreadable": 1,
       "last_found_at": "2026-12-31T13:27:56.590499+00:00"
     },
     "ibm-cloud-lite": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "mongodb-atlas-m0": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "google-colab": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "github-copilot-free": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "github-actions-public": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "vercel-hobby": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "tailscale-personal": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     },
     "lets-encrypt": {
       "result": "found",
-      "checked_at": "2026-12-31T13:27:56.590499+00:00",
+      "checked_at": "2027-01-01T08:45:12.472036+00:00",
       "consecutive_misses": 0,
       "consecutive_unreadable": 0,
-      "last_found_at": "2026-12-31T13:27:56.590499+00:00"
+      "last_found_at": "2027-01-01T08:45:12.472036+00:00"
     }
   }
 }
