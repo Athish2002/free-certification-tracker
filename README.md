@@ -29,7 +29,7 @@
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
-| **Last Automated Inspection** | `2027-01-01 08:06 UTC` (13:36 IST • 03:06 EST • 09:06 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2027-01-01 08:39 UTC` (14:09 IST • 03:39 EST • 09:39 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -408,7 +408,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | 2026-12-08 | 2027-01-01 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2027-01-01 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2027-01-01 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | could not be read |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2027-01-01 |
 | **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2027-01-01 |
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2027-01-01 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2027-01-01 |
@@ -489,4 +489,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2027-01-01 08:06 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2027-01-01 08:39 UTC`.*
