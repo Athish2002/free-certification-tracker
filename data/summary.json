@@ -3,14 +3,14 @@
   "review_needed": 11,
   "expired": 19,
   "total": 43,
-  "last_updated": "2027-01-01T08:39:55.599157+00:00",
-  "last_successful_run": "2027-01-01T09:31:03.336930+00:00",
+  "last_updated": "2027-01-01T09:40:13.014685+00:00",
+  "last_successful_run": "2027-01-01T09:43:19.308632+00:00",
   "signals_breakdown": {
     "dom_inspected": 30,
     "policy_notes_attached": 43,
     "authentic_vendors": 43,
     "zero_dollar_confirmed": 8,
-    "screenshots_captured": 28,
+    "screenshots_captured": 29,
     "historical_archives": 13
   }
 }

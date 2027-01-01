@@ -7,7 +7,7 @@
 ![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-43-blue.svg) 
 ![Certification Exams](https://img.shields.io/badge/Certification%20Exams-3%20Active-success.svg) 
 ![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-28%2F43%20Captured-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-29%2F43%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -24,12 +24,12 @@
 | **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
 | **Offers Tracked** | **43 Total** (10 Active, 20 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
 | **Needs Re-Check** | **11** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **28/43 (65%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Screenshots Captured** | **29/43 (67%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
 | **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
-| **Last Automated Inspection** | `2027-01-01 08:39 UTC` (14:09 IST • 03:39 EST • 09:39 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
+| **Last Automated Inspection** | `2027-01-01 09:40 UTC` (15:10 IST • 04:40 EST • 10:40 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
 
@@ -40,7 +40,7 @@
 
 | Provider | Certification & Program | Category | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234): "Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) - NEW 1h 30m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) |
+| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/oracle-oci-architect-associate.png) | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234): "Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) - NEW 1h 30m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) |
 
 ---
 
@@ -424,7 +424,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Fortinet** | [Fortinet training for professionals](https://www.fortinet.com/training/cybersecurity-professionals) | — | 2026-12-08 | 2027-01-01 |
 | **Palo Alto Networks** | [Palo Alto Networks education services](https://www.paloaltonetworks.com/services/education) | — | no change seen yet | 2027-01-01 |
 | **Red Hat** | [Red Hat certifications](https://www.redhat.com/en/services/certifications) | — | no change seen yet | 2027-01-01 |
-| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | 2027-01-01 |
+| **Snowflake** | [Snowflake certifications](https://www.snowflake.com/en/resources/learn/certifications/) | — | 2026-11-21 | could not be read |
 | **Microsoft** | [Microsoft Learn training catalog](https://learn.microsoft.com/en-us/training/) | — | no change seen yet | 2027-01-01 |
 | **AWS** | [AWS Training events & live sessions](https://aws.amazon.com/training/events/) | — | no change seen yet | 2027-01-01 |
 | **Cisco** | [Cisco Networking Academy course catalog](https://www.netacad.com/catalogs/courses) | — | no change seen yet | 2027-01-01 |
@@ -505,4 +505,4 @@ Contributions are welcome. If you find a new free offer on an official vendor pa
 
 ---
 
-*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2027-01-01 08:39 UTC`.*
+*Maintained by [Athish R S](https://github.com/Athish2002). Links are checked automatically every 12 hours; last run `2027-01-01 09:40 UTC`.*
