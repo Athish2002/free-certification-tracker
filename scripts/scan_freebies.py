@@ -31,7 +31,10 @@ def format_report(result: dict[str, Any], recheck: list[dict[str, Any]]) -> str:
     parts: list[str] = []
     if result["quotes_not_found"]:
         parts.append("**Quoted sentence not found.** After two scans in a row the entry stops being listed as open.")
-        parts += [f"- `{q['id']}` ({q['times_in_a_row']} in a row): {q['url']}" for q in result["quotes_not_found"]]
+        parts += [
+            f"- `{q['id']}` ({q['times_in_a_row']} in a row): {q['url']}\n" + "\n".join(f'  - "{m}"' for m in q["missing"])
+            for q in result["quotes_not_found"]
+        ]
     if recheck:
         parts += ["", "**Not listed as open until re-read.** Update `data/freebies.json` after reading the page."]
         parts += [f"- `{e['id']}`: {e['recheck_reason']} {e['evidence_url']}" for e in recheck]

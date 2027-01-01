@@ -292,9 +292,9 @@ class Offer(BaseModel):
             self.badge_eligible = self.credential_tier == "skill_badge_lab"
         if self.verification_state is None:
             if self.authenticity_details and isinstance(self.authenticity_details, dict):
-                self.verification_state = self.authenticity_details.get("verdict", "VERIFIED_AUTHENTIC")
+                self.verification_state = self.authenticity_details.get("verdict", "NOT_CHECKED")
             else:
-                self.verification_state = "VERIFIED_AUTHENTIC"
+                self.verification_state = "NOT_CHECKED"
 
         # Ensure visual_proof is initialized
         if self.visual_proof is None:

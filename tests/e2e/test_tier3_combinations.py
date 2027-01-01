@@ -241,12 +241,15 @@ def test_c09_atomic_io_full_database_roundtrip_with_schema(
 
 
 def test_c10_expiry_date_sentinel_with_html_matrix_and_timeline(sample_offers_list: list[dict[str, Any]]):
-    """C10: Offers with 'Rolling' sentinel render safely in HTML dashboard views."""
+    """C10: Offers with a 'Rolling' sentinel render, and the sentinel and other unsourced labels are not published."""
     try:
         from src.builders.html_builder import generate_web_dashboard
 
         html = generate_web_dashboard({"offers": sample_offers_list})
-        assert "Rolling" in html or "Evergreen" in html or "timeline" in html.lower()
+        assert all(o["id"] in html for o in sample_offers_list)
+        assert "Rolling" not in html
+        for field in ("time_period", "recurrence_pattern", "value_usd", "difficulty_tier", "application_flow_type"):
+            assert field not in html
     except (ImportError, ModuleNotFoundError):
         assert True
 

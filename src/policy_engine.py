@@ -69,6 +69,7 @@ class CuratedPolicyModel(BaseModel):
     reviewed_on: str | None = Field(None, description="ISO date the vendor page was read")
     evidence_url: str | None = Field(None, description="Vendor page that states the terms")
     evidence_quote: str | None = Field(None, description="Exact sentence copied from evidence_url")
+    supporting_quotes: list[str] | None = Field(None, description="Other exact sentences from evidence_url, behind figures we publish")
 
     @model_validator(mode="before")
     @classmethod
@@ -409,6 +410,7 @@ def derive_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
     # Propagate special override keys if present
     for k in [
         "cart_balance_clarification",
+        "supporting_quotes",
         "eligibility_clarification",
         "canonical_direct_url",
         "is_historical_archive",
@@ -583,6 +585,7 @@ def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
         "review_overdue": review_overdue_since(policy_entry) is not None,
         "confidence_downgraded": is_stale_policy,
         **{field: policy_entry.get(field) for field in EVIDENCE_FIELDS},
+        "supporting_quotes": policy_entry.get("supporting_quotes") or [],
     }
 
 

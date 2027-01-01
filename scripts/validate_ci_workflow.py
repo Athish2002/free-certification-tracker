@@ -143,6 +143,16 @@ def validate_workflow(workflow_yaml: dict[str, Any]) -> None:
     sync_steps = [s for s in up_steps if "run" in s and "git pull --rebase" in s["run"]]
     assert sync_steps, "Git sync step ('git pull --rebase origin main') missing before auto-commit"
 
+    # Nothing is committed or deployed before the publish check has passed
+    runs = [s.get("run", "") + s.get("uses", "") for s in up_steps]
+    gate = next((i for i, r in enumerate(runs) if "scripts/check_publish.py" in r), None)
+    commit = next((i for i, r in enumerate(runs) if "git-auto-commit-action" in r), len(runs))
+    assert gate is not None and gate < commit, "scripts/check_publish.py must run before the data is committed"
+    assert not up_steps[gate].get("continue-on-error"), "the publish check must be able to stop the run"
+    assert "--skip-dates" not in runs[gate], "the publish check must include the date rules"
+    assert "check-live" in jobs, "'check-live' job missing"
+    assert set(jobs) - {"report"} <= set(jobs.get("report", {}).get("needs", [])), "'report' must cover every job"
+
     commit_steps = [s for s in up_steps if "stefanzweifel/git-auto-commit-action" in s.get("uses", "")]
     assert commit_steps, "git-auto-commit-action step missing"
     pattern = commit_steps[0].get("with", {}).get("file_pattern", "")

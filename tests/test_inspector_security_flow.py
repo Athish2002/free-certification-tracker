@@ -38,7 +38,7 @@ async def test_insecure_http_scheme_is_demoted_to_review_needed(tmp_path):
                 "verification_date": today_iso,
                 "is_authentic_vendor": True,
                 "authenticity_score": 90,
-                "authenticity_details": {"verdict": "VERIFIED_AUTHENTIC"},
+                "authenticity_details": {"verdict": "VENDOR_DOMAIN_MATCHED"},
                 "expiry_date": None,
                 "cart_balance_verified": "$0.00 (100% Free / Waiver Confirmed)",
             }
@@ -97,7 +97,7 @@ async def test_deceptive_scam_domain_is_demoted_to_review_needed(tmp_path):
                 "verification_date": today_iso,
                 "is_authentic_vendor": True,
                 "authenticity_score": 90,
-                "authenticity_details": {"verdict": "VERIFIED_AUTHENTIC"},
+                "authenticity_details": {"verdict": "VENDOR_DOMAIN_MATCHED"},
                 "expiry_date": None,
                 "cart_balance_verified": "$0.00 (100% Free / Waiver Confirmed)",
             }

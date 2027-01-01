@@ -41,7 +41,7 @@ def test_scan_reports_new_wording_and_lost_quotes_without_editing_entries(tmp_pa
     import src.freebies as fb
 
     filler = "Plain text that fills the page so that it counts as readable. " * 5
-    entry = {**ENTRIES[0], "evidence_url": "https://a.example/", "evidence_quote": "Get $10k in credits today."}
+    entry = {**ENTRIES[0], "evidence_url": "https://a.example/", "evidence_quote": "Get $10k in credits today.", "limit_quotes": [], "supporting_quotes": []}
     files = {"FREEBIES_FILE": {"freebies": [entry]}, "WATCH_FILE": {"pages": [{"name": "B", "url": "https://b.example/"}]}}
     for name in ("FREEBIES_FILE", "WATCH_FILE", "CHECKS_FILE", "SCAN_FILE"):
         monkeypatch.setattr(fb, name, tmp_path / f"{name}.json")

@@ -84,7 +84,7 @@ def sample_offer_dict() -> dict[str, Any]:
         "authenticity_details": {
             "is_authentic_vendor": True,
             "authenticity_score": 98,
-            "verdict": "VERIFIED_AUTHENTIC",
+            "verdict": "VENDOR_DOMAIN_MATCHED",
             "trust_tier": "Official Vendor Portal",
             "domain_verified": True,
             "ssl_verified": True,

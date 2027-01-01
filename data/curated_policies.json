@@ -71,19 +71,22 @@
     "policy_type": "partial_discount_copay",
     "real_exam_cost_usd": 50.0,
     "verified_discount_pct": 75,
-    "verdict_notes": "Not free: a 75% discount voucher, leaving $50 to pay, after passing the Voucher Assessment Test with 70% or higher. The page is now branded 'Free HPE Networking Training' and requires a login to register.",
+    "verdict_notes": "Not free: a 75% discount voucher, leaving $50 to pay, after passing the Voucher Assessment Test with 70% or higher. The page is now branded 'Free HPE Networking Training' and asks you to log in to register. The page's terms and FAQ sections are collapsed and were not read.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": false,
-    "cart_balance_clarification": "About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)",
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "cart_balance_clarification": "About $50 Co-Pay (75% discount voucher; not free)",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "canonical_direct_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
     "evidence_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
     "evidence_quote": "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Juniper Open Learning Voucher Policy",
-    "source_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478"
+    "source_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
+    "supporting_quotes": [
+      "Then schedule and complete your exam within the 30-day window before the voucher expires."
+    ]
   },
   "github-foundations-cert-wave": {
     "provider": "GitHub",
@@ -135,20 +138,23 @@
     "policy_type": "student_verified_only",
     "real_exam_cost_usd": 0.0,
     "verified_discount_pct": 100,
-    "verdict_notes": "URL moved from /pages/certification (404) to /pages/certification-program. Live page confirms FREE certification exam for Students & Educators after completing a Learning Path (50% off for other learners).",
+    "verdict_notes": "The exam is free only for students and educators who complete a Learning Path through MongoDB's student or educator program. Everyone else gets 50% off after completing a Learning Path.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": false,
     "canonical_direct_url": "https://learn.mongodb.com/pages/certification-program",
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "MongoDB University Certification Program",
     "source_url": "https://learn.mongodb.com/pages/certification-program",
     "evidence_url": "https://learn.mongodb.com/pages/certification-program",
     "evidence_quote": "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs.",
-    "cart_balance_clarification": "$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners",
-    "eligibility_clarification": "Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise)"
+    "cart_balance_clarification": "$0.00 expected for students and educators; half price for everyone else (not test-purchased)",
+    "eligibility_clarification": "Students and educators get the exam free after a Learning Path. Everyone else gets 50% off",
+    "supporting_quotes": [
+      "Complete a Learning Path and receive 50% off your certification exam."
+    ]
   },
   "salesforce-trailhead-quests": {
     "provider": "Salesforce",
@@ -227,13 +233,13 @@
     "verdict_notes": "The no-cost subscription gives 35 credits a month for hands-on labs, joined through the GEAR program on Google Skills, so free use is limited by credits. Certification exams are separate and paid.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "canonical_direct_url": "https://www.skills.google/paths",
     "evidence_url": "https://www.skills.google/paths",
     "evidence_quote": "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Google Cloud Innovators Program",
     "source_url": "https://www.skills.google/paths"
   },
@@ -246,14 +252,17 @@
     "verdict_notes": "The vendor page says the courses are free and that many, not all, of the badges are free. The SnowPro proctored exams are separate and paid.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
     "evidence_quote": "The courses in this track are free, and many of the badges are also free!",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Snowflake Learn Essentials Track",
-    "source_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/"
+    "source_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
+    "supporting_quotes": [
+      "Each workshop requires that you submit proof of lab work and the lab work is graded by a suite of code we call DORA!"
+    ]
   },
   "postman-api-expert": {
     "provider": "Postman",
@@ -282,14 +291,17 @@
     "verdict_notes": "The Qualys training page describes its training as free. The page does not list each certificate separately.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://www.qualys.com/training",
     "evidence_quote": "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Qualys Training Official Portal",
-    "source_url": "https://www.qualys.com/training"
+    "source_url": "https://www.qualys.com/training",
+    "supporting_quotes": [
+      "Welcome to the Qualys Certification and Training Center where you can take free training courses"
+    ]
   },
   "databricks-genai-fundamentals": {
     "provider": "Databricks",
@@ -300,14 +312,18 @@
     "verdict_notes": "Databricks states that badges are free and unproctored, and separately that certifications are proctored exams that cost $200. This entry is the free badge, not a certification.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://www.databricks.com/learn/training/certification",
     "evidence_quote": "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Databricks Academy Accreditations",
-    "source_url": "https://www.databricks.com/learn/training/certification"
+    "source_url": "https://www.databricks.com/learn/training/certification",
+    "supporting_quotes": [
+      "Certifications are proctored exams that cost $200 and measure your qualifications for a job role.",
+      "Get up to speed on generative AI with this free on-demand training."
+    ]
   },
   "fortinet-cybersecurity-fundamentals": {
     "provider": "Fortinet",
@@ -334,17 +350,21 @@
     "policy_type": "free_unproctored_badge",
     "real_exam_cost_usd": 0.0,
     "verified_discount_pct": 100,
-    "verdict_notes": "The AWS Educate page says the training is free and needs no credit card. The page text read on 2026-12-30 does not mention badges or exam vouchers. AWS certification exams are separate and paid.",
+    "verdict_notes": "The AWS Educate page says the training is free and needs no credit card. The page text read on this date does not mention badges or exam vouchers. AWS certification exams are separate and paid.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://aws.amazon.com/education/awseducate/",
     "evidence_quote": "Build your cloud skills at your own pace, on your own time, and completely for free",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "AWS Educate Program",
-    "source_url": "https://aws.amazon.com/education/awseducate/"
+    "source_url": "https://aws.amazon.com/education/awseducate/",
+    "supporting_quotes": [
+      "Learners as young as 13 can register for AWS Educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time.",
+      "No credit card needed"
+    ]
   },
   "redhat-skills-assessment-rhel": {
     "provider": "Red Hat",
@@ -442,14 +462,18 @@
     "verdict_notes": "Listed on the page as 'Databricks Fundamentals': free on-demand training with a badge. Databricks certifications are separate proctored exams that cost $200.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://www.databricks.com/learn/training/certification",
     "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Databricks Academy",
-    "source_url": "https://www.databricks.com/learn/training/certification"
+    "source_url": "https://www.databricks.com/learn/training/certification",
+    "supporting_quotes": [
+      "Certifications are proctored exams that cost $200 and measure your qualifications for a job role.",
+      "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."
+    ]
   },
   "cisco-netacad-cyberops": {
     "provider": "Cisco",
@@ -678,15 +702,15 @@
     "policy_type": "verified_100pct_free",
     "real_exam_cost_usd": 0.0,
     "verified_discount_pct": 100,
-    "verdict_notes": "The course page describes the training as free. The page text read on this date did not state whether a completion certificate is free, so only the course is confirmed.",
+    "verdict_notes": "The course page describes the training as free. The page text read on this date does not say whether a completion certificate is free.",
     "enforce_status": "Active",
     "zero_dollar_confirmed": true,
-    "valid_through_utc": "2027-01-17T00:00:00Z",
-    "review_due_utc": "2027-01-17T00:00:00Z",
+    "valid_through_utc": "2027-01-31T00:00:00Z",
+    "review_due_utc": "2027-01-31T00:00:00Z",
     "evidence_url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
     "evidence_quote": "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course.",
-    "reviewed_on": "2026-12-18",
-    "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
+    "reviewed_on": "2027-01-01",
+    "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
     "source_name": "Linux Foundation Training Portal",
     "source_url": "https://training.linuxfoundation.org/training/introduction-to-linux/"
   },

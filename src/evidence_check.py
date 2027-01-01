@@ -156,6 +156,22 @@ def classify_page(
     return NOT_FOUND
 
 
+def recorded_quotes(entry: dict[str, Any]) -> list[str]:
+    """Every sentence an entry records: the one that states the terms, plus those behind its figures and limits."""
+    return [q for q in (entry.get("evidence_quote"), *(entry.get("supporting_quotes") or []), *(entry.get("limit_quotes") or [])) if q]
+
+
+def classify_quotes(
+    quotes: list[str], page_text: str | None, page_title: str = "", http_status: int | None = None
+) -> tuple[str, list[str]]:
+    """FOUND only when every quote is on the page. Returns the result and the quotes that are missing."""
+    results = {q: classify_page(q, page_text, page_title, http_status) for q in quotes}
+    if UNREADABLE in results.values():
+        return UNREADABLE, []
+    missing = [q for q, r in results.items() if r == NOT_FOUND]
+    return (NOT_FOUND if missing else FOUND), missing
+
+
 def update_record(previous: dict[str, Any] | None, result: str, now: datetime | None = None) -> dict[str, Any]:
     """
     Folds one check result into the stored record for an offer.
@@ -212,9 +228,16 @@ def quote_unreadable_note(evidence_url: str) -> str:
 
 
 def fetch_page(page: Any, url: str, timeout_ms: int = 30000, settle_ms: int = 6000) -> tuple[str | None, str]:
-    """Loads `url` in an isolated Playwright page. Returns (visible text or None if failed/HTTP error, title)."""
+    """
+    Loads `url` in an isolated Playwright page. Returns (visible text or None if failed/HTTP error, title).
+    A load that raises (usually a timeout) is tried once more, so one slow response is not recorded as unreadable.
+    """
     try:
-        response = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        try:
+            response = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+        except Exception as first_err:
+            logger.info("Retrying %s after: %s", url, str(first_err)[:120])
+            response = page.goto(url, wait_until="commit", timeout=timeout_ms)
         status = getattr(response, "status", 200) if response is not None else 200
         if isinstance(status, int) and status >= 400:
             logger.warning("Quote check HTTP %s on %s; treating as unreadable.", status, url)
@@ -295,7 +318,7 @@ def run_quote_checks(
         if key not in cache:
             continue
         text, title = cache[key]
-        result = classify_page(policy["evidence_quote"], text, title)
+        result, missing = classify_quotes(recorded_quotes(policy), text, title)
         ctx = None
         if result == FOUND and text is not None:
             ctx = extract_quote_context(
@@ -307,6 +330,8 @@ def run_quote_checks(
             if ctx is None and policy.get("evidence_heading"):
                 result = NOT_FOUND
         record = update_record(offer.get("evidence_check"), result)
+        if missing:
+            record["missing_quotes"] = missing
         if ctx is not None:
             record["matched_heading"] = ctx["matched_heading"]
             record["block_sha256"] = ctx["block_sha256"]

@@ -1,7 +1,7 @@
 [project]
 name = "certpulse"
 version = "3.0.0"
-description = "CertPulse Verified Certification & Skill Badge Tracker"
+description = "Tracker of free and discounted certification offers, each with a quoted vendor source"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

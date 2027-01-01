@@ -162,8 +162,9 @@ def _source_cell(o: dict[str, Any]) -> str:
             cat_line = f"<br><sub>Public catalog: listed active in {_escape_md(cc.get('catalog_source', 'vendor catalog'))}</sub>"
         elif cc.get("status") == "retired_in_catalog":
             cat_line = f"<br><sub>Public catalog: marked retired in {_escape_md(cc.get('catalog_source', 'vendor catalog'))}</sub>"
+        also = "".join(f' "{_escape_md(q)}"' for q in tv.get("supporting_quotes") or [])
         return (
-            f'[Vendor terms]({evidence_url}): "{_escape_md(quote)}"'
+            f'[Vendor terms]({evidence_url}): "{_escape_md(quote)}"{also}'
             f"<br><sub>Read by {_escape_md(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>{cat_line}"
         )
     name = _escape_md(tv.get("source_name") or tv.get("truth_source_name") or f"{o.get('platform')} Policy")
@@ -458,21 +459,19 @@ def generate_readme(
     )
     lines.append("")
     lines.append(
-        "| Provider | Certification & Program | Category | Cadence & Wave | Exam List Price | Status | Screenshot | Source of Terms | Link |"
+        "| Provider | Certification & Program | Category | Status | Screenshot | Source of Terms | Link |"
     )
-    lines.append("| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |")
+    lines.append("| :--- | :--- | :--- | :---: | :---: | :--- | :--- |")
     for o in active_waves:
         provider = _escape_md(o.get("platform"))
         cert = _escape_md(o.get("certification_name") or o.get("title"))
         cat = _escape_md(o.get("category", "General"))
-        cadence = _escape_md(o.get("recurrence_pattern") or "Periodic Wave")
-        val = f"${o.get('value_usd')}" if o.get("value_usd") else "—"
         status_text = _status_cell(o)
         proof_link = _proof_cell(o)
         truth_link = _source_cell(o)
         url = o.get("direct_verified_url") or o.get("url", "#")
         lines.append(
-            f"| **{provider}** | {cert} | {cat} | `{cadence}` | {val} | {status_text} | {proof_link} | {truth_link} | [**Vendor Page**]({url}) |"
+            f"| **{provider}** | {cert} | {cat} | {status_text} | {proof_link} | {truth_link} | [**Vendor Page**]({url}) |"
         )
     if not active_waves:
         lines.extend(["", _EMPTY_SECTION_NOTE])
@@ -512,20 +511,19 @@ def generate_readme(
     )
     lines.append("")
     lines.append(
-        "| Provider | Credential & Assessment | Category | Tier | Status | Screenshot | Source of Terms | Link |"
+        "| Provider | Credential & Assessment | Category | Status | Screenshot | Source of Terms | Link |"
     )
-    lines.append("| :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |")
+    lines.append("| :--- | :--- | :--- | :---: | :---: | :--- | :--- |")
     for o in active_badge_rows:
         provider = _escape_md(o.get("platform"))
         cert = _escape_md(o.get("certification_name") or o.get("title"))
         cat = _escape_md(o.get("category", "General"))
-        tier = _escape_md(o.get("difficulty_tier", "Foundational"))
         status_text = _status_cell(o)
         proof_link = _proof_cell(o)
         truth_link = _source_cell(o)
         url = o.get("direct_verified_url") or o.get("url", "#")
         lines.append(
-            f"| **{provider}** | {cert} | {cat} | `{tier}` | {status_text} | {proof_link} | {truth_link} | [**Vendor Page**]({url}) |"
+            f"| **{provider}** | {cert} | {cat} | {status_text} | {proof_link} | {truth_link} | [**Vendor Page**]({url}) |"
         )
     if not active_badge_rows:
         lines.extend(["", _EMPTY_SECTION_NOTE])
@@ -660,9 +658,9 @@ def generate_readme(
     )
     lines.append("")
     lines.append(
-        "| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Application Flow | Expected Cost (not test-purchased) |"
+        "| Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |"
     )
-    lines.append("| :--- | :--- | :--- | :--- | :---: | :---: |")
+    lines.append("| :--- | :--- | :--- | :--- | :---: |")
     for o in active_offers:
         provider = _escape_md(o.get("platform"))
         cert = _escape_md(o.get("certification_name") or o.get("title"))
@@ -670,10 +668,9 @@ def generate_readme(
         portal_name = _escape_md(guide.get("portal_name", o.get("platform")))
         portal_url = guide.get("portal_url", o.get("direct_verified_url") or o.get("url"))
         field_loc = _escape_md(guide.get("field_location", o.get("checkout_field", "Promo / Voucher Code input")))
-        flow = _escape_md(guide.get("flow_type", o.get("application_flow_type", "Checkout Promo Code")))
         bal = _escape_md(guide.get("verified_cart_balance") or o.get("cart_balance_verified") or "Unverified")
         lines.append(
-            f"| **{provider}** | {cert} | [{portal_name}]({portal_url}) | `{field_loc}` | `{flow}` | **{bal}** |"
+            f"| **{provider}** | {cert} | [{portal_name}]({portal_url}) | `{field_loc}` | **{bal}** |"
         )
     lines.append("")
     lines.append("<details>")
@@ -688,7 +685,6 @@ def generate_readme(
             f"- **Official Redemption Portal:** [{guide.get('portal_name', o.get('platform'))}]({guide.get('portal_url', o.get('direct_verified_url') or o.get('url'))})"
         )
         lines.append(f"- **Checkout Field Location:** `{guide.get('field_location', o.get('checkout_field'))}`")
-        lines.append(f"- **Application Flow Type:** `{guide.get('flow_type', o.get('application_flow_type'))}`")
         lines.append(
             f"- **Expected Cost (not test-purchased):** **{guide.get('verified_cart_balance') or o.get('cart_balance_verified') or 'Unverified'}**"
         )

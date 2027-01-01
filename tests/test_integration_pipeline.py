@@ -83,7 +83,7 @@ class TestCollectorAuthenticityIntegration:
         auth_res = audit_offer_authenticity(offer_candidate)
         assert auth_res["is_authentic_vendor"] is True
         assert auth_res["authenticity_score"] >= 80
-        assert auth_res["verdict"] in ["VERIFIED_AUTHENTIC", "GENUINE_OFFICIAL"]
+        assert auth_res["verdict"] in ["VENDOR_DOMAIN_MATCHED", "GENUINE_OFFICIAL"]
 
     def test_deceptive_lead_rejection_at_authenticity_gate(self):
         """Verify that spoofed/phishing candidate leads are rejected before inspection."""

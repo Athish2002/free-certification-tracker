@@ -440,7 +440,7 @@ class TestAsyncConcurrencyAndChaosIsolation:
             auth_mock = {
                 "is_authentic_vendor": True,
                 "authenticity_score": 95,
-                "verdict": "VERIFIED_AUTHENTIC",
+                "verdict": "VENDOR_DOMAIN_MATCHED",
                 "summary": "OK",
                 "warning_flags": [],
             }
@@ -502,7 +502,7 @@ class TestAsyncConcurrencyAndChaosIsolation:
                 auth_mock = {
                     "is_authentic_vendor": True,
                     "authenticity_score": 90,
-                    "verdict": "VERIFIED_AUTHENTIC",
+                    "verdict": "VENDOR_DOMAIN_MATCHED",
                     "summary": "OK",
                     "warning_flags": [],
                 }

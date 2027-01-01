@@ -59,12 +59,12 @@ def test_f01_authenticity_details_serialization_deserialization_and_live_invaria
     assert isinstance(result.get("authenticity_score"), int) and 0 <= result["authenticity_score"] <= 100
 
     # 4. PowerShell parser conversion
-    raw_ps = "@{is_authentic_vendor=$true; authenticity_score=95; verdict='VERIFIED_AUTHENTIC'; trust_tier='Official Vendor Portal'}"
+    raw_ps = "@{is_authentic_vendor=$true; authenticity_score=95; verdict='VENDOR_DOMAIN_MATCHED'; trust_tier='Official Vendor Portal'}"
     parsed = parse_powershell_dict(raw_ps)
     assert isinstance(parsed, dict)
     assert parsed.get("is_authentic_vendor") is True
     assert parsed.get("authenticity_score") == 95
-    assert parsed.get("verdict") == "VERIFIED_AUTHENTIC"
+    assert parsed.get("verdict") == "VENDOR_DOMAIN_MATCHED"
     assert parsed.get("trust_tier") == "Official Vendor Portal"
 
     # 5. Invariant bounds on all live offers

@@ -80,7 +80,7 @@ class TestAsyncConcurrencyEngine:
             auth_mock = {
                 "is_authentic_vendor": True,
                 "authenticity_score": 95,
-                "verdict": "VERIFIED_AUTHENTIC",
+                "verdict": "VENDOR_DOMAIN_MATCHED",
                 "summary": "Mock Authenticity",
                 "warning_flags": [],
             }
@@ -126,7 +126,7 @@ class TestAsyncConcurrencyEngine:
                 {
                     "is_authentic_vendor": True,
                     "authenticity_score": 90,
-                    "verdict": "VERIFIED_AUTHENTIC",
+                    "verdict": "VENDOR_DOMAIN_MATCHED",
                     "summary": "Verified",
                     "warning_flags": [],
                 },
@@ -210,7 +210,7 @@ class TestSynchronousWrapperAndResultModel:
                 {
                     "is_authentic_vendor": True,
                     "authenticity_score": 95,
-                    "verdict": "VERIFIED_AUTHENTIC",
+                    "verdict": "VENDOR_DOMAIN_MATCHED",
                     "summary": "Mock",
                     "warning_flags": [],
                 },
@@ -283,7 +283,7 @@ class TestSynchronousWrapperAndResultModel:
                 {
                     "is_authentic_vendor": True,
                     "authenticity_score": 100,
-                    "verdict": "VERIFIED_AUTHENTIC",
+                    "verdict": "VENDOR_DOMAIN_MATCHED",
                     "summary": "Verified",
                     "warning_flags": [],
                 },

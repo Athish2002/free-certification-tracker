@@ -169,17 +169,17 @@ def test_parse_powershell_hash_str_structural_variants(raw_input, expected_subse
 def test_parse_powershell_hash_str_real_payload_and_fallbacks():
     """Verify real-world degraded PowerShell string, dict idempotency, JSON parsing, and invalid fallbacks."""
     ps_str = (
-        "@{is_authentic_vendor=True; authenticity_score=95; verdict=VERIFIED_AUTHENTIC; "
+        "@{is_authentic_vendor=True; authenticity_score=95; verdict=VENDOR_DOMAIN_MATCHED; "
         "trust_tier=Official Vendor Portal; domain_verified=True; ssl_verified=True; "
         "redirect_secure=True; corroboration_passed=True; checks_passed=System.Object[]; "
         "warning_flags=System.Object[]; summary=95% Authenticity: Official Vendor Portal}"
     )
     parsed = parse_powershell_hash_str(ps_str)
     assert parsed["is_authentic_vendor"] is True and parsed["authenticity_score"] == 95
-    assert parsed["verdict"] == "VERIFIED_AUTHENTIC" and parsed["checks_passed"] == []
+    assert parsed["verdict"] == "VENDOR_DOMAIN_MATCHED" and parsed["checks_passed"] == []
 
     # Idempotent on dict
-    orig_dict = {"verdict": "VERIFIED_AUTHENTIC", "score": 90}
+    orig_dict = {"verdict": "VENDOR_DOMAIN_MATCHED", "score": 90}
     assert parse_powershell_hash_str(orig_dict) == orig_dict
 
     # Standard JSON string
@@ -205,7 +205,7 @@ def test_offer_model_and_audit_authenticity_invariants():
         "url": "https://mylearn.oracle.com/exam/123",
         "status": "Active",
         "cost": 0.0,
-        "authenticity_details": "@{is_authentic_vendor=$true; authenticity_score=92; verdict='VERIFIED_AUTHENTIC'}",
+        "authenticity_details": "@{is_authentic_vendor=$true; authenticity_score=92; verdict='VENDOR_DOMAIN_MATCHED'}",
     }
     model = Offer.model_validate(offer_data)
     assert isinstance(model.authenticity_details, dict)

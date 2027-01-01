@@ -22,6 +22,7 @@ When submitting a new offer or updating existing policy terms in `data/curated_p
    - `id`: Unique kebab-case slug (e.g. `aws-cloud-quest-practitioner`).
    - `evidence_url`: Direct HTTPS vendor page on the official vendor domain.
    - `evidence_quote`: Exact verbatim sentence copied from that page.
+   - `supporting_quotes`: Other exact sentences from the same page, one for each further figure you mention (prices, percentages, time limits). Run `python scripts/check_publish.py` to see what is missing
    - `reviewed_on`: Date the page was inspected (YYYY-MM-DD).
    - `reviewed_by`: Your GitHub username.
    - `review_due_utc`: Date no more than 30 days after `reviewed_on`.

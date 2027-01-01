@@ -22,7 +22,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 96,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -110,7 +110,7 @@
         "source_name": "ISC2 One Million CC Official Program",
         "source_url": "https://www.isc2.org/landing/1mcc",
         "verdict_notes": "ISC2 1MCC enrollment reached 1M capacity and closed new enrollments May 20, 2026. Pre-enrolled candidates have until December 31, 2026 to take their free Pearson VUE proctored exam.",
-        "checked_at": "2027-01-01T08:06:08.072081+00:00",
+        "checked_at": "2027-01-01T08:23:18.476106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -120,7 +120,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -143,7 +144,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -230,7 +231,7 @@
         "source_name": "Oracle University MyLearn Portal",
         "source_url": "https://www.oracle.com/education/certification/",
         "verdict_notes": "The Oracle certification portal notes free training and certifications across OCI and AI, but exam free attempt windows are seasonal. Verified URL and quote present; review required before marking active.",
-        "checked_at": "2027-01-01T08:06:08.072319+00:00",
+        "checked_at": "2027-01-01T08:23:18.477107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -240,7 +241,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://www.oracle.com/education/certification/",
-        "evidence_quote": "Build essential Oracle and AI skills with free training and certifications across Oracle Cloud Infrastructure, Oracle Fusion Cloud Applications, and AI."
+        "evidence_quote": "Build essential Oracle and AI skills with free training and certifications across Oracle Cloud Infrastructure, Oracle Fusion Cloud Applications, and AI.",
+        "supporting_quotes": []
       }
     },
     {
@@ -263,7 +265,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -347,7 +349,7 @@
         "source_name": "Cisco Learning Network Community",
         "source_url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
         "verdict_notes": "Cisco Rev Up to Recert community runs periodic sprints for Continuing Education credits. Active sprints announced on forum.",
-        "checked_at": "2027-01-01T08:06:08.072388+00:00",
+        "checked_at": "2027-01-01T08:23:18.477107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -357,7 +359,8 @@
         "reviewed_by": "agent:Antigravity (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-16",
         "evidence_url": "https://learningnetwork.cisco.com/s/topic/0TO6e000002e4QmGAI/rev-up-to-recert-community",
-        "evidence_quote": "Participants of the Rev Up to Recert can access this community to ask questions and share their progress."
+        "evidence_quote": "Participants of the Rev Up to Recert can access this community to ask questions and share their progress.",
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -387,7 +390,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -465,7 +468,7 @@
         "source_name": "Microsoft Learn Applied Skills",
         "source_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
         "verdict_notes": "AI Challenge sweepstakes page ended March 2, 2026. Canonical overview page at learn.microsoft.com/en-us/credentials/applied-skills/ loaded HTTP 200 on 2026-11-26 without stating fee terms.",
-        "checked_at": "2027-01-01T08:06:08.072437+00:00",
+        "checked_at": "2027-01-01T08:23:18.477107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -475,7 +478,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -505,7 +509,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -573,7 +577,7 @@
       },
       "screenshot_path": "docs/screenshots/gcp-cloud-skills-boost.png",
       "consecutive_failures": 0,
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "evidence_check": {
         "result": "found",
         "checked_at": "2027-01-01T08:05:59.499119+00:00",
@@ -591,17 +595,18 @@
         "source_name": "Google Cloud Innovators Program",
         "source_url": "https://www.skills.google/paths",
         "verdict_notes": "The no-cost subscription gives 35 credits a month for hands-on labs, joined through the GEAR program on Google Skills, so free use is limited by credits. Certification exams are separate and paid.",
-        "checked_at": "2027-01-01T08:06:08.072480+00:00",
+        "checked_at": "2027-01-01T08:23:18.478109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://www.skills.google/paths",
-        "evidence_quote": "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."
+        "evidence_quote": "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills.",
+        "supporting_quotes": []
       }
     },
     {
@@ -624,7 +629,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 94,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -707,7 +712,7 @@
         "source_name": "Linux Foundation LiFT Scholarships Policy",
         "source_url": "https://www.linuxfoundation.org/about/lift-scholarships",
         "verdict_notes": "The Linux Foundation LiFT scholarship application window is strictly annual (April 1 to April 30). The 2026 cycle is officially closed. Next application window opens April 2027.",
-        "checked_at": "2027-01-01T08:06:08.072522+00:00",
+        "checked_at": "2027-01-01T08:23:18.478109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2027-04-01T00:00:00Z",
@@ -717,7 +722,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -735,7 +741,7 @@
       "certification_name": "Snowflake Hands-On Essentials badges",
       "offer_type": "Free Courses; many badges free",
       "value_usd": 150,
-      "eligibility": "Global (Free registration)",
+      "eligibility": "No eligibility limit is stated on the page",
       "url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
       "status": "Active",
       "verification_date": "2027-01-01",
@@ -747,7 +753,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -814,7 +820,7 @@
         "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/snowflake-hands-on-essentials.png",
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "consecutive_failures": 0,
       "consecutive_transient_failures": 0,
       "evidence_check": {
@@ -833,17 +839,20 @@
         "source_name": "Snowflake Learn Essentials Track",
         "source_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
         "verdict_notes": "The vendor page says the courses are free and that many, not all, of the badges are free. The SnowPro proctored exams are separate and paid.",
-        "checked_at": "2027-01-01T08:06:08.072548+00:00",
+        "checked_at": "2027-01-01T08:23:18.478109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://learn.snowflake.com/en/pages/hands-on-essentials-track/",
-        "evidence_quote": "The courses in this track are free, and many of the badges are also free!"
+        "evidence_quote": "The courses in this track are free, and many of the badges are also free!",
+        "supporting_quotes": [
+          "Each workshop requires that you submit proof of lab work and the lab work is graded by a suite of code we call DORA!"
+        ]
       }
     },
     {
@@ -854,7 +863,7 @@
       "certification_name": "MongoDB certification exam",
       "offer_type": "Free exam for students and educators",
       "value_usd": 150,
-      "eligibility": "Verified Students & Educators only (FREE after Learning Path; 50% discount otherwise)",
+      "eligibility": "Students and educators get the exam free after a Learning Path. Everyone else gets 50% off",
       "url": "https://learn.mongodb.com/pages/certification-program",
       "status": "Active",
       "verification_date": "2027-01-01",
@@ -866,7 +875,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 94,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -911,13 +920,13 @@
       "redemption_portal": "https://learn.mongodb.com/pages/certification-program",
       "checkout_field": "Not stated on the vendor page",
       "application_flow_type": "Training Milestone Token",
-      "cart_balance_verified": "$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners",
+      "cart_balance_verified": "$0.00 expected for students and educators; half price for everyone else (not test-purchased)",
       "redemption_guide": {
         "portal_name": "MongoDB University",
         "portal_url": "https://learn.mongodb.com/pages/certification-program",
         "field_location": "Not stated on the vendor page",
         "flow_type": "Training Milestone Token",
-        "verified_cart_balance": "$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners",
+        "verified_cart_balance": "$0.00 expected for students and educators; half price for everyone else (not test-purchased)",
         "instructions": [
           "Students and educators: join the MongoDB student or educator program from the certification page.",
           "Complete a Learning Path through that program to get the free exam.",
@@ -944,25 +953,28 @@
       "screenshot_path": "docs/screenshots/mongodb-developer-cert.png",
       "zero_dollar_confirmed": false,
       "consecutive_failures": 0,
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "policy_note": {
         "policy_type": "student_verified_only",
         "real_exam_cost_usd": 0.0,
         "verified_discount_pct": 100,
         "source_name": "MongoDB University Certification Program",
         "source_url": "https://learn.mongodb.com/pages/certification-program",
-        "verdict_notes": "URL moved from /pages/certification (404) to /pages/certification-program. Live page confirms FREE certification exam for Students & Educators after completing a Learning Path (50% off for other learners).",
-        "checked_at": "2027-01-01T08:06:08.072577+00:00",
+        "verdict_notes": "The exam is free only for students and educators who complete a Learning Path through MongoDB's student or educator program. Everyone else gets 50% off after completing a Learning Path.",
+        "checked_at": "2027-01-01T08:23:18.478109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://learn.mongodb.com/pages/certification-program",
-        "evidence_quote": "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs."
+        "evidence_quote": "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs.",
+        "supporting_quotes": [
+          "Complete a Learning Path and receive 50% off your certification exam."
+        ]
       },
       "evidence_check": {
         "result": "found",
@@ -1002,7 +1014,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1095,7 +1107,7 @@
         "source_name": "Salesforce Trailhead Quests Program",
         "source_url": "https://trailhead.salesforce.com/quests",
         "verdict_notes": "Trailhead quests offer sweepstakes drawings for certification vouchers. Not a guaranteed free voucher.",
-        "checked_at": "2027-01-01T08:06:08.072607+00:00",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1105,7 +1117,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://trailhead.salesforce.com/quests",
-        "evidence_quote": "No purchase necessary. Void where prohibited."
+        "evidence_quote": "No purchase necessary. Void where prohibited.",
+        "supporting_quotes": []
       }
     },
     {
@@ -1128,7 +1141,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1214,7 +1227,7 @@
         "source_name": "Postman Academy Student Programs",
         "source_url": "https://community.postman.com/t/important-update-regarding-your-postman-student-expert-course/89518",
         "verdict_notes": "Postman updated the Student Expert course structure in late 2026. Needs review to confirm current badge workflow.",
-        "checked_at": "2027-01-01T08:06:08.072689+00:00",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1224,7 +1237,8 @@
         "reviewed_by": "agent:Antigravity (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-16",
         "evidence_url": "https://community.postman.com/t/important-update-regarding-your-postman-student-expert-course/89518",
-        "evidence_quote": "Important: Update regarding your Postman Student Expert course"
+        "evidence_quote": "Important: Update regarding your Postman Student Expert course",
+        "supporting_quotes": []
       }
     },
     {
@@ -1247,7 +1261,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 96,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1296,13 +1310,13 @@
       "redemption_portal": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
       "checkout_field": "Exam voucher, issued after the Voucher Assessment Test",
       "application_flow_type": "Checkout Promo Code",
-      "cart_balance_verified": "About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)",
+      "cart_balance_verified": "About $50 Co-Pay (75% discount voucher; not free)",
       "redemption_guide": {
         "portal_name": "HPE Networking Open Learning",
         "portal_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
         "field_location": "Exam voucher, issued after the Voucher Assessment Test",
         "flow_type": "Checkout Promo Code",
-        "verified_cart_balance": "About $50 Co-Pay at Pearson VUE (75% discount voucher; not free)",
+        "verified_cart_balance": "About $50 Co-Pay (75% discount voucher; not free)",
         "instructions": [
           "Log in to the learning portal, or create an account with 'Guest user access'.",
           "Complete all modules of an associate-level (JNCIA) course and score 70% or higher on the Voucher Assessment Test.",
@@ -1329,7 +1343,7 @@
       },
       "screenshot_path": "docs/screenshots/juniper-open-learning.png",
       "consecutive_failures": 0,
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "evidence_check": {
         "result": "found",
         "checked_at": "2027-01-01T08:05:59.536049+00:00",
@@ -1345,18 +1359,21 @@
         "verified_discount_pct": 75,
         "source_name": "Juniper Open Learning Voucher Policy",
         "source_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
-        "verdict_notes": "Not free: a 75% discount voucher, leaving $50 to pay, after passing the Voucher Assessment Test with 70% or higher. The page is now branded 'Free HPE Networking Training' and requires a login to register.",
-        "checked_at": "2027-01-01T08:06:08.072738+00:00",
+        "verdict_notes": "Not free: a 75% discount voucher, leaving $50 to pay, after passing the Voucher Assessment Test with 70% or higher. The page is now branded 'Free HPE Networking Training' and asks you to log in to register. The page's terms and FAQ sections are collapsed and were not read.",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478",
-        "evidence_quote": "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career."
+        "evidence_quote": "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career.",
+        "supporting_quotes": [
+          "Then schedule and complete your exam within the 30-day window before the voucher expires."
+        ]
       },
       "consecutive_transient_failures": 0
     },
@@ -1368,7 +1385,7 @@
       "certification_name": "Qualys certified courses",
       "offer_type": "Free Training",
       "value_usd": 150,
-      "eligibility": "Global (Free registration)",
+      "eligibility": "Needs a Qualys training account. No other limit is stated on the page",
       "url": "https://www.qualys.com/training",
       "status": "Active",
       "verification_date": "2027-01-01",
@@ -1380,7 +1397,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1448,7 +1465,7 @@
         "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/qualys-certified-specialist.png",
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "consecutive_failures": 0,
       "consecutive_transient_failures": 0,
       "evidence_check": {
@@ -1467,17 +1484,20 @@
         "source_name": "Qualys Training Official Portal",
         "source_url": "https://www.qualys.com/training",
         "verdict_notes": "The Qualys training page describes its training as free. The page does not list each certificate separately.",
-        "checked_at": "2027-01-01T08:06:08.072768+00:00",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://www.qualys.com/training",
-        "evidence_quote": "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified."
+        "evidence_quote": "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified.",
+        "supporting_quotes": [
+          "Welcome to the Qualys Certification and Training Center where you can take free training courses"
+        ]
       }
     },
     {
@@ -1488,7 +1508,7 @@
       "certification_name": "Generative AI Fundamentals badge",
       "offer_type": "Free Badge (unproctored)",
       "value_usd": 75,
-      "eligibility": "Global (Free for all)",
+      "eligibility": "No eligibility limit is stated on the page",
       "url": "https://www.databricks.com/learn/training/certification",
       "status": "Active",
       "verification_date": "2027-01-01",
@@ -1500,7 +1520,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 93,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1573,7 +1593,7 @@
         "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/databricks-genai-fundamentals.png",
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "consecutive_failures": 0,
       "consecutive_transient_failures": 0,
       "evidence_check": {
@@ -1592,17 +1612,21 @@
         "source_name": "Databricks Academy Accreditations",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "Databricks states that badges are free and unproctored, and separately that certifications are proctored exams that cost $200. This entry is the free badge, not a certification.",
-        "checked_at": "2027-01-01T08:06:08.072796+00:00",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://www.databricks.com/learn/training/certification",
-        "evidence_quote": "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."
+        "evidence_quote": "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI.",
+        "supporting_quotes": [
+          "Certifications are proctored exams that cost $200 and measure your qualifications for a job role.",
+          "Get up to speed on generative AI with this free on-demand training."
+        ]
       }
     },
     {
@@ -1625,7 +1649,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1711,7 +1735,7 @@
         "source_name": "Fortinet Training Institute",
         "source_url": "https://www.fortinet.com/training/cybersecurity-professionals",
         "verdict_notes": "Fortinet offers free self-paced cybersecurity training. Proctored exam vouchers require partner or academic enrollment.",
-        "checked_at": "2027-01-01T08:06:08.072825+00:00",
+        "checked_at": "2027-01-01T08:23:18.479106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -1721,7 +1745,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://www.fortinet.com/training/cybersecurity-professionals",
-        "evidence_quote": "Develop practical cybersecurity skills with free self-paced training from the Fortinet Training Institute."
+        "evidence_quote": "Develop practical cybersecurity skills with free self-paced training from the Fortinet Training Institute.",
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -1745,7 +1770,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 94,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1829,7 +1854,7 @@
         "source_name": "GitHub Education Student Pack",
         "source_url": "https://education.github.com/pack",
         "verdict_notes": "Dedicated student portal tile for GitHub Foundations free exam vouchers has concluded/depleted from active pack benefits.",
-        "checked_at": "2027-01-01T08:06:08.072871+00:00",
+        "checked_at": "2027-01-01T08:23:18.480109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-11-01T23:59:59Z",
@@ -1839,7 +1864,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -1863,7 +1889,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -1932,7 +1958,7 @@
       },
       "screenshot_path": "docs/screenshots/aws-educate-badges.png",
       "consecutive_failures": 0,
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "evidence_check": {
         "result": "found",
         "checked_at": "2027-01-01T08:05:59.543437+00:00",
@@ -1948,18 +1974,22 @@
         "verified_discount_pct": 100,
         "source_name": "AWS Educate Program",
         "source_url": "https://aws.amazon.com/education/awseducate/",
-        "verdict_notes": "The AWS Educate page says the training is free and needs no credit card. The page text read on 2026-12-30 does not mention badges or exam vouchers. AWS certification exams are separate and paid.",
-        "checked_at": "2027-01-01T08:06:08.072912+00:00",
+        "verdict_notes": "The AWS Educate page says the training is free and needs no credit card. The page text read on this date does not mention badges or exam vouchers. AWS certification exams are separate and paid.",
+        "checked_at": "2027-01-01T08:23:18.480109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://aws.amazon.com/education/awseducate/",
-        "evidence_quote": "Build your cloud skills at your own pace, on your own time, and completely for free"
+        "evidence_quote": "Build your cloud skills at your own pace, on your own time, and completely for free",
+        "supporting_quotes": [
+          "Learners as young as 13 can register for AWS Educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time.",
+          "No credit card needed"
+        ]
       },
       "consecutive_transient_failures": 0,
       "catalog_check": {
@@ -1993,7 +2023,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2063,7 +2093,7 @@
         "source_name": "Microsoft Build Cloud Skills Challenge",
         "source_url": "https://learn.microsoft.com/en-us/training/challenges",
         "verdict_notes": "An archived copy shows the challenge page. The text read from it on 2026-12-30 mentions Exam DP-600 but no free voucher.",
-        "checked_at": "2027-01-01T08:06:08.072938+00:00",
+        "checked_at": "2027-01-01T08:23:18.480109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2073,7 +2103,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "archive_url": "https://web.archive.org/web/20240519101734/https://www.microsoft.com/en-us/cloudskillschallenge/build/registration/2024"
     },
@@ -2100,7 +2131,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2170,7 +2201,7 @@
         "source_name": "Microsoft Ignite Challenge",
         "source_url": "https://learn.microsoft.com/en-us/training/challenges",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073007+00:00",
+        "checked_at": "2027-01-01T08:23:18.481106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2180,7 +2211,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -2206,7 +2238,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2276,7 +2308,7 @@
         "source_name": "Oracle University Race to Certification",
         "source_url": "https://education.oracle.com/oracle-cloud-infrastructure",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073052+00:00",
+        "checked_at": "2027-01-01T08:23:18.481106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2286,7 +2318,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -2312,7 +2345,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2382,7 +2415,7 @@
         "source_name": "Cisco U. Learning",
         "source_url": "https://u.cisco.com/",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073089+00:00",
+        "checked_at": "2027-01-01T08:23:18.482106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2392,7 +2425,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -2418,7 +2452,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2488,7 +2522,7 @@
         "source_name": "AWS Training & Certification",
         "source_url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
         "verdict_notes": "An archived copy shows that registration for the beta exam was open. The text read from it on 2026-12-30 does not mention a retake or promotion voucher.",
-        "checked_at": "2027-01-01T08:06:08.073128+00:00",
+        "checked_at": "2027-01-01T08:23:18.482106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2498,7 +2532,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "archive_url": "https://web.archive.org/web/20240902111131/https://aws.amazon.com/certification/certified-ai-practitioner/"
     },
@@ -2525,7 +2560,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2596,7 +2631,7 @@
         "source_name": "Google Cloud Skills Boost",
         "source_url": "https://www.cloudskillsboost.google/",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073166+00:00",
+        "checked_at": "2027-01-01T08:23:18.483110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2606,7 +2641,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -2632,7 +2668,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2703,7 +2739,7 @@
         "source_name": "Databricks Academy",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073211+00:00",
+        "checked_at": "2027-01-01T08:23:18.483110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2713,7 +2749,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -2739,7 +2776,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2809,7 +2846,7 @@
         "source_name": "GitHub Universe Official",
         "source_url": "https://githubuniverse.com/",
         "verdict_notes": "An archived copy shows on-site GitHub certification exams at the event. The text read from it on 2026-12-30 does not say they were free.",
-        "checked_at": "2027-01-01T08:06:08.073250+00:00",
+        "checked_at": "2027-01-01T08:23:18.484109+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -2819,7 +2856,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "archive_url": "https://web.archive.org/web/20241029141538/https://githubuniverse.com/"
     },
@@ -2847,7 +2885,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -2931,7 +2969,7 @@
         "source_name": "Red Hat Developer Program",
         "source_url": "https://skills.ole.redhat.com/en",
         "verdict_notes": "Red Hat skills assessments are free diagnostics; proctored RHCSA certification exams remain paid.",
-        "checked_at": "2027-01-01T08:06:08.073287+00:00",
+        "checked_at": "2027-01-01T08:23:18.485107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -2941,7 +2979,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://skills.ole.redhat.com/en",
-        "evidence_quote": "Take a free skills assessment to see where you should start training"
+        "evidence_quote": "Take a free skills assessment to see where you should start training",
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -2969,7 +3008,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3038,7 +3077,7 @@
         "source_name": "HashiCorp Official Certification Program",
         "source_url": "https://developer.hashicorp.com/certifications/terraform-associate",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073326+00:00",
+        "checked_at": "2027-01-01T08:23:18.485107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -3048,7 +3087,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -3075,7 +3115,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3149,7 +3189,7 @@
         "source_name": "Palo Alto Networks Beacon",
         "source_url": "https://learn.paloaltonetworks.com/learn",
         "verdict_notes": "PCCET certification has been officially retired and replaced with Network Security Fundamentals. Beacon training is free, Pearson VUE proctored exam retired.",
-        "checked_at": "2027-01-01T08:06:08.073368+00:00",
+        "checked_at": "2027-01-01T08:23:18.486110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3159,7 +3199,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -3186,7 +3227,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3268,7 +3309,7 @@
         "source_name": "GitLab University",
         "source_url": "https://about.gitlab.com/professional-services/education/",
         "verdict_notes": "GitLab education services provide free access to fundamentals and DevSecOps training. Proctored certification badges require paid assessment.",
-        "checked_at": "2027-01-01T08:06:08.073411+00:00",
+        "checked_at": "2027-01-01T08:23:18.486110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3278,7 +3319,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://about.gitlab.com/professional-services/education/",
-        "evidence_quote": "Free access to a wide range of content covering everything from GitLab fundamentals to advanced DevSecOps practices, enabling users to learn at their own pace."
+        "evidence_quote": "Free access to a wide range of content covering everything from GitLab fundamentals to advanced DevSecOps practices, enabling users to learn at their own pace.",
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -3306,7 +3348,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3387,7 +3429,7 @@
         "source_name": "Splunk Lantern & Training",
         "source_url": "https://lantern.splunk.com/",
         "verdict_notes": "Splunk Lantern provides free guidance and learning materials. Defense Analyst certification exam is proctored via Pearson VUE ($130).",
-        "checked_at": "2027-01-01T08:06:08.073449+00:00",
+        "checked_at": "2027-01-01T08:23:18.486110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3397,7 +3439,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://lantern.splunk.com/",
-        "evidence_quote": "Let Splunk experts light your path toward gaining valuable data insights, achieving your key use cases, and managing Splunk more efficiently."
+        "evidence_quote": "Let Splunk experts light your path toward gaining valuable data insights, achieving your key use cases, and managing Splunk more efficiently.",
+        "supporting_quotes": []
       }
     },
     {
@@ -3424,7 +3467,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3508,7 +3551,7 @@
         "source_name": "IBM SkillsBuild Global Initiative",
         "source_url": "https://skillsbuild.org/",
         "verdict_notes": "IBM SkillsBuild offers 100% free courses and digital credentials on Credly. Specific enterprise cybersecurity path requires learner login.",
-        "checked_at": "2027-01-01T08:06:08.073485+00:00",
+        "checked_at": "2027-01-01T08:23:18.486110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3518,7 +3561,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://skillsbuild.org/",
-        "evidence_quote": "Whether you’re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation."
+        "evidence_quote": "Whether you\u2019re starting your career or pivoting to something new, IBM SkillsBuild offers 100% free learning from a global leader in technology and innovation.",
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -3552,7 +3596,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 89,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3624,7 +3668,7 @@
         "source_name": "CNCF Scholarships Program",
         "source_url": "https://www.cncf.io/scholarships/",
         "verdict_notes": "CNCF Dan Kohn Scholarships are administered per conference event (KubeCon + CloudNativeCon). Applications open and close with event registration deadlines. Active landing page at cncf.io/scholarships.",
-        "checked_at": "2027-01-01T08:06:08.073713+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3634,7 +3678,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -3653,7 +3698,7 @@
       "certification_name": "Databricks Fundamentals badge",
       "offer_type": "Free Training & Badge",
       "value_usd": 75,
-      "eligibility": "Global (Free Databricks Academy account)",
+      "eligibility": "No eligibility limit is stated on the page",
       "url": "https://www.databricks.com/learn/training/certification",
       "status": "Active",
       "verification_date": "2027-01-01",
@@ -3668,7 +3713,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 93,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3738,7 +3783,7 @@
         "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/databricks-lakehouse-fundamentals.png",
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "consecutive_failures": 0,
       "consecutive_transient_failures": 0,
       "evidence_check": {
@@ -3757,17 +3802,21 @@
         "source_name": "Databricks Academy",
         "source_url": "https://www.databricks.com/learn/training/certification",
         "verdict_notes": "Listed on the page as 'Databricks Fundamentals': free on-demand training with a badge. Databricks certifications are separate proctored exams that cost $200.",
-        "checked_at": "2027-01-01T08:06:08.073774+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://www.databricks.com/learn/training/certification",
-        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume."
+        "evidence_quote": "Get up to speed on Lakehouse by taking this free on-demand training \u2014 then earn a badge you can share on your LinkedIn profile or resume.",
+        "supporting_quotes": [
+          "Certifications are proctored exams that cost $200 and measure your qualifications for a job role.",
+          "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."
+        ]
       }
     },
     {
@@ -3794,7 +3843,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3880,7 +3929,7 @@
         "source_name": "Oracle University AI Skilling Initiative",
         "source_url": "https://mylearn.oracle.com/",
         "verdict_notes": "The tracked Oracle MyLearn learning path is no longer available.",
-        "checked_at": "2027-01-01T08:06:08.073804+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -3890,7 +3939,8 @@
         "reviewed_by": "agent:Claude Fable 5.2 (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-16",
         "evidence_url": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-generative-ai-certified-professional-2024/134444",
-        "evidence_quote": "The course you're looking for may already be retired or obsolete."
+        "evidence_quote": "The course you're looking for may already be retired or obsolete.",
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -3918,7 +3968,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -3993,7 +4043,7 @@
         "source_name": "Cisco Networking Academy",
         "source_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "verdict_notes": "Degraded to Review Needed: tracked course URL https://www.netacad.com/courses/introduction-to-cybersecurity repeatedly rendered only a loading spinner shell (<200 readable chars) during automated inspection while previous evidence pointed to the generic NetAcad homepage.",
-        "checked_at": "2027-01-01T08:06:08.073849+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-16T00:00:00Z",
@@ -4003,7 +4053,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-27",
         "evidence_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
-        "evidence_quote": "See why 5 million learners began their journey with our free Intro to Cybersecurity course"
+        "evidence_quote": "See why 5 million learners began their journey with our free Intro to Cybersecurity course",
+        "supporting_quotes": []
       },
       "evidence_check": {
         "result": "not_found",
@@ -4044,7 +4095,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 94,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4124,7 +4175,7 @@
         "source_name": "GitHub Student Developer Pack & DataCamp Integration",
         "source_url": "https://education.github.com/pack",
         "verdict_notes": "The free $99 exam voucher pool via DataCamp / GitHub Student Pack has concluded/depleted. Direct exam voucher allocation is no longer active.",
-        "checked_at": "2027-01-01T08:06:08.073889+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-11-01T23:59:59Z",
@@ -4134,7 +4185,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       },
       "consecutive_transient_failures": 0
     },
@@ -4163,7 +4215,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4231,7 +4283,7 @@
         "source_name": "Red Hat Summit Official",
         "source_url": "https://developers.redhat.com/",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073928+00:00",
+        "checked_at": "2027-01-01T08:23:18.487108+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4241,7 +4293,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -4269,7 +4322,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4337,7 +4390,7 @@
         "source_name": "HashiCorp Developer Hub",
         "source_url": "https://developer.hashicorp.com/",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.073975+00:00",
+        "checked_at": "2027-01-01T08:23:18.488110+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4347,7 +4400,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -4375,7 +4429,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4443,7 +4497,7 @@
         "source_name": "Palo Alto Networks Ignite",
         "source_url": "https://learn.paloaltonetworks.com/learn",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.074015+00:00",
+        "checked_at": "2027-01-01T08:23:18.489107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4453,7 +4507,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -4481,7 +4536,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 100,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4549,7 +4604,7 @@
         "source_name": "Splunk .conf24 Official",
         "source_url": "https://lantern.splunk.com/",
         "verdict_notes": "No page confirming this campaign was found on 2026-12-30. Treat it as unconfirmed.",
-        "checked_at": "2027-01-01T08:06:08.074054+00:00",
+        "checked_at": "2027-01-01T08:23:18.489107+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-06-30T23:59:59Z",
@@ -4559,7 +4614,8 @@
         "reviewed_by": null,
         "reviewed_on": null,
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     },
     {
@@ -4582,7 +4638,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4660,7 +4716,7 @@
         "source_name": "AWS Immersive Learning Portal",
         "source_url": "https://aws.amazon.com/training/digital/immersive-learning/",
         "verdict_notes": "Old Skill Builder URL redirected to search not-found; AWS moved Cloud Quest overview to /training/digital/immersive-learning/. Free accounts now get limited access rather than guaranteed full badge completion.",
-        "checked_at": "2027-01-01T08:06:08.074091+00:00",
+        "checked_at": "2027-01-01T08:23:18.490106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -4670,7 +4726,8 @@
         "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-26",
         "evidence_url": "https://aws.amazon.com/training/digital/immersive-learning/",
-        "evidence_quote": "Free account learners get limited access to most immersive learning experiences plus 900+ digital courses."
+        "evidence_quote": "Free account learners get limited access to most immersive learning experiences plus 900+ digital courses.",
+        "supporting_quotes": []
       },
       "evidence_check": {
         "result": "found",
@@ -4709,7 +4766,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4783,7 +4840,7 @@
         "paid_catalog_detected": false
       },
       "screenshot_path": "docs/screenshots/linux-foundation-intro-linux.png",
-      "last_zero_dollar_confirmed_date": "2026-12-18",
+      "last_zero_dollar_confirmed_date": "2027-01-01",
       "consecutive_failures": 0,
       "consecutive_transient_failures": 0,
       "evidence_check": {
@@ -4801,18 +4858,19 @@
         "verified_discount_pct": 100,
         "source_name": "Linux Foundation Training Portal",
         "source_url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
-        "verdict_notes": "The course page describes the training as free. The page text read on this date did not state whether a completion certificate is free, so only the course is confirmed.",
-        "checked_at": "2027-01-01T08:06:08.074128+00:00",
+        "verdict_notes": "The course page describes the training as free. The page text read on this date does not say whether a completion certificate is free.",
+        "checked_at": "2027-01-01T08:23:18.490106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
-        "valid_through_utc": "2027-01-17T00:00:00Z",
-        "review_due_utc": "2027-01-17T00:00:00Z",
+        "valid_through_utc": "2027-01-31T00:00:00Z",
+        "review_due_utc": "2027-01-31T00:00:00Z",
         "review_overdue": false,
         "confidence_downgraded": false,
-        "reviewed_by": "agent:Gemini (page read by an AI agent, not re-read by a person)",
-        "reviewed_on": "2026-12-18",
+        "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
+        "reviewed_on": "2027-01-01",
         "evidence_url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
-        "evidence_quote": "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."
+        "evidence_quote": "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course.",
+        "supporting_quotes": []
       },
       "catalog_check": {
         "status": "unlisted",
@@ -4842,7 +4900,7 @@
       "authenticity_details": {
         "is_authentic_vendor": true,
         "authenticity_score": 91,
-        "verdict": "VERIFIED_AUTHENTIC",
+        "verdict": "VENDOR_DOMAIN_MATCHED",
         "trust_tier": "Official Vendor Portal",
         "domain_verified": true,
         "ssl_verified": true,
@@ -4918,7 +4976,7 @@
         "source_name": "Databricks Academy Portal",
         "source_url": "https://www.databricks.com/learn/training",
         "verdict_notes": "Retired to Expired: tracked page https://www.databricks.com/learn/training/generative-ai-engineer has persistently returned HTTP 404 since 2026-11-16 (>7 days unrecovered).",
-        "checked_at": "2027-01-01T08:06:08.074156+00:00",
+        "checked_at": "2027-01-01T08:23:18.490106+00:00",
         "is_misleading": false,
         "misleading_reasons": [],
         "valid_through_utc": "2026-12-31T23:59:59Z",
@@ -4928,7 +4986,8 @@
         "reviewed_by": "agent:Claude Fable 5.2 (page read by an AI agent, not re-read by a person)",
         "reviewed_on": "2026-11-16",
         "evidence_url": null,
-        "evidence_quote": null
+        "evidence_quote": null,
+        "supporting_quotes": []
       }
     }
   ],

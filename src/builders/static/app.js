@@ -48,6 +48,37 @@ function sanitizeUrl(url) {
     const offersData = dataEl ? JSON.parse(dataEl.textContent || "[]") : [];
     const newsData = newsDataEl ? JSON.parse(newsDataEl.textContent || "[]") : [];
     window.offersData = offersData;
+
+    // The page is static. If the automation stops, it must not keep showing old offers as open.
+    const MAX_DAYS_WITHOUT_CHECK = 3;
+    (function stopShowingLapsedOffers() {
+        const now = Date.now();
+        let lapsed = 0;
+        let lastCheck = 0;
+        offersData.forEach((o) => {
+            lastCheck = Math.max(lastCheck, Date.parse((o.evidence_check || {}).checked_at) || 0);
+            const due = Date.parse((o.policy_note || {}).review_due_utc);
+            if (o.status === "Active" && due < now) {
+                o.status = "Review Needed";
+                o.inspection_notes = `The vendor page has not been re-read since the review date of ${new Date(due).toISOString().slice(0, 10)}.`;
+                ["claim_steps", "redemption_guide", "cart_balance_verified", "checkout_field", "eligibility"].forEach((k) => delete o[k]);
+                lapsed += 1;
+            }
+        });
+        const stale = lastCheck > 0 && now - lastCheck > MAX_DAYS_WITHOUT_CHECK * 86400000;
+        if (!lapsed && !stale) return;
+        const active = offersData.filter((o) => o.status === "Active").length;
+        document.querySelectorAll("[data-active-count]").forEach((el) => (el.textContent = active));
+        const box = document.createElement("p");
+        box.id = "staleNotice";
+        box.className = "evidence-box";
+        box.setAttribute("role", "status");
+        box.textContent =
+            (stale ? `The automated checks last ran on ${new Date(lastCheck).toISOString().slice(0, 10)}. Terms on this page, including freebies, may have changed since. ` : "") +
+            (lapsed ? `${lapsed} offer(s) passed their review date and are shown as Needs re-check.` : "");
+        const main = document.querySelector("main");
+        if (main) main.prepend(box);
+    })();
     window.newsData = newsData;
     window.escapeHtml = escapeHtml;
     window.escapeJs = escapeJs;
@@ -211,7 +242,6 @@ function sanitizeUrl(url) {
                         o.certification_name,
                         o.category,
                         o.exam_code,
-                        o.difficulty_tier,
                         o.eligibility,
                         o.credential_tier,
                     ]
@@ -283,6 +313,7 @@ function sanitizeUrl(url) {
         <div data-evidence="quote" class="evidence-box">
             <div class="evidence-label">What the vendor page says</div>
             <blockquote class="evidence-quote">${escapeHtml(ev.evidence_quote)}</blockquote>
+            ${(ev.supporting_quotes || []).map((q) => `<blockquote class="evidence-quote">${escapeHtml(q)}</blockquote>`).join("")}
             <div class="evidence-meta">Read <span class="tabular-nums">${escapeHtml(ev.reviewed_on || "")}</span> by ${escapeHtml(ev.reviewed_by || "unknown")} · <a href="${sanitizeUrl(ev.evidence_url)}" target="_blank" rel="noopener">open source page</a></div>
             <div class="evidence-meta tabular-nums" style="color:${checkColor};">${checkText}</div>
             ${catHtml}
@@ -321,7 +352,6 @@ function sanitizeUrl(url) {
                 </div>
                 <div class="chip-row">
                     ${tierChip}
-                    <span class="badge">${escapeHtml(o.difficulty_tier || "Foundational")}</span>
                     ${checkedBadge}
                     ${policyChip}
                 </div>
@@ -429,7 +459,7 @@ function sanitizeUrl(url) {
                 </div>
                 <div>
                     <div style="font-weight:600;color:var(--fg-default);">${escapeHtml(o.certification_name || o.title)}</div>
-                    <div style="font-size:12px;color:var(--fg-muted);">${escapeHtml(o.category)} · ${escapeHtml(o.difficulty_tier || "Foundational")}</div>
+                    <div style="font-size:12px;color:var(--fg-muted);">${escapeHtml(o.category)}</div>
                 </div>
                 <div>
                     ${renderStatusBadge(o.status)}
@@ -657,7 +687,7 @@ function sanitizeUrl(url) {
                         <strong>${escapeHtml(o.platform)} — ${escapeHtml(o.certification_name || o.title)}</strong>
                         ${renderStatusBadge(o.status)}
                     </div>
-                    <p style="font-size:12px;color:var(--fg-muted);margin:6px 0;">Flow: ${escapeHtml(o.application_flow_type || "Direct Portal")} · Expected balance: ${escapeHtml(o.cart_balance_verified || "See vendor terms")}</p>
+                    <p style="font-size:12px;color:var(--fg-muted);margin:6px 0;">Expected cost: ${escapeHtml(o.cart_balance_verified || "See vendor terms")}</p>
                     <ol style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--fg-default);">
                         ${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
                     </ol>

@@ -16,7 +16,7 @@ import json
 import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from typing import Any
@@ -24,11 +24,12 @@ from typing import Any
 from src.constants import BROWSER_HEADERS, MIN_READABLE_CHARS, PLAYWRIGHT_LAUNCH_ARGS
 from src.evidence_check import (
     NOT_FOUND,
-    classify_page,
+    classify_quotes,
     fetch_page,
     normalize_text,
     quote_missing,
     quote_unreadable,
+    recorded_quotes,
     update_record,
 )
 from src.io_utils import atomic_write_json
@@ -40,6 +41,8 @@ CHECKS_FILE = DATA_DIR / "freebies_checks.json"
 WATCH_FILE = DATA_DIR / "freebies_watch.json"
 SCAN_FILE = DATA_DIR / "freebies_scan.json"
 SCAN_WORKERS = 6
+# If the daily scan itself stops running, entries stop being listed as open after this many days.
+MAX_DAYS_SINCE_FOUND = 7
 
 OFFER_WORDING = re.compile(r"\bfree\b|\bcredits?\b|no[- ]cost|at no charge|no charge|[$€]\s?\d|\bwaive", re.IGNORECASE)
 # Voucher codes are never published here (AGENTS.md, rule 4), so lines that may carry one are not stored.
@@ -70,9 +73,12 @@ def recheck_reason(entry: dict[str, Any], now: datetime | None = None) -> str | 
     if overdue := review_overdue_since(entry, now):
         return f"The vendor page has not been re-read since the review date of {overdue[:10]}."
     if quote_missing(entry.get("evidence_check")):
-        return "The quoted sentence is no longer on the vendor page."
+        return "A quoted sentence is no longer on the vendor page."
     if quote_unreadable(entry.get("evidence_check")):
         return "The vendor page could not be read in the last automated checks."
+    last_found = (entry.get("evidence_check") or {}).get("last_found_at")
+    if last_found and (now or datetime.now(UTC)) - datetime.fromisoformat(last_found) > timedelta(days=MAX_DAYS_SINCE_FOUND):
+        return f"The automated check last found the quoted sentences on {last_found[:10]}."
     return None
 
 
@@ -161,9 +167,10 @@ def run_scan(fetch: Callable[[list[str]], dict[str, tuple[str | None, str]]] = f
     checks = {}
     for e in entries:
         text, title = loaded[e["evidence_url"]]
-        e["evidence_check"] = checks[e["id"]] = update_record(
-            e["evidence_check"], classify_page(e["evidence_quote"], text, title), now
-        )
+        result, missing = classify_quotes(recorded_quotes(e), text, title)
+        e["evidence_check"] = checks[e["id"]] = update_record(e["evidence_check"], result, now)
+        if missing:
+            checks[e["id"]]["missing_quotes"] = missing
     atomic_write_json(CHECKS_FILE, {"checks": checks}, schema_path=None)
 
     seen = _read(SCAN_FILE, "seen", {})
@@ -184,7 +191,8 @@ def run_scan(fetch: Callable[[list[str]], dict[str, tuple[str | None, str]]] = f
         "unreadable": unreadable,
         "changes": changes,
         "quotes_not_found": [
-            {"id": e["id"], "url": e["evidence_url"], "times_in_a_row": e["evidence_check"]["consecutive_misses"]}
+            {"id": e["id"], "url": e["evidence_url"], "times_in_a_row": e["evidence_check"]["consecutive_misses"],
+             "missing": e["evidence_check"]["missing_quotes"]}
             for e in entries
             if e["evidence_check"]["result"] == NOT_FOUND
         ],

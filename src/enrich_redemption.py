@@ -1,7 +1,7 @@
 """
 Writes the hand-written redemption steps for open offers into data/offers.json.
 
-Each step states only what the vendor page said when it was read on 2026-12-30. Offers that are not
+Each step states only what the vendor page said when it was read on 2027-01-01. Offers that are not
 open have no entry here: their steps are not published. No voucher codes are stored, and the
 "cart_balance_verified" strings are expectations, not the result of a test checkout.
 
@@ -45,7 +45,7 @@ REDEMPTION_MAP = {
         "portal_name": "MongoDB University",
         "checkout_field": "Not stated on the vendor page",
         "application_flow_type": "Training Milestone Token",
-        "cart_balance_verified": "$0.00 for verified Students & Educators (FREE exam); 50% discount co-pay for general learners",
+        "cart_balance_verified": "$0.00 expected for students and educators; half price for everyone else (not test-purchased)",
         "instructions": [
             "Students and educators: join the MongoDB student or educator program from the certification page.",
             "Complete a Learning Path through that program to get the free exam.",

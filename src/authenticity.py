@@ -1088,7 +1088,7 @@ def audit_offer_authenticity(
         is_authentic = False
         offer_class = "deceptive_or_scam"
     elif final_score >= 80:
-        verdict = "VERIFIED_AUTHENTIC"
+        verdict = "VENDOR_DOMAIN_MATCHED"
         is_authentic = True
         offer_class = offer_signals["offer_authenticity_class"]
     else:

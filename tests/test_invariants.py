@@ -268,7 +268,7 @@ def test_web_dashboard_payload_sync(loaded_data, loaded_news, html_text):
     )
 
     active_count = len([o for o in offers if o.get("status") == "Active"])
-    assert re.search(rf'Active Offers</div>\s*<div class="stat-value[^"]*">{active_count}</div>', html_text), (
+    assert re.search(rf'Active Offers</div>\s*<div class="stat-value[^"]*" data-active-count>{active_count}</div>', html_text), (
         f"Stat tile Active Offers count ({active_count}) missing in dashboard"
     )
 
@@ -810,7 +810,7 @@ def test_readme_and_dashboard_redemption_sync(loaded_data, readme_text, html_tex
         "Missing redemption guide section header in README.md"
     )
     assert (
-        "| Official Redemption Portal | Checkout Field / Location | Application Flow | Expected Cost (not test-purchased) |"
+        "| Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |"
         in readme_text
     ), "Missing redemption table headers in README.md"
     assert "Verified Cart Balance" not in readme_text, "README must not claim a verified cart balance"
@@ -1041,7 +1041,7 @@ def test_inspector_run_inspection_loop_coverage(tmp_path, monkeypatch):
             {
                 "is_authentic_vendor": True,
                 "authenticity_score": 100,
-                "verdict": "VERIFIED_AUTHENTIC",
+                "verdict": "VENDOR_DOMAIN_MATCHED",
                 "summary": "Mock Verified",
                 "domain_verified": True,
                 "ssl_verified": True,

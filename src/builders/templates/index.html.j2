@@ -36,7 +36,7 @@
                 </div>
             </div>
             <nav class="nav-tabs" aria-label="Primary sections">
-                <button type="button" id="tabBtnVouchers" class="tab-btn active" onclick="switchTab('vouchers')">Vouchers (<span class="tabular-nums">{{ active_count }}</span>)</button>
+                <button type="button" id="tabBtnVouchers" class="tab-btn active" onclick="switchTab('vouchers')">Vouchers (<span class="tabular-nums" data-active-count>{{ active_count }}</span>)</button>
                 <button type="button" id="tabBtnFreebies" class="tab-btn" onclick="switchTab('freebies')">Freebies (<span class="tabular-nums">{{ freebies_open_count }}</span>)</button>
                 <button type="button" id="tabBtnNews" class="tab-btn" onclick="switchTab('news')">Vendor Engineering News (<span class="tabular-nums">{{ news_count }}</span>)</button>
                 <button type="button" id="tabBtnRedemption" class="tab-btn" onclick="switchTab('redemption')">Where &amp; How Vouchers Are Applied</button>
@@ -54,8 +54,8 @@
             <div class="summary-strip">
                 <div class="stat-tile">
                     <div class="stat-label">Active Offers</div>
-                    <div class="stat-value tabular-nums">{{ active_count }}</div>
-                    <div class="stat-detail">Backed by live vendor quotes</div>
+                    <div class="stat-value tabular-nums" data-active-count>{{ active_count }}</div>
+                    <div class="stat-detail">Each with a quoted vendor sentence</div>
                 </div>
                 <div class="stat-tile">
                     <div class="stat-label">Needs Re-Check / Closed</div>

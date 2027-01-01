@@ -46,6 +46,9 @@ jobs:
           python -m src.builders
           python -m pytest tests -n auto --dist loadscope -q
 
+      - name: Check that what is published matches its sources
+        run: python scripts/check_publish.py
+
       - name: Sync with main before committing
         run: git pull --rebase --autostash origin main
 
@@ -57,3 +60,43 @@ jobs:
           commit_user_name: "CertPulse Bot"
           commit_user_email: "actions@github.com"
           commit_author: "CertPulse Bot <actions@github.com>"
+
+  # Runs on its own schedule, so it notices when the main tracker has stopped publishing
+  site-age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Check that the live site was updated in the last 36 hours
+        run: python scripts/check_publish.py --age-only --live "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+
+  report:
+    name: Open or Close the Failure Issue
+    needs: [scan, site-age]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Report the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/report_run.py "${{ github.workflow }}" "$RESULTS" "$RUN_URL"

@@ -45,5 +45,11 @@ graph TD
    - `Expired`: a closure or retirement notice, a passed end date, or a page missing in 4 checks in a row.
    - `Historical Archive`
 
-4. **Static Generation (`src/builders/`)**:
+4. **Publish Check (`scripts/check_publish.py`)**:
+   Runs after the build and before anything is committed or deployed, and stops the run on any mismatch. It requires that each open entry has a dated quote reviewed in the last 30 days, that each open offer's quotes were found on the vendor page in the last 3 days, that every figure we print appears in a recorded quote, and that the README, the site and the data agree. After a deploy it compares the live page with the data. A pass does not mean a vendor will honour an offer.
+
+5. **When the automation stops**:
+   `scripts/report_run.py` opens a `[FAILING]` issue when a run fails and closes it after the next good run. The freebies scan also checks that the live site is less than 36 hours old. In the browser, the page itself moves offers past their review date to "Needs re-check" and shows a notice when the last check is over 3 days old.
+
+6. **Static Generation (`src/builders/`)**:
    Compiles `data/offers.json` into `README.md` and `docs/index.html` (a zero-CDN static dashboard featuring a split catalog + persistent Evidence Inspector drawer with GitHub Dark/Light themes). No hand edits are made directly to generated outputs.

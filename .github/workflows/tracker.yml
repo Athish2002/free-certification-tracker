@@ -69,6 +69,10 @@ jobs:
         run: |
           pytest tests/ -n auto --dist loadscope -v
 
+      - name: Check the recorded sources
+        run: |
+          python scripts/check_publish.py --skip-dates
+
       - name: Run E2E Test Suite
         run: |
           python tests/e2e/runner.py
@@ -140,6 +144,10 @@ jobs:
         run: |
           python tests/e2e/runner.py
 
+      - name: Check that what is published matches its sources
+        run: |
+          python scripts/check_publish.py
+
       - name: Sync remote with rebase before commit
         run: |
           git pull --rebase --autostash origin main
@@ -195,6 +203,8 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -202,3 +212,51 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  check-live:
+    name: Check the Deployed Site
+    needs: deploy-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - run: pip install -r requirements.txt
+
+      - name: Compare the live page with the data just published
+        run: python scripts/check_publish.py --live "${{ needs.deploy-pages.outputs.page_url }}"
+
+  report:
+    name: Open or Close the Failure Issue
+    needs: [test, update-and-deploy, watch-alerts, deploy-pages, check-live]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Report the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/report_run.py "${{ github.workflow }}" "$RESULTS" "$RUN_URL"

@@ -47,16 +47,11 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
         "category",
         "certification_name",
         "credential_tier",
-        "difficulty_tier",
         "eligibility",
         "url",
         "verified_vendor_url",
         "direct_verified_url",
         "status",
-        "value_usd",
-        "time_period",
-        "recurrence_pattern",
-        "application_flow_type",
         "cart_balance_verified",
         "checkout_field",
         "claim_steps",
@@ -82,8 +77,7 @@ def minify_offer_for_client(o: dict[str, Any]) -> dict[str, Any]:
     if not is_active_offer(o):
         # Steps, prices and eligibility were written for an open offer; publishing them now would mislead.
         for field in (
-            "claim_steps", "redemption_guide", "cart_balance_verified", "checkout_field",
-            "application_flow_type", "eligibility", "value_usd", "recurrence_pattern",
+            "claim_steps", "redemption_guide", "cart_balance_verified", "checkout_field", "eligibility",
         ):
             m.pop(field, None)
     m["category_tier"] = classify_offer_tier(o)

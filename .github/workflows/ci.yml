@@ -50,6 +50,9 @@ jobs:
       - name: Build the site
         run: python -m src.builders
 
+      - name: Check the recorded sources
+        run: python scripts/check_publish.py --skip-dates
+
       - name: Tests
         run: python -m pytest tests -n auto --dist loadscope -q
 

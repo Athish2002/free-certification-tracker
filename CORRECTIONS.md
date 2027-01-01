@@ -2,6 +2,20 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2027-01-01: Figures, labels and values with no recorded source
+
+**What was wrong.**
+1. **Figures had no recorded sentence behind them.** Only one sentence per offer was stored and re-checked. Other figures we printed, such as "$200", "50% off" and "30-day window" on offers and amounts on 14 freebies, were not tied to any stored sentence. The stored limit sentences of freebies were never re-checked.
+2. **The site data carried invented details for open offers.** Examples: a "$100" value and "Monthly Innovators Challenges" for Google Skills, and "Previous Promotion Wave" for an open Databricks badge. They were in the page source, not on the visible cards.
+3. **Difficulty labels ("Foundational", "Associate") and application flow names ("Training Milestone Token") were shown but were ours, not the vendor's.** Some offers also said "Global", which their pages do not state.
+4. **Records were labelled `VERIFIED_AUTHENTIC`** when only the domain and page text had been checked by a script. Records that had not been checked got the same label by default.
+
+**What changed.**
+- Every figure printed about an open offer or freebie now has to appear in a stored vendor sentence, and all stored sentences are looked for in each automated check.
+- `scripts/check_publish.py` compares the data, README and site with the recorded sources and stops a publish when they disagree.
+- The unsourced values and labels are no longer published. The record label is now `VENDOR_DOMAIN_MATCHED`, or `NOT_CHECKED`.
+- The 9 Active offers were read again on this date by an AI agent (Claude Opus 5.6), not by a person. The collapsed terms and FAQ sections of the HPE (Juniper) page were not read.
+
 ## 2027-01-01: A redirected page was shown as "Registrations Closed"
 
 **What was wrong.** When a vendor page redirected to the site's front page, the offer was marked "Registrations Closed". Red Hat Skills Assessments carried that label from 2026-12-30 to 2027-01-01, although its quoted sentence was still found on the vendor page. A redirect shows that a page moved, not that an offer ended.
