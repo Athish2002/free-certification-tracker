@@ -1,8 +1,22 @@
 {
   "$schema": "./news_schema.json",
-  "last_updated": "2026-12-31T19:59:02.825220+00:00",
-  "last_sync": "2026-12-31T19:59:02.825220+00:00",
+  "last_updated": "2027-01-01T16:47:12.588719+00:00",
+  "last_sync": "2027-01-01T16:47:12.588719+00:00",
   "news": [
+    {
+      "id": "cisco-day-12-everything-we-covered",
+      "company": "Cisco",
+      "source": "Cisco Blogs",
+      "source_domain": "blogs.cisco.com",
+      "category": "Tech Development",
+      "title": "Day 12: Everything We Covered and What to Learn Next",
+      "summary": "Explore all 12 Days of Learning topics, from AI and networking to security and automation, and find courses and tutorials to guide your next step.",
+      "published_date": "2027-01-01",
+      "date": "2027-01-01",
+      "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-12",
+      "impact_badge": "Enterprise Networking",
+      "content_fingerprint": "af5dc269e8fba915abbac570f944e3cbc9b8f15b0af3590ed3f3bd3f3c899b9f"
+    },
     {
       "id": "cisco-day-11-build-an-mcp-server-to",
       "company": "Cisco",
@@ -1388,20 +1402,6 @@
       "url": "https://blogs.cisco.com/cisco-devnet/cisco-cvds-red-hat-ansible-data-center-automation",
       "impact_badge": "Enterprise Networking",
       "content_fingerprint": "29f73104b46530388e941725c0237bbd72ada85264bb8a100190f0a72018db07"
-    },
-    {
-      "id": "google-cloud-gtig-ai-threat-tracker-agenti",
-      "company": "Google Cloud",
-      "source": "Google Cloud Blog",
-      "source_domain": "cloud.google.com",
-      "category": "Infrastructure & Silicon",
-      "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
-      "summary": "Written by: Aurora Blum, Kelli Vanderlee, Jess Xia, David Mainor Executive Summary As threat actors increasingly move beyond basic prompting to deploying autonomous multi-agent frameworks, automated vulnerability exploitation pipelines, and...",
-      "published_date": "2026-11-16",
-      "date": "2026-11-16",
-      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/",
-      "impact_badge": "Cloud Platform",
-      "content_fingerprint": "27cb21cb1dbe75fe825448a64f5016bb47829a47a7210ab2fcad32fa38c11876"
     }
   ],
   "total_items": 100
