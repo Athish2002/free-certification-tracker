@@ -16,6 +16,19 @@ DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "offers.json"
 _FREE = "$0.00 expected (per hand-maintained policy note; not test-purchased)"
 
 REDEMPTION_MAP = {
+    "oracle-oci-architect-associate": {
+        "redemption_portal": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234",
+        "portal_name": "Oracle MyLearn",
+        "checkout_field": "No voucher: the exam is marked Free",
+        "application_flow_type": "Direct Assessment Launch",
+        "cart_balance_verified": _FREE,
+        "instructions": [
+            "Create a free Oracle account, or sign in to Oracle MyLearn.",
+            "Open the learning path Become an OCI Architect Associate and choose Enroll in this path.",
+            "Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m.",
+            "Check that the exam still says Free before you register. The page gives no end date.",
+        ],
+    },
     "gcp-cloud-skills-boost": {
         "redemption_portal": "https://www.skills.google/paths",
         "portal_name": "Google Skills",

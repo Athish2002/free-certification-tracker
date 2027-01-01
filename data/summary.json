@@ -1,15 +1,15 @@
 {
-  "active": 9,
+  "active": 10,
   "review_needed": 11,
   "expired": 19,
-  "total": 42,
+  "total": 43,
   "last_updated": "2027-01-01T08:39:55.599157+00:00",
-  "last_successful_run": "2027-01-01T08:45:32.555581+00:00",
+  "last_successful_run": "2027-01-01T09:31:03.336930+00:00",
   "signals_breakdown": {
-    "dom_inspected": 29,
-    "policy_notes_attached": 42,
-    "authentic_vendors": 42,
-    "zero_dollar_confirmed": 7,
+    "dom_inspected": 30,
+    "policy_notes_attached": 43,
+    "authentic_vendors": 43,
+    "zero_dollar_confirmed": 8,
     "screenshots_captured": 28,
     "historical_archives": 13
   }

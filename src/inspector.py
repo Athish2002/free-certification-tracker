@@ -642,7 +642,7 @@ class InspectionResult(list):
 
 
 async def _wait_for_hydration_async(
-    page: Any, expected_quote: str = "", max_polls: int = 10, step_ms: int = 400
+    page: Any, expected_quote: str = "", max_polls: int = 40, step_ms: int = 400
 ) -> None:
     """Waits for Light + Shadow DOM text hydration and visible loading spinners to settle."""
     if not page or not hasattr(page, "evaluate"):
@@ -651,7 +651,12 @@ async def _wait_for_hydration_async(
         try:
             status = await page.evaluate(HYDRATION_STATUS_JS, expected_quote)
         except Exception:
-            break
+            # The page may be reloading itself (Oracle MyLearn does this once). Wait and look again.
+            try:
+                await page.wait_for_timeout(step_ms)
+            except Exception:
+                break
+            continue
         if not isinstance(status, dict):
             break
         text_len = int(status.get("textLen") or 0)

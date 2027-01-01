@@ -34,6 +34,8 @@ FOUND = "found"
 NOT_FOUND = "not_found"
 UNREADABLE = "unreadable"
 
+STILL_LOADING = re.compile(r"^\s*loading(?:\.{3}|…)\s*$", re.IGNORECASE | re.MULTILINE)
+
 # Extract visible innerText plus text from open Shadow DOM roots (e.g. Web Components on netacad.com).
 SHADOW_DOM_TEXT_JS = """() => {
     const root = document.body || document.documentElement;
@@ -244,6 +246,12 @@ def fetch_page(page: Any, url: str, timeout_ms: int = 30000, settle_ms: int = 60
             return None, ""
         page.wait_for_timeout(settle_ms)
         text = page.evaluate(SHADOW_DOM_TEXT_JS)
+        # Some vendor sites (Oracle MyLearn) fill the page in more than 10 seconds after it loads.
+        for _ in range(8):
+            if len((text or "").strip()) >= MIN_READABLE_CHARS and not STILL_LOADING.search(text):
+                break
+            page.wait_for_timeout(2000)
+            text = page.evaluate(SHADOW_DOM_TEXT_JS)
         return text, page.title()
     except Exception as err:
         logger.warning("Quote check could not load %s: %s", url, err)

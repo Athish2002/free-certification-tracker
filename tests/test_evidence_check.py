@@ -204,3 +204,66 @@ def test_catalog_check_corroborates_active_and_retired_without_demoting_unreacha
     err_counts = run_catalog_checks(err_offers, client=err_client)
     assert err_offers[0]["catalog_check"]["status"] == UNREACHABLE
     assert err_counts[UNREACHABLE] == 1
+
+
+def test_page_waits_survive_a_page_that_reloads_itself():
+    """Oracle MyLearn reloads once while opening. The wait used to stop there and record the page as empty."""
+    import asyncio
+
+    from playwright.async_api import async_playwright
+
+    from src.evidence_check import SHADOW_DOM_TEXT_JS
+    from src.inspector import _wait_for_hydration_async
+
+    quote = "You must register, attend and pass this exam. Free"
+
+    class ReloadsOnce:
+        """A real page whose first look fails the way Playwright does during a navigation."""
+
+        def __init__(self, page):
+            self.page, self.calls = page, 0
+
+        async def evaluate(self, script, arg=None):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("Execution context was destroyed, most likely because of a navigation")
+            return await self.page.evaluate(script, arg)
+
+        async def wait_for_timeout(self, ms):
+            await self.page.wait_for_timeout(ms)
+
+    async def run():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch()
+            page = await browser.new_page()
+            await page.set_content(
+                f"<p id='t'></p><script>setTimeout(() => {{ t.textContent = {quote!r} }}, 900)</script>"
+            )
+            await _wait_for_hydration_async(ReloadsOnce(page), expected_quote=quote)
+            text = await page.evaluate(SHADOW_DOM_TEXT_JS)
+            await browser.close()
+            return text
+
+    assert quote in asyncio.run(run())
+
+
+def test_exam_marked_free_on_its_own_card_counts_only_while_the_label_is_there():
+    """Oracle prints 'Free' on the exam card, not 'free exam'. Without that label the exam is not free."""
+    from src.dom_inspector import inspect_rendered_dom
+
+    quote = "Cloud Architect Associate (1Z0-0000) 1h 30m You must register and pass this exam. Free"
+    page = "MyLearn\nFree training and digital badges\nCourse 27h hands-on labs. " + "Learning path text. " * 20
+
+    def status(text, q=quote):
+        return inspect_rendered_dom(
+            rendered_text=text,
+            final_url="https://vendor.test/path",
+            original_url="https://vendor.test/path",
+            credential_tier="proctored_exam",
+            policy_type="verified_100pct_free",
+            expected_quote=q,
+        )["status"]
+
+    assert status(page + "\n" + quote) == "Active"
+    assert status(page + "\n" + quote.replace(" Free", " Buy exam")) == "Review Needed"
+    assert status(page, "Free training and digital badges") == "Review Needed"

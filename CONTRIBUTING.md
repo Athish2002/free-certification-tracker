@@ -24,7 +24,7 @@ When submitting a new offer or updating existing policy terms in `data/curated_p
    - `evidence_quote`: Exact verbatim sentence copied from that page.
    - `supporting_quotes`: Other exact sentences from the same page, one for each further figure you mention (prices, percentages, time limits). Run `python scripts/check_publish.py` to see what is missing
    - `reviewed_on`: Date the page was inspected (YYYY-MM-DD).
-   - `reviewed_by`: Your GitHub username.
+   - `reviewed_by`: Your GitHub username, or `1 person` if you do not want to be named.
    - `review_due_utc`: Date no more than 30 days after `reviewed_on`.
    - `enforce_status`: `Active`, `Review Needed`, `Registrations Closed`, or `Expired`. Use `Expired` only when a page shows the offer ended, not because it is unread.
 

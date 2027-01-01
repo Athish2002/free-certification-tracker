@@ -202,7 +202,7 @@
                         <div class="evidence-label freebie-limits">Limits, in the vendor's words</div>
                         {% for q in f.limit_quotes %}<blockquote class="evidence-quote">{{ q }}</blockquote>{% endfor %}
                         {% endif %}
-                        <div class="evidence-meta">Read {{ f.reviewed_on }} by {{ f.reviewed_by }}</div>
+                        <div class="evidence-meta">{{ "Read" if f.reviewed_by.startswith("agent:") else "Verified" }} by {{ f.reviewed_by }} on {{ f.reviewed_on }}</div>
                         {% if f.evidence_check %}<div class="evidence-meta">Automated check {{ f.evidence_check.checked_at[:10] }}: {{ {"found": "first quote found on the page", "not_found": "first quote not found on the page"}.get(f.evidence_check.result, "page could not be read") }}</div>{% endif %}
                     </div>
                     <p class="freebie-link"><a href="{{ f.evidence_url }}" target="_blank" rel="noopener" class="btn btn-primary">Open vendor page</a></p>

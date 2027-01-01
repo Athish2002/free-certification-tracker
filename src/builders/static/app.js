@@ -282,6 +282,12 @@ function sanitizeUrl(url) {
         return `<span class="badge badge-warn">${escapeHtml(statusLabel(status))}</span>`;
     }
 
+    // "Verified" is used only when a person compared the page with the quotes. An AI reading says so.
+    function readerLine(p) {
+        const who = p.reviewed_by || "unknown";
+        return `${/^(agent:|unknown$)/.test(who) ? "Read" : "Verified"} by ${who} on ${p.reviewed_on || "an unrecorded date"}`;
+    }
+
     function renderEvidenceBlock(o) {
         const ev = getPolicy(o) || {};
         const ec = o.evidence_check || {};
@@ -314,7 +320,7 @@ function sanitizeUrl(url) {
             <div class="evidence-label">What the vendor page says</div>
             <blockquote class="evidence-quote">${escapeHtml(ev.evidence_quote)}</blockquote>
             ${(ev.supporting_quotes || []).map((q) => `<blockquote class="evidence-quote">${escapeHtml(q)}</blockquote>`).join("")}
-            <div class="evidence-meta">Read <span class="tabular-nums">${escapeHtml(ev.reviewed_on || "")}</span> by ${escapeHtml(ev.reviewed_by || "unknown")} · <a href="${sanitizeUrl(ev.evidence_url)}" target="_blank" rel="noopener">open source page</a></div>
+            <div class="evidence-meta tabular-nums">${escapeHtml(readerLine(ev))} · <a href="${sanitizeUrl(ev.evidence_url)}" target="_blank" rel="noopener">open source page</a></div>
             <div class="evidence-meta tabular-nums" style="color:${checkColor};">${checkText}</div>
             ${catHtml}
         </div>`;
@@ -399,7 +405,7 @@ function sanitizeUrl(url) {
             <div class="section-header">
                 <div>
                     <h2>Exam Offers</h2>
-                    <p>Offers for proctored exams. Only those marked Active are confirmed as open.</p>
+                    <p>Offers for certification exams. Only those marked Active are confirmed as open.</p>
                 </div>
                 <span class="section-count tabular-nums">${waves.length}</span>
             </div>
@@ -549,7 +555,7 @@ function sanitizeUrl(url) {
         }
         if (quoteMetaEl) {
             quoteMetaEl.textContent = pol.reviewed_on
-                ? `Read ${pol.reviewed_on} by ${pol.reviewed_by || "unknown"}`
+                ? readerLine(pol)
                 : "Pending manual review";
         }
         if (balanceEl) balanceEl.textContent = offer.copay_terms || "See vendor page";
@@ -805,7 +811,7 @@ function sanitizeUrl(url) {
             if (quoteEl) quoteEl.textContent = pol.evidence_quote ? `"${pol.evidence_quote}"` : "No verbatim sentence recorded.";
             if (quoteMetaEl) {
                 const readLine = pol.reviewed_on
-                    ? `Read ${pol.reviewed_on} by ${pol.reviewed_by || "unknown"}`
+                    ? readerLine(pol)
                     : "Pending manual review";
                 const ec = offer.evidence_check || {};
                 let checkLine = "";

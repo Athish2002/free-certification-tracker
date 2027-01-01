@@ -395,7 +395,7 @@ def test_readme_shows_quoted_source_and_never_duplicates_an_offer():
     )
     top = md.split("<details>")[0]
     assert '"The exam is free until 31 December."' in top
-    assert "Read by A. Maintainer on 2026-11-16" in top
+    assert "Verified by A. Maintainer on 2026-11-16" in top
     assert "No quoted source recorded" in top
     assert top.count("| Cert exam-a |") == 1
     assert top.count("| Cert badge-b |") == 1

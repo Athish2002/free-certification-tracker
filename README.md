@@ -3,11 +3,11 @@
 > A list of free and discounted certification exam offers, free skill badges, and continuing education credits from vendors such as AWS, Microsoft, Google Cloud, Cisco, ISC2, Oracle, Linux Foundation / CNCF, Snowflake, Databricks, Red Hat, GitLab, Splunk, IBM and GitHub. Links point to official vendor domains and are checked automatically twice a day for reachability and closure notices. The policy notes (what is free, for whom, and any co-pay) are maintained by hand and can be out of date: always confirm the terms on the vendor's own page before relying on them.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) 
-![Active Offers](https://img.shields.io/badge/Active%20Offers-9-success.svg) 
-![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-42-blue.svg) 
-![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-2%20Active-success.svg) 
+![Active Offers](https://img.shields.io/badge/Active%20Offers-10-success.svg) 
+![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-43-blue.svg) 
+![Certification Exams](https://img.shields.io/badge/Certification%20Exams-3%20Active-success.svg) 
 ![Skill Badges](https://img.shields.io/badge/Skill%20Badges-7%20Active-blue.svg) 
-![Screenshots](https://img.shields.io/badge/Screenshots-28%2F42%20Captured-blue.svg) 
+![Screenshots](https://img.shields.io/badge/Screenshots-28%2F43%20Captured-blue.svg) 
 ![Link Checks](https://img.shields.io/badge/Link%20Checks-Twice%20Daily-blue.svg) 
 ![Automated By](https://img.shields.io/badge/Automated%20By-GitHub%20Actions-purple.svg) 
 ![Maintainer](https://img.shields.io/badge/Maintained%20By-Solo%20Developer%20(Athish%20R%20S)-blueviolet.svg) 
@@ -19,12 +19,12 @@
 
 | Metric | Value | What it means |
 | :--- | :--- | :--- |
-| **Active Offers** | **9** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
-| **Proctored Exam Offers** | **2 Active** (21 Tracked) | Free to anyone: 0. Students and educators only: 1. Discount with a co-pay: 1 |
+| **Active Offers** | **10** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
+| **Certification Exam Offers** | **3 Active** (22 Tracked) | Free to anyone: 1. Students and educators only: 1. Discount with a co-pay: 1 |
 | **Free Skill Badges & Labs** | **7 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
-| **Offers Tracked** | **42 Total** (9 Active, 20 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
+| **Offers Tracked** | **43 Total** (10 Active, 20 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
 | **Needs Re-Check** | **11** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
-| **Screenshots Captured** | **28/42 (67%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
+| **Screenshots Captured** | **28/43 (65%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
@@ -35,13 +35,12 @@
 
 ---
 
-## Time-Limited Free Exam Offers (0 Active)
-> Free or fully waived exam attempts that are open for a limited window. These are the offers that go away, so each row shows the sentence on the vendor page that states the terms.
+## Free Exam Offers (1 Active)
+> Certification exams the vendor offers at no cost. These can end without notice, so each row shows what the vendor page says and when it was last read.
 
 | Provider | Certification & Program | Category | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-
-*Nothing is listed here right now. An offer appears only when someone has recorded reading the vendor's terms (with the sentence quoted) and that check is within its review date. See the 'Needs Re-Check' list below for everything waiting on that.*
+| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | Cloud & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | — | [Vendor terms](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234): "Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) - NEW 1h 30m You must register, attend and pass this exam to receive your official credential for this certification. Learning completed: 0 minutes Free"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) |
 
 ---
 
@@ -50,8 +49,8 @@
 
 | Provider | Discount / Voucher Program | Category | Terms & Prereqs | Cost to You | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **MongoDB** | MongoDB certification exam | AI & Data | Students and educators get the exam free after a Learning Path. Everyone else gets 50% off | See vendor terms | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | [Vendor terms](https://learn.mongodb.com/pages/certification-program): "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs." "Complete a Learning Path and receive 50% off your certification exam."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://learn.mongodb.com/pages/certification-program) |
-| **Juniper Networks** | Juniper associate-level exams (JNCIA) | Networking | Anyone who passes the Voucher Assessment Test with 70% or higher | 75% off; you pay about $50 | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career." "Then schedule and complete your exam within the 30-day window before the voucher expires."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
+| **MongoDB** | MongoDB certification exam | AI & Data | Students and educators get the exam free after a Learning Path. Everyone else gets 50% off | See vendor terms | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/mongodb-developer-cert.png) | [Vendor terms](https://learn.mongodb.com/pages/certification-program): "Students and Educators can get a FREE exam by completing a Learning Path through the student and educator programs." "Complete a Learning Path and receive 50% off your certification exam."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://learn.mongodb.com/pages/certification-program) |
+| **Juniper Networks** | Juniper associate-level exams (JNCIA) | Networking | Anyone who passes the Voucher Assessment Test with 70% or higher | 75% off; you pay about $50 | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/juniper-open-learning.png) | [Vendor terms](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478): "Complete all the course modules and pass the Voucher Assessment Test with a score of 70% or higher and you will receive a 75% discount on your live exam, making it just $50 - a small investment to enhance your career." "Then schedule and complete your exam within the 30-day window before the voucher expires."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://networking-training.hpe.com/content/user_activity_info.aspx?id=11478) |
 
 ---
 
@@ -60,13 +59,13 @@
 
 | Provider | Credential & Assessment | Category | Status | Screenshot | Source of Terms | Link |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Google Cloud** | Google Skills labs (GEAR program) | Cloud & AI | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.skills.google/paths) |
-| **Snowflake** | Snowflake Hands-On Essentials badges | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!" "Each workshop requires that you submit proof of lab work and the lab work is graded by a suite of code we call DORA!"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
-| **Qualys** | Qualys certified courses | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified." "Welcome to the Qualys Certification and Training Center where you can take free training courses"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
-| **Databricks** | Generative AI Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Get up to speed on generative AI with this free on-demand training."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Amazon Web Services** | AWS Educate courses and labs | Cloud Computing | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free" "Learners as young as 13 can register for AWS Educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time." "No credit card needed"<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
-| **Databricks** | Databricks Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
-| **Linux Foundation** | Introduction to Linux (LFS101) | DevOps & Cloud Native | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Read by agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person) on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
+| **Google Cloud** | Google Skills labs (GEAR program) | Cloud & AI | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/gcp-cloud-skills-boost.png) | [Vendor terms](https://www.skills.google/paths): "Join through our no-cost subscription to unlock 35 monthly credits for hands-on learning in Google Skills."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.skills.google/paths) |
+| **Snowflake** | Snowflake Hands-On Essentials badges | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/snowflake-hands-on-essentials.png) | [Vendor terms](https://learn.snowflake.com/en/pages/hands-on-essentials-track/): "The courses in this track are free, and many of the badges are also free!" "Each workshop requires that you submit proof of lab work and the lab work is graded by a suite of code we call DORA!"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) |
+| **Qualys** | Qualys certified courses | Security | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/qualys-certified-specialist.png) | [Vendor terms](https://www.qualys.com/training): "Take free self-paced or instructor-led certified training on core Qualys topics, and get certified." "Welcome to the Qualys Certification and Training Center where you can take free training courses"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.qualys.com/training/) |
+| **Databricks** | Generative AI Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-genai-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Get up to speed on generative AI with this free on-demand training."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Amazon Web Services** | AWS Educate courses and labs | Cloud Computing | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/aws-educate-badges.png) | [Vendor terms](https://aws.amazon.com/education/awseducate/): "Build your cloud skills at your own pace, on your own time, and completely for free" "Learners as young as 13 can register for AWS Educate with just an email address, gaining access to free hands-on labs to learn and practice cloud skills in real-time." "No credit card needed"<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://aws.amazon.com/education/awseducate/) |
+| **Databricks** | Databricks Fundamentals badge | AI & Data | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/databricks-lakehouse-fundamentals.png) | [Vendor terms](https://www.databricks.com/learn/training/certification): "Get up to speed on Lakehouse by taking this free on-demand training — then earn a badge you can share on your LinkedIn profile or resume." "Certifications are proctored exams that cost $200 and measure your qualifications for a job role." "Badges are free, unproctored assessments that show what you've learned about a specific topic, such as generative AI."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://www.databricks.com/learn/training/certification) |
+| **Linux Foundation** | Introduction to Linux (LFS101) | DevOps & Cloud Native | 🟢 Active<br><sub>Terms read: 2027-01-01</sub> | [📸 Screenshot](docs/screenshots/linux-foundation-intro-linux.png) | [Vendor terms](https://training.linuxfoundation.org/training/introduction-to-linux/): "Develop a good working knowledge of Linux using both the graphical interface and command line across the major Linux distribution families with this free training course."<br><sub>Verified by 1 person on 2027-01-01; sentence still on the page at the automated check of 2027-01-01</sub> | [**Vendor Page**](https://training.linuxfoundation.org/training/introduction-to-linux/) |
 
 ---
 
@@ -215,9 +214,15 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 ---
 
 <details>
-<summary><b>📋 How to Claim (All 9 Active Offers)</b> — <i>Click to expand</i></summary>
+<summary><b>📋 How to Claim (All 10 Active Offers)</b> — <i>Click to expand</i></summary>
 
 > These steps are written by hand from the vendor pages and are not tested end to end. Vendors change their flows; follow what the vendor page says if it differs.
+
+#### Oracle Cloud Infrastructure Architect Associate: Free Exam
+- **Provider:** Oracle Cloud
+- **Eligibility:** Needs a free Oracle account. No other limit is stated on the page
+- **Steps to Claim:** Create a free Oracle account, or sign in to Oracle MyLearn. Open the learning path Become an OCI Architect Associate and choose Enroll in this path. Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m. Check that the exam still says Free before you register. The page gives no end date.
+- **Official Link:** [https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234)
 
 #### Google Skills: 35 Free Lab Credits a Month
 - **Provider:** Google Cloud
@@ -283,6 +288,7 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 
 | Provider | Certification | Official Redemption Portal | Checkout Field / Location | Expected Cost (not test-purchased) |
 | :--- | :--- | :--- | :--- | :---: |
+| **Oracle Cloud** | Oracle Cloud Infrastructure Architect Associate (1Z0-1072-26) | [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234) | `No voucher: the exam is marked Free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 | **Google Cloud** | Google Skills labs (GEAR program) | [Google Skills](https://www.skills.google/paths) | `No voucher: join with the no-cost subscription` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 | **Snowflake** | Snowflake Hands-On Essentials badges | [Snowflake University](https://learn.snowflake.com/en/pages/hands-on-essentials-track/) | `No voucher: the courses are free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 | **MongoDB** | MongoDB certification exam | [MongoDB University](https://learn.mongodb.com/pages/certification-program) | `Not stated on the vendor page` | **$0.00 expected for students and educators; half price for everyone else (not test-purchased)** |
@@ -294,7 +300,17 @@ Browse all **100** dispatches with search & category filters on the [CertPulse W
 | **Linux Foundation** | Introduction to Linux (LFS101) | [Linux Foundation Training](https://training.linuxfoundation.org/training/introduction-to-linux/) | `No voucher: the course is free` | **$0.00 expected (per hand-maintained policy note; not test-purchased)** |
 
 <details>
-<summary><b>🔍 Step-by-Step Checkout Guides (All 9 Active Offers)</b> — <i>Click to expand</i></summary>
+<summary><b>🔍 Step-by-Step Checkout Guides (All 10 Active Offers)</b> — <i>Click to expand</i></summary>
+
+#### Oracle Cloud Infrastructure Architect Associate: Free Exam
+- **Official Redemption Portal:** [Oracle MyLearn](https://mylearn.oracle.com/ou/learning-path/become-an-oci-architect-associate/162234)
+- **Checkout Field Location:** `No voucher: the exam is marked Free`
+- **Expected Cost (not test-purchased):** **$0.00 expected (per hand-maintained policy note; not test-purchased)**
+- **Checkout Steps:**
+  1. Create a free Oracle account, or sign in to Oracle MyLearn.
+  1. Open the learning path Become an OCI Architect Associate and choose Enroll in this path.
+  1. Work through the course and the practice exam. Then register for the online certification exam at the end of the path, which takes 1h 30m.
+  1. Check that the exam still says Free before you register. The page gives no end date.
 
 #### Google Skills: 35 Free Lab Credits a Month
 - **Official Redemption Portal:** [Google Skills](https://www.skills.google/paths)
@@ -463,7 +479,7 @@ flowchart TD
 ```
 
 1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.
-2. **Exams and badges kept apart**: proctored exam offers are listed separately from unproctored skill badges and learning paths.
+2. **Exams and badges kept apart**: certification exam offers are listed separately from unproctored skill badges and learning paths.
 3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds.
 4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired.
 5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains.

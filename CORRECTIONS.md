@@ -2,6 +2,12 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2027-01-01: A free Oracle exam was missing, and the README said no exam was free to anyone
+
+**What was wrong.** Oracle's MyLearn page marks the OCI Architect Associate exam (1Z0-1072-26) as Free. The tracker did not list it, and the README counted no open exam as free to anyone. The maintainer spotted it. Oracle's page fills in more than 10 seconds after it loads, which is longer than the checks waited. It also reloads itself once, which the page check recorded as an empty page, and a keyword rule read its "Free" label as free training only.
+
+**What changed.** The exam was added with the vendor's wording, read by an AI agent (Claude Opus 5.6). The checks now wait for slow and reloading pages, and accept a bare "Free" label only when the recorded wording that names the exam is on the page. Exams are listed as exams also when the vendor gives no end date, so "Time-Limited Free Exam Offers" is now "Free Exam Offers". The other 9 Active offers were confirmed by a person on this date and say "Verified by 1 person".
+
 ## 2027-01-01: Figures, labels and values with no recorded source
 
 **What was wrong.**

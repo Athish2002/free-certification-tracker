@@ -140,6 +140,12 @@ def _status_cell(o: dict[str, Any]) -> str:
     return status_text
 
 
+def reader_label(reviewed_by: str) -> str:
+    """Who compared the page with the quotes: 'Verified by 1 person' for a person, 'Read by agent:...' for an AI."""
+    who = _escape_md(reviewed_by)
+    return f"Read by {who}" if who.startswith("agent:") else f"Verified by {who}"
+
+
 def _source_cell(o: dict[str, Any]) -> str:
     """
     Markdown table cell naming where the terms come from. When a person has recorded reading the
@@ -165,7 +171,7 @@ def _source_cell(o: dict[str, Any]) -> str:
         also = "".join(f' "{_escape_md(q)}"' for q in tv.get("supporting_quotes") or [])
         return (
             f'[Vendor terms]({evidence_url}): "{_escape_md(quote)}"{also}'
-            f"<br><sub>Read by {_escape_md(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>{cat_line}"
+            f"<br><sub>{reader_label(tv['reviewed_by'])} on {_escape_md(tv['reviewed_on'])}{check}</sub>{cat_line}"
         )
     name = _escape_md(tv.get("source_name") or tv.get("truth_source_name") or f"{o.get('platform')} Policy")
     url = tv.get("source_url") or tv.get("truth_source_url") or o.get("direct_verified_url") or o.get("url")
@@ -241,7 +247,7 @@ def _freebie_lines() -> list[str]:
             check = f"; {check} at the automated check of {ec['checked_at'][:10]}" if ec else ""
             lines.append(
                 f"| **{_escape_md(f['provider'])}** | [{_escape_md(f['title'])}]({f['evidence_url']}) | {_escape_md(f['benefit'])} "
-                f"| {_escape_md(f['who'])} | \"{_escape_md(f['evidence_quote'])}\"<br><sub>Read by {_escape_md(f['reviewed_by'])} on {f['reviewed_on']}{check}</sub> "
+                f"| {_escape_md(f['who'])} | \"{_escape_md(f['evidence_quote'])}\"<br><sub>{reader_label(f['reviewed_by'])} on {f['reviewed_on']}{check}</sub> "
                 f"| {_escape_md('<br>'.join(limits)) or '—'} |"
             )
         lines.append("")
@@ -299,7 +305,11 @@ def classify_offer_tier(o: dict[str, Any]) -> str:
     if o.get("credential_tier") in ("skill_badge_lab", "secondary"):
         return "badge"
 
-    # 2. Exam Waves (Seasonal challenge waves, limited-time cohorts, annual/event windows)
+    # 2. An exam is listed as an exam, also when the vendor gives no end date.
+    if o.get("credential_tier") in ("proctored_exam", "primary"):
+        return "wave"
+
+    # 3. Exam Waves (Seasonal challenge waves, limited-time cohorts, annual/event windows)
     if (
         seas in ("periodic_challenge_wave", "annual_window", "monthly_sweepstakes", "event_driven")
         or "wave" in oid
@@ -310,7 +320,7 @@ def classify_offer_tier(o: dict[str, Any]) -> str:
     ):
         return "wave"
 
-    # 3. Free Skill Badges & Labs
+    # 4. Free Skill Badges & Labs
     return "badge"
 
 
@@ -394,7 +404,7 @@ def generate_readme(
     lines.append(f"![Active Offers](https://img.shields.io/badge/Active%20Offers-{len(active_offers)}-success.svg) ")
     lines.append(f"![Offers Tracked](https://img.shields.io/badge/Offers%20Tracked-{len(offers)}-blue.svg) ")
     lines.append(
-        f"![Proctored Exams](https://img.shields.io/badge/Proctored%20Exams-{len(active_proctored)}%20Active-success.svg) "
+        f"![Certification Exams](https://img.shields.io/badge/Certification%20Exams-{len(active_proctored)}%20Active-success.svg) "
     )
     lines.append(
         f"![Skill Badges](https://img.shields.io/badge/Skill%20Badges-{len(active_badges)}%20Active-blue.svg) "
@@ -419,7 +429,7 @@ def generate_readme(
         f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |"
     )
     lines.append(
-        f"| **Proctored Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
+        f"| **Certification Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
     )
     lines.append(
         f"| **Free Skill Badges & Labs** | **{len(active_badges)} Active** ({len(badge_offers)} Tracked) | Unproctored courses, labs and digital badges |"
@@ -453,9 +463,9 @@ def generate_readme(
     lines.append("")
     lines.append("---")
     lines.append("")
-    lines.append(f"## Time-Limited Free Exam Offers ({len(active_waves)} Active)")
+    lines.append(f"## Free Exam Offers ({len(active_waves)} Active)")
     lines.append(
-        "> Free or fully waived exam attempts that are open for a limited window. These are the offers that go away, so each row shows the sentence on the vendor page that states the terms."
+        "> Certification exams the vendor offers at no cost. These can end without notice, so each row shows what the vendor page says and when it was last read."
     )
     lines.append("")
     lines.append(
@@ -783,7 +793,7 @@ def generate_readme(
     lines.append("")
     lines.append("1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.")
     lines.append(
-        "2. **Exams and badges kept apart**: proctored exam offers are listed separately from unproctored skill badges and learning paths."
+        "2. **Exams and badges kept apart**: certification exam offers are listed separately from unproctored skill badges and learning paths."
     )
     lines.append(
         "3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."

@@ -1105,7 +1105,16 @@ def inspect_rendered_dom(
         return result
 
     # 6b. For proctored_exam offers, generic "free training/course" without exam-level waiver/discount is not Active $0
-    if credential_tier == "proctored_exam" and not has_exam_waiver:
+    # unless the recorded vendor wording, found on this page just now, itself names the exam as free
+    # (Oracle MyLearn prints a bare "Free" label on the exam's own card).
+    quote_low = (expected_quote or "").lower()
+    quoted_free_exam = (
+        live_quote_open
+        and policy_type == "verified_100pct_free"
+        and bool(re.search(r"\bexam\b", quote_low))
+        and bool(re.search(r"\bfree\b", quote_low))
+    )
+    if credential_tier == "proctored_exam" and not has_exam_waiver and not quoted_free_exam:
         result["status"] = "Review Needed"
         result["reason"] = (
             "Training / Course Gate: Free training or badge signals found without proctored exam voucher, discount, or fee waiver"
@@ -1202,7 +1211,7 @@ class HeadlessDOMInspector:
     def is_available(self) -> bool:
         return self._browser is not None
 
-    def wait_for_hydration(self, page: Any, expected_quote: str = "", max_polls: int = 10, step_ms: int = 400) -> None:
+    def wait_for_hydration(self, page: Any, expected_quote: str = "", max_polls: int = 40, step_ms: int = 400) -> None:
         """Waits for Light + Shadow DOM text hydration and visible loading spinners to settle."""
         if not page or not hasattr(page, "evaluate"):
             return
@@ -1210,7 +1219,12 @@ class HeadlessDOMInspector:
             try:
                 status = page.evaluate(HYDRATION_STATUS_JS, expected_quote)
             except Exception:
-                break
+                # The page may be reloading itself (Oracle MyLearn does this once). Wait and look again.
+                try:
+                    page.wait_for_timeout(step_ms)
+                except Exception:
+                    break
+                continue
             if not isinstance(status, dict):
                 break
             text_len = int(status.get("textLen") or 0)
