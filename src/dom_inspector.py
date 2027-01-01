@@ -1000,7 +1000,8 @@ def inspect_rendered_dom(
 
     # 5. Silent Reroute Detection in SPA Client Routing
     if is_silent_reroute(original_url, final_url):
-        result["status"] = "Registrations Closed"
+        # A moved page does not say the offer ended; someone has to look for the new address.
+        result["status"] = "Review Needed"
         result["reason"] = f"Silent Reroute: Navigated from deep promo to root ({final_url})"
         result["zero_dollar_confirmed"] = False
         result["matched_phrase"] = "silent_reroute_to_root"

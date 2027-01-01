@@ -418,7 +418,7 @@ def inspect_url_with_retry(
                 # 4. Check for Silent Reroutes
                 if check_silent_reroute(url, final_url):
                     return (
-                        "Registrations Closed",
+                        "Review Needed",
                         f"Silent Reroute: Redirected to generic root ({final_url})",
                         final_url,
                         auth_result,

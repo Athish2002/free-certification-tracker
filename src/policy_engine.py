@@ -592,7 +592,7 @@ def _is_live_closure(status: Any, notes: str) -> bool:
     Older runs also wrote "Expired" for pages that were only unread or unreadable; those are not closures.
     """
     return status in ("Expired", "Registrations Closed", "Broken Link") and not notes.startswith(
-        ("Policy note:", "Retired (Unreviewed", "Retired (Unreadable", "Retired (Quoted Page Unreadable")
+        ("Policy note:", "Silent Reroute:", "Retired (Unreviewed", "Retired (Unreadable", "Retired (Quoted Page Unreadable")
     )
 
 

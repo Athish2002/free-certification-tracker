@@ -41,7 +41,7 @@ def _create_mock_offers_file(tmp_path: Path, count: int = 10) -> Path:
                 "credential_tier": "certification_exam",
                 "url": f"https://learn.microsoft.com/credentials/certifications/azure-fundamentals-{i + 1}",
                 "status": "Active",
-                "expiry_date": "2026-12-31",
+                "expiry_date": "2099-12-31",
             }
         )
     data = {"$schema": "./schema.json", "last_updated": "2026-10-23T00:00:00Z", "total_offers": count, "offers": offers}

@@ -2,6 +2,12 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2027-01-01: A redirected page was shown as "Registrations Closed"
+
+**What was wrong.** When a vendor page redirected to the site's front page, the offer was marked "Registrations Closed". Red Hat Skills Assessments carried that label from 2026-12-30 to 2027-01-01, although its quoted sentence was still found on the vendor page. A redirect shows that a page moved, not that an offer ended.
+
+**What changed.** A redirect to a front page now gives "Needs re-check" (`src/dom_inspector.py`, `src/inspector.py`, `src/policy_engine.py`), and the Red Hat entry was moved back.
+
 ## 2026-12-30: Open offers marked Expired, unsupported titles and steps, and past campaigns with no source
 
 **What was wrong.**

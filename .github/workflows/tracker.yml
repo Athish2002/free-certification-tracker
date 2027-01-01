@@ -86,6 +86,8 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v7
         with:
+          # A queued run must start from the data the previous run committed, not from its trigger commit
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python

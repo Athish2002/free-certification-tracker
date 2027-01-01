@@ -674,6 +674,10 @@ def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
         assert summary["corrections_applied"] == 2
         assert by_id[rec_oid]["status"] == "Active"
 
+        moved = {**offers[0], "status": "Registrations Closed", "inspection_notes": "Silent Reroute: Navigated to root"}
+        result, _ = enrich_with_policy_notes([moved], strict_enforcement=True)
+        assert result[0]["status"] == "Review Needed", "a redirect does not show that an offer closed"
+
         for status, notes in (
             ("Registrations Closed", "Closure Invariant: registrations closed"),
             ("Expired", "Retired (Broken Link x4): HTTP 404"),

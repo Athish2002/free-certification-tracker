@@ -887,7 +887,7 @@ def test_headless_dom_inspector_invariant_logic():
         final_url="https://cloud.vendor.com/en-us",
         original_url="https://cloud.vendor.com/promo/free-voucher-challenge",
     )
-    assert res["status"] == "Registrations Closed"
+    assert res["status"] == "Review Needed"
     assert res["category"] == "silent_reroute"
 
     # 6. Authentic Active Offer Signal

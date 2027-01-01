@@ -181,7 +181,7 @@ def test_catalog_check_corroborates_active_and_retired_without_demoting_unreacha
                 "zero_dollar_confirmed": True,
                 "reviewed_on": "2026-12-18",
                 "reviewed_by": "agent:Test",
-                "review_due_utc": "2027-01-17T00:00:00Z",
+                "review_due_utc": "2099-12-31T00:00:00Z",
                 "evidence_url": "https://learn.microsoft.com/en-us/credentials/",
                 "evidence_quote": "Microsoft Certified credential.",
             }

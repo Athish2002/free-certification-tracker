@@ -425,7 +425,7 @@ class TestAsyncConcurrencyAndChaosIsolation:
                 "credential_tier": "certification_exam",
                 "url": f"https://learn.microsoft.com/credentials/{i}",
                 "status": "Active",
-                "expiry_date": "2026-12-31",
+                "expiry_date": "2099-12-31",
             }
             for i in range(10)
         ]
@@ -482,7 +482,7 @@ class TestAsyncConcurrencyAndChaosIsolation:
                 "credential_tier": "certification_exam",
                 "url": f"https://aws.amazon.com/certification/{i}",
                 "status": "Active",
-                "expiry_date": "2026-12-31",
+                "expiry_date": "2099-12-31",
             }
             for i in range(8)
         ]
