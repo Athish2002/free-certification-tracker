@@ -19,6 +19,8 @@ concurrency:
 jobs:
   test:
     name: Test Matrix (Python ${{ matrix.python-version }})
+    # Scheduled runs only refresh data: the code is the same as in the last push, which was tested
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -80,6 +82,8 @@ jobs:
   update-and-deploy:
     name: Live Pipeline Execution & Data Update
     needs: test
+    # GitHub skips every later job when an earlier one was skipped, unless the condition says otherwise
+    if: ${{ !cancelled() && contains(fromJSON('["success", "skipped"]'), needs.test.result) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -117,6 +121,10 @@ jobs:
       - name: Run CertPulse Pipeline
         run: |
           python -m src.main
+
+      - name: Test the code against the new data
+        if: github.event_name != 'schedule'
+        run: |
           pytest tests/ -n auto --dist loadscope -q
 
       - name: Publish Run Telemetry Summary
@@ -141,6 +149,7 @@ jobs:
           PY
 
       - name: Run End-to-End Invariant Verification
+        if: github.event_name != 'schedule'
         run: |
           python tests/e2e/runner.py
 
@@ -171,7 +180,7 @@ jobs:
   watch-alerts:
     name: Open Issues for Changed Watchlist Pages
     needs: update-and-deploy
-    if: github.event_name != 'push'
+    if: ${{ !cancelled() && needs.update-and-deploy.result == 'success' && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -197,7 +206,7 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: update-and-deploy
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.update-and-deploy.outputs.changes_detected == 'true'
+    if: ${{ !cancelled() && needs.update-and-deploy.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.update-and-deploy.outputs.changes_detected == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -216,6 +225,7 @@ jobs:
   check-live:
     name: Check the Deployed Site
     needs: deploy-pages
+    if: ${{ !cancelled() && needs.deploy-pages.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

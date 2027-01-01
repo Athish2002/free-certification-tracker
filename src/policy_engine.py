@@ -25,6 +25,8 @@ from src.evidence_check import (
     quote_missing_note as _quote_missing_note,
     quote_unreadable as _quote_unreadable,
     quote_unreadable_note as _quote_unreadable_note,
+    wording_lapsed_note,
+    wording_lapsed_since,
 )
 
 logger = logging.getLogger("certpulse.policy_engine")
@@ -60,7 +62,6 @@ class CuratedPolicyModel(BaseModel):
     enforce_status: str | None = None
     zero_dollar_confirmed: bool = False
     valid_through_utc: str | None = None
-    review_due_utc: str | None = None
     canonical_direct_url: str | None = None
     is_historical_archive: bool = False
     archive_url: str | None = Field(None, description="Archive or Wayback link for historical campaigns")
@@ -118,7 +119,6 @@ _EMBEDDED_POLICY_FALLBACK: dict[str, dict[str, Any]] = {
         "enforce_status": "Registrations Closed",
         "zero_dollar_confirmed": False,
         "valid_through_utc": "2026-12-31T23:59:59Z",
-        "review_due_utc": "2026-11-01T00:00:00Z",
     },
 }
 
@@ -153,58 +153,10 @@ CURATED_POLICY_OVERRIDES: dict[str, dict[str, Any]] = load_curated_policies()
 for _policy_key, _policy_entry in CURATED_POLICY_OVERRIDES.items():
     if _policy_entry.get("is_historical_archive") or _policy_entry.get("policy_type") == POLICY_HISTORICAL_EVENT_WAVE:
         _policy_entry.setdefault("valid_through_utc", "2026-06-30T23:59:59Z")
-        _policy_entry.setdefault("review_due_utc", "2026-06-01T00:00:00Z")
     elif _policy_entry.get("policy_type") == POLICY_ANNUAL_WINDOW_CLOSED:
         _policy_entry.setdefault("valid_through_utc", "2027-04-01T00:00:00Z")
-        _policy_entry.setdefault("review_due_utc", "2027-03-15T00:00:00Z")
     else:
         _policy_entry.setdefault("valid_through_utc", "2026-12-31T23:59:59Z")
-        _policy_entry.setdefault("review_due_utc", "2026-11-01T00:00:00Z")
-
-
-def review_overdue_since(policy_entry: dict[str, Any] | None, now: datetime | None = None) -> str | None:
-    """
-    Returns the review_due_utc string when a hand-maintained policy is past its review date,
-    otherwise None. Unparseable or missing dates are treated as not overdue.
-    """
-    if not policy_entry:
-        return None
-    review_due_str = policy_entry.get("review_due_utc")
-    if not review_due_str or not isinstance(review_due_str, str):
-        return None
-    try:
-        due_dt = datetime.fromisoformat(review_due_str.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if due_dt.tzinfo is None:
-        due_dt = due_dt.replace(tzinfo=UTC)
-    current = now or datetime.now(UTC)
-    return review_due_str if current > due_dt else None
-
-
-def review_due_soon(
-    policy_entry: dict[str, Any] | None, warn_days: int = 5, now: datetime | None = None
-) -> int | None:
-    """
-    Returns whole days remaining (>= 0) when a hand-maintained policy's review_due_utc is within
-    `warn_days` days of expiring and not yet overdue; otherwise None.
-    """
-    if not policy_entry:
-        return None
-    review_due_str = policy_entry.get("review_due_utc")
-    if not review_due_str or not isinstance(review_due_str, str):
-        return None
-    try:
-        due_dt = datetime.fromisoformat(review_due_str.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if due_dt.tzinfo is None:
-        due_dt = due_dt.replace(tzinfo=UTC)
-    current = now or datetime.now(UTC)
-    if current > due_dt:
-        return None
-    delta_days = (due_dt - current).days
-    return delta_days if 0 <= delta_days <= warn_days else None
 
 
 EVIDENCE_FIELDS: tuple[str, ...] = ("reviewed_by", "reviewed_on", "evidence_url", "evidence_quote")
@@ -232,14 +184,6 @@ def missing_evidence_note(missing: list[str]) -> str:
     return (
         "No Recorded Check: nobody has recorded reading the vendor terms for this offer "
         f"(missing: {', '.join(missing)}). Not shown as Active until a quoted source is added."
-    )
-
-
-def review_overdue_note(review_due_str: str) -> str:
-    """Inspection note attached to an offer whose curated policy is overdue for review."""
-    return (
-        "Policy Review Overdue: the hand-maintained policy for this offer has been overdue for review "
-        f"since {review_due_str[:10]}. Not shown as Active until a maintainer re-checks it."
     )
 
 
@@ -415,7 +359,6 @@ def derive_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
         "canonical_direct_url",
         "is_historical_archive",
         "valid_through_utc",
-        "review_due_utc",
         "archive_url",
         *EVIDENCE_FIELDS,
     ]:
@@ -516,7 +459,6 @@ def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
             "checked_at": now_iso,
             "is_misleading": False,
             "valid_through_utc": None,
-            "review_due_utc": None,
             "confidence_downgraded": False,
         }
 
@@ -528,7 +470,6 @@ def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
     notes = policy_entry.get("verdict_notes") or ""
 
     valid_through_str = policy_entry.get("valid_through_utc")
-    review_due_str = policy_entry.get("review_due_utc")
     is_stale_policy = False
     if valid_through_str:
         try:
@@ -581,8 +522,6 @@ def apply_policy_note(offer: dict[str, Any]) -> dict[str, Any]:
         "is_misleading": is_misleading,
         "misleading_reasons": misleading_reasons,
         "valid_through_utc": valid_through_str,
-        "review_due_utc": review_due_str,
-        "review_overdue": review_overdue_since(policy_entry) is not None,
         "confidence_downgraded": is_stale_policy,
         **{field: policy_entry.get(field) for field in EVIDENCE_FIELDS},
         "supporting_quotes": policy_entry.get("supporting_quotes") or [],
@@ -599,6 +538,11 @@ def _is_live_closure(status: Any, notes: str) -> bool:
     )
 
 
+# The inspector saw no offer wording, which also happens when a page loads only in part. The quote check
+# decides instead: it takes an offer down after two misses in a row.
+NO_OFFER_WORDING_PREFIXES = ("DOM Catalog Check:", "Training / Course Gate:", "Normal Certification Site:", "DOM failed affirmative check:")
+
+
 def enrich_with_policy_notes(
     offers: list[dict[str, Any]], strict_enforcement: bool = True
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -609,7 +553,7 @@ def enrich_with_policy_notes(
     enriched: list[dict[str, Any]] = []
     corrections_applied = 0
     policy_counts: dict[str, int] = {}
-    policy_hold_prefixes = ("No Recorded Check:", "Policy Review Overdue:", "Quote Missing:", "Quoted Source Gone:", "Policy note:")
+    policy_hold_prefixes = ("No Recorded Check:", "Policy Review Overdue:", "Wording Not Seen Lately:", "Quote Missing:", "Quoted Source Gone:", "Policy note:")
     screenshots_dir = CURATED_POLICIES_PATH.parent.parent / "docs" / "screenshots"
 
     for raw_offer in offers:
@@ -630,27 +574,16 @@ def enrich_with_policy_notes(
         if strict_enforcement and reg_entry:
             # Enforce status corrections (never promote live link/closure failures back to Active)
             enforced_status = reg_entry.get("enforce_status")
-            overdue_since = review_overdue_since(reg_entry)
             current_status = offer.get("status")
             orig_status = current_status
             current_notes = str(offer.get("inspection_notes") or "")
             ec = offer.get("evidence_check")
+            lapsed_since = wording_lapsed_since(reg_entry, ec)
             was_broken_or_unreadable = orig_status in ("Broken Link", "Server Error") or (
                 current_notes.startswith(("DOM Render Invariant:", "Quoted Page Unreadable:", "Retired (Broken"))
                 or (offer.get("authenticity_details") or {}).get("offer_authenticity_class") == "unreadable_or_empty"
             )
-            if overdue_since and enforced_status == "Active":
-                # A hand-maintained policy past its review date cannot keep an offer Active.
-                overdue_note = review_overdue_note(overdue_since)
-                if current_status != "Review Needed" or current_notes != overdue_note:
-                    logger.warning(
-                        f"[POLICY ENFORCEMENT] Policy for '{offer.get('title')}' overdue for review since "
-                        f"{overdue_since}; status '{current_status}' -> 'Review Needed'"
-                    )
-                    offer["status"] = "Review Needed"
-                    offer["inspection_notes"] = overdue_note
-                    corrections_applied += 1
-            elif enforced_status == "Active" and oid in CURATED_POLICY_OVERRIDES and missing_evidence_fields(reg_entry):
+            if enforced_status == "Active" and oid in CURATED_POLICY_OVERRIDES and missing_evidence_fields(reg_entry):
                 # A curated policy with no recorded manual check cannot keep an offer Active.
                 evidence_note = missing_evidence_note(missing_evidence_fields(reg_entry))
                 if current_status != "Review Needed" or current_notes != evidence_note:
@@ -681,6 +614,12 @@ def enrich_with_policy_notes(
                     offer["status"] = "Review Needed"
                     offer["inspection_notes"] = unreadable_note
                     corrections_applied += 1
+            elif enforced_status == "Active" and lapsed_since:
+                lapsed_note = wording_lapsed_note(lapsed_since)
+                if current_status != "Review Needed" or current_notes != lapsed_note:
+                    offer["status"] = "Review Needed"
+                    offer["inspection_notes"] = lapsed_note
+                    corrections_applied += 1
             elif (
                 enforced_status
                 and enforced_status != "Active"
@@ -702,7 +641,8 @@ def enrich_with_policy_notes(
                 catalog_recovered = isinstance(cc, dict) and cc.get("status") == "listed_active"
                 liftable_prefixes = (
                     policy_hold_prefixes
-                    + (("Quoted Page Unreadable:",) if quote_recovered else ())
+                    + NO_OFFER_WORDING_PREFIXES
+                    + (("Quoted Page Unreadable:", "Page check passed", "Link recovered") if quote_recovered else ())
                     + (("Catalog Retirement Notice:",) if catalog_recovered else ())
                 )
                 can_lift_hold = (
@@ -752,7 +692,7 @@ def enrich_with_policy_notes(
                 req_zd = (
                     offer.get("status") == "Active"
                     and bool(reg_entry.get("zero_dollar_confirmed"))
-                    and not (overdue_since and reg_entry.get("enforce_status") == "Active")
+                    and not (lapsed_since and reg_entry.get("enforce_status") == "Active")
                     and not (oid in CURATED_POLICY_OVERRIDES and missing_evidence_fields(reg_entry))
                     and not _quote_missing(ec)
                     and not _quote_unreadable(ec)

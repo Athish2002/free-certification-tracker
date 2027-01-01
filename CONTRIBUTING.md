@@ -25,7 +25,6 @@ When submitting a new offer or updating existing policy terms in `data/curated_p
    - `supporting_quotes`: Other exact sentences from the same page, one for each further figure you mention (prices, percentages, time limits). Run `python scripts/check_publish.py` to see what is missing
    - `reviewed_on`: Date the page was inspected (YYYY-MM-DD).
    - `reviewed_by`: Your GitHub username, or `1 person` if you do not want to be named.
-   - `review_due_utc`: Date no more than 30 days after `reviewed_on`.
    - `enforce_status`: `Active`, `Review Needed`, `Registrations Closed`, or `Expired`. Use `Expired` only when a page shows the offer ended, not because it is unread.
 
 ---
@@ -34,7 +33,7 @@ When submitting a new offer or updating existing policy terms in `data/curated_p
 
 ### Freebies
 
-Credits, student plans and free tiers that are not certifications go in `data/freebies.json`, under the same rules: load the vendor page, copy the exact sentence, and set `review_due_utc` no more than 30 days after `reviewed_on`. Put the catches in `limit_quotes` (vendor's words) or `note`. Pages worth watching that have no quotable terms go in `data/freebies_watch.json`.
+Credits, student plans and free tiers that are not certifications go in `data/freebies.json`, under the same rules: load the vendor page, copy the exact sentence, and record who read it and when. Put the catches in `limit_quotes` (vendor's words) or `note`. Pages worth watching that have no quotable terms go in `data/freebies_watch.json`.
 
 `python scripts/scan_freebies.py` re-reads all those pages and reports lost quotes and new offer wording. `.github/workflows/freebies-scan.yml` runs it daily. It never adds or edits an entry.
 

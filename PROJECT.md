@@ -5,7 +5,7 @@
 ## Repository Layout
 
 - `src/models.py`: Pydantic V2 schemas for offers, visual proof metadata, candidate leads, and the offers database container.
-- `src/policy_engine.py`: Loads hand-maintained rules from `data/curated_policies.json`, enforces review expiry (<= 30 days) and required evidence fields (`reviewed_by`, `reviewed_on`, `evidence_url`, `evidence_quote`), detects closed windows and co-pays, and checks collection invariants.
+- `src/policy_engine.py`: Loads hand-maintained rules from `data/curated_policies.json`, requires the evidence fields (`reviewed_by`, `reviewed_on`, `evidence_url`, `evidence_quote`), keeps an offer open only while its quotes are still found, detects closed windows and co-pays, and checks collection invariants.
 - `src/evidence_check.py`: Headless Chromium quote checker (including open Shadow DOM text, section heading extraction, and paragraph SHA-256 hashing) verifying whether recorded vendor quotes remain present on `evidence_url` (`MISSES_BEFORE_DEMOTION = 2`; HTTP errors and unhydrated pages marked `unreadable`).
 - `src/catalog_check.py`: Unauthenticated public vendor JSON catalog corroboration (Microsoft Learn Catalog API and Credly public org catalogs) checking credential existence and retirement status only (never pricing).
 - `src/dom_inspector.py`: Single-context Playwright inspection engine, cookie overlay dismissal, Pillow anti-blank screenshot checks (`is_blank_or_invalid_png`), and weekly capture age caching (`docs/screenshots/<id>.png`).
@@ -19,13 +19,13 @@
   - `html_builder.py` + `templates/index.html.j2` + `static/styles.css` + `static/app.js`: Jinja2 static dashboard compiler (zero external CSS CDNs) with a split catalog + persistent Evidence Inspector drawer.
   - `readme_builder.py`: Generates `README.md` with timezone timestamps, quoted sources, and top 10 latest engineering news items.
   - `theme_engine.py` & `client_bundle.py`: GitHub Dark/Light design tokens and frontend asset loaders.
-- `scripts/open_watch_issues.py`: Opens or updates `[WATCH]` issues for watchlist page diffs and 5-day pre-expiry `[REVIEW DUE]` alerts for Active offers.
+- `scripts/open_watch_issues.py`: Opens or updates `[WATCH]` issues for watchlist page diffs and `[RE-READ]` alerts for offers whose quoted wording is gone.
 - `src/main.py`: CLI orchestrator running candidate triage, single-pass Playwright inspection, quote verification, public catalog corroboration, policy enforcement, watchlist checks, `data/run_telemetry.json`, news sync, and `build_all`.
 
 ## Data Files
 
 - `data/offers.json` & `data/schema.json`: Tracked catalog validated on write via `atomic_write_json`.
-- `data/curated_policies.json`: Hand-maintained terms, co-pay flags, canonical links, review dates, and verbatim vendor quotes.
+- `data/curated_policies.json`: Hand-maintained terms, co-pay flags, canonical links, and verbatim vendor quotes.
 - `data/summary.json` & `data/run_telemetry.json`: Computed build counts and latest pipeline telemetry snapshot.
 - `docs/index.html` & `README.md`: Build outputs regenerated solely via `python -m src.builders`.
 

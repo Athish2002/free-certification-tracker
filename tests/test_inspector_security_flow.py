@@ -536,8 +536,6 @@ def test_policy_engine_unreviewed_offer_never_becomes_expired():
     today = datetime.now(UTC).date()
     old_date = (today - timedelta(days=10)).isoformat()
     recent_date = (today - timedelta(days=3)).isoformat()
-    past_due = (today - timedelta(days=1)).strftime("%Y-%m-%dT00:00:00Z")
-    future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
 
     old_oid = "test-unreviewed-old"
     recent_oid = "test-unreviewed-recent"
@@ -553,7 +551,6 @@ def test_policy_engine_unreviewed_offer_never_becomes_expired():
             "enforce_status": "Review Needed",
             "zero_dollar_confirmed": False,
             "reviewed_on": old_date,
-            "review_due_utc": past_due,
         }
         POLICY_REGISTRY[recent_oid] = {
             "provider": "Test",
@@ -564,7 +561,6 @@ def test_policy_engine_unreviewed_offer_never_becomes_expired():
             "enforce_status": "Review Needed",
             "zero_dollar_confirmed": False,
             "reviewed_on": recent_date,
-            "review_due_utc": future_due,
         }
         offers = [
             {
@@ -614,7 +610,6 @@ def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
 
     today = datetime.now(UTC).date()
     old_date = (today - timedelta(days=12)).isoformat()
-    future_due = (today + timedelta(days=20)).strftime("%Y-%m-%dT00:00:00Z")
 
     churn_oid = "test-retired-churn"
     rec_oid = "test-quote-recovered"
@@ -629,7 +624,6 @@ def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
             "enforce_status": "Review Needed",
             "zero_dollar_confirmed": False,
             "reviewed_on": old_date,
-            "review_due_utc": future_due,
             "verdict_notes": "Periodic sprints.",
         }
         POLICY_REGISTRY[rec_oid] = {
@@ -641,7 +635,6 @@ def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
             "enforce_status": "Active",
             "zero_dollar_confirmed": False,
             "reviewed_on": old_date,
-            "review_due_utc": future_due,
             "reviewed_by": "agent:Test",
             "evidence_url": "https://example.com/cert",
             "evidence_quote": "Free exam for students.",
@@ -664,7 +657,7 @@ def test_policy_engine_undoes_unreviewed_expiry_but_keeps_real_closures():
                 "status": "Review Needed",
                 "eligibility": "Students",
                 "inspection_notes": "Quoted Page Unreadable: failed in 2 checks.",
-                "evidence_check": {"result": "found", "consecutive_misses": 0, "consecutive_unreadable": 0},
+                "evidence_check": {"result": "found", "consecutive_misses": 0, "consecutive_unreadable": 0, "last_found_at": today.isoformat()},
                 "url": "https://example.com/cert",
             },
         ]
@@ -723,29 +716,50 @@ def test_maintenance_banner_ignored_when_live_evidence_quote_open():
     assert res_closed["status"] in ("Registrations Closed", "Expired")
 
 
-def test_review_due_soon_and_pre_expiry_issue_alert(tmp_path):
-    """review_due_soon flags Active policies within 5 days; open_watch_issues formats [REVIEW DUE] dry-run output."""
+def test_offer_stays_active_only_while_its_wording_is_found():
+    """An old reading keeps an offer Active while the sentence is still found, and not once the checks stop finding it."""
     from datetime import timedelta
 
-    from scripts.open_watch_issues import format_review_due_body
-    from src.policy_engine import review_due_soon
+    from scripts.open_watch_issues import format_lost_wording_body
+    from src.policy_engine import POLICY_REGISTRY, enrich_with_policy_notes
 
-    now = datetime(2026, 12, 21, 0, 0, tzinfo=UTC)
-    assert review_due_soon({"review_due_utc": (now + timedelta(days=3)).isoformat()}, warn_days=5, now=now) == 3
-    assert review_due_soon({"review_due_utc": (now + timedelta(days=12)).isoformat()}, warn_days=5, now=now) is None
-    assert review_due_soon({"review_due_utc": (now - timedelta(days=1)).isoformat()}, warn_days=5, now=now) is None
+    now = datetime.now(UTC)
+    oid = "test-wording-window"
+    POLICY_REGISTRY[oid] = {
+        "provider": "Test",
+        "exam_name": "Wording Window",
+        "policy_type": "free_unproctored_badge",
+        "real_exam_cost_usd": 0.0,
+        "verified_discount_pct": 100,
+        "enforce_status": "Active",
+        "reviewed_on": (now - timedelta(days=90)).date().isoformat(),
+        "reviewed_by": "agent:Test",
+        "evidence_url": "https://example.com/cert",
+        "evidence_quote": "Free for everyone.",
+        "verdict_notes": "Free.",
+    }
 
-    body = format_review_due_body(
-        [
-            {
-                "id": "aws-educate-badges",
-                "title": "AWS Educate",
-                "review_due_utc": "2026-12-26T00:00:00Z",
-                "days_remaining": 5,
-                "evidence_url": "https://aws.amazon.com/education/awseducate/",
-            }
-        ]
-    )
-    assert "aws-educate-badges" in body
-    assert "2026-12-26" in body
-    assert "https://aws.amazon.com/education/awseducate/" in body
+    def status_after(days, status="Active", notes=""):
+        check = {"result": "found", "last_found_at": (now - timedelta(days=days)).isoformat()} if days is not None else None
+        offer = {"id": oid, "title": "T", "platform": "Test", "status": status, "url": "https://example.com/cert", "evidence_check": check, "inspection_notes": notes}
+        return enrich_with_policy_notes([offer])[0][0]
+
+    try:
+        assert status_after(1)["status"] == "Active"
+        lapsed = status_after(5)
+        assert lapsed["status"] == "Review Needed"
+        assert lapsed["inspection_notes"].startswith("Wording Not Seen Lately:")
+        assert status_after(None)["status"] == "Review Needed"
+        assert status_after(0, "Review Needed", lapsed["inspection_notes"])["status"] == "Active"
+
+        # A page that loaded only in part once does not take the offer down, and a good page brings it back.
+        assert status_after(0, "Review Needed", "DOM Catalog Check: No active free voucher")["status"] == "Active"
+        assert status_after(0, "Review Needed", "Page check passed; awaiting human quote review")["status"] == "Active"
+        # Prices on the page, and closures, still need a person.
+        assert status_after(0, "Review Needed", "Catalog Pricing Invariant: paid exam")["status"] == "Review Needed"
+        assert status_after(0, "Registrations Closed", "Closure Invariant: closed")["status"] == "Registrations Closed"
+    finally:
+        POLICY_REGISTRY.pop(oid, None)
+
+    body = format_lost_wording_body([{"id": "x", "title": "T", "evidence_url": "https://example.com/cert", "reason": "Quoted Source Gone"}])
+    assert "**x**" in body and "https://example.com/cert" in body and "Quoted Source Gone" in body

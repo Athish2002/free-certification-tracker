@@ -25,16 +25,16 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+import jsonschema
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.authenticity import is_domain_authorized  # noqa: E402
-from src.evidence_check import recorded_quotes  # noqa: E402
+from src.evidence_check import MAX_DAYS_SINCE_FOUND, recorded_quotes  # noqa: E402
 from src.freebies import load_freebies  # noqa: E402
-from src.policy_engine import missing_evidence_fields, review_overdue_since  # noqa: E402
+from src.policy_engine import missing_evidence_fields  # noqa: E402
 
-MAX_REVIEW_DAYS = 30
-MAX_DAYS_SINCE_FOUND = 3
 MIN_QUOTE_CHARS = 20
 
 OFFER_TEXT = ("title", "certification_name", "eligibility", "claim_steps", "checkout_field", "cart_balance_verified", "copay_terms")
@@ -68,23 +68,18 @@ def _parse(stamp: Any) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
-def check_source(name: str, source: dict[str, Any], texts: list[str], now: datetime, skip_dates: bool = False) -> list[str]:
-    """Problems with one open entry: its source, its review dates, and the claims in the text we print about it."""
+def check_source(name: str, source: dict[str, Any], texts: list[str], now: datetime) -> list[str]:
+    """Problems with one open entry: its source, and the claims in the text we print about it."""
     if missing := missing_evidence_fields(source):
         return [f"{name}: open without {', '.join(missing)}"]
     problems = []
     if len(source["evidence_quote"].strip()) < MIN_QUOTE_CHARS:
         problems.append(f"{name}: the quoted sentence is too short to state any terms")
-    read_on, due = _parse(source["reviewed_on"]), _parse(source.get("review_due_utc"))
-    if read_on is None or due is None:
-        problems.append(f"{name}: reviewed_on or review_due_utc is not a date")
-    else:
-        if read_on > now + timedelta(days=1):
-            problems.append(f"{name}: reviewed_on is in the future")
-        if due - read_on > timedelta(days=MAX_REVIEW_DAYS):
-            problems.append(f"{name}: review is due more than {MAX_REVIEW_DAYS} days after the page was read")
-    if not skip_dates and review_overdue_since(source, now):
-        problems.append(f"{name}: still open after its review date")
+    read_on = _parse(source["reviewed_on"])
+    if read_on is None:
+        problems.append(f"{name}: reviewed_on is not a date")
+    elif read_on > now + timedelta(days=1):
+        problems.append(f"{name}: reviewed_on is in the future")
     sourced = figures(" ".join(recorded_quotes(source)))
     for text in texts:
         for kind, value in sorted(figures(text) - sourced):
@@ -108,7 +103,7 @@ def check_offers(offers: list[dict[str, Any]], now: datetime, skip_dates: bool =
         guide = o.get("redemption_guide") or {}
         texts = [o.get(f) for f in OFFER_TEXT] + [policy.get("verdict_notes"), guide.get("field_location"), guide.get("verified_cart_balance")]
         texts += guide.get("instructions") or []
-        problems += check_source(name, policy, [t for t in texts if t], now, skip_dates)
+        problems += check_source(name, policy, [t for t in texts if t], now)
         for url in (policy.get("evidence_url"), o.get("direct_verified_url") or o.get("url"), guide.get("portal_url")):
             if url and not (url.startswith("https://") and is_domain_authorized(urlsplit(url).hostname or "", o.get("platform", ""))):
                 problems.append(f"{name}: links to {url}, which is not an HTTPS page on a known vendor domain")
@@ -167,10 +162,16 @@ def check_files(root: Path = ROOT, now: datetime | None = None, skip_dates: bool
     data = json.loads((root / "data/offers.json").read_text(encoding="utf-8"))["offers"]
     summary = json.loads((root / "data/summary.json").read_text(encoding="utf-8"))
     freebies = load_freebies(now)
-    problems = check_offers(embedded_offers(page), now, skip_dates)
+    problems = []
+    for name, schema in (("offers.json", "schema.json"), ("news.json", "news_schema.json")):
+        try:
+            jsonschema.validate(*(json.loads((root / "data" / f).read_text(encoding="utf-8")) for f in (name, schema)))
+        except jsonschema.ValidationError as err:
+            problems.append(f"{name} does not match {schema}: {err.message[:160]}")
+    problems += check_offers(embedded_offers(page), now, skip_dates)
     for f in freebies:
         if not f["recheck_reason"]:
-            problems += check_source(f["id"], f, [f[k] for k in FREEBIE_TEXT if f.get(k)], now, skip_dates)
+            problems += check_source(f["id"], f, [f[k] for k in FREEBIE_TEXT if f.get(k)], now)
     return problems + check_outputs(data, freebies, page, (root / "README.md").read_text(encoding="utf-8"), summary, root)
 
 

@@ -1,5 +1,7 @@
 """Unit and browser checks for src/evidence_check.py."""
 
+from datetime import UTC, datetime
+
 import pytest
 
 from src.evidence_check import (
@@ -179,9 +181,8 @@ def test_catalog_check_corroborates_active_and_retired_without_demoting_unreacha
                 "verified_discount_pct": 100,
                 "enforce_status": "Active",
                 "zero_dollar_confirmed": True,
-                "reviewed_on": "2026-12-18",
+                "reviewed_on": datetime.now(UTC).date().isoformat(),
                 "reviewed_by": "agent:Test",
-                "review_due_utc": "2099-12-31T00:00:00Z",
                 "evidence_url": "https://learn.microsoft.com/en-us/credentials/",
                 "evidence_quote": "Microsoft Certified credential.",
             }

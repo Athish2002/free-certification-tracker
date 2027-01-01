@@ -16,7 +16,7 @@ import json
 import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from typing import Any
@@ -31,9 +31,10 @@ from src.evidence_check import (
     quote_unreadable,
     recorded_quotes,
     update_record,
+    wording_lapsed_since,
 )
 from src.io_utils import atomic_write_json
-from src.policy_engine import missing_evidence_fields, review_overdue_since
+from src.policy_engine import missing_evidence_fields
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 FREEBIES_FILE = DATA_DIR / "freebies.json"
@@ -65,20 +66,15 @@ def _read(path: Path, key: str, default: Any) -> Any:
 
 def recheck_reason(entry: dict[str, Any], now: datetime | None = None) -> str | None:
     """Why an entry cannot be listed as open right now, or None when it can."""
-    missing = missing_evidence_fields(entry)
-    if not entry.get("review_due_utc"):
-        missing.append("review_due_utc")
-    if missing:
+    if missing := missing_evidence_fields(entry):
         return f"The entry is missing: {', '.join(missing)}."
-    if overdue := review_overdue_since(entry, now):
-        return f"The vendor page has not been re-read since the review date of {overdue[:10]}."
-    if quote_missing(entry.get("evidence_check")):
+    record = entry.get("evidence_check")
+    if quote_missing(record):
         return "A quoted sentence is no longer on the vendor page."
-    if quote_unreadable(entry.get("evidence_check")):
+    if quote_unreadable(record):
         return "The vendor page could not be read in the last automated checks."
-    last_found = (entry.get("evidence_check") or {}).get("last_found_at")
-    if last_found and (now or datetime.now(UTC)) - datetime.fromisoformat(last_found) > timedelta(days=MAX_DAYS_SINCE_FOUND):
-        return f"The automated check last found the quoted sentences on {last_found[:10]}."
+    if last_seen := wording_lapsed_since(entry, record, MAX_DAYS_SINCE_FOUND, now):
+        return f"The quoted sentences were last found on the vendor page on {last_seen}."
     return None
 
 

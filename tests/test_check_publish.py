@@ -21,7 +21,7 @@ def offer(**changes):
         "policy_note": {
             "evidence_url": "https://aws.amazon.com/x", "evidence_quote": "Pass the course test and get 75% off your exam.",
             "supporting_quotes": ["You pay just $50."], "reviewed_on": "2030-01-01", "reviewed_by": "agent:Test",
-            "review_due_utc": "2030-01-31T00:00:00Z", "verdict_notes": "A discount, not a free exam.",
+            "verdict_notes": "A discount, not a free exam.",
         },
     }
     policy = changes.pop("policy", {})
@@ -43,8 +43,7 @@ def test_a_sourced_offer_passes():
         ({"policy": {"supporting_quotes": []}}, "figure $50"),
         ({"policy": {"evidence_quote": ""}}, "open without evidence_quote"),
         ({"policy": {"evidence_quote": "75% off $50"}}, "too short"),
-        ({"policy": {"review_due_utc": "2030-01-05T00:00:00Z"}}, "after its review date"),
-        ({"policy": {"review_due_utc": "2030-03-01T00:00:00Z"}}, "more than 30 days"),
+        ({"policy": {"reviewed_on": "soon"}}, "not a date"),
         ({"policy": {"reviewed_on": "2030-01-20"}}, "in the future"),
         ({"policy": {"evidence_url": "https://coupons.example/aws"}}, "known vendor domain"),
         ({"evidence_check": {"last_found_at": "2030-01-02T00:00:00+00:00"}}, "not found on the vendor page"),
@@ -102,7 +101,7 @@ def test_live_site_must_match_and_be_recent():
 
 
 def test_an_abandoned_page_stops_showing_offers_as_open():
-    """Opens the built page with the browser clock set to a normal day, then to 40 days after the last review."""
+    """Opens the built page with the browser clock set to a normal day, then to a month after the last check."""
     from playwright.sync_api import sync_playwright
 
     from src.builders.html_builder import generate_web_dashboard
@@ -110,7 +109,7 @@ def test_an_abandoned_page_stops_showing_offers_as_open():
     page_html = generate_web_dashboard({"offers": [offer()]}, {"news": []}, "2030-01-09T00:00:00Z")
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        for day, status, notice in (("2030-01-10", "Active", 0), ("2030-02-10", "Review Needed", 1)):
+        for day, status, notice in (("2030-01-10", "Active", 0), ("2030-01-14", "Active", 1), ("2030-02-10", "Review Needed", 1)):
             tab = browser.new_page()
             errors = []
             tab.on("pageerror", lambda e, errors=errors: errors.append(str(e)))
@@ -123,7 +122,7 @@ def test_an_abandoned_page_stops_showing_offers_as_open():
             assert errors == []
             if notice:
                 assert "2030-01-09" in tab.locator("#staleNotice").inner_text()
-                assert "claim_steps" not in tab.evaluate("Object.keys(window.offersData[0])")
+                assert ("claim_steps" in tab.evaluate("Object.keys(window.offersData[0])")) == (status == "Active")
         browser.close()
 
 

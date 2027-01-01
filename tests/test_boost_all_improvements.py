@@ -4,7 +4,7 @@ Consolidated Logical Invariant Suite:
 1. VendorBlogCollector (RSS/Atom parsing, HTTP 429/500 resilience, deterministic lead IDs).
 2. Per-vendor concurrency rate limiting in run_inspection_async.
 3. Staleness threshold auto-downgrade (check_and_flag_stale_offers).
-4. Truth Oracle policy time-awareness (valid_through_utc, review_due_utc, confidence_downgraded).
+4. Truth Oracle policy time-awareness (valid_through_utc, confidence_downgraded).
 5. Audit log compaction & gzip archiving (compact_audit_log).
 6. Build fingerprinting and data/summary.json export.
 7. Modularized VLM subpackage and backwards-compatible facade (src.vlm & src.vlm_engine).
@@ -146,10 +146,9 @@ class TestTruthOracleExpiry:
     """Verifies Truth Oracle policy overrides expiry and confidence downgrading."""
 
     def test_policy_override_expiry_and_confidence_invariants(self):
-        # 1. Invariant: all curated policies specify valid_through_utc and review_due_utc
+        # 1. Invariant: all curated policies specify valid_through_utc
         for oid, policy in CURATED_POLICY_OVERRIDES.items():
             assert "valid_through_utc" in policy, f"Policy '{oid}' missing 'valid_through_utc'"
-            assert "review_due_utc" in policy, f"Policy '{oid}' missing 'review_due_utc'"
 
         offer = {
             "id": "mock-policy-test",
@@ -177,7 +176,6 @@ class TestTruthOracleExpiry:
                     "enforce_status": "Active",
                     "zero_dollar_confirmed": True,
                     "valid_through_utc": past_dt,
-                    "review_due_utc": past_dt,
                 }
             },
         ):
@@ -200,7 +198,6 @@ class TestTruthOracleExpiry:
                     "enforce_status": "Active",
                     "zero_dollar_confirmed": True,
                     "valid_through_utc": future_dt,
-                    "review_due_utc": future_dt,
                 }
             },
         ):

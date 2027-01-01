@@ -51,16 +51,17 @@ function sanitizeUrl(url) {
 
     // The page is static. If the automation stops, it must not keep showing old offers as open.
     const MAX_DAYS_WITHOUT_CHECK = 3;
+    const MAX_DAYS_SINCE_FOUND = 7;
     (function stopShowingLapsedOffers() {
         const now = Date.now();
         let lapsed = 0;
         let lastCheck = 0;
         offersData.forEach((o) => {
             lastCheck = Math.max(lastCheck, Date.parse((o.evidence_check || {}).checked_at) || 0);
-            const due = Date.parse((o.policy_note || {}).review_due_utc);
-            if (o.status === "Active" && due < now) {
+            const seen = Math.max(Date.parse((o.evidence_check || {}).last_found_at) || 0, Date.parse((o.policy_note || {}).reviewed_on) || 0);
+            if (o.status === "Active" && now - seen > MAX_DAYS_SINCE_FOUND * 86400000) {
                 o.status = "Review Needed";
-                o.inspection_notes = `The vendor page has not been re-read since the review date of ${new Date(due).toISOString().slice(0, 10)}.`;
+                o.inspection_notes = `The quoted sentence was last found on the vendor page on ${new Date(seen).toISOString().slice(0, 10)}.`;
                 ["claim_steps", "redemption_guide", "cart_balance_verified", "checkout_field", "eligibility"].forEach((k) => delete o[k]);
                 lapsed += 1;
             }
@@ -75,7 +76,7 @@ function sanitizeUrl(url) {
         box.setAttribute("role", "status");
         box.textContent =
             (stale ? `The automated checks last ran on ${new Date(lastCheck).toISOString().slice(0, 10)}. Terms on this page, including freebies, may have changed since. ` : "") +
-            (lapsed ? `${lapsed} offer(s) passed their review date and are shown as Needs re-check.` : "");
+            (lapsed ? `${lapsed} offer(s) have not been checked for over ${MAX_DAYS_SINCE_FOUND} days and are shown as Needs re-check.` : "");
         const main = document.querySelector("main");
         if (main) main.prepend(box);
     })();

@@ -1767,8 +1767,8 @@ def test_purged_theatrical_modules_absent():
         assert not (src_dir / mod).exists(), f"Purged theatrical module reappeared: src/{mod}"
 
 
-def test_active_offers_have_unexpired_quoted_policy_evidence(loaded_data):
-    """Every Active offer in data/offers.json must match an Active, unexpired curated policy with quoted terms."""
+def test_active_offers_have_quoted_policy_evidence(loaded_data):
+    """Every Active offer in data/offers.json must match an Active curated policy with quoted terms."""
     from datetime import date
 
     policies = json.loads((ROOT / "data" / "curated_policies.json").read_text(encoding="utf-8"))
@@ -1784,9 +1784,7 @@ def test_active_offers_have_unexpired_quoted_policy_evidence(loaded_data):
         assert pol.get("enforce_status") == "Active", f"Active offer {oid} policy enforce_status != Active"
         assert str(pol.get("evidence_url", "")).startswith("https://")
         assert len(str(pol.get("evidence_quote", "")).strip()) >= 12, f"Active offer {oid} has trivial quote"
-        reviewed_on = date.fromisoformat(pol["reviewed_on"])
-        due_date = date.fromisoformat(pol["review_due_utc"][:10])
-        assert (due_date - reviewed_on).days <= 30, f"Active offer {oid} review window > 30 days"
+        assert date.fromisoformat(pol["reviewed_on"]) <= date.today(), f"Active offer {oid} read in the future"
 
 
 def test_two_strike_grace_period_invariant():

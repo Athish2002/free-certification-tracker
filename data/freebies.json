@@ -17,7 +17,6 @@
       "note": "The page lists student projects, hobby projects, non-profits and agencies as not a fit. It also asks for funding within the last 12 months, and acceptance is at Cloudflare's sole discretion.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "Under $1M raised",
         "Founded within the last 10 years",
@@ -37,7 +36,6 @@
       "note": "The $200,000 tier on the same page needs an Organization ID from an accelerator, investor or other Activate Provider.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "Pre-series B, founded in the last 10 years, AWS Account on Paid Tier Plan",
         "Up to $200,000 USD in Activate Credits"
@@ -58,7 +56,6 @@
       "note": "Acceptance is at Google Cloud's sole discretion. In year 2 the credits cover 20% of use, so you pay the rest.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "For startups with Pre-Seed to Series A funding, founded within the last 3-5 years."
       ]
@@ -75,8 +72,7 @@
       "limit_quotes": [],
       "note": "$150,000 is the maximum. The page read does not say what a new startup gets at the start.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "github-student-pack",
@@ -92,7 +88,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "note": "Each partner sets its own limits and end dates.",
       "supporting_quotes": [
         "Free access to 25+ Microsoft Azure cloud services plus $100 in Azure credit. For students aged 18+."
@@ -113,7 +108,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "to use on Azure services within 12 months"
       ]
@@ -133,7 +127,6 @@
       "note": "Needs a payment method on file, and use above the included amounts is charged.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "The $5/mo fee will be automatically waived for 12 months."
       ]
@@ -151,8 +144,7 @@
         "Full-time student in a program lasting one year or more."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "figma-education",
@@ -167,8 +159,7 @@
         "Verified students and educators get free access to Figma."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "aws-free-tier",
@@ -184,8 +175,7 @@
         "You won’t be charged unless you convert to a Paid plan."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "azure-free-account",
@@ -202,8 +192,7 @@
       ],
       "note": "Sign-up asks for a card and a phone number.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "google-cloud-trial",
@@ -219,8 +208,7 @@
       ],
       "note": "The page read does not state how long the credit lasts.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "oracle-cloud-free",
@@ -238,8 +226,7 @@
       ],
       "note": "Oracle asks for card details at sign-up.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "google-cloud-free-tier",
@@ -255,7 +242,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "20+ products with free tier"
       ]
@@ -273,7 +259,6 @@
       "note": "CPU time is limited to 10 milliseconds per invocation.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "100,000 per day No charge for duration 10 milliseconds of CPU time per invocation"
       ]
@@ -290,7 +275,6 @@
       "limit_quotes": [],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "1 GB of storage per project",
         "100 CU-hours"
@@ -311,7 +295,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "500 MB database size"
       ]
@@ -329,8 +312,7 @@
         "300 credit limit"
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "posthog-startups",
@@ -346,7 +328,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "Your company needs to be less than 2 years old and have raised less than $5m funding."
       ]
@@ -367,8 +348,7 @@
       ],
       "note": "You need a partner referral.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "notion-startups",
@@ -386,7 +366,6 @@
       "note": "6 months needs a partner affiliation. Without one, a startup with a website and company email gets 3 months.",
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "Why did I receive a 1 month trial instead of 3 or 6 months?",
         "3 months free with Notion AI included"
@@ -404,8 +383,7 @@
       "limit_quotes": [],
       "note": "This is a membership, not a fixed credit. The page read states no credit amount.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "notion-education",
@@ -420,8 +398,7 @@
         "To stay on the plan, verify your student status once a year with your school email."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "sentry-education",
@@ -437,7 +414,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "and $20 Seer credits per month for free for 1 year"
       ]
@@ -454,8 +430,7 @@
       "limit_quotes": [],
       "note": "The quoted commitment covers K-12, not university students.",
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "ibm-cloud-lite",
@@ -469,7 +444,6 @@
       "limit_quotes": [],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "note": "The account is pay-as-you-go, so use beyond the free amounts is charged."
     },
     {
@@ -485,8 +459,7 @@
         "You can deploy only one Free cluster per Atlas project."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "google-colab",
@@ -502,8 +475,7 @@
         "In the version of Colab that is free of charge notebooks can run for at most 12 hours, depending on availability and your usage patterns."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "github-copilot-free",
@@ -519,8 +491,7 @@
         "Verified students have access to the GitHub Copilot Student plan."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "github-actions-public",
@@ -536,8 +507,7 @@
         "Larger runners are billed for public repositories."
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "vercel-hobby",
@@ -553,7 +523,6 @@
       ],
       "reviewed_on": "2026-12-30",
       "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z",
       "supporting_quotes": [
         "Fast Data Transfer First 100 GB",
         "Function Invocations First 1,000,000"
@@ -572,8 +541,7 @@
         "Up to 6 users"
       ],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     },
     {
       "id": "lets-encrypt",
@@ -586,8 +554,7 @@
       "evidence_quote": "Anyone who owns a domain name can use Let’s Encrypt to obtain a trusted certificate at zero cost.",
       "limit_quotes": [],
       "reviewed_on": "2026-12-30",
-      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)",
-      "review_due_utc": "2027-01-29T00:00:00Z"
+      "reviewed_by": "agent:Claude Opus 5.6 (page read by an AI agent, not re-read by a person)"
     }
   ]
 }

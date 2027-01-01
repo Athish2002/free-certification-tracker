@@ -21,21 +21,17 @@ sys.path.insert(0, str(ROOT))
 from src.watchlist import CHANGES_FILE, issue_body  # noqa: E402
 
 LABEL = "watchlist"
-REVIEW_DUE_TITLE = "[REVIEW DUE] Curated offer policies expiring within 5 days"
+LOST_WORDING_TITLE = "[RE-READ] Offers whose wording is no longer on the vendor page"
 TELEMETRY_FILE = ROOT / "data" / "run_telemetry.json"
 
 
-def format_review_due_body(expiring: list[dict]) -> str:
+def format_lost_wording_body(lost: list[dict]) -> str:
     lines = [
-        "The following `Active` offers have `review_due_utc` expiring within **5 days**.",
-        "Re-read each vendor page live and update `data/curated_policies.json` or `data/freebies.json` (`reviewed_on`, `reviewed_by`, `evidence_quote`, `review_due_utc`) to prevent automatic downgrade to `Review Needed`.",
+        "These offers are no longer shown as open, because the automated check could not find the recorded wording.",
+        "Read each page. If the offer still stands, update its quote in `data/curated_policies.json`. If not, close it.",
         "",
     ]
-    for item in expiring:
-        due = str(item.get("review_due_utc") or "")[:10]
-        lines.append(
-            f"- **{item.get('id')}** ({item.get('title')}): due `{due}` ({item.get('days_remaining')}d left) — {item.get('evidence_url')}"
-        )
+    lines += [f"- **{item.get('id')}** ({item.get('title')}): {item.get('evidence_url')}\n  {item.get('reason')}" for item in lost]
     return "\n".join(lines) + "\n"
 
 
@@ -82,11 +78,11 @@ def main() -> int:
         failures += _upsert_issue(title, body, dry_run)
 
     try:
-        expiring = json.loads(TELEMETRY_FILE.read_text(encoding="utf-8")).get("expiring_reviews", [])
+        lost = json.loads(TELEMETRY_FILE.read_text(encoding="utf-8")).get("lost_wording", [])
     except (OSError, ValueError):
-        expiring = []
-    if expiring:
-        failures += _upsert_issue(REVIEW_DUE_TITLE, format_review_due_body(expiring), dry_run)
+        lost = []
+    if lost:
+        failures += _upsert_issue(LOST_WORDING_TITLE, format_lost_wording_body(lost), dry_run)
     return 1 if failures else 0
 
 

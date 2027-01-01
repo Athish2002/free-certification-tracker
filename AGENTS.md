@@ -13,7 +13,9 @@ On 2026-11-16 a review found fabricated proof images, invented voucher codes and
    - `evidence_quote`: the exact sentence copied from that page that states the terms
    - `reviewed_on`: the date the page was read (YYYY-MM-DD)
    - `reviewed_by`: who read it. If a person read it, use their name, or `1 person` if they do not want to be named (the owner's choice since 2027-01-01). Only a person can say they read it. If you (an agent) read it, write `agent:<model name>` and say so in your report. Never write the owner's name for a check he did not do.
-   - `review_due_utc`: no more than 30 days after `reviewed_on`
+   - `expiry_date` in `data/offers.json`, when the page states an end date
+
+   There is no monthly re-read (the owner's decision, 2027-01-01). An offer stays Active while the twice-daily check keeps finding every recorded sentence on the page. When it stops finding them, the offer moves to Needs re-check and someone has to read the page again. Record every limit you see as a `supporting_quotes` or `limit_quotes` sentence, because the check notices only recorded wording.
 
    If the page does not contain a sentence that states the terms, the offer is not Active. Do not paraphrase a quote, and do not shorten it in a way that changes its meaning.
 

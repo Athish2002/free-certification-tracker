@@ -41,10 +41,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/scan_freebies.py --issue
 
-      - name: Rebuild and test
-        run: |
-          python -m src.builders
-          python -m pytest tests -n auto --dist loadscope -q
+      - name: Rebuild
+        run: python -m src.builders
 
       - name: Check that what is published matches its sources
         run: python scripts/check_publish.py

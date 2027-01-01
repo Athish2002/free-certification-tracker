@@ -2,6 +2,12 @@
 
 A record of things this repository got wrong and what was changed. Newest first. To report an error, open an issue with the "Report a wrong or closed offer" template.
 
+## 2027-01-01: Monthly re-reads dropped, and offers now recover on their own
+
+**What was wrong.** Every open entry had to be re-read within 30 days or it was taken down, which one person cannot keep up with. Separately, an offer was taken down the first time its page loaded only in part, and it then stayed down until a person re-read it, even when the next check was fine.
+
+**What changed.** An offer stays open while the twice-daily check keeps finding every recorded sentence on the vendor's page. It is taken down after two misses in a row, or when nothing was found for 3 days, and comes back when the page passes again. A new condition added elsewhere on a page would not be noticed, and the README says so. Scheduled runs now refresh the data without running the full test suite, which still runs on every code change.
+
 ## 2027-01-01: Waiting offers re-read, and several had wrong titles or steps
 
 **What was wrong.** Eleven offers were waiting for a re-read. Some made claims their vendor pages do not support. "GitLab Certified Associate" was described as a free certification, but GitLab's exam pages show a price. The Red Hat, Fortinet and Splunk entries promised badges or certificates that the pages do not mention. Several entries carried dollar values and exam codes with no source. Five free Oracle exams were not listed at all.

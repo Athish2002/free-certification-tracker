@@ -419,45 +419,24 @@ def run_pipeline(
             for off in snap_offers:
                 st = str(off.get("status", "Unknown"))
                 status_counts[st] = status_counts.get(st, 0) + 1
-            from src.policy_engine import CURATED_POLICY_OVERRIDES, review_due_soon
+            from src.evidence_check import MISSES_BEFORE_DEMOTION
 
-            expiring_reviews: list[dict[str, Any]] = []
-            for off in snap_offers:
-                if str(off.get("status", "")) != "Active":
-                    continue
-                pol = CURATED_POLICY_OVERRIDES.get(off.get("id", ""))
-                days_left = review_due_soon(pol, warn_days=5)
-                if days_left is not None and pol:
-                    expiring_reviews.append(
-                        {
-                            "id": off.get("id"),
-                            "title": off.get("title"),
-                            "review_due_utc": pol.get("review_due_utc"),
-                            "days_remaining": days_left,
-                            "evidence_url": pol.get("evidence_url") or off.get("url"),
-                        }
-                    )
-            from src.freebies import load_freebies
-
-            for freebie in load_freebies():
-                days_left = review_due_soon(freebie, warn_days=5)
-                if days_left is not None:
-                    expiring_reviews.append(
-                        {
-                            "id": freebie["id"],
-                            "title": freebie["title"],
-                            "review_due_utc": freebie["review_due_utc"],
-                            "days_remaining": days_left,
-                            "evidence_url": freebie["evidence_url"],
-                        }
-                    )
+            # Only the run in which an offer stops being shown as open, so that each loss is reported once.
+            lost_wording = [
+                {"id": off.get("id"), "title": off.get("title"), "evidence_url": (off.get("policy_note") or {}).get("evidence_url"), "reason": off.get("inspection_notes")}
+                for off in snap_offers
+                if any(quote_counts.values())
+                and off.get("status") == "Review Needed"
+                and MISSES_BEFORE_DEMOTION
+                in ((off.get("evidence_check") or {}).get("consecutive_misses"), (off.get("evidence_check") or {}).get("consecutive_unreadable"))
+            ]
             telemetry = {
                 "run_at_utc": datetime.now(UTC).isoformat(),
                 "offers_total": len(snap_offers),
                 "status_counts": status_counts,
                 "quote_checks": quote_counts,
                 "watchlist_changes": len(watch_changes),
-                "expiring_reviews": expiring_reviews,
+                "lost_wording": lost_wording,
                 "skip_inspection": skip_inspection,
                 "skip_leads": skip_leads,
             }

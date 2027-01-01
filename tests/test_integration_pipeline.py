@@ -190,7 +190,6 @@ class TestTruthOracleIntegration:
             assert tv["verified_discount_pct"] == 100
             assert tv["real_exam_cost_usd"] == 0.0
             assert "valid_through_utc" in tv
-            assert "review_due_utc" in tv
 
     def test_truth_oracle_confidence_downgrade_on_expired_policy(self):
         """Verifies that past valid_through_utc causes automatic confidence downgrade."""

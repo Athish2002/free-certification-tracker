@@ -13,8 +13,6 @@ ENTRIES = json.loads(FREEBIES_FILE.read_text(encoding="utf-8"))["freebies"]
 @pytest.mark.parametrize("entry", ENTRIES, ids=lambda e: e["id"])
 def test_entry_is_sourced(entry):
     read_on = datetime.fromisoformat(entry["reviewed_on"]).replace(tzinfo=UTC)
-    due = datetime.fromisoformat(entry["review_due_utc"].replace("Z", "+00:00"))
-    assert due - read_on <= timedelta(days=30)
     assert recheck_reason(entry, now=read_on) is None
     assert entry["kind"] in {k for k, _, _ in KINDS}
     assert entry["benefit"] and entry["who"]
@@ -28,7 +26,10 @@ def test_ids_are_unique():
 def test_lapsed_evidence_moves_entry_to_recheck():
     entry = dict(ENTRIES[0])
     read_on = datetime.fromisoformat(entry["reviewed_on"]).replace(tzinfo=UTC)
-    assert "review date" in recheck_reason(entry, now=read_on + timedelta(days=31))
+    later = read_on + timedelta(days=60)
+    assert "last found" in recheck_reason(entry, now=later)
+    still_there = {"consecutive_misses": 0, "last_found_at": (later - timedelta(days=1)).isoformat()}
+    assert recheck_reason({**entry, "evidence_check": still_there}, now=later) is None
     assert "missing" in recheck_reason({**entry, "evidence_quote": ""}, now=read_on)
     assert recheck_reason({**entry, "evidence_check": {"consecutive_misses": 1}}, now=read_on) is None
     gone = {**entry, "evidence_check": {"consecutive_misses": 2}}

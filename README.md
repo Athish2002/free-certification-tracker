@@ -378,7 +378,7 @@ Free up to a usage limit, with no end date stated on the vendor page.
 <details>
 <summary><b>Needs Re-Check, Closed or Expired (14)</b> — <i>Click to expand</i></summary>
 
-> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it.
+> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the quoted sentence is no longer found on the vendor page, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when the quoted sentence disappears.
 
 | Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |
 | :--- | :--- | :---: | :---: | :--- |
@@ -497,7 +497,7 @@ What the automation does:
 3. **Screenshots**: where a capture succeeded, a screenshot of the page as loaded is stored in `docs/screenshots/`. Offers without one show a dash.
 4. **Quote check**: for offers with a recorded source sentence, the page is loaded again and searched for that exact sentence. If the sentence is missing or the page fails to render readable text in two consecutive runs, the offer moves to Needs re-check and stays there until someone reads the terms again. Expired is used only when there is a reason to think the offer ended: a closure or retirement notice, a passed end date, or a page that was missing in 4 checks in a row.
 5. **Watched program pages**: a fixed list of vendor pages is compared with the previous run, and an issue is opened when the wording about offers changes. This finds pages worth reading; it does not find or confirm offers.
-6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Needs re-check, not Active.
+6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, and who read it and when. Without those, or once the automated check stops finding the sentence, the offer is shown as Needs re-check, not Active. A new condition added elsewhere on the page would not be noticed.
 
 What it does not do:
 
@@ -512,16 +512,16 @@ What it does not do:
 
 | Metric | Value | What it means |
 | :--- | :--- | :--- |
-| **Active Offers** | **21** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |
+| **Active Offers** | **21** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with reader and date), the automated check still finds that sentence, and no closure notice has been found |
 | **Certification Exam Offers** | **9 Active** (27 Tracked) | Free to anyone: 7. Students and educators only: 1. Discount with a co-pay: 1 |
 | **Free Skill Badges & Labs** | **12 Active** (21 Tracked) | Unproctored courses, labs and digital badges |
 | **Offers Tracked** | **48 Total** (21 Active, 14 Needing Re-Check or Closed, 13 Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |
-| **Needs Re-Check** | **4** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |
+| **Needs Re-Check** | **4** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the quoted sentence is no longer found, or nobody has recorded reading the vendor's terms |
 | **Screenshots Captured** | **34/48 (71%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |
 | **Past Campaigns** | **13 Unconfirmed** | Written up by hand. No vendor page confirming their terms has been found |
 | **News Items** | **100** | Posts pulled from official vendor blogs and feeds |
 | **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |
-| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |
+| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a quoted source. Without one, or once the quoted sentence is no longer found, an offer is shown as Needs re-check, not Active |
 | **Last Automated Inspection** | `2027-01-01 16:44 UTC` (22:14 IST • 11:44 EST • 17:44 CET) | Reachability and closure-notice check (UTC, IST, ET, CET) |
 | **Hosting** | **GitHub Actions & GitHub Pages** | No paid infrastructure |
 | **Maintainer** | **[Athish R S](https://github.com/Athish2002)** | One person; best-effort response |
@@ -534,7 +534,7 @@ What it does not do:
 1. **No external servers**: runs on scheduled GitHub Actions (`ubuntu-latest`) and GitHub Pages.
 2. **Exams and badges kept apart**: certification exam offers are listed separately from unproctored skill badges and learning paths.
 3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds.
-4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired.
+4. **Status changes & alerts**: closed, broken, or retired offers never auto-promote back to Active. An Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. An offer whose quoted sentence disappears opens a `[RE-READ]` issue.
 5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains.
 6. **Single source**: `README.md` and `docs/index.html` (split catalog + persistent Evidence Inspector dashboard) are both generated from `data/offers.json` and `data/news.json`.
 
@@ -546,7 +546,7 @@ What it does not do:
 
 CertPulse is maintained by one person, [Athish R S](https://github.com/Athish2002), in spare time. There is no team and no guaranteed response time. Issues and pull requests are looked at when time allows.
 
-The link checks run on a schedule without anyone watching. The policy notes do not update themselves: they are only as current as their last manual review, which is why overdue entries are downgraded to Review Needed.
+The link checks run on a schedule without anyone watching. The policy notes do not update themselves: each shows the day its page was read. The automated check only tells us that the quoted sentence is still there, so read the vendor page before you register.
 
 ---
 

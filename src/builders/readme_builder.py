@@ -180,7 +180,7 @@ def _source_cell(o: dict[str, Any]) -> str:
 
 _EMPTY_SECTION_NOTE = (
     "*Nothing is listed here right now. An offer appears only when someone has recorded reading the vendor's "
-    "terms (with the sentence quoted) and that check is within its review date. "
+    "terms (with the sentence quoted) and the automated check still finds that sentence on the page. "
     "See the 'Needs Re-Check' list below for everything waiting on that.*"
 )
 
@@ -560,7 +560,7 @@ def generate_readme(
         )
         lines.append("")
         lines.append(
-            "> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when a person does it."
+            "> **Needs re-check** means nobody has confirmed the terms recently. The offer may still be open: read the vendor page. The others are closed, expired or broken. An offer lands here when the inspector found a closure notice or an inconclusive page, the quoted sentence is no longer found on the vendor page, or nobody has recorded reading the vendor's terms. Pages are re-loaded twice a day; the terms are only re-read when the quoted sentence disappears."
         )
         lines.append("")
         lines.append("| Provider | Certification | Triage Status | Screenshot | Reason / Inspection Note |")
@@ -689,7 +689,7 @@ def generate_readme(
         "5. **Watched program pages**: a fixed list of vendor pages is compared with the previous run, and an issue is opened when the wording about offers changes. This finds pages worth reading; it does not find or confirm offers."
     )
     lines.append(
-        "6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, who read it and when, and a review date. Without those, or once the review date passes, the offer is shown as Needs re-check, not Active."
+        "6. **Hand-maintained policy notes**: co-pays, eligibility limits and enrollment windows are written by the maintainer in `data/curated_policies.json`. Each note must carry the sentence quoted from the vendor page, and who read it and when. Without those, or once the automated check stops finding the sentence, the offer is shown as Needs re-check, not Active. A new condition added elsewhere on the page would not be noticed."
     )
     lines.append("")
     lines.append("What it does not do:")
@@ -710,7 +710,7 @@ def generate_readme(
     lines.append("| Metric | Value | What it means |")
     lines.append("| :--- | :--- | :--- |")
     lines.append(
-        f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with name and date), that check is within its review date, and no closure notice has been found |"
+        f"| **Active Offers** | **{len(active_offers)}** | Listed as open only when someone has recorded reading the vendor's terms (sentence quoted, with reader and date), the automated check still finds that sentence, and no closure notice has been found |"
     )
     lines.append(
         f"| **Certification Exam Offers** | **{len(active_proctored)} Active** ({len(proctored_offers)} Tracked) | {_proctored_breakdown(active_proctored)} |"
@@ -722,7 +722,7 @@ def generate_readme(
         f"| **Offers Tracked** | **{len(offers)} Total** ({len(active_offers)} Active, {len(closed_offers)} Needing Re-Check or Closed, {len(historical_offers)} Unconfirmed Past Campaigns) | Each tracked link is loaded by the inspector and screened for error pages and closure wording |"
     )
     lines.append(
-        f"| **Needs Re-Check** | **{len(review_offers)}** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the hand-maintained policy note is past its review date, or nobody has recorded reading the vendor's terms |"
+        f"| **Needs Re-Check** | **{len(review_offers)}** | Not shown as Active, and not known to be closed: an automated check was inconclusive, the quoted sentence is no longer found, or nobody has recorded reading the vendor's terms |"
     )
     lines.append(
         f"| **Screenshots Captured** | **{verified_proofs_count}/{len(offers)} ({proof_pct}%)** | Offers with a real screenshot of the vendor page in docs/screenshots/. A screenshot shows the page loaded; it is not proof of the offer terms |"
@@ -735,7 +735,7 @@ def generate_readme(
         "| **Link Domains** | **Official vendor domains** | Tracked links are restricted to an allow-list of vendor domains and must use HTTPS |"
     )
     lines.append(
-        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a review date and a quoted source. Without a quoted source, or past the review date, an offer is shown as Needs re-check, not Active |"
+        "| **Policy Notes** | **Maintained by hand** | Co-pays, eligibility and windows are written by the maintainer in `data/curated_policies.json`, each with a quoted source. Without one, or once the quoted sentence is no longer found, an offer is shown as Needs re-check, not Active |"
     )
     lines.append(
         f"| **Last Automated Inspection** | {tz_info['banner']} | Reachability and closure-notice check (UTC, IST, ET, CET) |"
@@ -758,7 +758,7 @@ def generate_readme(
         "3. **Page checks, catalog corroboration, and screenshots**: headless Chromium renders each page, checks for closure/maintenance wording and whether the recorded quote still appears, corroborates credential existence/retirement against public Microsoft Learn and Credly catalog APIs, and saves a viewport screenshot to `docs/screenshots/` when the capture succeeds."
     )
     lines.append(
-        "4. **Status changes & pre-expiry alerts**: closed, broken, or retired offers never auto-promote back to Active. An unexpired Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. Active policies within 5 days of `review_due_utc` trigger a `[REVIEW DUE]` issue alert; broken or overdue entries unreviewed past 7 days retire to Expired."
+        "4. **Status changes & alerts**: closed, broken, or retired offers never auto-promote back to Active. An Active policy held only by `Quoted Page Unreadable:` returns to Active if a later automated quote check finds the exact quote again; otherwise, a maintainer must re-read the vendor's terms and update `data/curated_policies.json`. An offer whose quoted sentence disappears opens a `[RE-READ]` issue."
     )
     lines.append(
         "5. **News ingestion**: posts are pulled from official vendor feeds, filtered by an allow-list of domains."
@@ -783,7 +783,7 @@ def generate_readme(
     )
     lines.append("")
     lines.append(
-        "The link checks run on a schedule without anyone watching. The policy notes do not update themselves: they are only as current as their last manual review, which is why overdue entries are downgraded to Review Needed."
+        "The link checks run on a schedule without anyone watching. The policy notes do not update themselves: each shows the day its page was read. The automated check only tells us that the quoted sentence is still there, so read the vendor page before you register."
     )
     lines.append("")
     lines.append("---")

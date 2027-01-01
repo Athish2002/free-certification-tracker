@@ -21,7 +21,7 @@ import hashlib
 import logging
 import re
 import unicodedata
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from src.constants import DEGRADE_AFTER_CONSECUTIVE_FAILURES, MIN_READABLE_CHARS
@@ -29,6 +29,8 @@ from src.constants import DEGRADE_AFTER_CONSECUTIVE_FAILURES, MIN_READABLE_CHARS
 logger = logging.getLogger("certpulse.evidence_check")
 
 MISSES_BEFORE_DEMOTION = DEGRADE_AFTER_CONSECUTIVE_FAILURES
+# Offers are checked twice a day. If the checks stop, an offer stops being shown as open after this many days.
+MAX_DAYS_SINCE_FOUND = 3
 
 FOUND = "found"
 NOT_FOUND = "not_found"
@@ -211,6 +213,32 @@ def quote_missing(record: dict[str, Any] | None) -> bool:
 def quote_unreadable(record: dict[str, Any] | None) -> bool:
     """True when the quoted evidence page stayed unreadable for enough consecutive runs to degrade."""
     return isinstance(record, dict) and int(record.get("consecutive_unreadable") or 0) >= MISSES_BEFORE_DEMOTION
+
+
+def wording_lapsed_since(
+    entry: dict[str, Any] | None, record: dict[str, Any] | None, max_days: int = MAX_DAYS_SINCE_FOUND, now: datetime | None = None
+) -> str | None:
+    """
+    The last day the recorded sentences were seen on the vendor page, when that is more than `max_days` ago, else None.
+    Seen means found by the automated check, or read on the day the entry was written.
+    """
+    stamps = []
+    for raw in ((record or {}).get("last_found_at"), (entry or {}).get("reviewed_on")):
+        try:
+            seen = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        stamps.append(seen if seen.tzinfo else seen.replace(tzinfo=UTC))
+    if not stamps or (now or datetime.now(UTC)) - max(stamps) <= timedelta(days=max_days):
+        return None
+    return max(stamps).date().isoformat()
+
+
+def wording_lapsed_note(last_seen: str) -> str:
+    return (
+        f"Wording Not Seen Lately: the recorded sentences were last seen on the vendor page on {last_seen}. "
+        "Not shown as Active until the automated check finds them again."
+    )
 
 
 def quote_missing_note(evidence_url: str) -> str:

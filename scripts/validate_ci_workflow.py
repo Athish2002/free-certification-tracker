@@ -135,6 +135,10 @@ def validate_workflow(workflow_yaml: dict[str, Any]) -> None:
     needs = up_job.get("needs")
     assert needs == "test" or (isinstance(needs, list) and "test" in needs), f"'test' not in needs: {needs}"
 
+    # Scheduled runs skip 'test'. Without an explicit condition GitHub would then skip every later job too.
+    for job in ("update-and-deploy", "watch-alerts", "deploy-pages", "check-live"):
+        assert "!cancelled()" in str(jobs[job].get("if", "")), f"'{job}' would be skipped on scheduled runs"
+
     up_steps = up_job.get("steps", [])
     pipeline_steps = [s for s in up_steps if "run" in s and "python -m src.main" in s["run"]]
     assert pipeline_steps, "Step executing 'python -m src.main' missing"
